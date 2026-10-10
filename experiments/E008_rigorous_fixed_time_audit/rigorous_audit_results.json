@@ -1,0 +1,176 @@
+{
+  "timestamp": "2026-10-10 02:09:56",
+  "stockfish_calibration": "Stockfish 19 with UCI_LimitStrength=True, UCI_Elo=1320 (Calibration Setting)",
+  "tasks": {
+    "task4_verifier_marginal_value": {
+      "250ms": {
+        "time_sec": 0.25,
+        "games": 24,
+        "tac_adaptive_wins": 0,
+        "egs_full_wins": 0,
+        "draws": 24,
+        "score_egs": 12.0,
+        "score_rate_egs": 0.5,
+        "score_rate_ci_95": 0.20004166232729287,
+        "elo_diff": -0.0,
+        "elo_ci_95": 1.3619474952485977,
+        "mean_movetime_tac_ms": 242.00653914181174,
+        "std_movetime_tac_ms": 8.543830624597698,
+        "mean_movetime_egs_ms": 239.959655584168,
+        "std_movetime_egs_ms": 9.615083482561081
+      },
+      "500ms": {
+        "time_sec": 0.5,
+        "games": 16,
+        "tac_adaptive_wins": 0,
+        "egs_full_wins": 1,
+        "draws": 15,
+        "score_egs": 8.5,
+        "score_rate_egs": 0.53125,
+        "score_rate_ci_95": 0.24452101615965446,
+        "elo_diff": 21.74306492903708,
+        "elo_ci_95": 41.37098013730763,
+        "mean_movetime_tac_ms": 490.69085010144926,
+        "std_movetime_tac_ms": 7.018589887272237,
+        "mean_movetime_egs_ms": 488.91610466532677,
+        "std_movetime_egs_ms": 8.962947344063247
+      }
+    },
+    "task2_internal_tournament": {
+      "Fixed-T1": {
+        "250ms": {
+          "time_sec": 0.25,
+          "games": 24,
+          "opp_wins": 2,
+          "egs_full_wins": 1,
+          "draws": 21,
+          "score_egs": 11.5,
+          "score_rate_egs": 0.4791666666666667,
+          "score_rate_ci_95": 0.19986793961773117,
+          "elo_diff": -14.484869061777882,
+          "elo_ci_95": 48.88744272725397,
+          "mean_movetime_opp_ms": 266.04182323362494,
+          "std_movetime_opp_ms": 21.67097157723162,
+          "mean_movetime_egs_ms": 249.69271440202488,
+          "std_movetime_egs_ms": 17.39534815092388
+        },
+        "500ms": {
+          "time_sec": 0.5,
+          "games": 16,
+          "opp_wins": 0,
+          "egs_full_wins": 1,
+          "draws": 15,
+          "score_egs": 8.5,
+          "score_rate_egs": 0.53125,
+          "score_rate_ci_95": 0.24452101615965446,
+          "elo_diff": 21.74306492903708,
+          "elo_ci_95": 41.37098013730763,
+          "mean_movetime_opp_ms": 483.38816799985943,
+          "std_movetime_opp_ms": 1.7555516505818511,
+          "mean_movetime_egs_ms": 483.63582120032515,
+          "std_movetime_egs_ms": 3.1075668964089775
+        }
+      },
+      "Fixed-T4": {
+        "250ms": {
+          "time_sec": 0.25,
+          "games": 24,
+          "opp_wins": 3,
+          "egs_full_wins": 0,
+          "draws": 21,
+          "score_egs": 10.5,
+          "score_rate_egs": 0.4375,
+          "score_rate_ci_95": 0.19847268388874073,
+          "elo_diff": -43.6577877700272,
+          "elo_ci_95": 46.70068021985308,
+          "mean_movetime_opp_ms": 235.94306320725656,
+          "std_movetime_opp_ms": 5.633801381882057,
+          "mean_movetime_egs_ms": 235.91774581076902,
+          "std_movetime_egs_ms": 6.393208679402145
+        },
+        "500ms": {
+          "time_sec": 0.5,
+          "games": 16,
+          "opp_wins": 1,
+          "egs_full_wins": 0,
+          "draws": 15,
+          "score_egs": 7.5,
+          "score_rate_egs": 0.46875,
+          "score_rate_ci_95": 0.24452101615965446,
+          "elo_diff": -21.74306492903707,
+          "elo_ci_95": 41.37098013730763,
+          "mean_movetime_opp_ms": 487.65235801989854,
+          "std_movetime_opp_ms": 21.7861794904312,
+          "mean_movetime_egs_ms": 488.0894569442818,
+          "std_movetime_egs_ms": 7.3267734887078015
+        }
+      },
+      "Conventional-Baseline": {
+        "250ms": {
+          "time_sec": 0.25,
+          "games": 24,
+          "opp_wins": 0,
+          "egs_full_wins": 2,
+          "draws": 22,
+          "score_egs": 13.0,
+          "score_rate_egs": 0.5416666666666666,
+          "score_rate_ci_95": 0.1993458631327677,
+          "elo_diff": 29.02026685944467,
+          "elo_ci_95": 38.687111036704046,
+          "mean_movetime_opp_ms": 235.58944113639134,
+          "std_movetime_opp_ms": 6.165161195214906,
+          "mean_movetime_egs_ms": 238.66378434568216,
+          "std_movetime_egs_ms": 6.82976950202365
+        },
+        "500ms": {
+          "time_sec": 0.5,
+          "games": 16,
+          "opp_wins": 1,
+          "egs_full_wins": 3,
+          "draws": 12,
+          "score_egs": 9.0,
+          "score_rate_egs": 0.5625,
+          "score_rate_ci_95": 0.24307840170405925,
+          "elo_diff": 43.65778777002724,
+          "elo_ci_95": 83.72698361121783,
+          "mean_movetime_opp_ms": 485.53957931786005,
+          "std_movetime_opp_ms": 4.135311694500584,
+          "mean_movetime_egs_ms": 486.36023927756304,
+          "std_movetime_egs_ms": 4.554146490684841
+        }
+      }
+    },
+    "task3_stockfish_benchmark": {
+      "Mahix-EGS-Full": {
+        "games": 30,
+        "stockfish_wins": 19,
+        "engine_wins": 0,
+        "draws": 11,
+        "score": 5.5,
+        "score_rate": 0.18333333333333332,
+        "score_rate_ci_95": 0.1384645428607253,
+        "elo_vs_sf1320": -259.5213579481155,
+        "elo_ci_95": 100.04038971232788,
+        "mean_movetime_sf_ms": 251.6819094086117,
+        "std_movetime_sf_ms": 8.06340074220428,
+        "mean_movetime_eng_ms": 235.08670940065085,
+        "std_movetime_eng_ms": 3.7031762650842563
+      },
+      "Conventional-Baseline": {
+        "games": 30,
+        "stockfish_wins": 25,
+        "engine_wins": 0,
+        "draws": 5,
+        "score": 2.5,
+        "score_rate": 0.08333333333333333,
+        "score_rate_ci_95": 0.09890324490051805,
+        "elo_vs_sf1320": -416.55707406329003,
+        "elo_ci_95": 151.6398372645764,
+        "mean_movetime_sf_ms": 8535.286660275628,
+        "std_movetime_sf_ms": 157506.25951074064,
+        "mean_movetime_eng_ms": 320.2834476792912,
+        "std_movetime_eng_ms": 1432.906071329946
+      }
+    }
+  }
+}

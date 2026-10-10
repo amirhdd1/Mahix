@@ -1,0 +1,130 @@
+{
+  "budget_ms": 250,
+  "pairs_played": 12,
+  "total_games": 24,
+  "score_egs": 11.5,
+  "score_t1": 12.5,
+  "score_rate_egs": 0.4791666666666667,
+  "score_rate_se_cluster": 0.020833333333333332,
+  "elo_diff": -14.484869061777847,
+  "mean_movetime_t1_ms": 237.11708667545378,
+  "std_movetime_t1_ms": 8.465891183919776,
+  "median_movetime_t1_ms": 236.02500000561122,
+  "p95_movetime_t1_ms": 241.20652000710834,
+  "max_movetime_t1_ms": 344.0326999989338,
+  "mean_movetime_egs_ms": 237.35843808252596,
+  "std_movetime_egs_ms": 5.817406426473667,
+  "median_movetime_egs_ms": 236.3263500010362,
+  "p95_movetime_egs_ms": 243.26792499341536,
+  "max_movetime_egs_ms": 283.4138000034727,
+  "pair_results": [
+    {
+      "pair_index": 1,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    },
+    {
+      "pair_index": 2,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    },
+    {
+      "pair_index": 3,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    },
+    {
+      "pair_index": 4,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    },
+    {
+      "pair_index": 5,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    },
+    {
+      "pair_index": 6,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    },
+    {
+      "pair_index": 7,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    },
+    {
+      "pair_index": 8,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    },
+    {
+      "pair_index": 9,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 1.0,
+      "game2_egs": 0.0,
+      "pair_t1": 1.5,
+      "pair_egs": 0.5
+    },
+    {
+      "pair_index": 10,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    },
+    {
+      "pair_index": 11,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    },
+    {
+      "pair_index": 12,
+      "game1_t1": 0.5,
+      "game1_egs": 0.5,
+      "game2_t1": 0.5,
+      "game2_egs": 0.5,
+      "pair_t1": 1.0,
+      "pair_egs": 1.0
+    }
+  ]
+}

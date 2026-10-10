@@ -1,0 +1,74 @@
+{
+  "Conventional_Baseline": {
+    "250ms": {
+      "pytorch_mean_nps": 2228.972828218412,
+      "onnx_mean_nps": 2649.044762952982,
+      "speedup_ratio": 1.188459872375532,
+      "pytorch_mean_depth": 1.0,
+      "onnx_mean_depth": 1.0,
+      "move_agreement_pct": 100.0
+    },
+    "500ms": {
+      "pytorch_mean_nps": 1939.598600837975,
+      "onnx_mean_nps": 2196.6282790530645,
+      "speedup_ratio": 1.1325169435078184,
+      "pytorch_mean_depth": 1.0,
+      "onnx_mean_depth": 1.0,
+      "move_agreement_pct": 100.0
+    }
+  },
+  "Fixed_T1": {
+    "250ms": {
+      "pytorch_mean_nps": 1493.8951241201582,
+      "onnx_mean_nps": 2201.316449004977,
+      "speedup_ratio": 1.47354149127534,
+      "pytorch_mean_depth": 1.0,
+      "onnx_mean_depth": 1.0,
+      "move_agreement_pct": 100.0
+    },
+    "500ms": {
+      "pytorch_mean_nps": 1381.4149161817268,
+      "onnx_mean_nps": 2217.036623691299,
+      "speedup_ratio": 1.604902768691145,
+      "pytorch_mean_depth": 1.0,
+      "onnx_mean_depth": 1.0,
+      "move_agreement_pct": 100.0
+    }
+  },
+  "Fixed_T4": {
+    "250ms": {
+      "pytorch_mean_nps": 930.9978666911069,
+      "onnx_mean_nps": 2285.6166583947643,
+      "speedup_ratio": 2.455018147912795,
+      "pytorch_mean_depth": 1.0,
+      "onnx_mean_depth": 1.0,
+      "move_agreement_pct": 100.0
+    },
+    "500ms": {
+      "pytorch_mean_nps": 888.6350409816874,
+      "onnx_mean_nps": 2087.617289336406,
+      "speedup_ratio": 2.3492403439663896,
+      "pytorch_mean_depth": 1.0,
+      "onnx_mean_depth": 1.0,
+      "move_agreement_pct": 100.0
+    }
+  },
+  "EGS_Full": {
+    "250ms": {
+      "pytorch_mean_nps": 564.3720158750841,
+      "onnx_mean_nps": 764.4594982679301,
+      "speedup_ratio": 1.3545311900034616,
+      "pytorch_mean_depth": 1.0,
+      "onnx_mean_depth": 1.0,
+      "move_agreement_pct": 100.0
+    },
+    "500ms": {
+      "pytorch_mean_nps": 523.6003721468791,
+      "onnx_mean_nps": 701.7270861782604,
+      "speedup_ratio": 1.3401959270980306,
+      "pytorch_mean_depth": 1.0,
+      "onnx_mean_depth": 1.0,
+      "move_agreement_pct": 100.0
+    }
+  }
+}

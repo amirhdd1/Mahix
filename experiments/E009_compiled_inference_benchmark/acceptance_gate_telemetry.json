@@ -1,0 +1,259 @@
+{
+  "hardware": {
+    "os": "Windows",
+    "cpu_cores": 8,
+    "onnx_version": "1.23.2",
+    "ort_version": "1.31.0",
+    "provider": "CPUExecutionProvider",
+    "intra_threads": 1,
+    "inter_threads": 1,
+    "graph_optimization": "ORT_ENABLE_ALL"
+  },
+  "check1_adaptive_policy": {
+    "n_positions": 250,
+    "torch_mean_ms": 1.6612587990239263,
+    "onnx_mean_ms": 0.549220799584873,
+    "speedup": 3.0247557999980774,
+    "decision_match_rate": 1.0
+  },
+  "check2_depth_progression": {
+    "res_250ms": {
+      "depth": 2,
+      "nodes": 361,
+      "time_ms": 250.08379999781027
+    },
+    "res_500ms": {
+      "depth": 3,
+      "nodes": 705,
+      "time_ms": 500.43460000597406
+    },
+    "res_1000ms": {
+      "depth": 3,
+      "nodes": 1405,
+      "time_ms": 1000.0350000045728
+    }
+  },
+  "check3_move_agreement_25_positions": {
+    "fixed_depth_rate": 100.0,
+    "time_agreement_rate": 76.0,
+    "deeper_searches": 3,
+    "details": [
+      {
+        "name": "Startpos",
+        "pt_move": "h2h4",
+        "onnx_move": "h2h4",
+        "pt_depth": 2,
+        "onnx_depth": 2,
+        "agree": true
+      },
+      {
+        "name": "Ruy_Lopez_Closed",
+        "pt_move": "f3h4",
+        "onnx_move": "f3h4",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Sicilian_Najdorf",
+        "pt_move": "f1c4",
+        "onnx_move": "c1g5",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": false
+      },
+      {
+        "name": "French_Winawer",
+        "pt_move": "f1b5",
+        "onnx_move": "f1b5",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Caro_Kann_Advance",
+        "pt_move": "a7a5",
+        "onnx_move": "a7a5",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Italian_Giuoco",
+        "pt_move": "f3g5",
+        "onnx_move": "f3h4",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": false
+      },
+      {
+        "name": "Queens_Gambit_Decl",
+        "pt_move": "c1g5",
+        "onnx_move": "c1g5",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Kings_Indian_Classical",
+        "pt_move": "a7a5",
+        "onnx_move": "a7a5",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Nimzo_Indian_Rubinstein",
+        "pt_move": "c1g5",
+        "onnx_move": "c1g5",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "English_Opening",
+        "pt_move": "h2h4",
+        "onnx_move": "h2h4",
+        "pt_depth": 2,
+        "onnx_depth": 2,
+        "agree": true
+      },
+      {
+        "name": "Tactical_Queen_Sac",
+        "pt_move": "f1e2",
+        "onnx_move": "f1e2",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Tactical_Pin_Exploit",
+        "pt_move": "c4a6",
+        "onnx_move": "f3g5",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": false
+      },
+      {
+        "name": "Tactical_Fried_Liver",
+        "pt_move": "c1g5",
+        "onnx_move": "c1g5",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Tactical_Opera_Box",
+        "pt_move": "e2e8",
+        "onnx_move": "e2e8",
+        "pt_depth": 2,
+        "onnx_depth": 2,
+        "agree": true
+      },
+      {
+        "name": "Tactical_Check_Evasion",
+        "pt_move": "b4d2",
+        "onnx_move": "b4d2",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Tactical_Hanging_Piece",
+        "pt_move": "a5c7",
+        "onnx_move": "a5b5",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": false
+      },
+      {
+        "name": "Tactical_King_Exposure",
+        "pt_move": "f3h4",
+        "onnx_move": "f3h4",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Tactical_Smothered_Threat",
+        "pt_move": "None",
+        "onnx_move": "None",
+        "pt_depth": 0,
+        "onnx_depth": 0,
+        "agree": true
+      },
+      {
+        "name": "Middlegame_Tarrasch",
+        "pt_move": "f3h4",
+        "onnx_move": "f3h4",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Middlegame_Benoni",
+        "pt_move": "f3h4",
+        "onnx_move": "f3h4",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Middlegame_Open_Center",
+        "pt_move": "e1e8",
+        "onnx_move": "e1e8",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      },
+      {
+        "name": "Endgame_Pawn_Race",
+        "pt_move": "f7f5",
+        "onnx_move": "g7g8",
+        "pt_depth": 2,
+        "onnx_depth": 3,
+        "agree": false
+      },
+      {
+        "name": "Endgame_Rook_Lucena",
+        "pt_move": "c1c8",
+        "onnx_move": "c1b1",
+        "pt_depth": 1,
+        "onnx_depth": 2,
+        "agree": false
+      },
+      {
+        "name": "Endgame_Minor_Piece",
+        "pt_move": "c3d2",
+        "onnx_move": "c3d2",
+        "pt_depth": 2,
+        "onnx_depth": 3,
+        "agree": true
+      },
+      {
+        "name": "Endgame_Queen_Ending",
+        "pt_move": "f4e4",
+        "onnx_move": "f4e4",
+        "pt_depth": 1,
+        "onnx_depth": 1,
+        "agree": true
+      }
+    ]
+  },
+  "check4_clock_compliance": {
+    "budget_250ms": {
+      "mean_ms": 215.88563499826705,
+      "median_ms": 226.97759999573464,
+      "max_ms": 229.09100000106264,
+      "std_ms": 49.0912128516436,
+      "exceedances": 0
+    },
+    "budget_500ms": {
+      "mean_ms": 476.86033999634674,
+      "median_ms": 476.83129999495577,
+      "max_ms": 477.22119999525603,
+      "std_ms": 0.17335375745335874,
+      "exceedances": 0
+    }
+  }
+}

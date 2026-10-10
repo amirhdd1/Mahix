@@ -1,0 +1,92 @@
+{
+  "experiment_id": "E002_dlr_and_evolutionary",
+  "timestamp": "2026-10-07 18:57:19",
+  "config": {
+    "train_size": 700,
+    "forged_ratio": 0.15,
+    "epochs": 12
+  },
+  "forger_comparison": {
+    "random_walk": {
+      "avg_gap_cp": 55.733333333333334,
+      "avg_score": 0.3567079735190924
+    },
+    "evolutionary": {
+      "avg_gap_cp": 27.433333333333334,
+      "avg_fitness": 0.25858029725708015,
+      "tactical_density": 0.12386330463610566,
+      "gap_advantage_pct": -50.77751196172249
+    }
+  },
+  "dlr_step_scaling": {
+    "T1": {
+      "val_normal_mae_T1": 0.23920898735523224,
+      "val_normal_loss_T1": 0.1279499799013138,
+      "val_forged_mae_T1": 0.2728992313146591,
+      "val_forged_loss_T1": 0.11319657266139985,
+      "val_tactical_mae_T1": 0.22843296244993047,
+      "val_tactical_loss_T1": 0.08523724973201752,
+      "val_tablebase_mae_T1": 0.4030701398849487,
+      "val_tablebase_loss_T1": 0.26101086735725404,
+      "val_heldout_seeds_mae_T1": 0.26854912042617796,
+      "val_heldout_seeds_loss_T1": 0.12789396047592164
+    },
+    "T2": {
+      "val_normal_mae_T2": 0.23496691584587098,
+      "val_normal_loss_T2": 0.1330254539847374,
+      "val_forged_mae_T2": 0.27186374068260194,
+      "val_forged_loss_T2": 0.11475576609373092,
+      "val_tactical_mae_T2": 0.22847663750082758,
+      "val_tactical_loss_T2": 0.08835653215646744,
+      "val_tablebase_mae_T2": 0.41542852520942686,
+      "val_tablebase_loss_T2": 0.27731820940971375,
+      "val_heldout_seeds_mae_T2": 0.2708581179380417,
+      "val_heldout_seeds_loss_T2": 0.13326313868165016
+    },
+    "T4": {
+      "val_normal_mae_T4": 0.2344435155391693,
+      "val_normal_loss_T4": 0.14046252369880677,
+      "val_forged_mae_T4": 0.26973248422145846,
+      "val_forged_loss_T4": 0.11652738153934479,
+      "val_tactical_mae_T4": 0.2314710455425715,
+      "val_tactical_loss_T4": 0.09317533671855927,
+      "val_tablebase_mae_T4": 0.43191334009170534,
+      "val_tablebase_loss_T4": 0.2954986572265625,
+      "val_heldout_seeds_mae_T4": 0.27573010325431824,
+      "val_heldout_seeds_loss_T4": 0.14186657667160035
+    },
+    "T8": {
+      "val_normal_mae_T8": 0.23842345476150512,
+      "val_normal_loss_T8": 0.15041959434747695,
+      "val_forged_mae_T8": 0.2667118668556213,
+      "val_forged_loss_T8": 0.11712982058525086,
+      "val_tactical_mae_T8": 0.23494810977224576,
+      "val_tactical_loss_T8": 0.09843854606151581,
+      "val_tablebase_mae_T8": 0.44580373764038084,
+      "val_tablebase_loss_T8": 0.30870569348335264,
+      "val_heldout_seeds_mae_T8": 0.28563063144683837,
+      "val_heldout_seeds_loss_T8": 0.15353918671607972
+    }
+  },
+  "feedforward_baseline_metrics": {
+    "val_normal_mae": 0.3195125341415405,
+    "val_forged_mae": 0.25970515310764314,
+    "val_tactical_mae": 0.283368029836881,
+    "val_tablebase_mae": 0.5247984409332276,
+    "val_heldout_seeds_mae": 0.27141925096511843
+  },
+  "uncertainty_calibration": {
+    "pearson_r": 0.19391154174199704,
+    "pearson_p": 0.14112825037202445,
+    "spearman_rho": 0.2149620105201637,
+    "spearman_p": 0.10204852387857287
+  },
+  "tournament_match_results": {
+    "total_games": 40,
+    "ff_baseline_wins": 1,
+    "dlr_engine_wins": 4,
+    "draws": 35,
+    "elo_advantage_dlr": 26.10669260503662,
+    "elo_ci_95": 37.4116505672887
+  }
+}

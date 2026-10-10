@@ -1,0 +1,542 @@
+[
+  {
+    "fen": "r1bqkbnr/pp1nppp1/3p4/1Bp1N2p/4P3/8/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+    "deep_eval_cp": 12.0,
+    "deep_win_prob": 0.5172625244323762,
+    "deep_best_move": "b5d7",
+    "is_adversarial": true,
+    "difficulty": 2.04,
+    "forge_score": 0.3853062297886263
+  },
+  {
+    "fen": "rnbqkb1r/pp1ppp1p/5np1/8/2Pp4/P7/1PQ1PPPP/RNB1KBNR w KQkq - 0 5",
+    "deep_eval_cp": -182.0,
+    "deep_win_prob": 0.25967158048516964,
+    "deep_best_move": "e2e3",
+    "is_adversarial": true,
+    "difficulty": 2.0300000000000002,
+    "forge_score": 0.3834174737602506
+  },
+  {
+    "fen": "r1bqkb2/pppnpppr/n7/3B4/8/6P1/PPPPPP1P/RNBQK2R b KQq - 0 6",
+    "deep_eval_cp": -366.0,
+    "deep_win_prob": 0.10843133312663336,
+    "deep_best_move": "c7c6",
+    "is_adversarial": true,
+    "difficulty": 2.7154166666666666,
+    "forge_score": 0.3674916836887521
+  },
+  {
+    "fen": "rnbqk1nr/pppp1ppp/8/8/2P1N3/5P2/PP1bP1PP/R1BQKBNR w KQkq - 0 5",
+    "deep_eval_cp": 833.0,
+    "deep_win_prob": 0.9917979351302794,
+    "deep_best_move": "d1d2",
+    "is_adversarial": true,
+    "difficulty": 2.27,
+    "forge_score": 0.3629270236009052
+  },
+  {
+    "fen": "rnbqkb1r/pppppp1p/6p1/8/2PP4/8/PPQ2KPP/RNB2BNR b kq - 0 5",
+    "deep_eval_cp": 289.0,
+    "deep_win_prob": 0.840723042661615,
+    "deep_best_move": "f8g7",
+    "is_adversarial": true,
+    "difficulty": 1.5754861111111111,
+    "forge_score": 0.35153846828384916
+  },
+  {
+    "fen": "rn2kb1r/pppb1p1p/3q2p1/3np3/Q2P4/8/PP2PPPP/R1B1KBNR w KQkq - 2 8",
+    "deep_eval_cp": -800.0,
+    "deep_win_prob": 0.009900990099009901,
+    "deep_best_move": "a4b3",
+    "is_adversarial": true,
+    "difficulty": 2.5622916666666664,
+    "forge_score": 0.3467684684431458
+  },
+  {
+    "fen": "rnbqkb1r/p1pppppp/p7/8/1P2n3/8/P1PP1PPP/RNBQK1NR b KQkq - 0 4",
+    "deep_eval_cp": -871.0,
+    "deep_win_prob": 0.006601211174319593,
+    "deep_best_move": "e7e6",
+    "is_adversarial": true,
+    "difficulty": 2.1641666666666666,
+    "forge_score": 0.3460064171408042
+  },
+  {
+    "fen": "r1bqk2r/pppp1ppp/5n2/8/1b1P4/2N1B1P1/PP3P1P/R2QKB1R b KQkq - 0 8",
+    "deep_eval_cp": -152.0,
+    "deep_win_prob": 0.2942186402879975,
+    "deep_best_move": "e8g8",
+    "is_adversarial": true,
+    "difficulty": 2.1458333333333335,
+    "forge_score": 0.3430752884626767
+  },
+  {
+    "fen": "r1bqkbn1/pppp1pp1/8/7r/P3P3/3P4/1P1P1PPP/RNB1KB1R w KQq - 0 7",
+    "deep_eval_cp": -970.0,
+    "deep_win_prob": 0.0037443015571034933,
+    "deep_best_move": "d3d4",
+    "is_adversarial": true,
+    "difficulty": 2.50875,
+    "forge_score": 0.3395223918198523
+  },
+  {
+    "fen": "r1b1kbnr/pp1p1ppp/2p5/4P3/4P2q/8/PPPP2PP/RNBQKB1R w KQkq - 1 6",
+    "deep_eval_cp": -629.0,
+    "deep_win_prob": 0.026063377637923706,
+    "deep_best_move": "g2g3",
+    "is_adversarial": true,
+    "difficulty": 1.7161458333333335,
+    "forge_score": 0.32413807882800344
+  },
+  {
+    "fen": "r1bqkbnr/p2ppppp/2n5/1Np5/4P3/6P1/PPPP1P1P/R1BQKBNR b KQkq - 0 4",
+    "deep_eval_cp": 98.0,
+    "deep_win_prob": 0.6374083767444845,
+    "deep_best_move": "g7g6",
+    "is_adversarial": true,
+    "difficulty": 0.6085714285714285,
+    "forge_score": 0.3124509895826917
+  },
+  {
+    "fen": "rnbqkb1r/pppnppp1/8/3p3p/8/P4NP1/1PPPPP1P/RNBQKBR1 w Qkq - 2 5",
+    "deep_eval_cp": -15.0,
+    "deep_win_prob": 0.47842666694885455,
+    "deep_best_move": "d2d4",
+    "is_adversarial": true,
+    "difficulty": 2.29,
+    "forge_score": 0.3099177986118431
+  },
+  {
+    "fen": "r1b1kbnr/pp1n1ppp/2p2p2/8/3P4/3B4/PPPB1PPP/R3K1NR b KQkq - 1 8",
+    "deep_eval_cp": -643.0,
+    "deep_win_prob": 0.024093950303532195,
+    "deep_best_move": "d7b6",
+    "is_adversarial": true,
+    "difficulty": 3.0875,
+    "forge_score": 0.2994009507813507
+  },
+  {
+    "fen": "r1bqkbnr/pppn1pp1/4p3/1B5p/3PN3/8/PPP1NPPP/R1BQK2R b KQkq - 0 6",
+    "deep_eval_cp": 84.0,
+    "deep_win_prob": 0.6185841220890307,
+    "deep_best_move": "a7a6",
+    "is_adversarial": true,
+    "difficulty": 2.1799999999999997,
+    "forge_score": 0.2950309174558157
+  },
+  {
+    "fen": "rn1qkb1r/pppbpppp/3p4/1B1nP3/3P4/8/PPP2PPP/RNBQK1NR w KQkq - 2 5",
+    "deep_eval_cp": 45.0,
+    "deep_win_prob": 0.5644004902404213,
+    "deep_best_move": "b5d7",
+    "is_adversarial": true,
+    "difficulty": 0.5725,
+    "forge_score": 0.2939313006461589
+  },
+  {
+    "fen": "rn1qkb1r/pbp2ppp/5n2/8/3p4/6P1/PPPPPP1P/RNBQK1R1 w Qkq - 0 7",
+    "deep_eval_cp": -998.0,
+    "deep_win_prob": 0.0031886948094591197,
+    "deep_best_move": "c2c3",
+    "is_adversarial": true,
+    "difficulty": 2.5625,
+    "forge_score": 0.2935570377312623
+  },
+  {
+    "fen": "rnB1kb1r/pp2pppp/2p5/3p4/4n3/5Nq1/PPPPPP1P/RNBQ1K1R w kq - 1 7",
+    "deep_eval_cp": 1059.0,
+    "deep_win_prob": 0.9977534131003511,
+    "deep_best_move": "h2g3",
+    "is_adversarial": true,
+    "difficulty": 3.0012499999999998,
+    "forge_score": 0.2910371185530457
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pp1p/6p1/3p4/8/P4N1P/1PPPPPP1/RNBQKB1R b KQkq - 0 3",
+    "deep_eval_cp": -19.0,
+    "deep_win_prob": 0.4726840269935071,
+    "deep_best_move": "c7c5",
+    "is_adversarial": true,
+    "difficulty": 2.15,
+    "forge_score": 0.29097085895871727
+  },
+  {
+    "fen": "rnbqkb2/ppp1pp1r/5npp/3p4/2PP4/P1N1P3/1P3PPP/R1BQKBNR w KQq - 1 6",
+    "deep_eval_cp": 173.0,
+    "deep_win_prob": 0.730245413297424,
+    "deep_best_move": "c4d5",
+    "is_adversarial": true,
+    "difficulty": 2.0700000000000003,
+    "forge_score": 0.28014403629978835
+  },
+  {
+    "fen": "rn2kbnr/pp3pp1/2ppb3/7p/3Q4/2P5/PP3PPP/R1B1KBNR w KQkq - 0 8",
+    "deep_eval_cp": 809.0,
+    "deep_win_prob": 0.9905941991218788,
+    "deep_best_move": "d4d1",
+    "is_adversarial": true,
+    "difficulty": 2.4181250000000003,
+    "forge_score": 0.2770176046298181
+  },
+  {
+    "fen": "rn2kb1r/pp1qpppp/2p1bn2/3p4/8/5NP1/PPPPPPBP/RNBQ1KR1 w kq - 4 6",
+    "deep_eval_cp": -45.0,
+    "deep_win_prob": 0.4355995097595788,
+    "deep_best_move": "g1h1",
+    "is_adversarial": true,
+    "difficulty": 2.04,
+    "forge_score": 0.2760839778026899
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/8/3p2N1/8/N7/PPPPPPPP/R1BQKB1R w KQkq - 4 4",
+    "deep_eval_cp": -24.0,
+    "deep_win_prob": 0.46551605527316847,
+    "deep_best_move": "g5f3",
+    "is_adversarial": true,
+    "difficulty": 2.02,
+    "forge_score": 0.27337727213795765
+  },
+  {
+    "fen": "rnbqkb1r/ppp1pp1p/3p1np1/1B6/3PP3/2N5/PPP2PPP/R1BQK1NR b KQkq - 1 4",
+    "deep_eval_cp": 31.0,
+    "deep_win_prob": 0.544494573083008,
+    "deep_best_move": "c7c6",
+    "is_adversarial": true,
+    "difficulty": 0.52,
+    "forge_score": 0.26697690189694784
+  },
+  {
+    "fen": "r1b1kb1r/pp2ppp1/2n2n1p/4N3/2p5/2N5/PP1BPPPP/R2QKB1R b KQkq - 1 8",
+    "deep_eval_cp": 811.0,
+    "deep_win_prob": 0.9907008652213578,
+    "deep_best_move": "c6e5",
+    "is_adversarial": true,
+    "difficulty": 2.3183333333333334,
+    "forge_score": 0.2655855866563811
+  },
+  {
+    "fen": "rnbqkr2/pppp1ppp/4pn2/8/1bPP4/2N5/PP1BPPPP/R2QKBNR w KQq - 4 5",
+    "deep_eval_cp": 130.0,
+    "deep_win_prob": 0.6788169197947567,
+    "deep_best_move": "d1c2",
+    "is_adversarial": true,
+    "difficulty": 0.7185714285714286,
+    "forge_score": 0.26434765558462214
+  },
+  {
+    "fen": "r1bqkb1r/2pp1ppp/p1p2n2/4p3/4P3/5NP1/PPPP1P1P/RNBQK2R b KQkq - 0 6",
+    "deep_eval_cp": -94.0,
+    "deep_win_prob": 0.3679299878999264,
+    "deep_best_move": "d7d5",
+    "is_adversarial": true,
+    "difficulty": 0.6041666666666667,
+    "forge_score": 0.2625697509730265
+  },
+  {
+    "fen": "rnq1kbnr/pp2pppp/2p5/3p4/2P5/5N1P/PP1PPP2/RNBQKB1R w KQkq - 1 5",
+    "deep_eval_cp": 680.0,
+    "deep_win_prob": 0.9804376961274206,
+    "deep_best_move": "b1c3",
+    "is_adversarial": true,
+    "difficulty": 2.5622916666666664,
+    "forge_score": 0.24847046515923288
+  },
+  {
+    "fen": "r1bqk2r/Qppp1ppp/5n2/4p3/2B1P3/b1P2N2/PP3PPP/RNB1K2R b KQkq - 0 7",
+    "deep_eval_cp": -615.0,
+    "deep_win_prob": 0.028189135046561696,
+    "deep_best_move": "a8a7",
+    "is_adversarial": true,
+    "difficulty": 1.1112499999999998,
+    "forge_score": 0.24795339046494264
+  },
+  {
+    "fen": "rnbqkb1r/pp1pp1pp/5n2/2P2p2/5B2/8/PPP1PPPP/RN1QKBNR b KQkq - 0 4",
+    "deep_eval_cp": -23.0,
+    "deep_win_prob": 0.46694860611555894,
+    "deep_best_move": "e7e6",
+    "is_adversarial": true,
+    "difficulty": 2.15,
+    "forge_score": 0.24630151458427862
+  },
+  {
+    "fen": "r1bqkbnr/ppppp1pp/8/5p2/3n4/2Q5/PPP1PPPP/RNB1KBNR w KQkq - 0 4",
+    "deep_eval_cp": 458.0,
+    "deep_win_prob": 0.9331715354303313,
+    "deep_best_move": "c3d4",
+    "is_adversarial": true,
+    "difficulty": 1.2933333333333334,
+    "forge_score": 0.2442791130032467
+  },
+  {
+    "fen": "r2qkb1r/pp3ppp/n1p1p3/3n4/3N2b1/6P1/PP1PPPBP/RNBQ1RK1 w kq - 2 8",
+    "deep_eval_cp": 47.0,
+    "deep_win_prob": 0.5672288443429522,
+    "deep_best_move": "d4f3",
+    "is_adversarial": true,
+    "difficulty": 2.49,
+    "forge_score": 0.24146019998236867
+  },
+  {
+    "fen": "rn1qkbnr/ppp1pppp/8/8/2p3b1/4PN1P/PP1P1PP1/RNBQKB1R b KQkq - 0 4",
+    "deep_eval_cp": 56.0,
+    "deep_win_prob": 0.5798997603578815,
+    "deep_best_move": "g4e6",
+    "is_adversarial": true,
+    "difficulty": 2.05,
+    "forge_score": 0.23484563018500984
+  },
+  {
+    "fen": "rnbqkb1r/ppp1pppp/3p4/4P3/3P4/2n5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+    "deep_eval_cp": -54.0,
+    "deep_win_prob": 0.422907524174671,
+    "deep_best_move": "b2c3",
+    "is_adversarial": true,
+    "difficulty": 0.44916666666666666,
+    "forge_score": 0.23060985596547257
+  },
+  {
+    "fen": "rnbqkb1r/ppp2ppp/4p3/3p4/3Pn3/2N4P/PPP2PP1/R1BQKBNR w KQkq - 0 5",
+    "deep_eval_cp": -106.0,
+    "deep_win_prob": 0.3520169867496943,
+    "deep_best_move": "c3e4",
+    "is_adversarial": true,
+    "difficulty": 0.44,
+    "forge_score": 0.2259035323743405
+  },
+  {
+    "fen": "rnb1kb1r/pp1Bpppp/3p4/3n4/3P4/8/PPP2PPP/RNBQK1NR b KQkq - 0 6",
+    "deep_eval_cp": 928.0,
+    "deep_win_prob": 0.9952364986277893,
+    "deep_best_move": "c8d7",
+    "is_adversarial": true,
+    "difficulty": 0.7005555555555556,
+    "forge_score": 0.2181552585312821
+  },
+  {
+    "fen": "rnbqk2r/ppp1ppbp/3p2p1/8/Q1PPn3/2N5/PP3PPP/R1B1KBNR b KQkq - 1 6",
+    "deep_eval_cp": -292.0,
+    "deep_win_prob": 0.15697803558596385,
+    "deep_best_move": "c8d7",
+    "is_adversarial": true,
+    "difficulty": 0.4985714285714286,
+    "forge_score": 0.2166782496699576
+  },
+  {
+    "fen": "rnbqkb1r/1pp3pp/4pn2/p2p1p2/3P4/5NPB/PPP1PP1P/RNBQK2R w KQkq - 0 6",
+    "deep_eval_cp": 8.0,
+    "deep_win_prob": 0.5115108912177917,
+    "deep_best_move": "h3g2",
+    "is_adversarial": true,
+    "difficulty": 0.5700000000000001,
+    "forge_score": 0.20969128146772215
+  },
+  {
+    "fen": "rn1q1b1r/pp2kppp/b1p2n2/3p4/8/5NP1/PPPP1PBP/RNB3K1 w - - 0 9",
+    "deep_eval_cp": -1123.0,
+    "deep_win_prob": 0.0015553351989286144,
+    "deep_best_move": "g2f1",
+    "is_adversarial": true,
+    "difficulty": 2.9025,
+    "forge_score": 0.20167571717418148
+  },
+  {
+    "fen": "r1b1kbnr/p1ppqppp/B7/1p6/4P3/3P3P/PP1P1PP1/RNBQK2R w KQkq - 0 7",
+    "deep_eval_cp": 178.0,
+    "deep_win_prob": 0.7358774441014764,
+    "deep_best_move": "a6c8",
+    "is_adversarial": true,
+    "difficulty": 2.8020833333333335,
+    "forge_score": 0.19469842061389186
+  },
+  {
+    "fen": "r1bqkb1r/1ppp1ppp/p4nn1/8/B3P3/8/PPPP1PPP/RNBQK1R1 w Qkq - 2 7",
+    "deep_eval_cp": -677.0,
+    "deep_win_prob": 0.019896286889966117,
+    "deep_best_move": "d2d4",
+    "is_adversarial": true,
+    "difficulty": 0.7384027777777777,
+    "forge_score": 0.19464085899892522
+  },
+  {
+    "fen": "rnbqkb1r/pppp2pp/4p3/5p2/3P2n1/N4NP1/PPP1PPBP/R1BQK2R b KQkq - 3 5",
+    "deep_eval_cp": 40.0,
+    "deep_win_prob": 0.5573116337622928,
+    "deep_best_move": "f8b4",
+    "is_adversarial": true,
+    "difficulty": 0.52,
+    "forge_score": 0.19129730940915002
+  },
+  {
+    "fen": "r1bqkbr1/1ppp1ppp/p1n2n2/4N3/B3P3/8/PPPP1PPP/RNBQK2R w KQq - 1 6",
+    "deep_eval_cp": 202.0,
+    "deep_win_prob": 0.761842109917936,
+    "deep_best_move": "e5c6",
+    "is_adversarial": true,
+    "difficulty": 0.37,
+    "forge_score": 0.18996433404205904
+  },
+  {
+    "fen": "rnbqkr2/ppppppbp/6p1/8/2PPn3/1PN5/P4PPP/R1BQKBNR w KQq - 0 6",
+    "deep_eval_cp": 454.0,
+    "deep_win_prob": 0.9317211857068733,
+    "deep_best_move": "c3e4",
+    "is_adversarial": true,
+    "difficulty": 0.61,
+    "forge_score": 0.18995596658790462
+  },
+  {
+    "fen": "r1bqkb1r/pppp1ppp/2n4n/1N2p3/8/1P6/P1PPPPPP/1RBQKBNR b Kkq - 5 4",
+    "deep_eval_cp": -250.0,
+    "deep_win_prob": 0.19168232745054142,
+    "deep_best_move": "d7d5",
+    "is_adversarial": true,
+    "difficulty": 2.2800000000000002,
+    "forge_score": 0.18715379686248929
+  },
+  {
+    "fen": "rnb1k1nr/pppp1ppp/4p3/6q1/3PP3/2K5/PPP2PPP/RN1Q1BNR b kq - 2 5",
+    "deep_eval_cp": -178.0,
+    "deep_win_prob": 0.2641225558985236,
+    "deep_best_move": "g8f6",
+    "is_adversarial": true,
+    "difficulty": 0.9010416666666667,
+    "forge_score": 0.17018478797342818
+  },
+  {
+    "fen": "rnbq1rk1/ppppppbp/5np1/4P3/2PP4/2N5/PP3PPP/R1BQKBNR b KQ - 0 5",
+    "deep_eval_cp": 24.0,
+    "deep_win_prob": 0.5344839447268315,
+    "deep_best_move": "f6e8",
+    "is_adversarial": true,
+    "difficulty": 0.45333333333333337,
+    "forge_score": 0.16677201333105388
+  },
+  {
+    "fen": "rnbq1b1r/1pp1k1pp/3p1n2/p4pB1/3P4/8/PPP1PPPP/RN2KBNR w KQ - 2 6",
+    "deep_eval_cp": -888.0,
+    "deep_win_prob": 0.0059895055210679275,
+    "deep_best_move": "b1c3",
+    "is_adversarial": true,
+    "difficulty": 3.3474999999999997,
+    "forge_score": 0.16666221136142456
+  },
+  {
+    "fen": "rnbqkb1r/ppp1pp2/6p1/7p/3P4/1Pn4P/PB2PPP1/R2QKBNR b KQkq - 0 7",
+    "deep_eval_cp": -999.0,
+    "deep_win_prob": 0.0031704499654073787,
+    "deep_best_move": "c3d1",
+    "is_adversarial": true,
+    "difficulty": 1.4155555555555555,
+    "forge_score": 0.1621644080518713
+  },
+  {
+    "fen": "rnbqk1nr/pppp1ppp/3b4/4p3/8/1P1P4/P1P1PPPP/RNBQKBNR w KQkq - 1 3",
+    "deep_eval_cp": 19.0,
+    "deep_win_prob": 0.527315973006493,
+    "deep_best_move": "g1f3",
+    "is_adversarial": true,
+    "difficulty": 0.44,
+    "forge_score": 0.16186695411543464
+  },
+  {
+    "fen": "rnbqkb1r/pppp1p1p/4pnp1/3P4/2P5/8/PP2PPPP/RNBQKBNR w KQkq - 0 4",
+    "deep_eval_cp": 12.0,
+    "deep_win_prob": 0.5172625244323762,
+    "deep_best_move": "b1c3",
+    "is_adversarial": true,
+    "difficulty": 0.44,
+    "forge_score": 0.16186695411543464
+  },
+  {
+    "fen": "r1b3qr/ppppkBpp/8/2P1n3/4n3/2P5/PP3PPP/RNBQK2R w KQ - 0 9",
+    "deep_eval_cp": 970.0,
+    "deep_win_prob": 0.9962556984428966,
+    "deep_best_move": "f7g8",
+    "is_adversarial": true,
+    "difficulty": 1.652777777777778,
+    "forge_score": 0.16027311355366958
+  },
+  {
+    "fen": "r1b1kb1r/pppnpp1p/5np1/3N4/2PP4/8/PP2PPPP/R1B1KBNR b KQkq - 0 6",
+    "deep_eval_cp": 21.0,
+    "deep_win_prob": 0.5301846800039021,
+    "deep_best_move": "f6d5",
+    "is_adversarial": true,
+    "difficulty": 0.5094444444444445,
+    "forge_score": 0.1586426424053812
+  },
+  {
+    "fen": "rn1qkb1r/p2npppp/2p5/3p4/2P3b1/6P1/PP1PPP1P/RNBQKB1R b KQkq - 0 7",
+    "deep_eval_cp": -666.0,
+    "deep_win_prob": 0.02116935174571274,
+    "deep_best_move": "e7e6",
+    "is_adversarial": true,
+    "difficulty": 2.63375,
+    "forge_score": 0.15490788218824975
+  },
+  {
+    "fen": "rnq1kb1r/pppbpp1p/6p1/8/3PP3/2K5/PP3PPP/1RBQ1BNR b kq - 2 8",
+    "deep_eval_cp": -239.0,
+    "deep_win_prob": 0.20168525584502242,
+    "deep_best_move": "c7c5",
+    "is_adversarial": true,
+    "difficulty": 2.5833333333333335,
+    "forge_score": 0.15194255174294394
+  },
+  {
+    "fen": "rn2kb1r/pp2pppp/2p2n2/8/2p5/2N2q1b/PPQ1P1PP/R1B1KB1R w kq - 2 9",
+    "deep_eval_cp": 678.0,
+    "deep_win_prob": 0.9802156568897962,
+    "deep_best_move": "e2f3",
+    "is_adversarial": true,
+    "difficulty": 3.0318749999999994,
+    "forge_score": 0.15094816790781748
+  },
+  {
+    "fen": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P4/5NP1/PPP1PP1P/RNBQKB1R w KQkq - 1 4",
+    "deep_eval_cp": 28.0,
+    "deep_win_prob": 0.5402082283237456,
+    "deep_best_move": "f1g2",
+    "is_adversarial": true,
+    "difficulty": 0.41000000000000003,
+    "forge_score": 0.15083057088029136
+  },
+  {
+    "fen": "rnbqkb1r/ppp1pp2/6pp/3n4/1P1P4/2N2P2/P3P1PP/R1BQKBNR b KQkq - 0 6",
+    "deep_eval_cp": -695.0,
+    "deep_win_prob": 0.01797311599664558,
+    "deep_best_move": "d5c3",
+    "is_adversarial": true,
+    "difficulty": 0.6685714285714286,
+    "forge_score": 0.14917844992780738
+  },
+  {
+    "fen": "rnbqkb1r/pppnpppp/8/3p4/8/N4NP1/PPPPPPBP/R1BQK2R b KQkq - 4 4",
+    "deep_eval_cp": -23.0,
+    "deep_win_prob": 0.46694860611555894,
+    "deep_best_move": "e7e5",
+    "is_adversarial": true,
+    "difficulty": 0.39999999999999997,
+    "forge_score": 0.1471517764685769
+  },
+  {
+    "fen": "rn2kb1r/ppp1pp1p/4b1p1/3q2B1/P2P4/8/1P2PPPP/R2QKBNR b KQkq - 1 7",
+    "deep_eval_cp": -694.0,
+    "deep_win_prob": 0.018075000466830752,
+    "deep_best_move": "d5g5",
+    "is_adversarial": true,
+    "difficulty": 0.9201388888888891,
+    "forge_score": 0.14711157191360727
+  },
+  {
+    "fen": "r1b1k2r/pppp1ppp/2n2q2/8/2B1P2P/2P3b1/PP1P1PP1/RNBQK2R w KQkq - 0 9",
+    "deep_eval_cp": 715.0,
+    "deep_win_prob": 0.9839500729693957,
+    "deep_best_move": "f2g3",
+    "is_adversarial": true,
+    "difficulty": 2.1076388888888893,
+    "forge_score": 0.14644602393139083
+  }
+]

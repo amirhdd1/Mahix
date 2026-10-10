@@ -1,0 +1,81 @@
+{
+  "experiment_id": "E004_grounded_adaptive_search",
+  "timestamp": "2026-10-07 22:24:32",
+  "routing_experiment": {
+    "total_benchmark_positions": 250,
+    "mae_fixed_t1": 0.2834504164221603,
+    "mae_fixed_t2": 0.28540124210670953,
+    "mae_fixed_t4": 0.2901421627979967,
+    "mae_random_routing": 0.2881811450530244,
+    "mae_uncertainty_routed": 0.28899716718938545,
+    "avg_steps_routed": 3.084,
+    "step_reduction_vs_t4_pct": 22.9,
+    "routing_distribution": {
+      "t1_pct": 20.4,
+      "t2_pct": 15.2,
+      "t4_pct": 64.4
+    },
+    "p_value_vs_t1": 0.008334218222343339,
+    "p_value_vs_t2": 0.0025310897341237746,
+    "routing_benefit_confirmed": false
+  },
+  "tactical_verifier_ablation": {
+    "tactical_suite": {
+      "suite": "Tactical Suite",
+      "total": 59,
+      "triggers": 44,
+      "falsifications": 28,
+      "trigger_pct": 74.57627118644068,
+      "falsification_pct": 47.45762711864407,
+      "mae_no_verifier": 0.23089669064367527,
+      "mae_with_verifier": 0.24070506849366483,
+      "error_reduction_pct": -4.247950814126677
+    },
+    "forged_suite": {
+      "suite": "Forged Suite",
+      "total": 80,
+      "triggers": 41,
+      "falsifications": 19,
+      "trigger_pct": 51.24999999999999,
+      "falsification_pct": 23.75,
+      "mae_no_verifier": 0.2721723490059167,
+      "mae_with_verifier": 0.2842557519081256,
+      "error_reduction_pct": -4.4396144378157265
+    }
+  },
+  "tournaments": {
+    "match_a_gas_vs_t1": {
+      "total_games": 40,
+      "t1_wins": 1,
+      "gas_wins": 2,
+      "draws": 37,
+      "gas_elo_advantage": 8.687699877294483,
+      "elo_ci_95": 29.382272504415244
+    },
+    "match_b_gas_vs_t4": {
+      "total_games": 40,
+      "t4_wins": 0,
+      "gas_wins": 4,
+      "draws": 36,
+      "gas_elo_advantage": 34.86007028756008,
+      "elo_ci_95": 32.62769801929485
+    },
+    "match_c_gas_vs_noverifier": {
+      "total_games": 40,
+      "no_verifier_wins": 1,
+      "gas_full_wins": 2,
+      "draws": 37,
+      "verifier_elo_contribution": 8.687699877294483,
+      "elo_ci_95": 29.382272504415244
+    }
+  },
+  "profiling": {
+    "total_evals": 139,
+    "t1_pct": 25.899280575539567,
+    "t2_pct": 13.66906474820144,
+    "t4_pct": 60.431654676258994,
+    "avg_t": 2.949640287769784,
+    "verifier_trigger_pct": 61.15107913669065,
+    "falsifications": 47
+  }
+}

@@ -1,0 +1,90 @@
+=== CUMULATIVE TIME ===
+         1187965 function calls (1184694 primitive calls) in 1.335 seconds
+
+   Ordered by: cumulative time
+   List reduced from 208 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        6    0.002    0.000    1.354    0.226 engine\search\alpha_beta.py:379(search)
+ 2964/398    0.027    0.000    1.326    0.003 engine\search\alpha_beta.py:207(_negamax)
+3114/2420    0.009    0.000    0.893    0.000 engine\search\alpha_beta.py:170(_quiescence)
+     3113    0.015    0.000    0.798    0.000 engine\evaluation\dlr_evaluator.py:21(evaluate)
+     3113    0.017    0.000    0.742    0.000 engine\evaluation\onnx_dlr_evaluator.py:94(evaluate_board)
+     3113    0.080    0.000    0.453    0.000 engine\evaluation\onnx_dlr_evaluator.py:74(_encode_into_buffer)
+     3113    0.090    0.000    0.331    0.000 site-packages\chess\__init__.py:1188(piece_map)
+     3113    0.016    0.000    0.259    0.000 site-packages\onnxruntime\capi\onnxruntime_inference_collection.py:372(run)
+     3113    0.217    0.000    0.218    0.000 {built-in method onnxruntime.capi.onnxruntime_pybind11_state.run}
+     1161    0.010    0.000    0.208    0.000 engine\search\alpha_beta.py:154(_get_ordered_moves)
+    18428    0.029    0.000    0.198    0.000 site-packages\chess\__init__.py:3702(generate_legal_moves)
+    86824    0.104    0.000    0.178    0.000 site-packages\chess\__init__.py:825(piece_at)
+    18144    0.050    0.000    0.107    0.000 site-packages\chess\__init__.py:1819(generate_pseudo_legal_moves)
+   166645    0.081    0.000    0.095    0.000 site-packages\chess\__init__.py:414(scan_reversed)
+     2958    0.007    0.000    0.094    0.000 site-packages\chess\__init__.py:2100(is_stalemate)
+     3615    0.038    0.000    0.089    0.000 site-packages\chess\__init__.py:2310(push)
+     3168    0.003    0.000    0.070    0.000 {built-in method builtins.any}
+   110302    0.065    0.000    0.065    0.000 site-packages\chess\__init__.py:835(piece_type_at)
+     1161    0.006    0.000    0.061    0.000 engine\search\alpha_beta.py:166(<listcomp>)
+     9529    0.006    0.000    0.059    0.000 site-packages\chess\__init__.py:1918(is_check)
+    10896    0.024    0.000    0.055    0.000 engine\search\alpha_beta.py:125(_score_move)
+     9529    0.011    0.000    0.053    0.000 site-packages\chess\__init__.py:1906(checkers_mask)
+     6071    0.004    0.000    0.050    0.000 site-packages\chess\__init__.py:2093(is_checkmate)
+        6    0.000    0.000    0.048    0.008 engine\search\alpha_beta.py:79(__init__)
+       12    0.001    0.000    0.048    0.004 engine\search\alpha_beta.py:97(<listcomp>)
+      575    0.001    0.000    0.045    0.000 engine\tt\transposition_table.py:60(get_hash)
+      575    0.001    0.000    0.045    0.000 site-packages\chess\polyglot.py:274(zobrist_hash)
+      575    0.002    0.000    0.044    0.000 site-packages\chess\polyglot.py:269(__call__)
+    16144    0.044    0.000    0.044    0.000 site-packages\chess\__init__.py:905(attackers_mask)
+      575    0.019    0.000    0.036    0.000 site-packages\chess\polyglot.py:225(hash_board)
+    14258    0.014    0.000    0.033    0.000 site-packages\chess\__init__.py:3664(_is_safe)
+     6071    0.009    0.000    0.022    0.000 site-packages\chess\__init__.py:2110(is_insufficient_material)
+     7384    0.015    0.000    0.019    0.000 site-packages\chess\__init__.py:1014(_remove_piece_at)
+    13299    0.014    0.000    0.018    0.000 site-packages\chess\__init__.py:3311(is_capture)
+     7376    0.014    0.000    0.016    0.000 site-packages\chess\__init__.py:3421(has_kingside_castling_rights)
+
+
+
+
+=== TOTAL SELF TIME ===
+         1187965 function calls (1184694 primitive calls) in 1.335 seconds
+
+   Ordered by: internal time
+   List reduced from 208 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     3113    0.217    0.000    0.218    0.000 {built-in method onnxruntime.capi.onnxruntime_pybind11_state.run}
+    86824    0.104    0.000    0.178    0.000 site-packages\chess\__init__.py:825(piece_at)
+     3113    0.090    0.000    0.331    0.000 site-packages\chess\__init__.py:1188(piece_map)
+   166645    0.081    0.000    0.095    0.000 site-packages\chess\__init__.py:414(scan_reversed)
+     3113    0.080    0.000    0.453    0.000 engine\evaluation\onnx_dlr_evaluator.py:74(_encode_into_buffer)
+   110302    0.065    0.000    0.065    0.000 site-packages\chess\__init__.py:835(piece_type_at)
+    18144    0.050    0.000    0.107    0.000 site-packages\chess\__init__.py:1819(generate_pseudo_legal_moves)
+    16144    0.044    0.000    0.044    0.000 site-packages\chess\__init__.py:905(attackers_mask)
+     3615    0.038    0.000    0.089    0.000 site-packages\chess\__init__.py:2310(push)
+    18428    0.029    0.000    0.198    0.000 site-packages\chess\__init__.py:3702(generate_legal_moves)
+ 2964/398    0.027    0.000    1.326    0.003 engine\search\alpha_beta.py:207(_negamax)
+    10896    0.024    0.000    0.055    0.000 engine\search\alpha_beta.py:125(_score_move)
+      575    0.019    0.000    0.036    0.000 site-packages\chess\polyglot.py:225(hash_board)
+     3113    0.017    0.000    0.742    0.000 engine\evaluation\onnx_dlr_evaluator.py:94(evaluate_board)
+   146925    0.016    0.000    0.016    0.000 {method 'bit_length' of 'int' objects}
+     3113    0.016    0.000    0.259    0.000 site-packages\onnxruntime\capi\onnxruntime_inference_collection.py:372(run)
+     3113    0.015    0.000    0.798    0.000 engine\evaluation\dlr_evaluator.py:21(evaluate)
+    10482    0.015    0.000    0.015    0.000 site-packages\chess\__init__.py:875(attacks_mask)
+     7384    0.015    0.000    0.019    0.000 site-packages\chess\__init__.py:1014(_remove_piece_at)
+    13299    0.014    0.000    0.018    0.000 site-packages\chess\__init__.py:3311(is_capture)
+    84613    0.014    0.000    0.014    0.000 {method 'get' of 'dict' objects}
+    14258    0.014    0.000    0.033    0.000 site-packages\chess\__init__.py:3664(_is_safe)
+     7376    0.014    0.000    0.016    0.000 site-packages\chess\__init__.py:3421(has_kingside_castling_rights)
+    30251    0.013    0.000    0.013    0.000 <string>:2(__eq__)
+    97064    0.012    0.000    0.012    0.000 ~\AppData\Local\Programs\Python\Python311\Lib\typing.py:2287(cast)
+     4289    0.012    0.000    0.015    0.000 site-packages\chess\__init__.py:3645(_slider_blockers)
+     9529    0.011    0.000    0.053    0.000 site-packages\chess\__init__.py:1906(checkers_mask)
+     1161    0.010    0.000    0.208    0.000 engine\search\alpha_beta.py:154(_get_ordered_moves)
+     3113    0.010    0.000    0.013    0.000 engine\board\representation.py:122(win_prob_to_cp)
+     6071    0.009    0.000    0.022    0.000 site-packages\chess\__init__.py:2110(is_insufficient_material)
+3114/2420    0.009    0.000    0.893    0.000 engine\search\alpha_beta.py:170(_quiescence)
+     9566    0.009    0.000    0.015    0.000 site-packages\chess\__init__.py:864(king)
+     7376    0.009    0.000    0.011    0.000 site-packages\chess\__init__.py:3442(has_queenside_castling_rights)
+     6071    0.008    0.000    0.009    0.000 site-packages\chess\__init__.py:2258(is_repetition)
+    16058    0.008    0.000    0.010    0.000 site-packages\chess\__init__.py:411(msb)
+
+

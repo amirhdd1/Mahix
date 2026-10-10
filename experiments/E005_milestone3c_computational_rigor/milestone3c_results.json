@@ -1,0 +1,295 @@
+{
+  "experiment_id": "E005_milestone3c_computational_rigor",
+  "timestamp": "2026-10-08 08:03:48",
+  "computational_accounting": {
+    "configurations": {
+      "Fixed T1": {
+        "mean_wall_ms": 206.13400999985365,
+        "median_wall_ms": 194.2734999993263,
+        "p95_wall_ms": 261.0093999994205,
+        "mean_cpu_ms": 767.1875,
+        "mean_nodes": 150.0,
+        "total_nodes": 4500,
+        "nps": 727.1706472041637,
+        "cpu_utilization_pct": 371.91748726796294,
+        "profiling": {}
+      },
+      "Fixed T4": {
+        "mean_wall_ms": 338.23163666687225,
+        "median_wall_ms": 328.8981000005151,
+        "p95_wall_ms": 394.75239999810583,
+        "mean_cpu_ms": 1292.1875,
+        "mean_nodes": 150.0,
+        "total_nodes": 4500,
+        "nps": 443.29651443834143,
+        "cpu_utilization_pct": 382.0353989013762,
+        "profiling": {}
+      },
+      "GAS (No Verifier)": {
+        "mean_wall_ms": 445.86041000002297,
+        "median_wall_ms": 435.8853999983694,
+        "p95_wall_ms": 509.8199449992535,
+        "mean_cpu_ms": 1718.2291666666667,
+        "mean_nodes": 150.0,
+        "total_nodes": 4500,
+        "nps": 336.31490949685934,
+        "cpu_utilization_pct": 385.36083379848463,
+        "profiling": {
+          "total_evals": 3391,
+          "t1_pct": 6.2223532881156,
+          "t2_pct": 25.361250368622823,
+          "t4_pct": 68.41639634326158,
+          "avg_t": 3.3061043939840755,
+          "verifier_trigger_pct": 0.0,
+          "falsifications": 0,
+          "total_time_ms": 11645.653900061006,
+          "probe_time_ms": 4490.177299940115,
+          "dlr_time_ms": 5864.989899979264,
+          "verifier_time_ms": 0.0,
+          "verifier_nodes_evaluated": 0,
+          "ms_per_eval": 3.434283072857861,
+          "ms_per_dlr": 3.053720790303562,
+          "ms_per_verifier": 0.0
+        }
+      },
+      "GAS (Full)": {
+        "mean_wall_ms": 1209.6341766668047,
+        "median_wall_ms": 955.3309499988245,
+        "p95_wall_ms": 2277.7192449986615,
+        "mean_cpu_ms": 4668.229166666667,
+        "mean_nodes": 150.0,
+        "total_nodes": 4500,
+        "nps": 123.99021951922757,
+        "cpu_utilization_pct": 385.8765060940405,
+        "profiling": {
+          "total_evals": 3423,
+          "t1_pct": 6.923751095530236,
+          "t2_pct": 21.58924919661116,
+          "t4_pct": 71.4869997078586,
+          "avg_t": 3.3605024832018695,
+          "verifier_trigger_pct": 78.81974875839907,
+          "falsifications": 2023,
+          "total_time_ms": 34678.75400027333,
+          "probe_time_ms": 5178.594000022713,
+          "dlr_time_ms": 6059.683900126402,
+          "verifier_time_ms": 22185.21869992037,
+          "verifier_nodes_evaluated": 114740,
+          "ms_per_eval": 10.131099620296036,
+          "ms_per_dlr": 3.2831661992839947,
+          "ms_per_verifier": 8.222838658235867
+        }
+      },
+      "Conventional Baseline": {
+        "mean_wall_ms": 138.89819666668095,
+        "median_wall_ms": 138.0050999996456,
+        "p95_wall_ms": 168.10728500149705,
+        "mean_cpu_ms": 538.5416666666666,
+        "mean_nodes": 150.0,
+        "total_nodes": 4500,
+        "nps": 1078.637206607485,
+        "cpu_utilization_pct": 387.2607193167151,
+        "profiling": {}
+      }
+    },
+    "cost_balance_sheet": {
+      "t4_latency_ms": 338.23163666687225,
+      "gas_noverif_latency_ms": 445.86041000002297,
+      "gas_full_latency_ms": 1209.6341766668047,
+      "dlr_savings_ms": -107.62877333315072,
+      "verifier_overhead_ms": 763.7737666667817,
+      "net_latency_advantage_ms": -871.4025399999325,
+      "cost_erases_dlr_savings": true
+    }
+  },
+  "router_ablation_equal_compute": {
+    "T1": {
+      "compute_steps": 1.0,
+      "mae": 0.2834504164221603,
+      "mse": 0.14227674646399213,
+      "p_value_vs_combined": 0.008334218222343339
+    },
+    "T4": {
+      "compute_steps": 4.0,
+      "mae": 0.2901421627979967,
+      "mse": 0.15691496004243088,
+      "p_value_vs_combined": 0.16312206830122147
+    },
+    "Random": {
+      "compute_steps": 3.084,
+      "mae": 0.28801399196072114,
+      "mse": 0.15248757160728343,
+      "p_value_vs_combined": 0.22093559850454322
+    },
+    "Tactical-Only": {
+      "compute_steps": 3.084,
+      "mae": 0.2862373454895578,
+      "mse": 0.1509022218036196,
+      "p_value_vs_combined": 0.008374740398742213
+    },
+    "Uncertainty-Only": {
+      "compute_steps": 3.084,
+      "mae": 0.28976316998475027,
+      "mse": 0.15558241512341064,
+      "p_value_vs_combined": 0.2783516931469639
+    },
+    "Combined (GAS)": {
+      "compute_steps": 3.084,
+      "mae": 0.28899716718938545,
+      "mse": 0.15475395173781653,
+      "p_value_vs_combined": 1.0
+    }
+  },
+  "verifier_effectiveness": {
+    "total_checks": 210,
+    "altered_evaluations": 116,
+    "improved_count": 64,
+    "harmed_count": 46,
+    "neutral_count": 6,
+    "success_rate_pct": 55.172413793103445,
+    "mean_pre_err": 0.27269589694097773,
+    "mean_post_err": 0.22695422230524046,
+    "net_error_delta": 0.04574167463573728,
+    "type_breakdown": {
+      "tactical_breakthrough": {
+        "count": 82,
+        "mean_pre_err": 0.26871309956002265,
+        "mean_post_err": 0.1328834898858232,
+        "net_improvement": 0.1358296096741994,
+        "success_rate_pct": 67.07317073170732
+      },
+      "opponent_threat": {
+        "count": 30,
+        "mean_pre_err": 0.29974171354613094,
+        "mean_post_err": 0.4256758832007224,
+        "net_improvement": -0.12593416965459156,
+        "success_rate_pct": 30.0
+      },
+      "checkmate_loss": {
+        "count": 4,
+        "mean_pre_err": 0.15149961871190948,
+        "mean_post_err": 0.6649917801871794,
+        "net_improvement": -0.5134921614752699,
+        "success_rate_pct": 0.0
+      }
+    }
+  },
+  "tournament_matrix": {
+    "Fixed T1": {
+      "budget_50": {
+        "nodes_per_move": 50,
+        "games": 40,
+        "opp_wins": 2,
+        "gas_wins": 1,
+        "draws": 37,
+        "gas_elo": -8.687699877294557,
+        "ci_95": 29.38227250441525
+      },
+      "budget_150": {
+        "nodes_per_move": 150,
+        "games": 50,
+        "opp_wins": 1,
+        "gas_wins": 4,
+        "draws": 45,
+        "gas_elo": 20.87120466602867,
+        "ci_95": 30.008906167659312
+      },
+      "budget_300": {
+        "nodes_per_move": 300,
+        "games": 40,
+        "opp_wins": 0,
+        "gas_wins": 1,
+        "draws": 39,
+        "gas_elo": 8.687699877294483,
+        "ci_95": 16.820705418771336
+      }
+    },
+    "Fixed T4": {
+      "budget_50": {
+        "nodes_per_move": 50,
+        "games": 40,
+        "opp_wins": 3,
+        "gas_wins": 0,
+        "draws": 37,
+        "gas_elo": -26.106692605036564,
+        "ci_95": 28.520141445052623
+      },
+      "budget_150": {
+        "nodes_per_move": 150,
+        "games": 50,
+        "opp_wins": 0,
+        "gas_wins": 5,
+        "draws": 45,
+        "gas_elo": 34.86007028756008,
+        "ci_95": 29.183100288191408
+      },
+      "budget_300": {
+        "nodes_per_move": 300,
+        "games": 40,
+        "opp_wins": 1,
+        "gas_wins": 3,
+        "draws": 36,
+        "gas_elo": 17.386277512436145,
+        "ci_95": 33.704646572199714
+      }
+    },
+    "GAS (No Verifier)": {
+      "budget_50": {
+        "nodes_per_move": 50,
+        "games": 40,
+        "opp_wins": 0,
+        "gas_wins": 2,
+        "draws": 38,
+        "gas_elo": 17.386277512436145,
+        "ci_95": 23.52525146903989
+      },
+      "budget_150": {
+        "nodes_per_move": 150,
+        "games": 50,
+        "opp_wins": 1,
+        "gas_wins": 3,
+        "draws": 46,
+        "gas_elo": 13.904842503684808,
+        "ci_95": 27.008398103254077
+      },
+      "budget_300": {
+        "nodes_per_move": 300,
+        "games": 40,
+        "opp_wins": 1,
+        "gas_wins": 4,
+        "draws": 35,
+        "gas_elo": 26.10669260503662,
+        "ci_95": 37.4116505672887
+      }
+    },
+    "Conventional Baseline": {
+      "budget_50": {
+        "nodes_per_move": 50,
+        "games": 40,
+        "opp_wins": 0,
+        "gas_wins": 0,
+        "draws": 40,
+        "gas_elo": -0.0,
+        "ci_95": 1.3619474952485977
+      },
+      "budget_150": {
+        "nodes_per_move": 150,
+        "games": 50,
+        "opp_wins": 0,
+        "gas_wins": 7,
+        "draws": 43,
+        "gas_elo": 48.96256003716192,
+        "ci_95": 34.084372923846644
+      },
+      "budget_300": {
+        "nodes_per_move": 300,
+        "games": 40,
+        "opp_wins": 0,
+        "gas_wins": 10,
+        "draws": 30,
+        "gas_elo": 88.73949984654253,
+        "ci_95": 49.73129101902112
+      }
+    }
+  },
+  "total_tournament_games": 520
+}
