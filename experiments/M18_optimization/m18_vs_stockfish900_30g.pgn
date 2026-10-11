@@ -1,0 +1,573 @@
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "1.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "checkmate"]
+[PlyCount "65"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2
+a6 9. Nxc6 Nxe4 10. fxe4 bxc6 11. Be2 Qa5 12. Qc1 O-O 13. Rb1 Be6 14. Ra1 Rab8
+15. Bh6 Bxc3+ 16. bxc3 Rfe8 17. Qd1 Qe5 18. c4 Qc3+ 19. Bd2 Qf6 20. Bh6 a5 21.
+h4 Qe5 22. c3 Qxc3+ 23. Bd2 Qd4 24. Bh6 Qe5 25. g3 Rb2 26. a4 Qxg3+ 27. Kf1 Rc8
+28. Rc1 Rcb8 29. Ra1 Bc8 30. h5 Bh3+ 31. Rxh3 Qxh3+ 32. Kg1 Qc3 33. hxg6 fxg6
+34. Bd3 Qd4+ 35. Be3 Qxe3+ 36. Kh1 Qh6+ 37. Qh5 Qxh5+ 38. Kg1 c5 39. Re1 Qg4+
+40. Kf1 Qg2# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "1.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "checkmate"]
+[PlyCount "32"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2
+Nxd4 9. Qxd4 Nd7 10. Qxg7 Rf8 11. b4 e5 12. Nd5 Qh4+ 13. Kd2 Qd8 14. Rd1 Qc7
+15. a3 Qd8 16. a4 g5 17. Qxg5 f6 18. Qg7 f5 19. Bb5 fxe4 20. Bh6 e3+ 21. Kxe3
+Rxf3+ 22. gxf3 Qb6+ 23. Nxb6 axb6 24. Qf8# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "2.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "checkmate"]
+[PlyCount "23"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3
+Nbd7 9. Be2 Be7 10. Na5 Qxa5 11. Qc1 Bf8 12. h3 Rc8 13. Rb1 d5 14. h4 d4 15.
+Bh6 gxh6 16. Kd2 dxc3+ 17. Kd3 Bxa2 18. Qf4 Qb5+ 19. Ke3 Bc5# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "2.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "checkmate"]
+[PlyCount "42"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3
+Nbd7 9. a4 Ng4 10. Bg1 Qg5 11. fxg4 Bxb3 12. h4 Be6 13. Nd5 a5 14. Nc7+ Ke7 15.
+Nxa8 Qxh4+ 16. Rxh4 Rg8 17. Nc7 Nb8 18. Rxh7 g5 19. Ra3 d5 20. Nxd5+ Bxd5 21.
+Qxd5 Bg7 22. Bc5+ Ke8 23. Bb5+ Nd7 24. g3 Bf8 25. c3 Bg7 26. b4 axb4 27. cxb4
+Bf8 28. Qxf7+ Kd8 29. Qxd7# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "3.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "checkmate"]
+[PlyCount "50"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3
+c4 9. Bh6 g6 10. Bxf8 Qa5 11. Bh6 Qxc3+ 12. Bd2 Qxa1+ 13. Qd1 Qxd1+ 14. Kxd1
+cxd3 15. Nf3 b6 16. Kc1 dxc2 17. Kxc2 Nd7 18. Bh6 Nf5 19. Bd2 h5 20. Rf1 Ng7
+21. Bh6 Ba6 22. Ra1 Rd8 23. Kc1 Rc8+ 24. Kb1 Rc4 25. Bxg7 Kxg7 26. h4 Kh8 27.
+a4 Kg7 28. a5 bxa5 29. Rxa5 Bc8 30. Rxa7 Nb8 31. Rxf7+ Kh6 32. Ng5 Bd7 33. Rh7#
+1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "3.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "checkmate"]
+[PlyCount "16"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3
+Nec6 9. Bh6 g5 10. Qh5 c4 11. Bxh7+ Kh8 12. Nf3 Qa5 13. Kf1 Kxh7 14. Bxf8+ Kg8
+15. Qh6 Qc7 16. Qg7# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "4.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "checkmate"]
+[PlyCount "44"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Be3
+Qxb2 9. O-O Nf5 10. Nbd2 a6 11. a3 Nfxd4 12. Nxd4 Nxd4 13. Bxd4 Qxd4 14. Qa4+
+Qxa4 15. Rab1 d4 16. Nf3 d3 17. Rb3 dxe2 18. Nd2 Qxb3 19. Re1 Qd3 20. Nf3 a5
+21. h4 a4 22. Kh1 Bc5 23. Kg1 b6 24. h5 h6 25. g3 Qxf3 26. Rxe2 b5 27. g4 Qxe2
+28. Kg2 Bb7+ 29. Kg1 Qxf2# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "4.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "checkmate"]
+[PlyCount "71"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. a3
+Bb4+ 9. axb4 Ng4 10. O-O Nxh2 11. Kxh2 Nxd4 12. Qxd4 Qxd4 13. Bb5+ Kf8 14. Nxd4
+b6 15. Rh1 g5 16. Bd2 Bb7 17. f3 h6 18. Ba4 Rc8 19. Ra3 Ke7 20. Bb3 Kd7 21. Rf1
+Rcg8 22. g3 Rh7 23. Rxa7 Rgh8 24. Nb5 Rb8 25. Nd6 Rhh8 26. Rh1 Kd8 27. Nxb7+
+Ke8 28. Ba4+ Kf8 29. Kg2 d4 30. Bd7 Rc8 31. Ra3 Rg8 32. b3 Rc6 33. Bxc6 b5 34.
+Rxh6 g4 35. fxg4 Kg7 36. Rh5 Kf8 37. g5 Rg6 38. Nd6 Rg8 39. g4 Ke7 40. Rh7 Rf8
+41. g6 Rb8 42. Rxf7+ Kd8 43. Bg5# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "5.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "checkmate"]
+[PlyCount "82"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Bd3 dxe4 7. fxe4 Ng6 8. Rc1
+Nxf4 9. Kf2 O-O 10. a4 Nd7 11. Nb5 a6 12. Be2 g5 13. a5 Bxa5 14. Kg3 cxb5 15.
+Bc4 Qe7 16. Nf3 Ng6 17. Be2 Nb8 18. e5 Bd8 19. Rf1 f5 20. exf6 Bc7+ 21. Kf2
+Rxf6 22. Ra1 Qf8 23. h4 g4 24. Rb1 Qe8 25. Rc1 Nd7 26. c3 Bd6 27. h5 Ne7 28. h6
+Kh8 29. Ra1 Ng6 30. Ra4 bxa4 31. c4 Qe7 32. c5 Bc7 33. Qd2 b6 34. Qa5 Qf8 35.
+Rc1 bxa5 36. Ra1 Rf4 37. Bd1 Qxh6 38. c6 e5 39. Bxa4 Qh4+ 40. Kg1 Rxf3 41. gxf3
+Qg3+ 42. Kh1 Qxf3+ 43. Kg1 Qe3+ 44. Kg2 Nf4+ 45. Kh1 Qe4+ 46. Kg1 Qg2# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "5.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "checkmate"]
+[PlyCount "51"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. a3 Bxc3+ 7. bxc3 Nd7 8. Bd3
+dxe4 9. Bxe4 g5 10. Bxg5 e5 11. Nh3 Qc7 12. O-O Nd5 13. f4 c5 14. dxe5 Nxc3 15.
+Qe1 Nxe4 16. Qxe4 Rf8 17. c4 b6 18. Nf2 Ba6 19. e6 Nb8 20. Rad1 h5 21. e7 Qd6
+22. exf8=Q+ Kxf8 23. Qf3 Bb7 24. Qh3 Qc7 25. Bf6 Nc6 26. g3 Nb8 27. Rd3 Nc6 28.
+Re1 b5 29. Qxh5 Ne7 30. Qh6+ Kg8 31. Qg7# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "6.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Caro-Kann: Two Knights"]
+[ECO "B11"]
+[Termination "checkmate"]
+[PlyCount "42"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Be2 dxe4 8.
+Nxe4 Be7 9. Nxf6+ Bxf6 10. Bh6 Qa5+ 11. Bd2 Qd8 12. Ba5 Qxa5+ 13. b4 Qa4 14. c4
+Qxb4+ 15. Kf1 Bxd4 16. Bd3 Bb6 17. Be2 Nd7 18. h4 Qc5 19. Qf4 f5 20. Qb8+ Rxb8
+21. Ke1 Qxf2+ 22. Kd2 f4 23. a4 Qe3+ 24. Kc2 Qxe2+ 25. Kb3 Qd3+ 26. Ka2 Qc2+
+27. Ka3 Bc5# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "6.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Caro-Kann: Two Knights"]
+[ECO "B11"]
+[Termination "checkmate"]
+[PlyCount "35"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Bg5 Bb4 8.
+exd5 Bxc3+ 9. Kd1 Ne4 10. Bxd8 h6 11. Bc7 Nxf2+ 12. Qxf2 Bxd4 13. Qxd4 Nd7 14.
+Qxg7 f6 15. Qg6+ Ke7 16. Qg7+ Ke8 17. dxe6 Ne5 18. Bb5 Rd8+ 19. Bd3 Rxd3+ 20.
+cxd3 Rg8 21. Qh7 Rxg2 22. a3 Rg1+ 23. Rxg1 Nxd3 24. Rg8# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "7.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Ruy Lopez: Open"]
+[ECO "C80"]
+[Termination "checkmate"]
+[PlyCount "44"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5
+Be6 9. Bxd5 Qxd5 10. Qxd5 Bxd5 11. Bd2 O-O-O 12. b3 b4 13. Bc1 Na5 14. Nbd2 Nc3
+15. h4 Bc5 16. Ne4 Nxe4 17. Bh6 Rdg8 18. c4 Bc6 19. e6 f5 20. a3 gxh6 21. axb4
+Nc3 22. bxc5 Ne2+ 23. Kh2 Rg6 24. Rxa5 Bxf3 25. gxf3 Rhg8 26. Rfa1 Nd4 27. R1a4
+Nxf3+ 28. Kh3 f4 29. e7 Rg3+ 30. fxg3 Rxg3# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "7.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Ruy Lopez: Open"]
+[ECO "C80"]
+[Termination "checkmate"]
+[PlyCount "79"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5
+Be6 9. Qe2 Bb4 10. Nbd2 Nc5 11. a3 Qg5 12. Bxd5 Qh5 13. Bxc6+ Nd7 14. Be4 Qg5
+15. Nxg5 O-O 16. Bxh7+ Kh8 17. Nxe6 fxe6 18. Be4 Ra7 19. axb4 Nb8 20. Ra3 c6
+21. Re1 Nd7 22. Qh5+ Kg8 23. Rh3 Nb8 24. b3 a5 25. c3 axb4 26. Qh7+ Kf7 27.
+Bg6+ Ke7 28. Qh4+ Kd7 29. Qd4+ Kc8 30. Qxa7 Rg8 31. Ne4 Kd8 32. Qxb8+ Kd7 33.
+Qd6+ Kc8 34. Qxc6+ Kb8 35. Qb6+ Ka8 36. Qc6+ Kb8 37. Qxb5+ Kc7 38. Qc5+ Kb7 39.
+Nd6+ Kb8 40. Qxb4+ Kc7 41. Qc5+ Kb8 42. f3 Rf8 43. Qb4+ Kc7 44. Nb5+ Kb6 45.
+Nd4+ Ka6 46. Qc4+ Ka7 47. Qc7+ Ka6 48. Bd3# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "8.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Ruy Lopez: Archangelsk"]
+[ECO "C78"]
+[Termination "checkmate"]
+[PlyCount "40"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3
+d6 9. d4 Ba7 10. Bh6 gxh6 11. Bc4 bxc4 12. Rf1 Ne7 13. dxe5 Ng4 14. Nbd2 Nxe5
+15. h4 Bc5 16. Nxe5 Rg8 17. Nef3 Qd7 18. Nxc4 Ba7 19. e5 Rg6 20. e6 Qxe6 21.
+Na5 Be4 22. Qc1 Bd5 23. b3 Qh3 24. Qg5 Qe6 25. Qd2 Qf5 26. Nc4 Rxg2+ 27. Kxg2
+Qxf3+ 28. Kh2 Qg2# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "8.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Ruy Lopez: Archangelsk"]
+[ECO "C78"]
+[Termination "checkmate"]
+[PlyCount "77"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3
+d6 9. h3 Nd4 10. cxd4 O-O 11. dxc5 a5 12. c6 Nd7 13. Bxf7+ Rxf7 14. cxb7 Qe7
+15. bxa8=R+ Nb8 16. a3 Rf8 17. Qb3+ Kh8 18. Re3 a4 19. Qxb5 Qg5 20. Nxg5 c6 21.
+Rxb8 Kg8 22. Qc4+ d5 23. Rxf8+ Kxf8 24. Rf3+ Kg8 25. Rf8+ Kxf8 26. Nxh7+ Kg8
+27. Qxa4 d4 28. Ng5 g6 29. b3 d3 30. Qc4+ Kg7 31. Ne6+ Kh6 32. Qxd3 g5 33. f3
+g4 34. g3 gxh3 35. Qc3 h2+ 36. Kh1 Kh7 37. Kxh2 Kg6 38. Nf8+ Kf7 39. Qc4+ Kxf8
+40. d3 Kg7 41. Nc3 Kh7 42. a4 c5 43. b4 cxb4 44. d4 exd4 45. Qf7+ Kh8 46. Na2
+d3 47. Bb2# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "9.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Italian: Pianissimo"]
+[ECO "C54"]
+[Termination "checkmate"]
+[PlyCount "52"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Bh6
+gxh6 9. Bd5 Rg8 10. Bxc6+ Kf8 11. d4 Nh5 12. dxe5 bxc6 13. Nbd2 Nf4 14. Nc4
+Nxg2 15. exd6 Ne3+ 16. Kh1 Nxd1 17. dxc7 Qxc7 18. Ne3 Nxb2 19. Nf5 Bxf5 20. a4
+Qf4 21. h4 a5 22. Rae1 Rg1+ 23. Kxg1 Qg4+ 24. Kh1 Qh3+ 25. Nh2 Bd7 26. Ra1 Be6
+27. f3 Rb8 28. Rfb1 c5 29. Rf1 Bd7 30. Kg1 c4+ 31. Kh1 Nd3 32. h5 Rb2 33. f4
+Rxh2# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "9.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Italian: Pianissimo"]
+[ECO "C54"]
+[Termination "checkmate"]
+[PlyCount "37"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Bg5
+Kf8 9. Qd2 Bxf2+ 10. Rxf2 a5 11. Na3 Ne7 12. Raf1 Bg4 13. Qc1 Rg8 14. Ne1 Nh5
+15. Bxf7 Nd5 16. b3 Ra7 17. Bxg8+ Ndf6 18. Bc4 Qd7 19. h4 d5 20. Bxd5 g6 21.
+Rxf6+ Nxf6 22. Bh6+ Ke8 23. Rxf6 Be6 24. Qg5 Qc6 25. Rf8+ Kd7 26. Qd8# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "10.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Italian: Two Knights"]
+[ECO "C57"]
+[Termination "checkmate"]
+[PlyCount "28"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8.
+Be2 h6 9. Nf3 e4 10. d4 exf3 11. gxf3 Nb7 12. Bxh6 Qa5+ 13. Nc3 Rxh6 14. f4 Rh8
+15. O-O Bb4 16. h4 Ke7 17. Nb5 Kf8 18. c3 cxb5 19. cxb4 Qd8 20. Kh2 Ng4+ 21.
+Kg3 Qxh4+ 22. Kg2 Qh3+ 23. Kg1 Qh1# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "10.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Italian: Two Knights"]
+[ECO "C57"]
+[Termination "checkmate"]
+[PlyCount "45"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8.
+Be2 h6 9. Nf3 e4 10. Nh4 Bb4 11. c3 Qd7 12. cxb4 Ba6 13. bxa5 Bxe2 14. Qxe2 e3
+15. O-O Rd8 16. b4 Ra8 17. Ba3 Qc7 18. f4 h5 19. Nf5 Kd7 20. dxe3 c5 21. Qb5+
+Ke6 22. Nxg7+ Kd6 23. bxc5+ Ke7 24. Nc3 Nd7 25. c6+ Kd8 26. Rad1 Qd6 27. Rxd6
+h4 28. Ne4 Rh6 29. Ne6+ Rxe6 30. c7+ Kc8 31. Qxd7+ Kb7 32. c8=R# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "11.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Scotch: Classical"]
+[ECO "C45"]
+[Termination "checkmate"]
+[PlyCount "136"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8.
+Bh6 Bxd4 9. Bxf7+ Rxf7 10. Ke2 Qg6 11. Ke1 Be5 12. Qc1 gxh6 13. Kd2 Qg5+ 14.
+Kd3 Qg7 15. f4 Kh8 16. h4 d6 17. fxe5 Qg3+ 18. Kd2 Qxg2+ 19. Kd3 d5 20. Qf4
+Qf3+ 21. Qxf3 Rxf3+ 22. Ke2 Rf8 23. Nd2 Bg4+ 24. Ke1 h5 25. c4 Nxe5 26. Nf3
+Bxf3 27. Rf1 N7g6 28. Kd2 d4 29. c5 d3 30. a4 Rf4 31. Rxf3 Rxf3 32. a5 Rd8 33.
+a6 b6 34. Ra4 Nxh4 35. cxb6 cxb6 36. Ra1 Nc4+ 37. Kc3 Rd6 38. Kxc4 Rc6+ 39. Kd5
+Rc8 40. Rd1 d2 41. Kd4 b5 42. Ke5 Ra8 43. Rxd2 Rb8 44. Ke6 Rg8 45. Kd6 Rf1 46.
+Kc7 Rf7+ 47. Kd6 Rgf8 48. Rd3 Rf2 49. Ke7 Ng2 50. Ra3 h6 51. Rd3 Rg8 52. Rb3
+Re2 53. Rxb5 Kh7 54. Kd6 h4 55. Rb7+ Rg7 56. Rxg7+ Kxg7 57. Kc7 Rxe4 58. Kd6 h3
+59. Kc7 Re1 60. Kc8 h2 61. Kb7 Re7+ 62. Kc6 Re6+ 63. Kb7 Nf4 64. Kxa7 h1=Q 65.
+Kb8 Ne2 66. Kc7 Nf4 67. a7 Qa8 68. b4 Ne2 69. b5 Nf4 70. Kd7 Qb7+ 71. Kd8 Qd5+
+72. Kc8 Qc5+ 73. Kd7 Qxb5+ 74. Kc8 Qc6+ 75. Kd8 Re8# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "11.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Scotch: Classical"]
+[ECO "C45"]
+[Termination "checkmate"]
+[PlyCount "43"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8.
+Nxc6 Bxe3 9. Nxe7+ Qxe7 10. fxe3 c5 11. O-O d5 12. Bb3 dxe4 13. Rf2 Qd7 14. Rd2
+Qc7 15. a4 h5 16. Qe1 Qxh2+ 17. Kxh2 Bg4 18. Ra2 g5 19. Bd5 Kg7 20. Kg1 h4 21.
+b4 Rab8 22. c4 Kh8 23. b5 h3 24. gxh3 Bxh3 25. Qg3 Kg7 26. Qxg5+ Kh7 27. Rg2
+Bxg2 28. Qh4+ Kg7 29. Rxg2# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "12.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Vienna: Steinitz"]
+[ECO "C25"]
+[Termination "checkmate"]
+[PlyCount "41"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 O-O-O 8.
+Nb5 Nf6 9. Qe1 Qh5 10. Qa5 Nxd4+ 11. Kd1 Rd7 12. Qxc7+ Rxc7 13. e5 dxe5 14.
+Nxa7+ Kb8 15. Nc6+ bxc6 16. Be3 e4 17. Kc1 Nxf3 18. Be2 Nd5 19. gxf3 Nxe3 20.
+c4 exf3 21. Bd3 Rd7 22. Kd2 Bb4+ 23. Kxe3 Re8+ 24. Be4 Qh6+ 25. Kf2 Qd2+ 26.
+Kg3 Qg2+ 27. Kf4 Bd2# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "12.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Vienna: Steinitz"]
+[ECO "C25"]
+[Termination "checkmate"]
+[PlyCount "56"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 Qe7 8.
+h3 Bxf3+ 9. gxf3 Nxd4+ 10. Qxd4 Nf6 11. Kd1 Nd7 12. Bd2 Qd8 13. Qf2 Nc5 14. Qg3
+Ne6 15. f4 Qd7 16. h4 g5 17. fxg5 Ke7 18. Kc1 h5 19. Kb1 Ke8 20. Qh3 Be7 21.
+Be1 Bxg5 22. hxg5 Rf8 23. Qf5 b6 24. Nd5 c5 25. a4 Qc8 26. Bc3 Kd7 27. Ra3 h4
+28. Bg2 a5 29. e5 dxe5 30. Rd1 e4 31. Bxe4 Ke8 32. Qe5 Ra7 33. Bg2 Kd8 34. Qf6+
+Re7 35. Qxe7# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "13.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "Four Knights: Spanish"]
+[ECO "C48"]
+[Termination "checkmate"]
+[PlyCount "50"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8.
+Nb5 Re8 9. Nxd4 Bxd4 10. Bb5 Rxe4+ 11. Kf1 a6 12. Bxa6 Rxa6 13. f4 Re8 14. c4
+g6 15. Qf3 c5 16. h4 d5 17. cxd5 Bg4 18. Qxg4 Nxg4 19. a4 Rf6 20. h5 gxh5 21.
+b3 c4 22. bxc4 Qc7 23. Ne5 Rxf4+ 24. Ke1 Qxe5+ 25. Kd1 Qe2+ 26. Kc2 h4 27. Bb2
+Qxc4+ 28. Bc3 Ne3+ 29. Kb2 Bxc3+ 30. dxc3 Rf2+ 31. Kb1 Qd3+ 32. Kc1 Qc2# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "13.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "Four Knights: Spanish"]
+[ECO "C48"]
+[Termination "checkmate"]
+[PlyCount "53"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8.
+e5 Ba5 9. O-O Ne6 10. exf6 gxf6 11. b4 d6 12. Ne2 Kg7 13. bxa5 f5 14. Ne1 Qh4
+15. Bb2+ Kh6 16. c4 Qxh2+ 17. Kxh2 Kh5 18. Kg1 Kg5 19. Bc1 Kf6 20. Qc2 f4 21.
+d4 d5 22. Bxf4 dxc4 23. Be5+ Kg5 24. f4+ Kh6 25. g4 a6 26. g5+ Kh5 27. a3 Ra7
+28. Ng3+ Kh4 29. d5 Kxg3 30. Qf2+ Kh3 31. Qg2+ Kh4 32. Qh2+ Kg4 33. Bd1+ Kf5
+34. Qxh7# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "14.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "1/2-1/2"]
+[Opening "King's Gambit: Kieseritzky"]
+[ECO "C39"]
+[Termination "adjudicated_draw"]
+[PlyCount "71"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Be2
+Ng3 9. Be3 Bh6 10. Nd2 Nxh1 11. Bxf4 Qxh4+ 12. Kf1 Kd8 13. Bxh6 g3 14. d5 Qxh6
+15. Nf3 Rg8 16. Ke1 Rg7 17. c3 Bg4 18. Kf1 Na6 19. c4 Kc8 20. Nb4 Nf2 21. Rc1
+Nc5 22. Qe1 Nce4 23. a4 Bf5 24. Qd1 Qh5 25. Qc2 Rg8 26. a5 Bd7 27. Ra1 Qf5 28.
+Qc1 Ng4 29. Ke1 Ngf2 30. Ra4 a6 31. Na2 Kd8 32. Qd1 Ke8 33. Kf1 Qg4 34. b4 Rb8
+35. Nc1 Qf4 36. Nb3 b6 37. Nfd2 Ng4+ 38. Kg1 Qe3+ 39. Kh1 Ngf2+ 40. Kg1 Nd3+
+41. Kh1 Ndf2+ 42. Kg1 Ng4+ 43. Kh1 1/2-1/2
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "14.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "King's Gambit: Kieseritzky"]
+[ECO "C39"]
+[Termination "checkmate"]
+[PlyCount "221"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Qe2
+Qd7 9. Qxe4+ Be7 10. Nc3 b6 11. Bd2 Nc6 12. Kd1 Nxd4 13. Bxf4 Rg8 14. a4 c6 15.
+Qe1 Bb7 16. a5 bxa5 17. Rxa5 Rc8 18. Rxa7 h6 19. Qe4 Kf8 20. Bxh6+ Ke8 21. Qh7
+Ne6 22. Qxg8+ Bf8 23. Ne4 Qe7 24. Be2 Nd4 25. Bxf8 Kd7 26. Qxg4+ Kc7 27. Bxe7
+Nb5 28. Rxb7+ Kxb7 29. Nec5+ dxc5 30. Qd7+ Nc7 31. Bd6 c4 32. Qxc8+ Kxc8 33.
+Bg4+ f5 34. b3 fxg4 35. Ne5 Ne6 36. Nf7 cxb3 37. cxb3 Kd7 38. Rf1 Ke8 39. Bh2
+Kd7 40. Nh8 Nd4 41. Kd2 Nxb3+ 42. Kd1 Nd4 43. Bg3 Ke6 44. Nf7 Ke7 45. Nd6 Ke6
+46. Bh2 Kd7 47. Kd2 Ke6 48. h5 Kd5 49. Ne8 Nb3+ 50. Kc3 Nd4 51. Kd2 Kc4 52. Ke3
+Nc2+ 53. Kd2 Nd4 54. Bb8 Nb3+ 55. Kd1 Kc3 56. Rf6 Nd4 57. h6 Nf5 58. Rxf5 Kd3
+59. h7 g3 60. Rf3+ Kd4 61. h8=B+ Kd5 62. Rf5+ Ke6 63. Rf8 Ke7 64. Bg7 Ke6 65.
+Bd6 Kd5 66. Ke2 c5 67. Kf3 Kc4 68. Nc7 Kb4 69. Be7 Kc4 70. Bh4 Kb3 71. Rh8 Ka2
+72. Nd5 Ka3 73. Rf8 Ka4 74. Nc7 Ka3 75. Rd8 Ka2 76. Ra8+ Kb3 77. Bd8 Kc2 78.
+Ra4 Kb3 79. Rh4 Ka3 80. Be5 Kb3 81. Bg7 Ka2 82. Ke2 Ka3 83. Rh8 Kb3 84. Kf3 c4
+85. Re8 Kc2 86. Be5 Kb3 87. Rh8 c3 88. Be7 c2 89. Rb8+ Kc4 90. Rb4+ Kd3 91.
+Rb3+ Kd2 92. Bc3+ Kd1 93. Bg5 c1=Q 94. Bxc1 Kxc1 95. Ba5 Kc2 96. Ra3 Kc1 97.
+Ra4 Kc2 98. Rd4 Kb2 99. Re4 Kc2 100. Rc4+ Kd3 101. Rf4 Kc2 102. Rc4+ Kb1 103.
+Kxg3 Ka1 104. Rc1+ Ka2 105. Rf1 Kb2 106. Re1 Kc2 107. Kf3 Kb2 108. Kg4 Kc2 109.
+Kg3 Kb3 110. Re3+ Kc4 111. Kh4 Kc5 112. g4 Kc4 113. g5 Kc5 114. g6 Kd4 115.
+Bb6+ Kc4 116. g7 Kb4 117. g8=Q Ka4 118. Qg4# 1-0
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "15.1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Stockfish-Skill-0"]
+[Result "0-1"]
+[Opening "QGD: Tartakower"]
+[ECO "D58"]
+[Termination "checkmate"]
+[PlyCount "52"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3
+Bb7 9. Nb5 dxc4 10. Bg5 hxg5 11. e4 g4 12. Ne5 cxd3 13. Nxd3 Bb4+ 14. Nxb4 Nbd7
+15. Nc6 Bxc6 16. f4 Nb8 17. Rb1 Nxe4 18. Qxg4 e5 19. h4 f5 20. Qxg7+ Kxg7 21.
+fxe5 Kf7 22. a4 a6 23. Nd6+ Ke6 24. d5+ Bxd5 25. Nxf5 Kxe5 26. Nh6 Ke6 27. Nf5
+Ke5 28. Nh6 Qe7 29. Ng4+ Kd6 30. Kd1 Bb3+ 31. Kc1 a5 32. Rd1+ Ke6 33. Rd6+ Qxd6
+34. Nh6 Rf1# 0-1
+
+[Event "Stockfish 900 Baseline Match"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.12"]
+[Round "15.2"]
+[White "Stockfish-Skill-0"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[Opening "QGD: Tartakower"]
+[ECO "D58"]
+[Termination "checkmate"]
+[PlyCount "51"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3
+Bb7 9. Qe2 dxc4 10. Bxc4 Bxf3 11. gxf3 Qc8 12. Ne4 Bb4+ 13. Kf1 g6 14. Nxf6+
+Kh8 15. Rd1 c6 16. Ng4 Qd7 17. a3 Qc8 18. Nxh6 Kh7 19. b3 Kxh6 20. axb4 Kh5 21.
+Be7 Re8 22. Bh4 Qd7 23. Rg1 Rf8 24. Bf6 e5 25. Rg5+ Kh6 26. Rg4 g5 27. h3 e4
+28. f4 Qc8 29. fxg5+ Kg6 30. Rc1 Kf5 31. Rh4 b5 32. Bxb5 Qd7 33. Qg4+ Kg6 34.
+Rh6# 1-0
+

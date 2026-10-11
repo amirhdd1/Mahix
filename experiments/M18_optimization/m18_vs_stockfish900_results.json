@@ -1,0 +1,21 @@
+{
+  "candidate": "Mahix-M18-Prealloc",
+  "opponent": "Stockfish-Skill-0",
+  "opponent_nominal_elo": 925,
+  "n_games": 30,
+  "wins": 1,
+  "draws": 1,
+  "losses": 28,
+  "score": 1.5,
+  "score_pct": 5.0,
+  "net_elo_delta": -511.50144038113154,
+  "performance_elo": 413.49855961886846,
+  "timing": {
+    "total_moves": 858,
+    "overshoots_gt_250ms": 0,
+    "peak_ms": 200.79080000868998,
+    "mean_ms": 134.16670932422153
+  },
+  "elapsed_seconds": 101.40888870001072,
+  "timestamp": "2026-10-12 00:37:13"
+}

@@ -1,0 +1,29 @@
+{
+  "candidate": "Mahix-M15-Ordering",
+  "baseline": "Mahix-TA-V2",
+  "n_pairs": 100,
+  "n_games": 200,
+  "wins": 78,
+  "draws": 39,
+  "losses": 83,
+  "cand_score": 97.5,
+  "score_pct": 48.75,
+  "net_elo": -8.687699877294557,
+  "elo_95_ci": [
+    -48.30349313470472,
+    30.702553444565687
+  ],
+  "t_stat": -0.4384438501207856,
+  "df": 99,
+  "p_value": 0.6620198371602461,
+  "mean_delta": -0.05,
+  "timing": {
+    "total_moves": 12727,
+    "overshoots_gt_250ms": 0,
+    "peak_ms": 197.50479998765513,
+    "p50_ms": 139.3021999974735,
+    "p95_ms": 155.12622999958694
+  },
+  "elapsed_seconds": 524.5062481999921,
+  "timestamp": "2026-10-11 23:28:59"
+}

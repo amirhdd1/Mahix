@@ -1,0 +1,22 @@
+{
+  "match_name": "ESG_SEE_vs_Champion_TA",
+  "candidate": "Mahix-M18-ESG-SEE",
+  "baseline": "Mahix-M18-Champion-TA",
+  "games_played": 30,
+  "score": 12.5,
+  "win_rate": 0.4166666666666667,
+  "wins": 10,
+  "draws": 5,
+  "losses": 15,
+  "net_elo": -58.45121427129521,
+  "elo_margin_95": 126.09183659360333,
+  "t_stat": -1.4348601079588787,
+  "p_value": 0.1732883317849463,
+  "avg_move_ms": 122.51709336681657,
+  "p95_move_ms": 155.4226699983701,
+  "p99_move_ms": 156.30295200971887,
+  "max_move_ms": 209.23649999895133,
+  "overshoots": 0,
+  "total_moves": 1975,
+  "total_time_sec": 111.80577969999285
+}

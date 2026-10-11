@@ -1,0 +1,21 @@
+{
+  "candidate": "Mahix-M18-BlunderFree",
+  "opponent": "Stockfish-Skill-0",
+  "opponent_nominal_elo": 925,
+  "n_games": 30,
+  "wins": 8,
+  "draws": 8,
+  "losses": 14,
+  "score": 12.0,
+  "score_pct": 40.0,
+  "net_elo_delta": -70.4365036222725,
+  "performance_elo": 854.5634963777275,
+  "timing": {
+    "total_moves": 1317,
+    "overshoots_gt_250ms": 0,
+    "peak_ms": 247.8300999791827,
+    "mean_ms": 166.77435345487825
+  },
+  "elapsed_seconds": 124.32205999997677,
+  "timestamp": "2026-10-12 01:56:25"
+}

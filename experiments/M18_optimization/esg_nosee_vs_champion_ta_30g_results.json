@@ -1,0 +1,22 @@
+{
+  "match_name": "ESG_NoSEE_vs_Champion_TA",
+  "candidate": "Mahix-M18-ESG-NoSEE",
+  "baseline": "Mahix-M18-Champion-TA",
+  "games_played": 30,
+  "score": 14.5,
+  "win_rate": 0.48333333333333334,
+  "wins": 12,
+  "draws": 5,
+  "losses": 13,
+  "net_elo": -11.585478374126659,
+  "elo_margin_95": 124.39735639779143,
+  "t_stat": -0.2347724648169382,
+  "p_value": 0.8177843202874722,
+  "avg_move_ms": 120.22096682541033,
+  "p95_move_ms": 155.38861499371706,
+  "p99_move_ms": 155.62971299514174,
+  "max_move_ms": 159.4594999914989,
+  "overshoots": 0,
+  "total_moves": 2104,
+  "total_time_sec": 115.04622670001118
+}

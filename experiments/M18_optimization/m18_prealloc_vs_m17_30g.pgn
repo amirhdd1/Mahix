@@ -1,0 +1,390 @@
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 01 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1-0"]
+[ECO "B75"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[TimeControl "250ms"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Nxd4 9. Bxd4 Bg4 10. Bxf6 exf6 11. Be2 Bh6 12. Bb5+ Bd7 13. Bxd7+ Qxd7 14. Nb5 Bxd2+ 15. Kxd2 g5 16. c4 g4 17. fxg4 Qxb5 18. cxb5 b6 19. Rhf1 Rb8 20. Rf4 Rf8 21. Raf1 Rc8 22. a4 Kd7 23. a5 d5 24. axb6 axb6 25. exd5 Kd6 26. g5 Ra8 27. Kc1 Ra1+ 28. Kc2 Kxd5 29. gxf6 Rc8+ 30. Kd3 Ra7 31. Rf5+ Ke6 32. Rh5 Rh8 33. Rg5 Kd6 34. Kc2 Rc8+ 35. Kd3 Ra2 36. Rg7 Ke6 37. Rg4 Rd8+ 38. Kc2 Rd1 39. Re4+ Kd5 40. Rxd1+ Kxe4 41. Rf1 Ra7 42. h4 Kd5 43. Kd2 Ke6 44. Kc2 Kd5 45. Kb1 Ke4 46. Re1+ Kd3 47. Re7 Rxe7 48. fxe7 Kc4 49. Kc1 Kd4 50. Kb1 Kc4 51. Kc1 Kd4 52. h5 Ke5 53. e8=Q+ Kf6 54. Qe4 Kg5 55. Qf3 f6 56. Qd1 h6 57. Qe2 Kh4 58. Qf3 f5 59. g3+ Kg5 60. Qd1 Kf6 61. Qd4+ Kf7 62. Qe5 Kg8 63. Qf6 Kh7 64. b4 Kg8 65. Kb1 f4 66. gxf4 Kh7 67. Kc1 Kg8 68. Kb1 Kh7 69. Ka1 Kg8 70. Qxb6 Kf7 71. Qa5 Ke7 72. b6 Kf7 73. Kb2 Kf6 74. Kc2 Kg7 75. Kc3 Kg8 76. Kd4 Kf7 77. Ke5 Ke7 78. Kf5 Kd6 79. b7 Kc6 80. b8=Q Kd7 81. Kf6 Kc6 82. Qe8+ Kd6 83. Qf7 Kc6 84. Qg7 Kd6 85. Qe7+ Kc6 86. Qf7 Kd6 87. Qfc7# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 01 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "0-1"]
+[ECO "B75"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[TimeControl "250ms"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Nxd4 9. Bxd4 Bg4 10. Bxf6 exf6 11. Be2 Bh6 12. Bb5+ Bd7 13. Bxd7+ Qxd7 14. Nb5 Bxd2+ 15. Kxd2 Qxb5 16. h4 Qc4 17. c3 f5 18. b3 Qc6 19. a4 fxe4 20. Rhe1 Qd5+ 21. Kc2 Qc6 22. Rxe4+ Kf8 23. Rf4 g5 24. hxg5 Rg8 25. Rh4 Qd7 26. Rf1 Kg7 27. Kd2 Kg6 28. c4 Kxg5 29. Rg4+ Kf5 30. Rh4 f6 31. Ra1 Kg5 32. Rg4+ Kf5 33. Re1 Rxg4 34. fxg4+ Kg5 35. g3 Kxg4 36. c5 dxc5+ 37. Kc2 Qd4 38. Rd1 Qe5 39. Rd3 Qg5 40. Rd7 Qf5+ 41. Rd3 Qg5 42. Rd7 Qf5+ 43. Rd3 Qg5 44. Rd7 Qf5+ 45. Rd3 c4 46. Kc1 Qg5+ 47. Kd1 cxd3 48. b4 Rc8 49. Ke1 Rc6 50. b5 d2+ 51. Kf2 Rd6 52. Ke2 d1=Q+ 53. Kf2 Qe5 54. Kg2 a5 55. bxa6 bxa6 56. a5 h6 57. Kf2 h5 58. Kg2 f5 59. Kh2 h4 60. Kg2 h3+ 61. Kf2 f4 62. gxf4 Rf6 63. f5 Rf8 64. f6 Qc1 65. f7 Rh8 66. f8=Q Qce3+ 67. Kf1 Qc1+ 68. Kf2 Qce3+ 69. Kf1 Qc1+ 70. Kf2 Qcb2+ 71. Kg1 Qbh2+ 72. Kf1 Qh1+ 73. Kf2 Qhh2+ 74. Kf1 Qhe2+ 75. Kg1 Q2h2+ 76. Kf1 Rxf8# 0-1
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 02 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "0-1"]
+[ECO "B90"]
+[Opening "Sicilian: Najdorf English"]
+[TimeControl "250ms"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. Bd3 Qc7 11. Na5 Nfd7 12. Nd5 Bh4+ 13. g3 Bxg3+ 14. hxg3 Bxd5 15. Be2 Be6 16. f4 f6 17. f5 Bf7 18. Bg5 b6 19. c4 Nc5 20. Rxh7 Kxh7 21. Kf1 Nxe4 22. Bxf6 Nxd2+ 23. Kg2 Bd5+ 24. cxd5 bxa5 25. Rh1+ Kg8 26. Rh8+ Kxh8 27. Bh4 Ne4 28. a3 Ra7 29. g4 Qd7 30. Kg1 Kg8 31. g5 Nc3 32. bxc3 e4 33. c4 Kf7 34. Be1 Qc7 35. Bd2 Ra8 36. Be3 Qd7 37. Bd4 Ke8 38. Bb2 Rxf5 39. Bd4 Ra7 40. Bc3 Rxg5+ 41. Kh2 Rf5 42. Kg1 Kf7 43. Bxa5 Qc7 44. Bc3 a5 45. Ba1 g5 46. Bh5+ Kf8 47. Bg7+ Qxg7 48. Kg2 g4 49. Bg6 Raf7 50. Bxf5 Rxf5 51. Kg3 Qd4 52. Kxg4 Rf3 53. a4 Ra3 54. Kf4 Kf7 55. Kg5 Rxa4 56. Kh6 Rxc4 57. Kh5 e3 58. Kh6 Qxd5 59. Kh7 Qh5# 0-1
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 02 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1/2-1/2"]
+[ECO "B90"]
+[Opening "Sicilian: Najdorf English"]
+[TimeControl "250ms"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. Bd3 Qc7 11. Na5 Nfd7 12. Nd5 Bh4+ 13. g3 Bxg3+ 14. hxg3 Bxd5 15. Be2 Be6 16. f4 f6 17. f5 Bf7 18. Bg5 b6 19. c4 Nc5 20. Rxh7 Kxh7 21. Kf1 Nxe4 22. Bxf6 Nxd2+ 23. Ke1 Ne4 24. Bxe5 Bg8 25. f6 b5 26. Kf1 Nxg3+ 27. Bxg3 Rxf6+ 28. Ke1 Rg6 29. Bxd6 Qxa5+ 30. b4 Rg1+ 31. Bf1 Rxf1+ 32. Kxf1 Bxc4+ 33. Ke1 Qxa2 34. Rxa2 Ra7 35. Rh2+ Kg8 36. Bxb8 Re7+ 37. Kd2 Bd5 38. Bf4 Be4 39. Ke1 a5 40. bxa5 b4 41. Kd2 g5 42. Bxg5 Rd7+ 43. Ke3 Ra7 44. Kxe4 Kf7 45. Bh6 Rxa5 46. Rd2 Rh5 47. Rd7+ Ke6 48. Rd3 Rxh6 49. Kf3 Rh3+ 50. Ke4 Rxd3 51. Kxd3 Kf7 52. Ke4 Kg8 53. Kd4 Kh8 54. Ke4 Kg8 55. Kd4 Kh8 56. Ke4 Kg8 57. Kd4 Kh8 58. Ke4 Kg8 59. Kd4 Kh8 60. Ke4 Kg8 1/2-1/2
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 03 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1-0"]
+[ECO "C18"]
+[Opening "French: Winawer Poisoned"]
+[TimeControl "250ms"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nec6 9. Bh6 g5 10. dxc5 Nxe5 11. Bxh7+ Kxh7 12. Qh5 Qc7 13. Qxg5 Nd3+ 14. cxd3 Rg8 15. Qe5 Qxe5+ 16. Kd2 Qc7 17. Nf3 d4 18. Be3 dxe3+ 19. fxe3 Qc6 20. e4 Kh6 21. h4 b6 22. a4 Bb7 23. cxb6 Rxg2+ 24. Ke3 Rb2 25. Kf4 Qd7 26. Ne5 Nc6 27. Nxd7 Rf8 28. bxa7 Nd4 29. Ne5 Ra8 30. Rhf1 Rxa7 31. cxd4 Kh5 32. Rab1 Rxb1 33. Rxb1 Ba6 34. Nc6 Kh6 35. Nxa7 e5+ 36. Kg3 Bxd3 37. Nb5 Bxb1 38. a5 Bxe4 39. a6 Bd3 40. a7 Bxb5 41. a8=Q Bd3 42. Qa5 Be4 43. dxe5 Kg7 44. e6 f5 45. Kf4 Kf8 46. e7+ Kxe7 47. Ke5 Kd7 48. Kf6 Ke8 49. Qc7 f4 50. Qc8# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 03 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[ECO "C18"]
+[Opening "French: Winawer Poisoned"]
+[TimeControl "250ms"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nec6 9. Bh6 g5 10. dxc5 Nxe5 11. Bxh7+ Kxh7 12. Qh5 Qc7 13. Qxg5 Nd3+ 14. cxd3 Rg8 15. Qe5 Qxe5+ 16. Kd2 Qc7 17. Nf3 d4 18. Be3 dxe3+ 19. fxe3 Qc6 20. e4 Kh6 21. h4 b6 22. a4 Bb7 23. cxb6 Rxg2+ 24. Ke3 Rb2 25. Kf4 Qd7 26. Ne5 Nc6 27. Nxd7 Rf8 28. bxa7 Nd4 29. Ne5 Ra8 30. Rhf1 Rxa7 31. cxd4 Kh5 32. Kg3 Kh6 33. Nc4 Rf2 34. Rxf2 Kg7 35. Rff1 e5 36. Nxe5 f6 37. Rab1 Ba6 38. Nc6 Kh7 39. d5 Rg7+ 40. Kf4 Bxd3 41. Ra1 Bxe4 42. Kxe4 Rg4+ 43. Kf3 Rxh4 44. a5 Rh2 45. Ra4 Rh4 46. Rxh4+ Kg7 47. Ra4 Kg6 48. Kg2 Kh6 49. Kh1 f5 50. a6 Kh7 51. Ne7 f4 52. Rfxf4 Kg7 53. Ng6 Kxg6 54. Rf3 Kh7 55. Rg4 Kh6 56. Rg1 Kh5 57. Rh3# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 04 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1-0"]
+[ECO "C02"]
+[Opening "French: Advance"]
+[TimeControl "250ms"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Be3 Bb4+ 9. Kf1 Ng4 10. Bg5 Nxh2+ 11. Rxh2 Qc7 12. Bd2 Nxd4 13. Nxd4 h5 14. Bb5+ Bd7 15. Bxd7+ Kxd7 16. Qa4+ b5 17. Qxb5+ Kc8 18. Qa6+ Kd7 19. Qb5+ Kc8 20. Qc6 Qxc6 21. Nxc6 Rg8 22. Nc3 Kb7 23. Nxd5 exd5 24. Nxb4 d4 25. Nc6 Kxc6 26. Rh3 Kd7 27. Rd3 h4 28. Rxd4+ Ke6 29. Rd3 Rae8 30. Kg1 Re7 31. Bg5 Ree8 32. Bf6 h3 33. gxh3 gxf6+ 34. Kf1 f5 35. f4 Rb8 36. Rb1 Rb5 37. h4 Rg4 38. h5 Rd5 39. Rxd5 Kxd5 40. Rd1+ Ke4 41. e6 Rxf4+ 42. Ke1 Rg4 43. exf7 Ke3 44. Rd3+ Kxd3 45. f8=R Rg1+ 46. Kf2 Rb1 47. Rd8+ Kc2 48. Ke2 Rxb2 49. Rc8+ Kb1+ 50. Kd3 f4 51. Ke4 Kxa2 52. Kxf4 Ka3 53. Rc3+ Kb4 54. Rd3 Kc4 55. Rf3 Kd5 56. Rd3+ Ke6 57. h6 Kf6 58. h7 Kg7 59. Rd7+ Kf6 60. h8=Q+ Ke6 61. Qe8+ Kf6 62. Qd8+ Ke6 63. Re7+ Kf6 64. Qd6# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 04 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[ECO "C02"]
+[Opening "French: Advance"]
+[TimeControl "250ms"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Be3 Bb4+ 9. Kf1 Ng4 10. Bg5 Nxh2+ 11. Rxh2 Qc7 12. Bd2 Nxd4 13. Nxd4 h5 14. Bb5+ Bd7 15. Bxd7+ Kxd7 16. Qa4+ b5 17. Qxb5+ Kc8 18. Qa6+ Kd7 19. Qa4+ Kc8 20. Qa6+ Kd8 21. Qc6 Rb8 22. g4 Qxc6 23. Nxc6+ Kc7 24. Rxh5 Kc8 25. Rxh8+ Kc7 26. a4 Rxh8 27. Nxa7 Bd6 28. Nb5+ Kd7 29. exd6 d4 30. g5 e5 31. a5 Rh1+ 32. Kg2 Rh4 33. N1c3 Rh6 34. gxh6 dxc3 35. bxc3 g5 36. h7 e4 37. Be3 f5 38. Bxg5 f4 39. Bh6 f3+ 40. Kh1 Kc6 41. c4 Kc5 42. Nc3 Kxc4 43. Nxe4 Kd5 44. Ra4 Ke6 45. h8=Q Kd5 46. d7 Ke6 47. Qc8 Kf5 48. Bc1 Kg6 49. Nd2 Kg7 50. Nxf3 Kh7 51. Bb2 Kh6 52. Nh4 Kh7 53. Qh8# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 05 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1/2-1/2"]
+[ECO "B12"]
+[Opening "Caro-Kann: Fantasy"]
+[TimeControl "250ms"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Bd3 dxe4 7. fxe4 g5 8. Be5 f6 9. Bxf6 O-O 10. Rc1 Bxc3+ 11. bxc3 Rxf6 12. e5 Rf1+ 13. Kxf1 Nd7 14. Nf3 g4 15. d5 gxf3 16. Qxf3 Nxe5 17. Qg3+ N7g6 18. Qxg6+ hxg6 19. Be2 exd5 20. Kf2 Qg5 21. Rhf1 Bg4 22. h4 Qxh4+ 23. Kg1 Qh7 24. Bxg4 Rf8 25. Be2 d4 26. cxd4 Nd7 27. Bd3 Nb8 28. a4 c5 29. dxc5 a5 30. c6 Nxc6 31. Rxf8+ Kxf8 32. Rf1+ Kg7 33. c4 Nd4 34. Ra1 Kh6 35. Re1 g5 36. Bxh7 Kxh7 37. Rd1 Ne2+ 38. Kf2 Nf4 39. Rd7+ Kg6 40. Kf3 Ne6 41. Rd3 Nc5 42. Rd6+ Kf7 43. Rd8 Kg7 44. Kg4 Ne6 45. Kh5 Nxd8 46. Kxg5 Ne6+ 47. Kf5 Kf7 48. Ke4 Ke7 49. Kd5 Kf6 50. g4 Kf7 51. c5 Ke7 52. g5 Nxg5 53. c6 bxc6+ 54. Kc4 Kf6 55. Kd3 Ne6 56. Ke4 c5 57. Ke3 Kf5 58. Ke2 Ke4 59. Kd1 Nd4 60. Kd2 c4 61. Kc3 Ke3 62. Kxc4 Ne6 63. Kc3 Nd4 64. Kc4 Ne2 65. Kc5 Kd3 66. Kd6 Ke4 67. Ke6 Kf4 68. Ke7 Kf3 69. Ke6 Nd4+ 70. Kd5 Ke3 71. Kc4 Ne2 72. Kc5 Kd3 73. Kb5 Nd4+ 74. Kxa5 Ne6 75. Kb6 Nf8 76. Kc7 Nd7 77. Kd8 Nf8 78. Ke8 Nh7 79. Kd8 Nf8 80. Ke8 Nh7 81. Kd8 Nf8 82. Ke8 Nh7 83. Kd8 Nf8 84. Ke8 Nh7 85. Kd8 Nf8 1/2-1/2
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 05 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1/2-1/2"]
+[ECO "B12"]
+[Opening "Caro-Kann: Fantasy"]
+[TimeControl "250ms"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Bd3 dxe4 7. fxe4 g5 8. Be5 f6 9. Bxf6 O-O 10. Rc1 Bxc3+ 11. bxc3 Rxf6 12. e5 Rf1+ 13. Kxf1 c5 14. dxc5 Qxd3+ 15. cxd3 Nec6 16. d4 b6 17. Nf3 g4 18. d5 gxf3 19. dxc6 Nxc6 20. Qxf3 Bb7 21. cxb6 axb6 22. Qxc6 Bxc6 23. c4 Be4 24. Ke1 Rxa2 25. Rf1 Rxg2 26. Ra1 Rxh2 27. Rg1+ Kh8 28. Rf1 Rb2 29. Rf2 Rxf2 30. Kxf2 b5 31. Kg1 b4 32. c5 b3 33. Ra3 b2 34. Rb3 h6 35. Rb8+ Kh7 36. Rxb2 Kg6 37. Rb8 Kf5 38. Rb4 Bc2 39. c6 Bd1 40. c7 Bf3 41. c8=Q Bd1 42. Qc1 Bc2 43. Rf4+ Kxe5 44. Qa1+ Kxf4 45. Qa8 Bh7 46. Qa3 e5 47. Qa5 Be4 48. Kf2 Bh7 49. Qd2+ Kg4 50. Kf1 e4 51. Qd5 e3 52. Qa5 Kg3 53. Qc7+ Kh3 54. Ke1 Be4 55. Qa5 Kg2 56. Ke2 Bh7 57. Kxe3 h5 58. Qxh5 Bg8 59. Qg6+ Kh3 60. Qxg8 Kh4 61. Qe8 Kg5 62. Qh8 Kg6 63. Qf8 Kh7 64. Qe7+ Kh8 65. Qf8+ Kh7 66. Qe8 Kg7 67. Qe7+ Kh8 68. Kf4 Kg8 69. Qd7 Kh8 70. Qc7 Kg8 71. Qe7 Kh8 72. Qd7 Kg8 73. Qc7 Kh8 74. Qb7 Kg8 75. Qa7 Kh8 76. Qb8+ Kh7 77. Qf8 Kg6 78. Qh8 Kf7 79. Qd8 Kg7 80. Qe7+ Kh8 81. Qa7 Kg8 82. Qb7 Kh8 83. Qc8+ Kh7 84. Qe8 Kg7 85. Qd8 Kh7 86. Qe7+ Kh8 87. Qg5 Kh7 88. Qd8 Kg7 89. Qe8 Kh7 90. Qd7+ Kh8 91. Qe8+ Kh7 92. Qf7+ Kh8 93. Qf8+ Kh7 94. Qf6 Kg8 95. Qd8+ Kh7 96. Qc7+ Kh8 97. Qd8+ Kh7 98. Qc8 Kg7 99. Qd7+ Kh8 100. Qe6 Kh7 101. Qd6 Kh8 102. Qh6+ Kg8 103. Qg6+ Kh8 104. Qf6+ Kg8 105. Qe6+ Kh8 106. Qd6 Kg8 107. Qe7 Kh8 108. Qa7 Kg8 109. Kg4 Kh8 110. Qd7 Kg8 111. Qd1 Kh8 112. Qa1+ Kg8 113. Qb1 Kh8 114. Qa1+ Kg8 115. Qb1 Kh8 116. Qa1+ Kg8 117. Qb1 Kh8 118. Qa1+ Kg8 119. Qb1 Kh8 120. Qa1+ 1/2-1/2
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 06 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1-0"]
+[ECO "B11"]
+[Opening "Caro-Kann: Two Knights"]
+[TimeControl "250ms"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Be2 dxe4 8. Nxe4 Bb4+ 9. Nd2 Qd7 10. O-O O-O 11. d5 Nxd5 12. Ne4 f5 13. Nd2 Kf7 14. c4 Nc3 15. bxc3 Bxc3 16. Ba3 h5 17. Bxf8 Kxf8 18. h4 f4 19. c5 Kf7 20. a3 g5 21. g3 a5 22. gxf4 e5 23. fxg5+ Kg7 24. Rfb1 Bd4 25. g6 b6 26. cxb6 Bc3 27. b7 Ra7 28. Rb3 e4 29. Nxe4 Be5 30. Rf1 Qg4+ 31. Kh1 Qxe4 32. Qxe4 Kf6 33. Qf3+ Ke6 34. Rc3 Bxc3 35. Qe3+ Kf6 36. Bxh5 Rxb7 37. g7 Kxg7 38. Rg1+ Kh8 39. Qxc3+ Kh7 40. Bg6+ Kg8 41. Be4+ Kf8 42. Qxa5 Rb5 43. Rg8+ Kxg8 44. Qd8+ Kf7 45. Qd2 Rh5 46. Bd3 Rxh4+ 47. Kg2 Rg4+ 48. Kf3 Ra4 49. Bc4+ Rxc4 50. Qa2 Ke6 51. Qxc4+ Kd6 52. Qc3 Kd5 53. Qa5+ Ke6 54. Ke4 Nd7 55. f4 Kf6 56. Kf3 Ke7 57. Ke2 c5 58. Kd2 Kf7 59. Kc1 Kf8 60. Qd2 Ke7 61. f5 Nf6 62. Qd1 Kf7 63. Qb3+ c4 64. Qxc4+ Kg7 65. Qc8 Kf7 66. Qe6+ Kg7 67. Qe7+ Kh8 68. Qxf6+ Kg8 69. Qe5 Kf7 70. f6 Kg8 71. Qe7 Kh8 72. Qg7# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 06 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1/2-1/2"]
+[ECO "B11"]
+[Opening "Caro-Kann: Two Knights"]
+[TimeControl "250ms"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Be2 dxe4 8. Nxe4 Bb4+ 9. Nd2 Qd7 10. O-O O-O 11. d5 Nxd5 12. Ne4 f5 13. Nd2 Kf7 14. c4 Nc3 15. bxc3 Bxc3 16. Ba3 h5 17. Bxf8 Kxf8 18. h4 f4 19. c5 Kf7 20. a3 g5 21. g3 a5 22. gxf4 e5 23. fxg5+ Kg7 24. Rfb1 Bd4 25. g6 b6 26. cxb6 Bc3 27. b7 Ra7 28. Rb3 e4 29. Nxe4 Be5 30. Rf1 Qg4+ 31. Kh1 Qxe4 32. Qxe4 Kf6 33. Qf3+ Ke6 34. Rc3 Bxc3 35. Qe3+ Kf6 36. Bxh5 Rxb7 37. g7 Kxg7 38. Rg1+ Kh8 39. Qxc3+ Kh7 40. Bg6+ Kg8 41. Be4+ Kf8 42. Qxa5 Rb5 43. Rg8+ Kxg8 44. Qd8+ Kf7 45. Qd2 Rh5 46. Bd3 Rxh4+ 47. Kg2 Rg4+ 48. Kf3 Ra4 49. Bc4+ Rxc4 50. Qa2 Ke6 51. Qxc4+ Kd6 52. Qc3 Kd5 53. Qa5+ Ke6 54. Ke4 Nd7 55. f4 Kf6 56. Kf3 Ke7 57. Ke2 c5 58. Kd2 Kf7 59. Kc1 Kf8 60. Qd2 Ke7 61. f5 Nf6 62. Qc3 Nd7 63. f6+ Kf8 64. Qd3 Nxf6 65. Qd8+ Kf7 66. Qd1 Ke7 67. Qe1+ Kf8 68. Qf2 Kg7 69. Qxc5 Kh7 70. Qf5+ Kg7 71. Qe5 Kg6 72. Qc7 Ng4 73. Qc5 Kf6 74. Qd6+ Kf5 75. Qd5+ Kf4 76. Qd8 Ne5 77. Qf6+ Ke4 78. Qe6 Kf4 79. Qd6 Ke4 80. Qd2 Nc6 81. a4 Ke5 82. a5 Ke4 83. a6 Ne5 84. a7 Nd3+ 85. Qxd3+ Ke5 86. Qd8 Ke6 87. Qh8 Kf7 88. Qg8+ Kxg8 89. a8=Q+ Kh7 90. Qg2 Kh8 91. Qb7 Kg8 92. Qe7 Kh8 93. Kd2 Kg8 94. Qd7 Kh8 95. Qc7 Kg8 96. Qe7 Kh8 97. Qd7 Kg8 98. Qc7 Kh8 99. Qb7 Kg8 100. Qa7 Kh8 101. Qc5 Kg8 102. Qd6 Kh8 103. Qf8+ Kh7 104. Qe8 Kg7 105. Qe7+ Kh8 106. Qa7 Kg8 107. Qb7 Kh8 108. Qc6 Kg8 109. Qe8+ Kh7 110. Qe7+ Kh8 111. Qg5 Kh7 112. Qg4 Kh8 113. Qg3 Kh7 114. Qg5 Kh8 115. Qg4 Kh7 116. Qd7+ Kh8 117. Qe8+ Kh7 118. Qf8 Kg6 119. Qe7 Kh6 120. Qf7 Kg5 121. Qe7+ Kh6 122. Qf8+ Kh7 123. Qd8 Kg7 124. Qe8 Kh7 125. Qf7+ Kh8 126. Qf6+ Kg8 127. Qd8+ Kh7 128. Qc7+ Kh8 129. Qd8+ Kh7 130. Qf6 Kg8 131. Qg6+ Kh8 132. Qe6 Kh7 133. Qd6 Kh8 134. Qe5+ Kg8 135. Kd3 Kf8 136. Ke3 Kg8 137. Kd3 Kf8 138. Ke4 Kg8 139. Qe6+ Kh8 140. Qa2 Kh7 141. Qa1 Kg8 142. Qb1 Kh8 143. Qa1+ Kg8 144. Qb1 Kh8 145. Qa1+ Kg8 146. Qb1 Kh8 147. Qa1+ Kg8 148. Qb1 Kh8 149. Qa1+ Kg8 1/2-1/2
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 07 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1/2-1/2"]
+[ECO "C80"]
+[Opening "Ruy Lopez: Open"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. Bxd5 Bc5 10. Bxc6+ Ke7 11. Qxd8+ Kxd8 12. Nbd2 Ng3 13. Nb3 Bxf2+ 14. Kxf2 Ra7 15. Rd1+ Kc8 16. Be3 a5 17. Kxg3 b4 18. Bd7+ Kb8 19. Rd3 Bxb3 20. Kg4 Bxa2 21. Bxa7+ Kxa7 22. Bc8 Rxc8 23. c4 c5 24. Rd7+ Ka6 25. Rxf7 Rg8 26. h4 Bxc4 27. Ra7+ Kxa7 28. Rxa5+ Kb6 29. Ra1 Be6+ 30. Kf4 Bd5 31. Rf1 Bxf3 32. Kxf3 Kb5 33. Kg4 h6 34. e6 g5 35. e7 gxh4+ 36. Kxh4 Re8 37. Kh5 Rxe7 38. Kg4 h5+ 39. Kxh5 Re2 40. Rf8 Rxg2 41. Rb8+ Kc4 42. b3+ Kxb3 43. Rc8 Rb2 44. Kg6 c4 45. Kh6 Kc2 46. Kh5 Kb3 47. Kg6 c3 48. Kh5 c2 49. Kg5 c1=Q+ 50. Rxc1 Rg2+ 51. Kf5 Rf2+ 52. Ke4 Re2+ 53. Kd3 Ra2 54. Rc8 Rh2 55. Ke4 Rd2 56. Rc2 Kxc2 57. Kf5 Rd8 58. Kg6 Rh8 59. Kg7 Rg8+ 60. Kxg8 b3 61. Kh8 b2 62. Kg8 b1=Q 63. Kh8 Qb7 64. Kg8 Qe7 65. Kh8 Qd7 66. Kg8 Qc7 67. Kh8 Qe7 68. Kg8 Qd7 69. Kh8 Qc7 70. Kg8 Qb7 71. Kh8 Qa7 72. Kg8 Qb8+ 73. Kh7 Qg3 74. Kh8 Qg5 75. Kh7 Qg4 76. Kh8 Qg3 77. Kh7 Qg5 78. Kh8 Qg4 79. Kh7 Qd7+ 80. Kh8 Qe8+ 81. Kh7 Qf8 82. Kg6 Qe8+ 83. Kh7 Qf7+ 84. Kh8 Qf8+ 85. Kh7 Qe8 86. Kg7 Qe7+ 87. Kh8 Qf6+ 88. Kg8 Qg6+ 89. Kh8 Qe6 90. Kh7 Qe7+ 91. Kh8 Qd6 92. Kg8 Qf6 93. Kh7 Qe6 94. Kh8 Qc6 95. Kg8 Qe8+ 96. Kh7 Qc6 97. Kh8 Qc8+ 98. Kh7 Qf5+ 99. Kh8 Qe5+ 100. Kg8 Qe6+ 101. Kh8 Qf5 102. Kg8 Qe5 103. Kf8 Qc7 104. Kg8 Qa7 105. Kh8 Qd4+ 106. Kg8 Qd6 107. Kh8 Qd4+ 108. Kg8 Kd2 109. Kf8 Ke2 110. Kg8 Ke3 111. Kf8 Kd3 112. Kg8 Ke3 113. Kf8 Kd3 114. Kg8 Ke3 115. Kf8 Kd3 116. Kg8 Ke3 117. Kf8 Kd3 118. Kg8 Ke3 1/2-1/2
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 07 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[ECO "C80"]
+[Opening "Ruy Lopez: Open"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. Bxd5 Bc5 10. Bxc6+ Ke7 11. Qxd8+ Kxd8 12. Nbd2 Ng3 13. Nb3 Bxf2+ 14. Kxf2 Ra7 15. Rd1+ Kc8 16. Be3 a5 17. Kxg3 b4 18. Bd7+ Kb8 19. Rd3 Bxb3 20. Kg4 Bxa2 21. Bxa7+ Kxa7 22. Bc8 Rxc8 23. c4 c5 24. Rd7+ Ka6 25. Rxf7 Rg8 26. h4 Bxc4 27. Ra7+ Kxa7 28. Rxa5+ Kb6 29. Ra1 Be6+ 30. Kf4 g5+ 31. hxg5 Rf8+ 32. Ke4 Rxf3 33. Kxf3 Kb5 34. Kf4 h6 35. gxh6 Bg8 36. Ra7 b3 37. Rg7 Bd5 38. h7 c4 39. Rc7 Bxg2 40. Rc8 Ka4 41. Rxc4+ Kb5 42. Rc3 Bd5 43. Rxb3+ Bxb3 44. h8=Q Bg8 45. e6 Bh7 46. Qxh7 Kc4 47. Qb7 Kc5 48. e7 Kc4 49. e8=Q Kd4 50. Qec8 Kd3 51. Kg4 Kd2 52. Qb6 Kd1 53. Qa5 Ke2 54. b3 Kd1 55. Qg5 Ke1 56. Qa5+ Kd1 57. Qc6 Ke2 58. Qf3# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 08 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "0-1"]
+[ECO "C78"]
+[Opening "Ruy Lopez: Archangelsk"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3 d6 9. d4 O-O 10. a4 Na5 11. Bg5 d5 12. dxc5 Nxb3 13. axb5 dxe4 14. Nbd2 exf3 15. Rxa6 Ng4 16. Bh6 Ra7 17. b6 e4 18. gxf3 Qxd2 19. Kg2 Qxd1 20. Rxd1 Ne3+ 21. fxe3 exf3+ 22. Kf2 Rxa6 23. Rd2 Re8 24. Bf4 g5 25. c6 Bxc6 26. bxc7 Ra7 27. Rd3 Nc1 28. Kf1 Bb5 29. e4 Bxd3+ 30. Kf2 Rf8 31. Bxc1 Ra1 32. Kxf3 Bxe4+ 33. Kf2 Kh8 34. Bxg5 Ra2 35. Bf6+ Kg8 36. c4 Raa8 37. Be5 f6 38. Bf4 Kf7 39. Ke3 f5 40. Kd2 Ra1 41. Bh6 f4 42. Bxf4 Ke6 43. Bh6 Ke5 44. Bxf8 Ra7 45. Bh6 Rxc7 46. Bf4+ Kxf4 47. c5 Rc6 48. h3 Rxc5 49. h4 Rc6 50. Ke2 Rc2+ 51. Kd1 Kf5 52. b3 h6 53. Ke1 Rb2 54. Kd1 Rc2 55. b4 Rh2 56. b5 Rc2 57. b6 Ra2 58. Kc1 Rc2+ 59. Kb1 Rh2+ 60. Kc1 Ra2 61. b7 Bxb7 62. Kb1 Bd5 63. Kc1 Be4 64. Kd1 Kg4 65. Ke1 Kxh4 66. Kf1 Kg3 67. Ke1 Bf3 68. Kf1 Ra1# 0-1
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 08 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "0-1"]
+[ECO "C78"]
+[Opening "Ruy Lopez: Archangelsk"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3 d6 9. d4 O-O 10. a4 Na5 11. Bg5 d5 12. dxc5 Nxb3 13. axb5 dxe4 14. Nbd2 exf3 15. Rxa6 Ng4 16. Bh6 Ra7 17. b6 e4 18. gxf3 Qxd2 19. Kg2 Qxd1 20. Rxd1 Ne3+ 21. fxe3 exf3+ 22. Kf2 Rxa6 23. Rd2 Re8 24. Bf4 g5 25. c6 Bxc6 26. bxc7 Ra7 27. Rd3 Nc1 28. Kf1 Bb5 29. e4 Bxd3+ 30. Kf2 Rf8 31. Bxc1 Bxe4 32. c8=Q Rxc8 33. Ke3 Ra1 34. Bd2 Rb8 35. Bc1 f5 36. h3 Rxc1 37. b4 Ra1 38. b5 Kf7 39. c4 Rd8 40. b6 Rd6 41. b7 Rd3+ 42. Kf2 Rb3 43. c5 g4 44. h4 h6 45. Kg3 f2+ 46. Kxf2 Bc6 47. Ke2 Rb2+ 48. Ke3 f4+ 49. Kd4 Raa2 50. Kc4 f3 51. b8=R Rxb8 52. Kc3 f2 53. Kd4 Rbb2 54. Kd3 Ba4 55. Ke4 Bd7 56. Kd4 Be6 57. h5 Ra3 58. Ke4 Rab3 59. Ke5 Ra2 60. Kd4 Rc2 61. Ke5 Rcb2 62. Ke4 f1=Q 63. Ke5 Qd1 64. c6 Rh2 65. Ke4 Qg1 66. c7 Qe3# 0-1
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 09 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1-0"]
+[ECO "C54"]
+[Opening "Italian: Pianissimo"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Bh6 Kf8 9. d4 Bg4 10. Ng5 Bxd1 11. dxe5 Bd4 12. Nxh7+ Nxh7 13. Bxg7+ Kxg7 14. Bxd1 Bxf2+ 15. Kxf2 Nd4 16. cxd4 Qh4+ 17. Kg1 Qxh2+ 18. Kxh2 Ng5+ 19. Bh5 Ne6 20. Nd2 Rxh5+ 21. Kg1 Ra7 22. Nf3 dxe5 23. dxe5 a5 24. Rfd1 Rh1+ 25. Kxh1 c5 26. Rd6 Kf8 27. Rd3 b5 28. Rf1 b4 29. Kg1 Re7 30. b3 Ra7 31. Rd6 Ke7 32. Rd3 Kf8 33. Nh4 Kg7 34. g3 Kf8 35. Rxf7+ Kxf7 36. Rf3+ Kg7 37. Rd3 Nd4 38. Nf5+ Nxf5 39. exf5 Kf7 40. a4 Ke7 41. Kf1 Kf7 42. Kg1 Ke7 43. Kf1 Rd7 44. Ke2 Rxd3 45. Kxd3 Kf7 46. g4 Kf8 47. Kc4 Ke7 48. g5 Ke8 49. Kxc5 Kf8 50. Kb6 Ke8 51. Kxa5 Ke7 52. g6 Ke8 53. e6 Ke7 54. Kxb4 Kf6 55. e7 Kxe7 56. g7 Kf7 57. a5 Kxg7 58. a6 Kf7 59. Kc4 Kf6 60. Kc3 Kxf5 61. Kd4 Kg6 62. Ke5 Kh7 63. Kf6 Kh8 64. a7 Kg8 65. a8=Q+ Kh7 66. Qh8+ Kxh8 67. b4 Kg8 68. b5 Kh8 69. b6 Kg8 70. b7 Kh8 71. b8=Q+ Kh7 72. Qe8 Kh6 73. Qh8# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 09 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[ECO "C54"]
+[Opening "Italian: Pianissimo"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Bh6 Kf8 9. d4 Bg4 10. Ng5 Bxd1 11. dxe5 Bd4 12. Nxh7+ Nxh7 13. Bxg7+ Kxg7 14. Bxd1 Bxf2+ 15. Kxf2 Nd4 16. cxd4 Qh4+ 17. Kg1 Qxh2+ 18. Kxh2 Ng5+ 19. Bh5 Ne6 20. Rxf7+ Kg8 21. d5 Rxh5+ 22. Kg3 Nd4 23. Rf3 dxe5 24. Rd3 Rg5+ 25. Kf2 Rxg2+ 26. Kxg2 Kf7 27. Rf3+ Nxf3 28. Kxf3 Rf8 29. Nc3 Ke8+ 30. Kg3 Rg8+ 31. Kh4 Kd7 32. Rd1 Rg2 33. Rd3 Rxb2 34. a4 b5 35. Nxb5 axb5 36. a5 b4 37. a6 Rb3 38. Rxb3 c5 39. Rxb4 cxb4 40. a7 Kd6 41. a8=Q Kc5 42. Qa5+ Kc4 43. d6 Kc3 44. d7 Kc2 45. d8=Q Kc1 46. Qxb4 Kc2 47. Qd5 Kc1 48. Kg5 Kc2 49. Qdd2# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 10 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1-0"]
+[ECO "C57"]
+[Opening "Italian: Two Knights"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. d4 Nd7 11. c4 Be7 12. Be3 exf3 13. gxf3 Bb4+ 14. Nd2 Qc7 15. O-O Bb7 16. Bf4 Qxf4 17. Qc1 Qg5+ 18. Kh1 Qxd2 19. Qxd2 g5 20. Qxb4 Nxc4 21. Qxb7 Na5 22. Qxa8+ Ke7 23. Qxa7 Ra8 24. Qxa8 Nb7 25. f4 gxf4 26. Qa7 Nd8 27. Qxd7+ Kxd7 28. d5 cxd5 29. Bb5+ Kd6 30. h4 d4 31. Rad1 Ne6 32. Bc4 Kc5 33. Bxe6 fxe6 34. Rxd4 Kxd4 35. Rd1+ Ke4 36. Rd2 e5 37. Kg2 h5 38. Rd8 Kf5 39. Ra8 Kg4 40. Ra4 Kxh4 41. Kf1 Kg5 42. Ke2 h4 43. Kd2 h3 44. Ra8 h2 45. Rg8+ Kf5 46. Rh8 h1=Q 47. Rxh1 Ke4 48. Kc1 f3 49. Rh4+ Kd3 50. Ra4 e4 51. Kd1 e3 52. Ke1 e2 53. Rf4 Kc2 54. Rxf3 Kxb2 55. Rd3 Kxa2 56. Kxe2 Kb2 57. Rd8 Kc3 58. Rh8 Kd4 59. Rg8 Ke5 60. Rh8 Kf6 61. Rc8 Kg7 62. Rh8 Kxh8 63. Kf3 Kg8 64. Kg4 Kh8 65. f3 Kg8 66. Kf5 Kh8 67. f4 Kg8 68. Kg6 Kh8 69. f5 Kg8 70. f6 Kh8 71. Kf7 Kh7 72. Kf8 Kh8 73. f7 Kh7 74. Ke8 Kh8 75. f8=Q+ Kh7 76. Qf6 Kg8 77. Qe7 Kh8 78. Kf7 Kh7 79. Qh4# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 10 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "1-0"]
+[ECO "C57"]
+[Opening "Italian: Two Knights"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. d4 Nd7 11. c4 Be7 12. Be3 exf3 13. gxf3 Bb4+ 14. Nd2 Qc7 15. O-O Bb7 16. Bf4 Qxf4 17. Qc1 Qg5+ 18. Kh1 Qxd2 19. Qxd2 g5 20. Qxb4 Nxc4 21. Qxb7 Na5 22. Qxa8+ Ke7 23. Qxa7 Ra8 24. Qxa8 Nb7 25. f4 gxf4 26. Qa7 Kf8 27. Bf3 Nd8 28. Bxc6 Nxc6 29. Qxd7 Kg7 30. Rg1+ Kf6 31. Qd6+ Kf5 32. Qd5+ Ne5 33. Qxe5# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 11 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1-0"]
+[ECO "C45"]
+[Opening "Scotch: Classical"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8. Bh6 d5 9. Be2 Bg4 10. Nb5 Bd4 11. f4 Qe5 12. fxe5 Nf5 13. Nxc7 f6 14. a3 a6 15. b3 a5 16. g3 a4 17. h3 b6 18. b4 b5 19. c4 g6 20. h4 g5 21. c5 Bxa1 22. h5 Nxg3 23. Bxb5 Bxd1 24. exf6 Bc3+ 25. Nd2 Bxd2+ 26. Kxd1 Rac8 27. f7+ Kh8 28. Bxc6 Rxf7 29. Nb5 Rf6 30. Kc2 Bxb4 31. axb4 Rf2+ 32. Kb1 Rf6 33. Bg7+ Kxg7 34. h6+ Kf8 35. Bxd5 Nxh1 36. e5 Rb6 37. cxb6 Ng3 38. b7 Re8 39. Be4 Nxe4 40. Kb2 Ng3 41. Ka3 Rxe5 42. b8=Q+ Re8 43. Qa7 Re7 44. Qa8+ Kf7 45. Kxa4 g4 46. Qa6 Re2 47. Nd6+ Ke7 48. Nf5+ Nxf5 49. Qxe2+ Kd6 50. Qa6+ Ke5 51. Qe2+ Kf4 52. Qd2+ Kf3 53. Qd5+ Kf4 54. Qd2+ Kg3 55. Qe1+ Kf4 56. Qd2+ Kg3 57. Qe1+ Kf4 58. Qf2+ Kg5 59. Qa7 Kh4 60. Qa5 Nd4 61. Qd5 Nc2 62. Qd8+ Kh5 63. Qc7 Nd4 64. Qh2+ Kg6 65. Qf4 Nc2 66. Qxg4+ Kxh6 67. Qh3+ Kg5 68. Qg2+ Kh4 69. Qxc2 Kg4 70. Qxh7 Kg5 71. Qh8 Kg6 72. Qg8+ Kh6 73. Qg6+ Kxg6 74. b5 Kh7 75. b6 Kh8 76. b7 Kg8 77. b8=Q+ Kh7 78. Qg3 Kh8 79. Kb5 Kh7 80. Kc6 Kh8 81. Kd7 Kh7 82. Ke7 Kh8 83. Kf8 Kh7 84. Qg7# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 11 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "0-1"]
+[ECO "C45"]
+[Opening "Scotch: Classical"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8. Bh6 d5 9. Be2 Bg4 10. Nb5 Bd4 11. f4 Qe5 12. fxe5 Nf5 13. Nxc7 f6 14. a3 a6 15. b3 a5 16. g3 a4 17. h3 b6 18. b4 b5 19. c4 g6 20. h4 g5 21. c5 Bxa1 22. h5 Nxg3 23. Bxb5 Bxd1 24. exf6 Bc3+ 25. Nd2 Bxd2+ 26. Kxd2 Be2 27. f7+ Kxf7 28. Kc2 Nd4+ 29. Kc3 Nc2 30. Bxf8 Bf3 31. Kxc2 Kxf8 32. Ne6+ Kf7 33. Nd4 Bxh1 34. exd5 Bxd5 35. Kb2 Be4 36. Bc4+ Kf8 37. Bb5 Nxh5 38. Kc3 Nf4 39. Nf3 Bxf3 40. Bc6 Bxc6 41. b5 Bb7 42. c6 Ne2+ 43. Kd2 Bxc6 44. Kxe2 Bd5 45. b6 g4 46. Kd2 h6 47. Kc1 Kf7 48. Kd2 Rf8 49. Kc1 Bb7 50. Kc2 g3 51. Kd1 g2 52. Kd2 Rc8 53. Kd1 Rg8 54. Kd2 g1=Q 55. Kc3 Qg5 56. Kc2 Bc6 57. Kb1 Rb8 58. Kc2 Rb7 59. Kb1 Ke8 60. Kc2 Kf7 61. Kb1 Ke8 62. Kc2 Kf7 63. Kc3 Ke8 64. Kc4 Kf7 65. Kd4 Ke8 66. Kc3 Kf7 67. Kc2 Ke8 68. Kc3 Rxb6 69. Kd3 Rb3+ 70. Kc2 Kd8 71. Kd1 Rc3 72. Ke2 Kc7 73. Ke1 Rf3 74. Ke2 Rb3 75. Kd1 Rc3 76. Ke1 Rf3 77. Kd1 Rc3 78. Ke1 Rc2 79. Kd1 Qc1# 0-1
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 12 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1-0"]
+[ECO "C25"]
+[Opening "Vienna: Steinitz"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 Qe7 8. Nb5 Qxe4+ 9. Kf2 Bxf3 10. Nxc7+ Kd7 11. gxf3 Qxf4 12. Bh3+ Kxc7 13. Rf1 Nxd4 14. c3 Qxf3+ 15. Qxf3 Nc2 16. Rac1 Be7 17. Rxc2 Re8 18. Bg4 f5 19. Bh3 f4 20. Bg4 Nf6 21. h4 Rhg8 22. Kg1 Ref8 23. Re2 Nxg4 24. Re6 Ne5 25. Rxe7+ Kd8 26. Rf7 Rxf7 27. Qd1 Kd7 28. c4 Nd3 29. c5 Re7 30. Qb3 dxc5 31. Qxd3+ Ke8 32. Qf3 Kf7 33. Qb3+ Ke8 34. Qb5+ Kf7 35. Rxf4+ Ke6 36. Qa5 b6 37. Qe1+ Kd6 38. Qd2+ Ke5 39. Ra4 b5 40. Qe1+ Kf5 41. Qxe7 h6 42. Qe4+ Kf6 43. Qc6+ Kf5 44. Qe4+ Kf6 45. Ra6+ Kf7 46. Qd5+ Ke7 47. Rxa7+ Kf6 48. Ra6+ Ke7 49. Ra7+ Kf6 50. h5 Rf8 51. Qd6+ Kg5 52. Rxg7+ Kf5 53. Qxc5+ Ke6 54. Qe7+ Kd5 55. Qb7+ Kd6 56. Qe7+ Kd5 57. Qb7+ Kd4 58. Rd7+ Ke5 59. Rd5+ Ke6 60. Qd7+ Kf6 61. Rf5# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 12 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "0-1"]
+[ECO "C25"]
+[Opening "Vienna: Steinitz"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 Qe7 8. Nb5 Qxe4+ 9. Kf2 Bxf3 10. Nxc7+ Kd7 11. gxf3 Qxf4 12. Bh3+ Kxc7 13. Rf1 Nxd4 14. c3 Qxf3+ 15. Qxf3 Nxf3 16. Kxf3 Nf6 17. Rfd1 h5 18. Rd3 Rh7 19. Bg2 h4 20. Bf1 Kd8 21. Be2 Nd5 22. c4 Nc7 23. c5 Ne6 24. cxd6 Bxd6 25. Rxd6+ Ke7 26. Rxe6+ Kxe6 27. Rd1 Ke5 28. Rd7 Re8 29. Rxf7 a5 30. Rf4 Kd6 31. Rd4+ Kc5 32. Rc4+ Kd5 33. Ra4 Rxe2 34. Rxa5+ b5 35. Kxe2 Kc5 36. h3 Kc4 37. Kd2 Kd4 38. Rxb5 Ke4 39. Ra5 Kd4 40. Ke2 Kc4 41. Kd2 Kb4 42. Ra3 Kb5 43. Kc1 g5 44. Kb1 Re7 45. Kc1 Re1+ 46. Kd2 Re7 47. Kc1 Kc4 48. Ra5 Kd3 49. Ra3+ Kc4 50. Ra4+ Kb5 51. b3 Kc6 52. Rd4 Re1+ 53. Kd2 Rd1+ 54. Ke2 Rxd4 55. Kf2 Kd5 56. a3 Rd3 57. Ke2 Rxh3 58. b4 Rh2+ 59. Kd1 g4 60. a4 g3 61. Kc1 Ra2 62. Kb1 Rf2 63. a5 g2 64. b5 Ke6 65. a6 h3 66. b6 h2 67. a7 h1=B 68. a8=Q g1=Q# 0-1
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 13 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "1-0"]
+[ECO "C48"]
+[Opening "Four Knights: Spanish"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8. Nb5 Ba5 9. Nxd4 Nxe4 10. Bb5 d6 11. O-O Bg4 12. Qxg4 c5 13. Ne6 fxe6 14. Qxe6+ Kh8 15. Qg4 Nf6 16. Qf3 Qc7 17. h4 c4 18. Qxb7 Qxb7 19. Bxc4 Qc6 20. Bb5 Qxb5 21. Ne5 Ng4 22. d3 Nxe5 23. f4 Qb6+ 24. Be3 g5 25. Bxb6 Nxd3 26. Bxa5 Rab8 27. Bc3+ Kg8 28. cxd3 gxf4 29. Rxf4 Rxf4 30. h5 Rg4 31. Rf1 Rf8 32. Rxf8+ Kxf8 33. Bf6 Kf7 34. Bh8 Ke6 35. d4 Kd5 36. Bf6 Rf4 37. Bg7 Rf7 38. Bh6 Rf6 39. Bg5 Rf5 40. Bh6 Rf6 41. Bg5 Rf5 42. Bh6 Rf6 43. Bg7 Rf7 44. Bh6 Rf5 45. b3 Rf6 46. Bg5 Re6 47. Bd2 Re2 48. Bh6 Rxa2 49. Bf4 Rb2 50. Bh6 Ra2 51. Kf1 Rb2 52. Kg1 Rb1+ 53. Kf2 Rxb3 54. Bc1 Rb5 55. Kf3 Rb3+ 56. Kf4 a5 57. Kg4 h6 58. Bxh6 Rb4 59. Kf4 Rb1 60. g4 Rf1+ 61. Kg3 Rb1 62. g5 Rf1 63. Kg2 Rf7 64. g6 Rb7 65. Kf3 Rb3+ 66. Kf4 Rb7 67. g7 Rf7+ 68. Kg4 Rxg7+ 69. Bxg7 Ke6 70. Bh6 Kd5 71. Kf4 Kxd4 72. Kf5 Kd3 73. Ke6 d5 74. Kxd5 Ke2 75. Ke4 a4 76. Bf4 Kf2 77. Kd5 Kg1 78. Bh6 Kg2 79. Bf4 Kh3 80. Kd6 Kg4 81. h6 Kxf4 82. h7 Kf5 83. h8=Q Kg6 84. Qe8+ Kh7 85. Qa8 Kg7 86. Qe8 Kh7 87. Qf8 Kg6 88. Qh8 Kf7 89. Qa8 Kg7 90. Qd8 Kh7 91. Qe8 Kg7 92. Qc8 Kh7 93. Qd7+ Kh8 94. Qxa4 Kg8 95. Ke7 Kh8 96. Kf7 Kh7 97. Kf6 Kh8 98. Kg6 Kg8 99. Qe8# 1-0
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 13 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "0-1"]
+[ECO "C48"]
+[Opening "Four Knights: Spanish"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8. Nb5 Ba5 9. Nxd4 Nxe4 10. Bb5 d6 11. O-O Bg4 12. Qxg4 c5 13. Ne6 fxe6 14. Qxe6+ Kh8 15. Qg4 Nf6 16. Qf3 Qc7 17. h4 c4 18. Qxb7 Qxb7 19. Ne1 Ng4 20. Bxc4 Qc7 21. d3 Ne5 22. f4 Qb6+ 23. Kh2 Qd4 24. Nf3 Nxf3+ 25. Rxf3 Rab8 26. c3 Qc5 27. Kg3 Qc6 28. Bd5 Qxd5 29. f5 Qc6 30. f6 gxf6 31. Rf4 Rg8+ 32. Kf2 Rxb2+ 33. Bxb2 Rxg2+ 34. Kf1 Rxb2 35. Re4 Bxc3 36. Rae1 Kg7 37. a4 Kg6 38. Kg1 Kh5 39. Kf1 f5 40. Rd1 fxe4 41. Kg1 h6 42. Re1 Qc5+ 43. Kh1 Rh2+ 44. Kxh2 exd3 45. Kg2 Kg4 46. Re4+ Kf5 47. Kf3 Qc6 48. Kf2 Qxe4 49. Kf1 Bd4 50. h5 d2 51. a5 Qg4 52. a6 d1=Q# 0-1
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 14 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "0-1"]
+[ECO "C39"]
+[Opening "King's Gambit: Kieseritzky"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Be2 Ng3 9. Be3 fxe3 10. Ne5 dxe5 11. Bd3 e2 12. Qc1 Bb4+ 13. Nc3 Bxc3+ 14. bxc3 e4 15. c4 Qxd4 16. Kd2 e3+ 17. Ke1 Qc3+ 18. Qd2 exd2+ 19. Kf2 e1=Q+ 20. Raxe1+ dxe1=Q+ 21. Rxe1+ Be6 22. Rxe6+ fxe6 23. a4 Qd4+ 24. Ke1 Nh5 25. Kd2 Nf4 26. g3 Qf2+ 27. Kc3 Nxd3 28. cxd3 Qxg3 29. a5 Qf4 30. Kb3 Qd4 31. Kc2 h6 32. a6 Rg8 33. c5 b6 34. c6 Qb4 35. Kd1 Rf8 36. h5 Qa5 37. Kc2 Qa2+ 38. Kd1 Qg2 39. Ke1 Nxa6 40. Kd1 Kd8 41. Ke1 Ke8 42. Kd1 Rf2 43. Kc1 Qxc6+ 44. Kb1 Rd8 45. d4 Rxd4 46. Ka1 Qc1# 0-1
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 14 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "0-1"]
+[ECO "C39"]
+[Opening "King's Gambit: Kieseritzky"]
+[TimeControl "250ms"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Be2 Ng3 9. Be3 fxe3 10. Ne5 dxe5 11. Bd3 e2 12. Qc1 Bb4+ 13. Nc3 Bxc3+ 14. bxc3 e4 15. c4 Qxd4 16. Kd2 e3+ 17. Ke1 Qc3+ 18. Qd2 exd2+ 19. Kf2 e1=Q+ 20. Raxe1+ dxe1=Q+ 21. Rxe1+ Kf8 22. Re8+ Kxe8 23. Kxg3 Bf5 24. Kf4 Bxd3 25. cxd3 Qd4+ 26. Kg5 Rg8+ 27. Kh5 a5 28. g3 a4 29. Kh6 Qxd3 30. c5 Qg6# 0-1
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 15 Game 1"]
+[White "Mahix-M18-Prealloc"]
+[Black "Mahix-M17-EvalCache"]
+[Result "0-1"]
+[ECO "D58"]
+[Opening "QGD: Tartakower"]
+[TimeControl "250ms"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3 Bb7 9. Nb5 dxc4 10. Bg5 Bb4+ 11. Kf1 cxd3 12. d5 Qxd5 13. Bxf6 gxf6 14. Nxc7 Qxf3 15. Qxf3 Bxf3 16. Kg1 Kh7 17. Na6 Nxa6 18. a3 Nb8 19. axb4 Bxg2 20. h4 Bxh1 21. b5 d2 22. Rd1 Rg8+ 23. Kxh1 Kg6 24. f3 Rd8 25. e4 Kh5 26. Kg1 f5 27. Kf1 fxe4 28. fxe4 Kxh4 29. Ke2 Kg4 30. Rxd2 Rxd2+ 31. Kxd2 Kg3 32. Kd1 Kf3 33. Kc2 Kxe4 34. Kd2 h5 35. Ke2 h4 36. Ke1 Kd3 37. Kf1 Kd2 38. Kg1 Kd3 39. Kf2 a6 40. bxa6 Rxa6 41. Kg1 Ra4 42. Kf2 Ra2 43. Kg1 b5 44. Kf1 f5 45. Kg1 Rxb2 46. Kf1 b4 47. Ke1 h3 48. Kd1 Rg2 49. Ke1 h2 50. Kf1 Rd2 51. Ke1 Rc2 52. Kf1 b3 53. Ke1 b2 54. Kf1 b1=B 55. Ke1 f4 56. Kf1 f3 57. Ke1 f2+ 58. Kf1 h1=Q# 0-1
+
+[Event "Mahix Milestone 14 Controlled Search Ablation"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 15 Game 2"]
+[White "Mahix-M17-EvalCache"]
+[Black "Mahix-M18-Prealloc"]
+[Result "0-1"]
+[ECO "D58"]
+[Opening "QGD: Tartakower"]
+[TimeControl "250ms"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3 Bb7 9. Nb5 dxc4 10. Bg5 Bb4+ 11. Kf1 cxd3 12. d5 Qxd5 13. Bxf6 gxf6 14. Nxc7 Qxf3 15. gxf3 Kh7 16. Qxd3+ f5 17. Qb5 e5 18. a4 Be7 19. Qxe5 Ba6+ 20. Qb5 Bxb5+ 21. Nxb5 Bb4 22. a5 bxa5 23. Rxa5 Bxa5 24. e4 Bb4 25. Rg1 h5 26. Nc7 fxe4 27. fxe4 Rh8 28. Nd5 a5 29. Nxb4 axb4 30. Rg7+ Kxg7 31. Ke1 f5 32. Kd2 Ra1 33. exf5 Kf6 34. f3 b3 35. Kc3 Rh7 36. h4 Kxf5 37. Kd3 Rc7 38. Ke3 Rc2 39. Kd4 Rd1+ 40. Ke3 Nc6 41. f4 Rd4 42. Kf3 Rd3# 0-1
+

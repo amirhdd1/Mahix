@@ -1,0 +1,390 @@
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 01 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Nxc6 bxc6 10. Be2 Qc7 11. f4 Qb7 12. Rb1 Bg4 13. e5 Nd5 14. Bxg4 dxe5 15. Nxd5 Rad8 16. Bxa7 Rxd5 17. Qc1 e4 18. c4 Qb4+ 19. Kf1 Rd2 20. Be3 Rfd8 21. Bxd2 Qxc4+ 22. Qxc4 Rd4 23. Qc1 h5 24. Bd1 e3 25. Bxe3 Rd5 26. Be2 Rd6 27. Bf3 h4 28. Be4 h3 29. gxh3 f5 30. Bxc6 Kh7 31. Ke1 g5 32. fxg5 f4 33. Be4+ Rg6 34. Bxg6+ Kh8 35. Qc8+ Bf8 36. Qxf8# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 01 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "normal"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Nxd4 9. Bxd4 Kf8 10. O-O-O Nd7 11. f4 Bxd4 12. a3 Be3 13. Qxe3 e5 14. Rxd6 Qc7 15. Qd2 exf4 16. h4 f3 17. Nb5 fxg2 18. Bxg2 Qc4 19. Nc3 g5 20. hxg5 Qc7 21. e5 Nxe5 22. Re1 Bd7 23. Rxe5 Rg8 24. Ne4 b5 25. Rc5 Qd8 26. Rxd7 Qxd7 27. Qxd7 b4 28. Qd6+ Kg7 29. Qd4+ Kf8 30. Qd6+ Kg7 31. Qf6+ Kf8 1/2-1/2
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 02 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Nc6 9. Be2 d5 10. exd5 Nxd5 11. Nxd5 Bxd5 12. Qd2 Rc8 13. f4 exf4 14. Bxf4 Bb4 15. c3 Bxb3 16. cxb4 Qxd2+ 17. Bxd2 Nd4 18. axb3 a5 19. bxa5 Kd8 20. Ra4 Nxe2 21. Kxe2 Ra8 22. Be3 Re8 23. Rd1+ Ke7 24. Rd3 Rad8 25. Kd2 Ke6 26. Rxd8 Rxd8+ 27. Kc2 Rc8+ 28. Kd2 Kd6 29. Ke1 Rc7 30. Bf4+ Kd7 31. Bxc7 f5 32. Be5 Ke6 33. Bxg7 b5 34. axb6 h6 35. b7 Kf7 36. Bxh6 Kf6 37. b8=Q Ke7 38. Qe5+ Kd8 39. Qg7 Kc8 40. Ra8# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 02 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Bxb3 9. axb3 Nfd7 10. Nd5 Qh4+ 11. Ke2 Qd8 12. g3 Nc5 13. Bh3 Ne6 14. Nb6 Ra7 15. Qd5 Qc7 16. Qd2 Be7 17. Kd1 Rf8 18. Nd5 Qc6 19. Bxa7 Bg5 20. Qe1 Nd7 21. Bf2 Ndc5 22. Nb4 Qb5 23. Na2 a5 24. Nc3 Qa6 25. Bf1 Qc6 26. Bc4 Qc7 27. Nb5 Qc6 28. Rxa5 Bd8 29. Ra3 Bg5 30. Rg1 f5 31. Qc3 Nxe4 32. fxe4 fxe4 33. Be3 Bxe3 34. Re1 Bf2 35. Re2 d5 36. Kc1 Be3+ 37. Rxe3 dxc4 38. bxc4 Rf1+ 39. Kd2 Qd7+ 40. Rd3 exd3 41. Qxd3 Rf2+ 42. Kc3 Qxd3+ 43. Kxd3 Rf3+ 44. Kd2 Rxa3 45. Nxa3 e4 46. Ke3 Kf7 47. b4 Kg6 48. c5 Kf5 49. Nc4 h6 50. c3 h5 51. Nd6+ Kg4 52. Nxb7 h4 53. gxh4 Kxh4 54. Na5 g5 55. Kxe4 g4 56. Nc6 Kh5 57. Ke3 Kg5 58. Ne5 Kf5 59. Nd3 Nc7 60. c6 Ne6 61. c4 Nc7 62. b5 Ne6 63. c5 g3 64. hxg3 Kg4 65. Nb4 Kh3 66. b6 Kxg3 67. Nd3 Ng7 68. Kd4 Nf5+ 69. Kc3 Ne7 70. Kc4 Nxc6 71. Kb5 Nd4+ 72. Ka6 Kg4 73. Nf2+ Kh4 74. Nd3 Kg3 75. Ne5 Kf4 76. c6 Kxe5 77. c7 Ne6 78. c8=Q Nd4 79. Qb8+ Kf5 80. Qg3 Nc6 81. Qd3+ Kg4 82. Qd7+ Kh4 83. Qxc6 Kg3 84. b7 Kg4 85. b8=Q Kh4 86. Qf6+ Kg4 87. Qg6+ Kf3 88. Qa8+ Ke3 89. Qe6+ Kf4 90. Qb8+ Kf3 91. Qe1 Kg4 92. Qc8+ Kg5 93. Qec1+ Kf6 94. Q8c6+ Kg7 95. Q1h6+ Kf7 96. Qce6# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 03 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "0-1"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Qa5 9. Bd2 Nbc6 10. c4 Qd8 11. Rb1 Ng6 12. Nf3 f5 13. exf6 e5 14. f7+ Kh8 15. Qxg6 hxg6 16. dxe5 Rxf7 17. cxd5 Qxd5 18. h4 c4 19. h5 Kg8 20. hxg6 Rxf3 21. O-O cxd3 22. c4 Qxe5 23. gxf3 Qf6 24. Rbe1 Bf5 25. Rb1 Qxg6+ 26. Kh2 Qh5+ 27. Kg3 Qh3+ 28. Kf4 g5+ 29. Kxg5 Ne7 30. Rh1 Qxf3 31. Kf6 Bg4+ 32. Kg5 Qf5+ 33. Kh4 Ng6+ 34. Kg3 Qf3+ 35. Kh2 Qxf2# 0-1
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 03 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 h5 9. Qxh5 g6 10. Qh6 c4 11. Nf3 cxd3 12. Ng5 d2+ 13. Bxd2 Re8 14. Qh7+ Kf8 15. Qxf7# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 04 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. O-O Bd7 9. Nc3 g6 10. Be3 Qxb2 11. Nb5 Nf5 12. Rb1 Qb4 13. Nc7+ Kd8 14. Rxb4 a5 15. Nxa8 Nxe3 16. fxe3 Bc8 17. Ra4 Be7 18. Bb5 Na7 19. Rxa5 Nc6 20. Bxc6 g5 21. Bb5 Bd7 22. Bxd7 Kxd7 23. Qa4+ b5 24. Rxb5 Kd8 25. Rb8# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 04 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. O-O Bb4 9. Bxh6 gxh6 10. Qd3 Qc7 11. Nc3 Bxc3 12. Qxc3 Qe7 13. a3 Bd7 14. b4 Kf8 15. Rfb1 Rg8 16. Qd2 Rg4 17. h3 Rg8 18. Rc1 Bc8 19. Bd3 Qd7 20. Qxh6+ Ke7 21. Ng5 Nxd4 22. Kh2 Ke8 23. Kh1 b6 24. Rc3 Rf8 25. Rac1 f5 26. Qh5+ Kd8 27. f4 Bb7 28. a4 Rc8 29. Rxc8+ Bxc8 30. Nxh7 Rh8 31. Qg5+ Qe7 32. g3 Bd7 33. Qxe7+ Kxe7 34. Nf6 Bxa4 35. Rc7+ Kd8 36. Rg7 Bb5 37. Rxa7 Rxh3+ 38. Kg2 Bxd3 39. Ra8+ Kc7 40. Ra3 Bf1+ 41. Kxf1 Nc6 42. Ne8+ Kd8 43. Ra8+ Kd7 44. b5 Nd4 45. Kf2 Rh1 46. Nf6+ Ke7 47. Kg2 Rb1 48. Re8+ Kf7 49. Rd8 Rb2+ 50. Kh3 Rxb5 51. Kh4 Rb2 52. g4 b5 53. g5 b4 54. Rb8 b3 55. Rb7+ Kf8 56. g6 Rh2+ 57. Kg3 Rh7 58. Rxh7 Nc6 59. Rf7# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 05 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "checkmate"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Bxb8 Rxb8 7. Be2 Ba5 8. Nh3 b5 9. Rc1 e5 10. dxe5 Bxh3 11. gxh3 O-O 12. h4 b4 13. exd5 Nf5 14. h5 Qh4+ 15. Kd2 Qf4+ 16. Ke1 bxc3 17. bxc3 Bxc3+ 18. Kf2 c5 19. e6 Bd4+ 20. Ke1 Qh4+ 21. Kd2 Be3+ 22. Kc3 Qb4+ 23. Kd3 Qd4# 0-1
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 05 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "checkmate"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Ne2 dxe4 7. a3 exf3 8. Ng1 fxg2 9. Ne2 Bxc3+ 10. Nxc3 gxh1=Q 11. Qg4 Qxd4 12. Qg3 Nf5 13. Qh3 Qxf4 14. b3 Ne3 15. Rc1 Nxf1 16. Qxe6+ Bxe6 17. b4 Qe3+ 18. Kd1 Qhf3+ 19. Ne2 Qfxe2# 0-1
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 06 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "0-1"]
+[Opening "Caro-Kann: Two Knights"]
+[ECO "B11"]
+[Termination "checkmate"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Be2 dxe4 8. Qf4 Bd6 9. Qd2 Qc7 10. Nxe4 Nxe4 11. Qd1 Nf6 12. O-O O-O 13. a3 h6 14. h4 Rd8 15. f4 Kh8 16. Be3 Nbd7 17. c4 c5 18. Qc1 Rab8 19. dxc5 Nxc5 20. Rb1 Ncd7 21. Bxa7 Ra8 22. Bd4 Bc5 23. Bxc5 Qxc5+ 24. Kh1 h5 25. Ra1 Ng4 26. f5 Ndf6 27. fxe6 Qe5 28. Bxg4 hxg4 29. Kg1 Qc5+ 30. Kh1 Qe7 31. exf7 Ne4 32. Kg1 Qxh4 33. f8=Q+ Rxf8 34. Rxf8+ Rxf8 35. c5 Qf2+ 36. Kh1 Ng3+ 37. Kh2 Rf5 38. Qg5 Rxg5 39. a4 Rh5# 0-1
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 06 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1-0"]
+[Opening "Caro-Kann: Two Knights"]
+[ECO "B11"]
+[Termination "checkmate"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. e5 Nfd7 8. Be3 Bb4 9. a3 Bxc3+ 10. bxc3 Qa5 11. Bf4 h6 12. Qg3 Kf8 13. h4 Nb6 14. h5 Na4 15. Rh3 Qc7 16. Rh4 Qd7 17. Bd2 Rg8 18. Rg4 Ke8 19. Bxh6 Rh8 20. Bxg7 Rxh5 21. Bf6 Qc7 22. Rg8+ Kd7 23. Qg7 Rxe5+ 24. dxe5 Qxe5+ 25. Be2 Qxe2+ 26. Kxe2 Nxc3+ 27. Bxc3 d4 28. Qxf7+ Kd6 29. Rd8+ Kc5 30. Qh5+ Kc4 31. Rxd4+ Kxc3 32. Rd3+ Kc4 33. Qh4+ Kb5 34. c4+ Ka6 35. f3 c5 36. Rd6+ Nc6 37. Kf1 Rg8 38. Qf6 Rxg2 39. Ke1 Rg1+ 40. Ke2 Rg2+ 41. Kd3 Rf2 42. Kc3 Re2 43. Rxe6 Rxe6 44. Qxe6 Kb6 45. Rh1 Kc7 46. Rh7+ Kb6 47. Rh1 Ka5 48. Qe1 Nd4 49. Rf1 Kb6 50. a4 Kc6 51. Rh1 Kd6 52. Rh6+ Kd7 53. Rh1 Kd8 54. Rh8+ Kd7 55. Rh7+ Kc6 56. Qe4+ Kd6 57. Qd5# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 07 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "1-0"]
+[Opening "Ruy Lopez: Open"]
+[ECO "C80"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. Nc3 Be7 10. Qxd5 Qxd5 11. Bxd5 Nxe5 12. Nxe5 Bxd5 13. Nxd5 Kf8 14. Nxe7 Nd6 15. N7c6 b4 16. Bd2 Rd8 17. Nxd8 Ke8 18. Ndc6 b3 19. cxb3 a5 20. Bxa5 Nb7 21. Bxc7 Rg8 22. Bb6 f6 23. Nc4 g6 24. f4 Kd7 25. N6a5 g5 26. Nxb7 Rb8 27. Nc5+ Kc6 28. fxg5 Kb5 29. a4+ Kc6 30. Rxf6+ Kd5 31. Rd1# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 07 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1-0"]
+[Opening "Ruy Lopez: Open"]
+[ECO "C80"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. a4 bxa4 10. Bxa4 Qd7 11. Nd4 Nxf2 12. Rxf2 Nxd4 13. Qxd4 c6 14. Be3 Rb8 15. Kh1 Be7 16. Qc3 g5 17. Bxc6 Bb4 18. Qxb4 Rxb4 19. Bxd7+ Kxd7 20. Nd2 d4 21. Bxd4 Rxd4 22. Nf3 Rg4 23. Kg1 h6 24. Rxa6 Rb8 25. c3 Rh8 26. Rd2+ Ke7 27. Ra7+ Kf8 28. Rf2 Bd5 29. Rc7 Kg7 30. Nd4 Ra8 31. Nf5+ Kf8 32. g3 Ra1+ 33. Rf1 Rxf1+ 34. Kxf1 Be6 35. Nd4 Bd5 36. Rc5 Be4 37. Ke2 Ke7 38. Kf2 Kd7 39. h3 Bb1 40. e6+ fxe6 41. hxg4 e5 42. Rd5+ Kc7 43. Ne6+ Kc6 44. Rxe5 Kd6 45. Re3 Bh7 46. Re2 Kd5 47. Kg1 Kc4 48. Nf8 Kd3 49. Rf2 Be4 50. b4 Kxc3 51. Nd7 Kd4 52. Re2 Bg6 53. Rf2 Ke3 54. Ra2 Bh7 55. Nf6 Bg6 56. Ra5 Bd3 57. Ra2 Bc4 58. Ra5 Kd2 59. Ne4+ Ke3 60. Nc3 Kd3 61. Nd5 Bxd5 62. Kf2 Bb7 63. Rf5 Bh1 64. b5 Be4 65. Rf7 Bd5 66. Rc7 Be6 67. b6 Bxg4 68. b7 Be6 69. Rc1 Bd5 70. Rd1+ Ke4 71. b8=Q Be6 72. Qe8 Ke5 73. Re1+ Kd4 74. Qd8+ Bd5 75. Qb6+ Kd3 76. Rd1+ Ke4 77. Qd4+ Kf5 78. Qxd5+ Kf6 79. Qc6+ Kf5 80. Qd5+ Kf6 81. Rd3 g4 82. Rf3+ gxf3 83. Qd6+ Kg7 84. Qd4+ Kf7 85. Qd5+ Ke7 86. Qb7+ Kd6 87. Qb6+ Kd5 88. Kxf3 Kc4 89. g4 Kc3 90. Qb5 Kc2 91. Qc5+ Kd2 92. Qe3+ Kc2 93. Qxh6 Kb2 94. g5 Kc2 95. g6 Kd1 96. g7 Kc2 97. g8=Q Kc3 98. Qc1+ Kb4 99. Qa1 Kc5 100. Qa5+ Kd6 101. Qb6+ Kd7 102. Qge6# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 08 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "0-1"]
+[Opening "Ruy Lopez: Archangelsk"]
+[ECO "C78"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3 d6 9. d3 O-O 10. Rf1 Na5 11. Bg5 Nxb3 12. axb3 h6 13. b4 Ba7 14. Bd2 d5 15. Nxe5 dxe4 16. dxe4 Re8 17. Nf3 Rxe4 18. Bxh6 Qxd1 19. Rxd1 gxh6 20. Rd3 Rf4 21. Nbd2 Ne4 22. Nxe4 Rxe4 23. Kf1 Re7 24. Re1 Rxe1+ 25. Kxe1 Kf8 26. Ne5 Re8 27. f4 Bc8 28. Kf1 Kg7 29. c4 f6 30. Nc6 Be3 31. c5 h5 32. h4 Bxf4 33. Nd4 Kh8 34. Nf3 Bf5 35. Rc3 Be5 36. Nxe5 fxe5 37. Ke2 Rg8 38. Kf2 Re8 39. Rf3 Be6 40. Ke1 Kg8 41. Kf1 Kg7 42. Rg3+ Kf8 43. Ra3 e4 44. Ke2 Bc8 45. Ke3 Kf7 46. Ra1 Ke6 47. Kxe4 Bb7+ 48. Kd3 Rd8+ 49. Kc3 Bxg2 50. Re1+ Kd7 51. Rd1+ Ke8 52. Re1+ Kf7 53. Ra1 Rg8 54. Rd1 Rg3+ 55. Rd3 Rxd3+ 56. Kxd3 Kf6 57. Ke3 Kf5 58. Kd3 Bc6 59. Ke3 Bg2 60. Ke2 Bc6 61. Ke1 Kg4 62. Kf1 Kg3 63. Ke1 Be4 64. Kd2 Kxh4 65. Ke3 Bh1 66. Kf2 Bc6 67. Kf1 Bd5 68. Ke1 Bc6 69. Kd1 Kg4 70. Kc2 Be4+ 71. Kd2 h4 72. Ke3 Kg3 73. Kxe4 Kf2 74. Kd5 Ke3 75. Kc6 h3 76. Kxc7 Kd4 77. Kb6 h2 78. c6 h1=Q 79. c7 Qa8 80. Ka5 Kd5 81. Kb6 Qc6+ 82. Ka7 Qxc7+ 83. Ka8 a5 84. bxa5 Qxa5+ 85. Kb7 b4 86. Kb8 b3 87. Kc8 Qa1 88. Kd7 Qa4+ 89. Ke7 Qb4+ 90. Kf7 Qe1 91. Kf8 Qf2+ 92. Kg7 Qg2+ 93. Kf6 Qxb2+ 94. Kf7 Qa1 95. Kg6 b2 96. Kg5 b1=Q 97. Kh4 Kc6 98. Kh5 Qh1+ 99. Kg6 Qag1+ 100. Kf6 Qd4+ 101. Kg6 Qg4+ 102. Kf6 Qgh4+ 103. Kf7 Qh5+ 104. Ke6 Qe2+ 105. Kf6 Qh4+ 106. Kg7 Qhg4+ 107. Kf7 Qh5+ 108. Kg8 Qeg4+ 109. Kf8 Qh6+ 110. Ke7 Qd7# 0-1
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 08 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1/2-1/2"]
+[Opening "Ruy Lopez: Archangelsk"]
+[ECO "C78"]
+[Termination "move_limit"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3 d6 9. a4 Ng4 10. d4 Kf8 11. dxc5 Nd4 12. Ba2 Qh4 13. cxd4 Qxf2+ 14. Kh1 Qxg2+ 15. Kxg2 exd4 16. Kf1 dxc5 17. Bd5 c6 18. Bb3 Ra7 19. axb5 cxb5 20. Bg5 Rg8 21. h4 a5 22. Ra3 a4 23. Qd2 Nh2+ 24. Nxh2 h6 25. Bd1 hxg5 26. Qf2 gxh4 27. b4 cxb4 28. Rd3 Bxe4 29. Rf3 Bxf3 30. Qxf3 d3 31. Kg1 b3 32. Qxd3 f6 33. Qd8+ Kf7 34. Bh5+ g6 35. Qxg8+ Kxg8 36. Bxg6 h3 37. Ng4 Kg7 38. Bf5 a3 39. Nxa3 h2+ 40. Nxh2 Rxa3 41. Kg2 Ra2+ 42. Kh1 Kf7 43. Nf1 b4 44. Ne3 Rh2+ 45. Kg1 Rh1+ 46. Kf2 Rh2+ 47. Kf3 Rh8 48. Rd1 Kf8 49. Kg3 Rg8+ 50. Kf3 Rh8 51. Rd8+ Kg7 52. Rd6 Rf8 53. Rd2 Kf7 54. Rd3 b2 55. Rd1 Re8 56. Rh1 Rxe3+ 57. Kxe3 b3 58. Rf1 Ke7 59. Rb1 Kd6 60. Kf3 Kd5 61. Rxb2 Kc4 62. Kg3 Kb4 63. Rf2 Kc4 64. Kf4 Kd4 65. Kg4 Ke3 66. Rb2 Kd4 67. Rg2 Kc5 68. Rf2 Kd4 69. Kf3 Ke5 70. Kg4 Kd4 71. Rb2 Kc3 72. Re2 Kb4 73. Rf2 Kc3 74. Kf3 Kd4 75. Ke2 Ke5 76. Ke3 b2 77. Bb1 Kd6 78. Kd4 Ke6 79. Re2+ Kd6 80. Rf2 Kd7 81. Ke4 Ke6 82. Kd4 Kd7 83. Rf5 Ke8 84. Ke3 Kf7 85. Kf4 Kg6 86. Ra5+ Kf7 87. Rb5 Ke7 88. Rb7+ Kd8 89. Kf5 Kc8 90. Rxb2 Kd7 91. Rb5 Kd6 92. Rb7 Kc5 93. Bc2 Kc6 94. Rb8 Kc7 95. Rb5 Kc6 96. Bd3 Kd7 97. Ke4 Kd6 98. Kf5 Ke7 99. Rb1 Kd7 100. Rb5 Ke7 101. Rb3 Kf7 102. Rb7+ Kf8 103. Ke4 f5+ 104. Kd4 f4 105. Rd7 Ke8 106. Rg7 f3 107. Ke4 Kf8 108. Rh7 f2 109. Rh3 Ke7 110. Bf1 Kf6 111. Rh1 Kf7 112. Rh3 Kg6 113. Rh1 Kf7 114. Bc4+ Ke7 115. Rh7+ Kf6 116. Bf1 Kg5 117. Ke5 Kg4 118. Rh2 Kg3 119. Rg2+ Kf3 120. Kf5 Ke3 121. Rg3+ Kd2 122. Ra3 Ke1 123. Bg2 f1=Q+ 124. Bxf1 Kxf1 125. Ra8 Ke1 126. Ra5 Kd1 127. Kf4 Kc2 128. Rf5 Kb3 129. Rf7 Kc4 130. Rh7 Kc5 131. Rh5+ Kc4 132. Re5 Kc3 133. Ke4 Kb3 134. Rd5 Kb4 135. Rd7 Kc5 136. Ke5 Kc6 137. Rd3 Kc5 138. Rd8 Kc6 139. Rd6+ Kc5 140. Rd3 Kc4 141. Rd1 Kc3 142. Rd6 Kc4 143. Rf6 Kd3 144. Rf7 Ke2 145. Re7 Kd2 146. Kd5 Kd3 147. Rc7 Ke2 148. Rc6 Kd1 149. Rd6 Ke1 150. Rf6 Ke2 1/2-1/2
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 09 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "1/2-1/2"]
+[Opening "Italian: Pianissimo"]
+[ECO "C54"]
+[Termination "normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Bc4 Na5 9. Be3 Nxc4 10. dxc4 Bd7 11. Bg5 h6 12. Bxf6 Qxf6 13. Qd5 O-O 14. Qa5 Qd8 15. Nbd2 g5 16. Rab1 Bc6 17. h3 Kh8 18. h4 gxh4 19. g3 Bb6 20. Qa3 Qe7 21. gxh4 a5 22. Kg2 Qf6 23. Ra1 Rg8+ 24. Kh2 Qf4+ 25. Kh1 a4 26. c5 dxc5 27. c4 Kh7 28. Qe3 Rae8 29. Qxf4 exf4 30. b3 Rd8 31. bxa4 f5 32. Rg1 Rxg1+ 33. Kxg1 Rd3 34. exf5 Kg7 35. Ne5 Rxd2 36. Nxc6 Kf6 37. a5 Rd6 38. axb6 cxb6 39. Na7 Kxf5 40. Nb5 Rd7 41. Kg2 Kg4 42. f3+ Kh5 43. Rh1 Rd3 44. Rb1 Rd8 45. Kh3 Rd3 46. Rb2 Rxf3+ 47. Kg2 Rg3+ 48. Kf1 Kg4 49. Rh2 Rf3+ 50. Ke1 h5 51. Rh1 Rd3 52. Ke2 Re3+ 53. Kd2 Rf3 54. Kc1 Rh3 55. Rf1 Rf3 56. Rh1 Rf2 57. a3 Ra2 58. Kb1 Re2 59. Rd1 f3 60. Kc1 Rg2 61. a4 Kxh4 62. Kb1 f2 63. Rh1+ Kg4 64. Rf1 Rg1 65. Rxg1+ fxg1=Q+ 66. Kb2 Qf2+ 67. Kb1 Qf1+ 68. Kc2 h4 69. Kb3 Qe2 70. Kc3 Qe3+ 71. Kb2 Qe2+ 72. Kc3 Qe5+ 73. Kd3 Qf5+ 74. Kc3 Qe5+ 75. Kb3 Qe3+ 76. Nc3 h3 77. Kb2 h2 78. Nd5 Qe2+ 79. Ka3 Qd3+ 80. Kb2 Qd2+ 81. Kb3 Qd1+ 82. Kb2 Qd2+ 83. Kb3 Qd3+ 84. Kb2 1/2-1/2
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 09 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1/2-1/2"]
+[Opening "Italian: Pianissimo"]
+[ECO "C54"]
+[Termination "normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. h3 Kf8 9. Be3 Bxe3 10. fxe3 Nd7 11. Nd4 exd4 12. Rxf7+ Ke8 13. Qg4 Nde5 14. Qxg7 Be6 15. Rf6 Nf3+ 16. Rxf3 Rg8 17. Qxh7 Ne5 18. Qh5+ Kd7 19. Bxe6+ Kxe6 20. Qf5+ Ke7 21. Qh7+ Ke6 22. Qf5+ Ke7 23. Qh7+ Ke6 1/2-1/2
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 10 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "0-1"]
+[Opening "Italian: Two Knights"]
+[ECO "C57"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. Ne5 Qd4 11. f4 Bc5 12. Rf1 Bb6 13. Nc3 h5 14. b4 Nb7 15. Nxc6 Qd7 16. Nxe4 Nxe4 17. h4 Qd6 18. d4 O-O 19. Ne5 Bxd4 20. Bd2 Qf6 21. Nf3 Bc3 22. Bxc3 Qxc3+ 23. Qd2 Qxa1+ 24. Qd1 Qf6 25. c4 Rd8 26. Qc1 Bf5 27. c5 Re8 28. c6 Nbd6 29. c7 a5 30. bxa5 Rac8 31. a6 Bg4 32. a7 Ng3 33. Ne5 Nxe2 34. Qd2 Qxh4+ 35. g3 Qf6 36. a8=Q Rxc7 37. Qxe8+ Nxe8 38. Nxg4 hxg4 39. Kxe2 Qf5 40. Ke1 Qc8 41. Qa5 Rc1+ 42. Kf2 Rc3 43. Kg1 Rc2 44. Re1 g6 45. Rxe8+ Qxe8 46. f5 Qe3+ 47. Kf1 Qf2# 0-1
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 10 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1/2-1/2"]
+[Opening "Italian: Two Knights"]
+[ECO "C57"]
+[Termination "normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. Ne5 Qd4 11. f4 Bb4 12. c3 Bxc3 13. Nxc3 h5 14. b3 Bg4 15. h3 e3 16. hxg4 g5 17. Bb2 exd2+ 18. Kf1 Nd5 19. Nf3 Qe3 20. fxg5 f5 21. gxf5 Nxc3 22. Bxc3 Qxc3 23. Rh4 Rf8 24. Re4+ Kf7 25. g6+ Kg7 26. Rf4 Qxa1 27. f6+ Kxg6 28. Qxa1 Nxb3 29. Bd3+ Kf7 30. Bc4+ Kg6 31. Nh4+ Kg5 32. Bxb3 Kxf4 33. Nf3 d1=Q+ 34. Bxd1 Rfe8 35. Bc2 Kg3 36. f7 Re4 37. Qg7+ Rg4 38. Qe5+ Rf4 39. Bb3 c5 40. Bd1 Rf8 41. Qe1+ Kg4 42. Qe3 Rxf3+ 43. Qxf3+ Kg5 44. Qe3+ Kf6 45. Qh6+ Kxf7 46. Kg1 h4 47. Qh5+ Ke6 48. Qh6+ Ke7 49. Qxh4+ Kd6 50. Bh5 Kd5 51. Bd1 Rb8 52. Bf3+ Ke5 53. Qe7+ Kd4 54. Qe4+ Kc3 55. Qe5+ Kd2 56. Qxb8 a6 57. Qe5 a5 58. a3 Kc2 59. Be4+ Kb3 60. Bc2+ Kxc2 61. Qxc5+ Kb2 62. Qe7 a4 63. Qe2+ Kxa3 64. Qd3+ Kb2 65. Qb5+ Ka3 66. g3 Ka2 67. g4 Ka3 68. Qc5+ Kb3 69. Qb5+ Ka3 70. g5 Ka2 71. g6 Ka1 72. Qxa4+ Kb2 73. g7 Kc3 74. g8=Q Kd2 75. Qa1 Ke3 76. Qc3+ Kf4 77. Qd2+ Ke5 78. Qh8+ Ke6 79. Qc8+ Kf7 80. Qdd7+ Kg6 81. Qce8+ Kg5 82. Qg7+ Kf4 83. Qgf8+ Kg5 84. Qg7+ Kf4 85. Qgf8+ Kg5 1/2-1/2
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 11 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "0-1"]
+[Opening "Scotch: Classical"]
+[ECO "C45"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8. Nb5 d6 9. Bd5 Ne5 10. O-O c6 11. Nc7 Rb8 12. Nd2 Bxe3 13. fxe3 Qh4 14. Bc4 Bg4 15. Be2 Bxe2 16. Qxe2 Qh6 17. Nf3 N7g6 18. Nxe5 Nxe5 19. h4 Qxh4 20. Qd1 Rfd8 21. Nb5 Qxe4 22. Nxa7 Rd7 23. Qc1 Rbd8 24. c4 Qh4 25. c5 dxc5 26. Qxc5 Ng4 27. Rfb1 h5 28. Qa5 Rd2 29. Qxd8+ Rxd8 30. Nxc6 Rd2 31. Ne7+ Qxe7 32. Rc1 Qxe3+ 33. Kh1 Rd1+ 34. Rxd1 Nf2+ 35. Kh2 Ng4+ 36. Kh1 Nf2+ 37. Kh2 h4 38. Rd8+ Kh7 39. Rh8+ Kxh8 40. a4 Qc5 41. g3 hxg3+ 42. Kxg3 b6 43. Kf3 Qf5+ 44. Ke2 Ng4 45. Kd2 Qd5+ 46. Kc2 Qc5+ 47. Kb3 Nf2 48. Re1 Kh7 49. Rf1 Qe3+ 50. Ka2 Nd3 51. Kb1 Nb4 52. Rh1+ Kg6 53. Ka1 f6 54. Rd1 b5 55. a5 Nc2+ 56. Kb1 Nb4 57. Rc1 f5 58. Rc3 Qf2 59. a6 f4 60. a7 Qg1+ 61. Rc1 Qxa7 62. Rd1 Qb7 63. Rg1+ Kf6 64. Rf1 Qe4+ 65. Ka1 Kf5 66. Rd1 Qe5 67. Kb1 Qe4+ 68. Ka1 Nc2+ 69. Ka2 Qa8+ 70. Kb1 f3 71. Rd2 Ne3 72. Rh2 Qg8 73. Rh3 f2 74. Rf3+ Ke4 75. Rxf2 Qh7 76. Rh2 Qf5 77. Rh4+ Kd3 78. Rd4+ Kxd4+ 79. Ka1 Qf1+ 80. Ka2 Nd5 81. b4 Kc3 82. Ka3 Qc1+ 83. Ka2 Nxb4# 0-1
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 11 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1/2-1/2"]
+[Opening "Scotch: Classical"]
+[ECO "C45"]
+[Termination "normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8. Nxc6 Qxc6 9. Bxc5 Qxc5 10. Qe2 Nc6 11. Na3 d5 12. O-O-O dxc4 13. Rd5 Qe7 14. Rd2 Qg5 15. b3 Bg4 16. Qe3 Qxe3 17. fxe3 cxb3 18. axb3 Na5 19. Rd5 Nxb3+ 20. Kb2 c6 21. Rg5 Be6 22. c4 Nd2 23. Rxg7+ Kxg7 24. Kc2 Nxe4 25. h4 Kh8 26. Kc1 Bg4 27. Nc2 Ng3 28. Rh3 Bxh3 29. e4 Bxg2 30. Ne3 Bxe4 31. Kb2 Ne2 32. Ng4 f5 33. Ne3 Nd4 34. Kc3 c5 35. Kb2 Bd3 36. Kc3 Be4 37. Nd1 Nf3 38. Ne3 1/2-1/2
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 12 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "0-1"]
+[Opening "Vienna: Steinitz"]
+[ECO "C25"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 g5 8. Be3 f5 9. exf5 O-O-O 10. Nb5 Nh6 11. f6 a6 12. d5 Re8 13. Nxd6+ Bxd6 14. dxc6 Bxf3+ 15. gxf3 Nf5 16. cxb7+ Kb8 17. Kd2 Nxe3 18. Qc1 Qf4 19. Bg2 Nf5+ 20. Kc3 Re3+ 21. Qxe3 Qxe3+ 22. Kc4 Qc5+ 23. Kd3 Qe3+ 24. Kc4 Qf4+ 25. Kd5 Qd4+ 26. Ke6 Re8+ 27. Kf7 Qd5+ 28. Kxe8 Bb4 29. c3 Nd6+ 30. Ke7 Qf7+ 31. Kd8 Nxb7# 0-1
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 12 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1/2-1/2"]
+[Opening "Vienna: Steinitz"]
+[ECO "C25"]
+[Termination "normal"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 Qe7 8. d5 Bxf3+ 9. gxf3 Nb8 10. Qd3 g5 11. Be3 Nf6 12. Bxg5 h6 13. Bh4 Qd7 14. Bxf6 Bg7 15. Bd4 Bxd4 16. Qxd4 O-O 17. a3 Nc6 18. Qg1+ Kh7 19. Qe3 f6 20. dxc6 Qxc6 21. Kd2 Kg7 22. f4 Kf7 23. Rg1 Rg8 24. Be2 Rxg1 25. Rxg1 d5 26. exd5 Rd8 27. Bb5 Rxd5+ 28. Kc1 Rxb5 29. Re1 Ra5 30. Qe7+ Kg6 31. Rg1+ Kh5 32. Kb1 f5 33. Qf7+ Kh4 34. Qe7+ Kh5 35. Qg7 b6 36. Rg5+ Kh4 37. Rg3 Qh1+ 38. Rg1 Qc6 39. Rg2 Kh5 40. Rg5+ Kh4 41. Rg1 Kh5 1/2-1/2
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 13 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "1-0"]
+[Opening "Four Knights: Spanish"]
+[ECO "C48"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8. e5 Qe8 9. O-O d6 10. Bxe8 Nf3+ 11. Qxf3 Nh5 12. Bb5 d5 13. Nxd5 g6 14. Ne7+ Kh8 15. Nxc8 Rfxc8 16. Qxb7 Kg8 17. e6 Kf8 18. Nf4 Ng7 19. exf7 Rcb8 20. Qf3 Bd4 21. Bc6 g5 22. Nh3 Nf5 23. Qxf5 h6 24. c4 Rb6 25. Bxa8 Rb5 26. Qc8+ Kxf7 27. Qxc7+ Kf8 28. Qd6+ Kg8 29. Bd5+ Kg7 30. Qe7+ Kg6 31. Qf7# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 13 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "0-1"]
+[Opening "Four Knights: Spanish"]
+[ECO "C48"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8. h3 Ba5 9. e5 Qe7 10. b4 Bxb4 11. O-O Ne8 12. Nd5 Qg5 13. f4 Ne2+ 14. Qxe2 Qd8 15. Ne3 Ba5 16. Nc5 d6 17. Ne4 d5 18. Nc5 d4 19. Ng4 f5 20. Bb3+ Kh8 21. Nh2 d3 22. Qf2 dxc2 23. Nf3 b6 24. Na4 Ba6 25. Ba3 Nf6 26. Bxf8 Ne4 27. Bxg7+ Kxg7 28. Qe1 Qd4+ 29. Kh2 Re8 30. Bxc2 Re7 31. Bxe4 Qxe4 32. Qg3+ Kf8 33. Rf2 Qxa4 34. Rg1 Qd7 35. Kh1 Rg7 36. Qh4 Re7 37. Re1 Bb4 38. e6 Qb5 39. Qf6+ Kg8 40. Re5 Qc4 41. Ng5 Qd4 42. Kg1 Bc5 43. Nf7 Qxf2+ 44. Kh1 Qg1# 0-1
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 14 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "1-0"]
+[Opening "King's Gambit: Kieseritzky"]
+[ECO "C39"]
+[Termination "checkmate"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Be2 Ng3 9. Rf1 Nxf1 10. Kxf1 Qxh4 11. Bxf4 Bg7 12. Nf2 O-O 13. Nd2 Nc6 14. Nb3 g3 15. Bxg3 Qh6 16. Nh3 Bxh3 17. Bf2 a5 18. c3 Rae8 19. d5 Bc8 20. dxc6 Qh1+ 21. Bg1 bxc6 22. a4 c5 23. Nxa5 Re4 24. Kf2 Re6 25. Rb1 Bh6 26. Bd3 Be3+ 27. Kf3 Bg5 28. Be2 Rf6+ 29. Ke4 Re8+ 30. Kd3 Ba6+ 31. c4 Qxg2 32. Bxc5 Qg3+ 33. Kc2 h6 34. Bd4 Rf4 35. Nc6 Qh2 36. Ne7+ Kh7 37. Qd3+ f5 38. Qd2 d5 39. a5 Re4 40. Be3 R8xe7 41. Bxg5 Rxe2 42. Bxh6 dxc4 43. Bg5 c6 44. Ra1 c3 45. bxc3 Bd3+ 46. Kxd3 Rf2 47. Qxf2 Rd7+ 48. Ke2 Qh3 49. Qf3 Qh2+ 50. Kf1 Rd3 51. Qxf5+ Kh8 52. Bf6+ Kg8 53. Qg6+ Kf8 54. Qg7+ Ke8 55. Qe7# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 14 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1-0"]
+[Opening "King's Gambit: Kieseritzky"]
+[ECO "C39"]
+[Termination "checkmate"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Qe2 f5 9. Bxf4 Be7 10. Nc3 Bxh4+ 11. g3 Bxg3+ 12. Bxg3 Qg5 13. Bg2 Be6 14. Bxe4 fxe4 15. O-O exd3 16. Qe4 Kd7 17. d5 Bxd5 18. Qxd3 Bc6 19. Rae1 Qc5+ 20. Rf2 h6 21. Re5 Qb6 22. Qf5+ Kd8 23. Bh4# 1-0
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 15 Game 1"]
+[White "Mahix-M18-BlunderFree"]
+[Black "Stockfish-900"]
+[Result "1/2-1/2"]
+[Opening "QGD: Tartakower"]
+[ECO "D58"]
+[Termination "normal"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3 Bb7 9. Bxf6 dxc4 10. Bxe7 Qxe7 11. Nb5 Qb4+ 12. Nc3 cxd3 13. d5 Qxb2 14. Rc1 Na6 15. Ne4 Qxa2 16. Nf6+ gxf6 17. Rc3 Qe2+ 18. Qxe2 dxe2 19. dxe6 Bxf3 20. gxf3 Rfd8 21. Rg1+ Kf8 22. Kxe2 Nc5 23. e7+ Kxe7 24. e4 Rac8 25. Ra3 Ra8 26. Rga1 a5 27. h4 Ne6 28. Ra4 Rd4 29. R4a3 c5 30. Rh1 Re8 31. Rh2 h5 32. Kf1 Rdd8 33. f4 Nd4 34. f3 Rd6 35. Rd3 a4 36. Ra3 b5 37. f5 Kf8 38. f4 Rxe4 39. Rd3 Rxf4+ 40. Kg1 Rd8 41. Kg2 Rg4+ 42. Kf2 Rd5 43. Ke1 Rg1+ 44. Kd2 Re5 45. Rxd4 Re8 46. Rd3 b4 47. Rf2 Kg7 48. Re2 Kf8 49. Rxe8+ Kxe8 50. Re3+ Kd7 51. Rd3+ Kc6 52. Kc2 Rg2+ 53. Kc1 Rg1+ 54. Kb2 Rg4 55. Kb1 Rg8 56. Kc2 a3 57. Kb1 Kb5 58. Rd7 Rg1+ 59. Ka2 Rg2+ 60. Kb1 Rg1+ 61. Ka2 Rg2+ 62. Kb1 1/2-1/2
+
+[Event "Mahix-M18-BlunderFree vs Stockfish-900 Benchmark"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "Pair 15 Game 2"]
+[White "Stockfish-900"]
+[Black "Mahix-M18-BlunderFree"]
+[Result "1-0"]
+[Opening "QGD: Tartakower"]
+[ECO "D58"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3 Bb7 9. Bxf6 gxf6 10. Qe2 dxc4 11. Be4 Bxe4 12. a3 Bxf3 13. gxf3 Qd7 14. d5 exd5 15. Rg1+ Kh7 16. f4 Rg8 17. O-O-O Rxg1 18. Rxg1 f5 19. a4 c6 20. Qf3 Bb4 21. e4 dxe4 22. Qg2 Qd2+ 23. Kxd2 Bxc3+ 24. bxc3 e3+ 25. Kc1 b5 26. Qg8# 1-0
+

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "M18B-RootT4",
+  "name": "Mahix-M18B-RootT4",
+  "role": "Milestone 18 Option B (Prealloc + T4 Hybrid Recurrent Root Ordering)",
+  "binary_path": "native/mahix_m18_core.dll",
+  "model_path": "models/fixed_t1_v2.onnx",
+  "search_policy": "tactical_adaptive",
+  "use_see": true,
+  "hash_size_mb": 32,
+  "ablation_config": {
+    "root_ordering": true,
+    "root_model_path": "models/fixed_t4_v2.onnx"
+  },
+  "clock_discipline": {
+    "target_budget_ms": 250,
+    "native_effective_deadline_ms": 175,
+    "safety_cushion_ms": 75,
+    "python_ceiling_multiplier": 0.92,
+    "max_iteration_budget_fraction": 0.30
+  }
+}

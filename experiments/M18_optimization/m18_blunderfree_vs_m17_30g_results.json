@@ -1,0 +1,21 @@
+{
+  "candidate": "Mahix-M18-BlunderFree",
+  "baseline": "Mahix-M17-EvalCache",
+  "games_played": 30,
+  "score": 28.5,
+  "win_rate": 0.95,
+  "wins": 28,
+  "draws": 1,
+  "losses": 1,
+  "net_elo": 511.50144038113183,
+  "elo_margin_95": 285.2285156364801,
+  "t_stat": 12.435287034739632,
+  "p_value": 5.9123053119947144e-09,
+  "avg_move_ms": 137.75470114100645,
+  "p95_move_ms": 155.50290999090066,
+  "p99_move_ms": 158.35137999936705,
+  "max_move_ms": 169.95369998039678,
+  "overshoots": 0,
+  "total_moves": 964,
+  "total_time_sec": 62.245605099975364
+}

@@ -1,0 +1,29 @@
+{
+  "candidate": "Mahix-M18-Prealloc",
+  "baseline": "Mahix-M17-EvalCache",
+  "n_pairs": 100,
+  "n_games": 200,
+  "wins": 89,
+  "draws": 22,
+  "losses": 89,
+  "cand_score": 100.0,
+  "score_pct": 50.0,
+  "net_elo": -0.0,
+  "elo_95_ci": [
+    -39.050315832852654,
+    39.05031583285265
+  ],
+  "t_stat": 0.0,
+  "df": 99,
+  "p_value": 1.0,
+  "mean_delta": 0.0,
+  "timing": {
+    "total_moves": 12594,
+    "overshoots_gt_250ms": 0,
+    "peak_ms": 233.48550000810064,
+    "p50_ms": 134.60264999594074,
+    "p95_ms": 155.34270498901606
+  },
+  "elapsed_seconds": 509.8220223999815,
+  "timestamp": "2026-10-12 00:45:56"
+}
