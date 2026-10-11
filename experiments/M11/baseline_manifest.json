@@ -1,0 +1,119 @@
+{
+  "engine_name": "Mahix 1.0 (EvilTwin)",
+  "engine_version": "Milestone 10 Champion (Fixed-T1)",
+  "git_commit": "2fa1055b91efdab6a70bf8f0b87f7e707cbfc67d",
+  "fixed_t1_model": {
+    "checkpoint_pytorch": "experiments/E002_dlr_and_evolutionary/dlr_model.pt",
+    "checkpoint_pytorch_sha256": "9120d594dfb832b7f4a4fb561b5fc014962783fb025277d54514fc166d1211fd",
+    "onnx_model": "models/fixed_t1_v1.onnx",
+    "onnx_model_sha256": "1c48ba370b4bb01ab915b751b6e737ad642fa42b46676b15b5691cf118fa9088",
+    "architecture": "DLRNetwork",
+    "thought_steps": 1,
+    "latent_dim": 128,
+    "expansion_dim": 256,
+    "output_semantics": "sigmoid_win_probability_white",
+    "score_conversion": {
+      "cp_to_win_prob": "1.0 / (1.0 + 10.0 ** (-cp / 400.0))",
+      "win_prob_to_cp": "-400.0 * log10((1.0 - p) / p)"
+    }
+  },
+  "onnx_runtime": {
+    "version": "1.31.0",
+    "provider": "CPUExecutionProvider",
+    "graph_optimization_level": "ORT_ENABLE_ALL",
+    "intra_op_num_threads": 1,
+    "inter_op_num_threads": 1,
+    "execution_mode": "ORT_SEQUENTIAL"
+  },
+  "feature_encoder": {
+    "input_dimension": 773,
+    "layout": {
+      "piece_squares_planes": "indices 0..767: 12 piece types (P,N,B,R,Q,K White 0..5, Black 6..11) x 64 squares",
+      "side_to_move": "index 768: 1.0 for White, -1.0 for Black",
+      "castling_rights": "indices 769..772: [W_kingside, W_queenside, B_kingside, B_queenside] (1.0 if present, 0.0 otherwise)"
+    },
+    "encoding_optimization": "Direct 64-bit integer bitboard bit-scanning"
+  },
+  "search_parameters": {
+    "algorithm": "Negamax Principal Variation Search (PVS) with Iterative Deepening",
+    "transposition_table": {
+      "entries": 65536,
+      "size_mb": 64,
+      "hash_type": "64-bit incremental Zobrist",
+      "replacement_scheme": "Depth-preferred with generation aging",
+      "bounds": [
+        "FLAG_EXACT",
+        "FLAG_LOWERBOUND",
+        "FLAG_UPPERBOUND"
+      ]
+    },
+    "move_ordering": {
+      "tt_move_bonus": 10000000,
+      "mvv_lva_capture_base": 1000000,
+      "killer_move_slot1": 900000,
+      "killer_move_slot2": 800000,
+      "history_heuristic": "depth * depth"
+    },
+    "quiescence": {
+      "captures_only": true,
+      "stand_pat": true,
+      "delta_pruning_margin_cp": 900
+    },
+    "pruning_and_reductions": {
+      "null_move_pruning": {
+        "enabled": true,
+        "reduction": "R=2 if depth < 6 else 3",
+        "min_depth": 3,
+        "requires_non_pawn_material": true
+      },
+      "late_move_reductions": {
+        "enabled": true,
+        "r1_threshold": "move >= 4 and depth >= 3",
+        "r2_threshold": "move >= 8 and depth >= 5"
+      },
+      "aspiration_windows": {
+        "enabled": true,
+        "root_window": "[-INF, INF]",
+        "pvs_re_search": true
+      }
+    }
+  },
+  "opening_book": {
+    "file": "data/master_book.bin",
+    "file_sha256": "edc90f76722a361e726d97dab38cd1fabe7f0ded3fb8455466042fc338c032ed",
+    "format": "Polyglot"
+  },
+  "syzygy_tablebase": {
+    "directory": "data/syzygy",
+    "total_files": 70,
+    "wdl_files_count": 35,
+    "dtz_files_count": 35,
+    "scope": "All 3-man and 4-man endgames",
+    "root_probe": "Zeroing DTZ with repetition avoidance",
+    "heuristics": "Monotonic mop-up king-cornering and pawn-advancement"
+  },
+  "time_management": {
+    "fixed_budget_ms": 250,
+    "move_overhead_ms": 20,
+    "search_target_ms": 230
+  },
+  "tournament_rules": {
+    "policy": "PURE NATURAL RULES",
+    "max_moves": 200,
+    "draw_conditions": [
+      "threefold_repetition",
+      "50_move_rule",
+      "insufficient_material",
+      "stalemate"
+    ],
+    "win_conditions": [
+      "checkmate"
+    ]
+  },
+  "system_hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "machine": "AMD64",
+    "python_version": "3.11.9"
+  }
+}

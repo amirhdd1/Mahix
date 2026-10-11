@@ -1,0 +1,39 @@
+{
+  "dataset_name": "Mahix Milestone 11 Value Model V2 Training Pool",
+  "creation_date": "2026-10-10",
+  "total_unique_positions": 4076,
+  "subset_breakdown": {
+    "general": 2500,
+    "tactical": 700,
+    "difficult": 576,
+    "endgame": 300
+  },
+  "label_source_breakdown": {
+    "stockfish_calibrated_sigmoid": 3963,
+    "syzygy_ground_truth": 113
+  },
+  "target_output_semantics": {
+    "representation": "calibrated_win_probability_white",
+    "range": "[0.0, 1.0]",
+    "sigmoid_formula": "1.0 / (1.0 + 10.0 ** (-cp / 400.0))",
+    "exact_tablebase_mapping": {
+      "win": 1.0,
+      "draw": 0.5,
+      "loss": 0.0
+    }
+  },
+  "teacher_configuration": {
+    "engine": "Stockfish 19 Universal x86_64",
+    "executable_sha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+    "node_budget": 25000,
+    "threads": 4
+  },
+  "files": {
+    "train_parquet": "data/m11_train.parquet",
+    "val_parquet": "data/m11_val.parquet",
+    "test_parquet": "data/m11_test.parquet",
+    "train_sha256": "ff452905f77f3674abda8e7c88155c6a262c8e4e3e9ac9e564c2f47453889dae",
+    "val_sha256": "4a967b72d5a3dc238f2eb7963f87d94da31d7f09744c805f0c523cc1c1327017",
+    "test_sha256": "384d9f42a89ed6bfe025cedbecdf821e385a8f0843b98680661eb57dfa40d963"
+  }
+}

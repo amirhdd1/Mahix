@@ -1,0 +1,327 @@
+{
+  "metadata": {
+    "date": "2026-10-11 13:57:07",
+    "corpus_size": 36,
+    "node_budgets": [
+      500,
+      1000,
+      2500,
+      5000
+    ],
+    "time_budgets_s": [
+      0.05,
+      0.1,
+      0.25
+    ]
+  },
+  "fixed_nodes": {
+    "500": {
+      "Variant_D": {
+        "solved": 10,
+        "total": 36,
+        "solve_rate_pct": 27.77777777777778,
+        "mean_depth": 12.277777777777779,
+        "mean_nodes": 390.6111111111111,
+        "mean_time_ms": 11.997113887738022
+      },
+      "TA_V2": {
+        "solved": 12,
+        "total": 36,
+        "solve_rate_pct": 33.33333333333333,
+        "mean_depth": 12.13888888888889,
+        "mean_nodes": 390.6111111111111,
+        "mean_time_ms": 16.45862500035825
+      },
+      "EGS_V2": {
+        "solved": 12,
+        "total": 36,
+        "solve_rate_pct": 33.33333333333333,
+        "mean_depth": 12.13888888888889,
+        "mean_nodes": 390.6111111111111,
+        "mean_time_ms": 15.050808333791792
+      },
+      "Variant_C": {
+        "solved": 10,
+        "total": 36,
+        "solve_rate_pct": 27.77777777777778,
+        "mean_depth": 12.277777777777779,
+        "mean_nodes": 390.6111111111111,
+        "mean_time_ms": 14.25047222173695
+      }
+    },
+    "1000": {
+      "Variant_D": {
+        "solved": 10,
+        "total": 36,
+        "solve_rate_pct": 27.77777777777778,
+        "mean_depth": 12.527777777777779,
+        "mean_nodes": 779.5,
+        "mean_time_ms": 22.64202777566
+      },
+      "TA_V2": {
+        "solved": 8,
+        "total": 36,
+        "solve_rate_pct": 22.22222222222222,
+        "mean_depth": 12.527777777777779,
+        "mean_nodes": 779.5,
+        "mean_time_ms": 28.164380553172023
+      },
+      "EGS_V2": {
+        "solved": 10,
+        "total": 36,
+        "solve_rate_pct": 27.77777777777778,
+        "mean_depth": 12.5,
+        "mean_nodes": 779.5,
+        "mean_time_ms": 28.053758333437145
+      },
+      "Variant_C": {
+        "solved": 9,
+        "total": 36,
+        "solve_rate_pct": 25.0,
+        "mean_depth": 12.555555555555555,
+        "mean_nodes": 779.5,
+        "mean_time_ms": 22.624561111002954
+      }
+    },
+    "2500": {
+      "Variant_D": {
+        "solved": 12,
+        "total": 36,
+        "solve_rate_pct": 33.33333333333333,
+        "mean_depth": 13.38888888888889,
+        "mean_nodes": 1946.1666666666667,
+        "mean_time_ms": 52.7039638899409
+      },
+      "TA_V2": {
+        "solved": 12,
+        "total": 36,
+        "solve_rate_pct": 33.33333333333333,
+        "mean_depth": 13.25,
+        "mean_nodes": 1946.1666666666667,
+        "mean_time_ms": 74.00044166791486
+      },
+      "EGS_V2": {
+        "solved": 14,
+        "total": 36,
+        "solve_rate_pct": 38.88888888888889,
+        "mean_depth": 13.25,
+        "mean_nodes": 1946.1666666666667,
+        "mean_time_ms": 71.5932583308119
+      },
+      "Variant_C": {
+        "solved": 8,
+        "total": 36,
+        "solve_rate_pct": 22.22222222222222,
+        "mean_depth": 13.36111111111111,
+        "mean_nodes": 1946.1666666666667,
+        "mean_time_ms": 57.05210833203617
+      }
+    },
+    "5000": {
+      "Variant_D": {
+        "solved": 14,
+        "total": 36,
+        "solve_rate_pct": 38.88888888888889,
+        "mean_depth": 14.027777777777779,
+        "mean_nodes": 3890.6111111111113,
+        "mean_time_ms": 113.86823055503838
+      },
+      "TA_V2": {
+        "solved": 15,
+        "total": 36,
+        "solve_rate_pct": 41.66666666666667,
+        "mean_depth": 13.805555555555555,
+        "mean_nodes": 3890.6111111111113,
+        "mean_time_ms": 131.49614444469464
+      },
+      "EGS_V2": {
+        "solved": 14,
+        "total": 36,
+        "solve_rate_pct": 38.88888888888889,
+        "mean_depth": 13.944444444444445,
+        "mean_nodes": 3890.6111111111113,
+        "mean_time_ms": 139.90141666382422
+      },
+      "Variant_C": {
+        "solved": 9,
+        "total": 36,
+        "solve_rate_pct": 25.0,
+        "mean_depth": 14.0,
+        "mean_nodes": 3890.6111111111113,
+        "mean_time_ms": 109.69474166206136
+      }
+    }
+  },
+  "fixed_time": {
+    "50": {
+      "Variant_D": {
+        "solved": 11,
+        "total": 36,
+        "solve_rate_pct": 30.555555555555557,
+        "mean_depth": 12.722222222222221,
+        "mean_nodes": 368.6388888888889,
+        "mean_nps": 36487.729829751166
+      },
+      "TA_V2": {
+        "solved": 12,
+        "total": 36,
+        "solve_rate_pct": 33.33333333333333,
+        "mean_depth": 12.36111111111111,
+        "mean_nodes": 255.63888888888889,
+        "mean_nps": 25319.87781643828
+      },
+      "EGS_V2": {
+        "solved": 14,
+        "total": 36,
+        "solve_rate_pct": 38.88888888888889,
+        "mean_depth": 12.416666666666666,
+        "mean_nodes": 278.80555555555554,
+        "mean_nps": 27700.80183238191
+      },
+      "Variant_C": {
+        "solved": 9,
+        "total": 36,
+        "solve_rate_pct": 25.0,
+        "mean_depth": 12.666666666666666,
+        "mean_nodes": 322.0833333333333,
+        "mean_nps": 31887.086815278944
+      }
+    },
+    "100": {
+      "Variant_D": {
+        "solved": 13,
+        "total": 36,
+        "solve_rate_pct": 36.11111111111111,
+        "mean_depth": 13.722222222222221,
+        "mean_nodes": 1510.861111111111,
+        "mean_nps": 32855.993724864085
+      },
+      "TA_V2": {
+        "solved": 14,
+        "total": 36,
+        "solve_rate_pct": 38.88888888888889,
+        "mean_depth": 13.583333333333334,
+        "mean_nodes": 1262.0555555555557,
+        "mean_nps": 27110.068696815593
+      },
+      "EGS_V2": {
+        "solved": 15,
+        "total": 36,
+        "solve_rate_pct": 41.66666666666667,
+        "mean_depth": 13.555555555555555,
+        "mean_nodes": 1281.75,
+        "mean_nps": 27172.028260450687
+      },
+      "Variant_C": {
+        "solved": 11,
+        "total": 36,
+        "solve_rate_pct": 30.555555555555557,
+        "mean_depth": 13.86111111111111,
+        "mean_nodes": 1506.2222222222222,
+        "mean_nps": 31959.64449083115
+      }
+    },
+    "250": {
+      "Variant_D": {
+        "solved": 15,
+        "total": 36,
+        "solve_rate_pct": 41.66666666666667,
+        "mean_depth": 14.5,
+        "mean_nodes": 5031.277777777777,
+        "mean_nps": 31782.92853719661
+      },
+      "TA_V2": {
+        "solved": 14,
+        "total": 36,
+        "solve_rate_pct": 38.88888888888889,
+        "mean_depth": 14.222222222222221,
+        "mean_nodes": 4398.583333333333,
+        "mean_nps": 25947.296581095376
+      },
+      "EGS_V2": {
+        "solved": 14,
+        "total": 36,
+        "solve_rate_pct": 38.88888888888889,
+        "mean_depth": 14.194444444444445,
+        "mean_nodes": 4546.972222222223,
+        "mean_nps": 26183.029602919632
+      },
+      "Variant_C": {
+        "solved": 11,
+        "total": 36,
+        "solve_rate_pct": 30.555555555555557,
+        "mean_depth": 14.444444444444445,
+        "mean_nodes": 4896.916666666667,
+        "mean_nps": 27971.259635394887
+      }
+    }
+  },
+  "class_breakdown": {
+    "endgame": {
+      "Variant_D": {
+        "solved": 4,
+        "total": 8,
+        "solve_rate_pct": 50.0
+      },
+      "TA_V2": {
+        "solved": 4,
+        "total": 8,
+        "solve_rate_pct": 50.0
+      },
+      "EGS_V2": {
+        "solved": 4,
+        "total": 8,
+        "solve_rate_pct": 50.0
+      },
+      "Variant_C": {
+        "solved": 4,
+        "total": 8,
+        "solve_rate_pct": 50.0
+      }
+    },
+    "positional": {
+      "Variant_D": {
+        "solved": 2,
+        "total": 3,
+        "solve_rate_pct": 66.66666666666666
+      },
+      "TA_V2": {
+        "solved": 1,
+        "total": 3,
+        "solve_rate_pct": 33.33333333333333
+      },
+      "EGS_V2": {
+        "solved": 2,
+        "total": 3,
+        "solve_rate_pct": 66.66666666666666
+      },
+      "Variant_C": {
+        "solved": 2,
+        "total": 3,
+        "solve_rate_pct": 66.66666666666666
+      }
+    },
+    "tactical": {
+      "Variant_D": {
+        "solved": 10,
+        "total": 25,
+        "solve_rate_pct": 40.0
+      },
+      "TA_V2": {
+        "solved": 7,
+        "total": 25,
+        "solve_rate_pct": 28.000000000000004
+      },
+      "EGS_V2": {
+        "solved": 8,
+        "total": 25,
+        "solve_rate_pct": 32.0
+      },
+      "Variant_C": {
+        "solved": 3,
+        "total": 25,
+        "solve_rate_pct": 12.0
+      }
+    }
+  }
+}

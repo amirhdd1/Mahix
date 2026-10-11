@@ -1,0 +1,218 @@
+{
+  "ta_v2_vs_egs_v2": {
+    "candidate": "ta_v2",
+    "baseline": "egs_v2",
+    "candidate_config": {
+      "candidate_id": "TA-V2",
+      "name": "Mahix-TA-V2",
+      "role": "Primary Production Release Candidate",
+      "binary_path": "native/mahix_core.dll",
+      "binary_sha256": "4AA3DA8062149638EF9C2035378E919137E4639255F29F847EA738FD2E5E7F0F",
+      "model_path": "models/fixed_t1_v2.onnx",
+      "model_sha256": "049CB32289DB9A453B6BC735300443EB3B8CABB990D1794A170D7081B7074861",
+      "search_policy": "tactical_adaptive",
+      "use_see": true,
+      "hash_size_mb": 32,
+      "clock_discipline": {
+        "target_budget_ms": 250,
+        "native_effective_deadline_ms": 175,
+        "safety_cushion_ms": 75,
+        "python_ceiling_multiplier": 0.92,
+        "max_iteration_budget_fraction": 0.3
+      }
+    },
+    "baseline_config": {
+      "candidate_id": "EGS-V2",
+      "name": "Mahix-EGS-V2",
+      "role": "Alternative Lightweight Production Candidate (Zero Tensor Re-evaluations)",
+      "binary_path": "native/mahix_core.dll",
+      "binary_sha256": "4AA3DA8062149638EF9C2035378E919137E4639255F29F847EA738FD2E5E7F0F",
+      "model_path": "models/fixed_t1_v2.onnx",
+      "model_sha256": "049CB32289DB9A453B6BC735300443EB3B8CABB990D1794A170D7081B7074861",
+      "search_policy": "egs",
+      "use_see": false,
+      "hash_size_mb": 32,
+      "clock_discipline": {
+        "target_budget_ms": 250,
+        "native_effective_deadline_ms": 175,
+        "safety_cushion_ms": 75,
+        "python_ceiling_multiplier": 0.92,
+        "max_iteration_budget_fraction": 0.3
+      }
+    },
+    "pairs": 50,
+    "total_games": 100,
+    "candidate_points": 50.5,
+    "baseline_points": 49.5,
+    "score_pct": 50.5,
+    "record": {
+      "cand_wins": 43,
+      "draws": 15,
+      "base_wins": 42
+    },
+    "paired_statistics": {
+      "mean_diff": 0.02,
+      "std_diff": 1.2204047505242024,
+      "se_diff": 0.17259129497758804,
+      "t_statistic": 0.11588069956017837,
+      "df": 49,
+      "p_value": 0.9082207064117265
+    },
+    "elo": {
+      "net_elo": 3.474471674037067,
+      "ci_95_low_paired_t": -57.290760981772,
+      "ci_95_high_paired_t": 64.4552021221885
+    },
+    "timing": {
+      "total_moves": 11698,
+      "overshoots_250": 0,
+      "compliance_rate_pct": 100.0,
+      "peak_latency_ms": 198.5417999967467
+    },
+    "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\prereg_ta_v2_vs_egs_v2.pgn"
+  },
+  "ta_v2_vs_d_baseline": {
+    "candidate": "ta_v2",
+    "baseline": "d_baseline",
+    "candidate_config": {
+      "candidate_id": "TA-V2",
+      "name": "Mahix-TA-V2",
+      "role": "Primary Production Release Candidate",
+      "binary_path": "native/mahix_core.dll",
+      "binary_sha256": "4AA3DA8062149638EF9C2035378E919137E4639255F29F847EA738FD2E5E7F0F",
+      "model_path": "models/fixed_t1_v2.onnx",
+      "model_sha256": "049CB32289DB9A453B6BC735300443EB3B8CABB990D1794A170D7081B7074861",
+      "search_policy": "tactical_adaptive",
+      "use_see": true,
+      "hash_size_mb": 32,
+      "clock_discipline": {
+        "target_budget_ms": 250,
+        "native_effective_deadline_ms": 175,
+        "safety_cushion_ms": 75,
+        "python_ceiling_multiplier": 0.92,
+        "max_iteration_budget_fraction": 0.3
+      }
+    },
+    "baseline_config": {
+      "candidate_id": "D",
+      "name": "Mahix 1.1-D",
+      "role": "Frozen Immutable Rollback Baseline",
+      "binary_path": "native/mahix_core.dll",
+      "binary_sha256": "4AA3DA8062149638EF9C2035378E919137E4639255F29F847EA738FD2E5E7F0F",
+      "model_path": "models/fixed_t1_v2.onnx",
+      "model_sha256": "049CB32289DB9A453B6BC735300443EB3B8CABB990D1794A170D7081B7074861",
+      "search_policy": "fixed_t1",
+      "use_see": true,
+      "hash_size_mb": 32,
+      "clock_discipline": {
+        "target_budget_ms": 250,
+        "native_effective_deadline_ms": 175,
+        "safety_cushion_ms": 75,
+        "python_ceiling_multiplier": 0.92,
+        "max_iteration_budget_fraction": 0.3
+      }
+    },
+    "pairs": 50,
+    "total_games": 100,
+    "candidate_points": 69.0,
+    "baseline_points": 31.0,
+    "score_pct": 69.0,
+    "record": {
+      "cand_wins": 58,
+      "draws": 22,
+      "base_wins": 20
+    },
+    "paired_statistics": {
+      "mean_diff": 0.76,
+      "std_diff": 1.1349728037737832,
+      "se_diff": 0.16050939320215016,
+      "t_statistic": 4.734925382484215,
+      "df": 49,
+      "p_value": 1.9076961188746466e-05
+    },
+    "elo": {
+      "net_elo": 138.99495876119298,
+      "ci_95_low_paired_t": 77.23967669296398,
+      "ci_95_high_paired_t": 210.53249087169505
+    },
+    "timing": {
+      "total_moves": 12553,
+      "overshoots_250": 0,
+      "compliance_rate_pct": 100.0,
+      "peak_latency_ms": 199.77410000865348
+    },
+    "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\prereg_ta_v2_vs_d_baseline.pgn"
+  },
+  "egs_v2_vs_d_baseline": {
+    "candidate": "egs_v2",
+    "baseline": "d_baseline",
+    "candidate_config": {
+      "candidate_id": "EGS-V2",
+      "name": "Mahix-EGS-V2",
+      "role": "Alternative Lightweight Production Candidate (Zero Tensor Re-evaluations)",
+      "binary_path": "native/mahix_core.dll",
+      "binary_sha256": "4AA3DA8062149638EF9C2035378E919137E4639255F29F847EA738FD2E5E7F0F",
+      "model_path": "models/fixed_t1_v2.onnx",
+      "model_sha256": "049CB32289DB9A453B6BC735300443EB3B8CABB990D1794A170D7081B7074861",
+      "search_policy": "egs",
+      "use_see": false,
+      "hash_size_mb": 32,
+      "clock_discipline": {
+        "target_budget_ms": 250,
+        "native_effective_deadline_ms": 175,
+        "safety_cushion_ms": 75,
+        "python_ceiling_multiplier": 0.92,
+        "max_iteration_budget_fraction": 0.3
+      }
+    },
+    "baseline_config": {
+      "candidate_id": "D",
+      "name": "Mahix 1.1-D",
+      "role": "Frozen Immutable Rollback Baseline",
+      "binary_path": "native/mahix_core.dll",
+      "binary_sha256": "4AA3DA8062149638EF9C2035378E919137E4639255F29F847EA738FD2E5E7F0F",
+      "model_path": "models/fixed_t1_v2.onnx",
+      "model_sha256": "049CB32289DB9A453B6BC735300443EB3B8CABB990D1794A170D7081B7074861",
+      "search_policy": "fixed_t1",
+      "use_see": true,
+      "hash_size_mb": 32,
+      "clock_discipline": {
+        "target_budget_ms": 250,
+        "native_effective_deadline_ms": 175,
+        "safety_cushion_ms": 75,
+        "python_ceiling_multiplier": 0.92,
+        "max_iteration_budget_fraction": 0.3
+      }
+    },
+    "pairs": 50,
+    "total_games": 100,
+    "candidate_points": 60.5,
+    "baseline_points": 39.5,
+    "score_pct": 60.5,
+    "record": {
+      "cand_wins": 53,
+      "draws": 15,
+      "base_wins": 32
+    },
+    "paired_statistics": {
+      "mean_diff": 0.42,
+      "std_diff": 1.2468736413731027,
+      "se_diff": 0.17633456141953685,
+      "t_statistic": 2.3818359635167154,
+      "df": 49,
+      "p_value": 0.02115390046040977
+    },
+    "elo": {
+      "net_elo": 74.06331161040345,
+      "ci_95_low_paired_t": 11.407355685854672,
+      "ci_95_high_paired_t": 141.91945828764608
+    },
+    "timing": {
+      "total_moves": 11739,
+      "overshoots_250": 0,
+      "compliance_rate_pct": 100.0,
+      "peak_latency_ms": 190.89700002223253
+    },
+    "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\prereg_egs_v2_vs_d_baseline.pgn"
+  }
+}

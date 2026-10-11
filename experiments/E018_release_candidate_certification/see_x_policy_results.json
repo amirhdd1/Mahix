@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "title": "Controlled 2x3 Factorial Experiment: SEE x Search Policy",
+    "time_budget_ms": 250,
+    "pairs_per_cell": 25,
+    "games_per_cell": 50
+  },
+  "policies": {
+    "fixed_t1": {
+      "candidate": "Variant_D_SEE_ON",
+      "baseline": "Variant_D_SEE_OFF",
+      "total_pairs": 25,
+      "total_games": 50,
+      "score_see_on": 24.0,
+      "score_see_off": 26.0,
+      "score_percentage": 48.0,
+      "record": {
+        "wins_see_on": 23,
+        "draws": 2,
+        "wins_see_off": 25
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": -0.08,
+        "std_score_diff": 1.3820274961085255,
+        "standard_error": 0.2764054992217051,
+        "t_statistic": -0.28942984211696865,
+        "degrees_of_freedom": 24,
+        "p_value": 0.7747380615485295,
+        "significant_at_05": false
+      },
+      "elo": {
+        "net_elo": -13.904842503684801,
+        "ci_95_low": -114.0521317314827,
+        "ci_95_high": 83.92482039970137
+      },
+      "timing_compliance": {
+        "total_moves": 4993,
+        "moves_exceeding_250ms": 0,
+        "compliance_rate_pct": 100.0,
+        "peak_latency_ms": 226.0999999998603
+      },
+      "elapsed_seconds": 696.5914335999987,
+      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_d_see_on_vs_see_off.pgn"
+    },
+    "tactical_adaptive": {
+      "policy": "tactical_adaptive",
+      "pairs": 25,
+      "total_games": 50,
+      "pts_see_on": 28.5,
+      "pts_see_off": 21.5,
+      "score_pct": 56.99999999999999,
+      "record": {
+        "wins_see_on": 26,
+        "draws": 5,
+        "wins_see_off": 19
+      },
+      "paired_statistics": {
+        "mean_diff": 0.28,
+        "std_diff": 1.4000000000000001,
+        "se_diff": 0.28,
+        "t_statistic": 1.0,
+        "df": 24,
+        "p_value": 0.3272868812797851
+      },
+      "elo": {
+        "net_elo": 48.96256003716192,
+        "ci_95_low": -46.999400466735594,
+        "ci_95_high": 153.21196043318923
+      },
+      "timing": {
+        "total_moves": 6610,
+        "overshoots_250": 0,
+        "peak_latency_ms": 183.75039999955334
+      },
+      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_tactical_adaptive_see_on_vs_see_off.pgn"
+    },
+    "egs": {
+      "policy": "egs",
+      "pairs": 25,
+      "total_games": 50,
+      "pts_see_on": 18.5,
+      "pts_see_off": 31.5,
+      "score_pct": 37.0,
+      "record": {
+        "wins_see_on": 15,
+        "draws": 7,
+        "wins_see_off": 28
+      },
+      "paired_statistics": {
+        "mean_diff": -0.52,
+        "std_diff": 1.004987562112089,
+        "se_diff": 0.20099751242241778,
+        "t_statistic": -2.587096694545972,
+        "df": 24,
+        "p_value": 0.016168786215363662
+      },
+      "elo": {
+        "net_elo": -92.45553015463469,
+        "ci_95_low": -203.90544788927,
+        "ci_95_high": 2.6589948754914876
+      },
+      "timing": {
+        "total_moves": 6017,
+        "overshoots_250": 0,
+        "peak_latency_ms": 183.25539998477325
+      },
+      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_egs_see_on_vs_see_off.pgn"
+    }
+  }
+}

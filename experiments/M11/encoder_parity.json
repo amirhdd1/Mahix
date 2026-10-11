@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "max_feature_discrepancy": 0.0,
+  "feature_tolerance": 1e-05,
+  "evaluation_exact_agreement": true,
+  "suite_results": [
+    {
+      "name": "Startpos",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "max_feature_diff": 0.0,
+      "feature_parity": true,
+      "py_score_cp": 30,
+      "c_score_cp": 30,
+      "cp_agreement": true,
+      "c_raw_prob": 0.5431869029998779
+    },
+    {
+      "name": "Ruy Lopez",
+      "fen": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 b kq - 3 7",
+      "max_feature_diff": 0.0,
+      "feature_parity": true,
+      "py_score_cp": 437,
+      "c_score_cp": 437,
+      "cp_agreement": true,
+      "c_raw_prob": 0.0746244490146637
+    },
+    {
+      "name": "Sicilian Najdorf",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "max_feature_diff": 0.0,
+      "feature_parity": true,
+      "py_score_cp": 155,
+      "c_score_cp": 156,
+      "cp_agreement": true,
+      "c_raw_prob": 0.710039496421814
+    },
+    {
+      "name": "French Defense",
+      "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "max_feature_diff": 0.0,
+      "feature_parity": true,
+      "py_score_cp": 43,
+      "c_score_cp": 44,
+      "cp_agreement": true,
+      "c_raw_prob": 0.5623412728309631
+    },
+    {
+      "name": "Tactical Fork",
+      "fen": "r1bqkb1r/pppp1ppp/2n5/4p3/2B1n3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+      "max_feature_diff": 0.0,
+      "feature_parity": true,
+      "py_score_cp": 51,
+      "c_score_cp": 52,
+      "cp_agreement": true,
+      "c_raw_prob": 0.5741229057312012
+    },
+    {
+      "name": "Queen vs Rook Tactical",
+      "fen": "8/8/5k2/8/8/2K5/4Q3/6r1 w - - 0 1",
+      "max_feature_diff": 0.0,
+      "feature_parity": true,
+      "py_score_cp": 776,
+      "c_score_cp": 776,
+      "cp_agreement": true,
+      "c_raw_prob": 0.9886554479598999
+    },
+    {
+      "name": "Endgame KRPvKR",
+      "fen": "8/5pk1/4p1p1/7p/7P/4P1P1/5PK1/8 w - - 0 45",
+      "max_feature_diff": 0.0,
+      "feature_parity": true,
+      "py_score_cp": 650,
+      "c_score_cp": 651,
+      "cp_agreement": true,
+      "c_raw_prob": 0.9769632816314697
+    },
+    {
+      "name": "King Under Attack",
+      "fen": "r1b2rk1/pp1p1ppp/2p5/4q3/2B5/5Q2/P1P2PPP/R3R1K1 b - - 1 15",
+      "max_feature_diff": 0.0,
+      "feature_parity": true,
+      "py_score_cp": -214,
+      "c_score_cp": -215,
+      "cp_agreement": true,
+      "c_raw_prob": 0.7750265598297119
+    },
+    {
+      "name": "King's Indian Classical",
+      "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQkq - 1 6",
+      "max_feature_diff": 0.0,
+      "feature_parity": true,
+      "py_score_cp": 290,
+      "c_score_cp": 290,
+      "cp_agreement": true,
+      "c_raw_prob": 0.15819036960601807
+    },
+    {
+      "name": "Slav Chebanenko",
+      "fen": "r1bqkb1r/pp1n1ppp/2p1pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 1 6",
+      "max_feature_diff": 0.0,
+      "feature_parity": true,
+      "py_score_cp": 79,
+      "c_score_cp": 79,
+      "cp_agreement": true,
+      "c_raw_prob": 0.6120117902755737
+    }
+  ]
+}

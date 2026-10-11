@@ -1,0 +1,124 @@
+{
+  "matchups": {
+    "ta_v2_vs_egs_v2_gate_c_50p": {
+      "candidate": "TA_V2",
+      "baseline": "EGS_V2",
+      "suite": "CERTIFICATION_OPENINGS_50",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 45.5,
+      "baseline_points": 54.5,
+      "score_percentage": 45.5,
+      "record": {
+        "candidate_wins": 41,
+        "draws": 9,
+        "baseline_wins": 50
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": -0.18,
+        "std_score_diff": 1.1726474494989219,
+        "standard_error": 0.16583739269635944,
+        "t_statistic": -1.0854005666235458,
+        "degrees_of_freedom": 49,
+        "p_value": 0.2830555249632396,
+        "significant_at_05": false
+      },
+      "elo": {
+        "net_elo": -31.354042247811975,
+        "ci_95_low": -101.91620364051268,
+        "ci_95_high": 36.68757150333334
+      },
+      "timing_certification": {
+        "total_moves": 12055,
+        "moves_exceeding_250ms": 0,
+        "compliance_rate_pct": 100.0,
+        "peak_latency_ms": 194.52370001818053,
+        "p50_latency_ms": 131.35690000490285,
+        "p95_latency_ms": 154.83432998880744,
+        "p99_latency_ms": 155.3174459940055
+      },
+      "elapsed_seconds": 261.61507020000136,
+      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_ta_v2_vs_egs_v2_gate_c_50p.pgn"
+    },
+    "ta_v2_vs_d_gate_c_50p": {
+      "candidate": "TA_V2",
+      "baseline": "D",
+      "suite": "CERTIFICATION_OPENINGS_50",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 73.0,
+      "baseline_points": 27.0,
+      "score_percentage": 73.0,
+      "record": {
+        "candidate_wins": 67,
+        "draws": 12,
+        "baseline_wins": 21
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.92,
+        "std_score_diff": 1.1219516523469635,
+        "standard_error": 0.15866792430759794,
+        "t_statistic": 5.79827336882824,
+        "degrees_of_freedom": 49,
+        "p_value": 4.780048679098314e-07,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 172.78363838458748,
+        "ci_95_low": 102.20495386062716,
+        "ci_95_high": 259.92704024288946
+      },
+      "timing_certification": {
+        "total_moves": 11674,
+        "moves_exceeding_250ms": 0,
+        "compliance_rate_pct": 100.0,
+        "peak_latency_ms": 180.4685000097379,
+        "p50_latency_ms": 134.31829999899492,
+        "p95_latency_ms": 154.92833500611596,
+        "p99_latency_ms": 155.33746299159247
+      },
+      "elapsed_seconds": 253.07926769999904,
+      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_ta_v2_vs_d_gate_c_50p.pgn"
+    },
+    "egs_v2_vs_d_gate_c_50p": {
+      "candidate": "EGS_V2",
+      "baseline": "D",
+      "suite": "CERTIFICATION_OPENINGS_50",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 58.0,
+      "baseline_points": 42.0,
+      "score_percentage": 57.99999999999999,
+      "record": {
+        "candidate_wins": 51,
+        "draws": 14,
+        "baseline_wins": 35
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.32,
+        "std_score_diff": 1.4061091199273466,
+        "standard_error": 0.19885385875777503,
+        "t_statistic": 1.6092219783866188,
+        "degrees_of_freedom": 49,
+        "p_value": 0.11399247495956222,
+        "significant_at_05": false
+      },
+      "elo": {
+        "net_elo": 56.0714812660147,
+        "ci_95_low": -11.634730723958494,
+        "ci_95_high": 128.34594027049627
+      },
+      "timing_certification": {
+        "total_moves": 13074,
+        "moves_exceeding_250ms": 0,
+        "compliance_rate_pct": 100.0,
+        "peak_latency_ms": 172.64060000889003,
+        "p50_latency_ms": 134.27349999255966,
+        "p95_latency_ms": 154.94253499782644,
+        "p99_latency_ms": 155.27760700148067
+      },
+      "elapsed_seconds": 281.3087516000087,
+      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_egs_v2_vs_d_gate_c_50p.pgn"
+    }
+  }
+}

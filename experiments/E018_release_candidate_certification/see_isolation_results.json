@@ -1,0 +1,289 @@
+{
+  "metadata": {
+    "timestamp": "2026-10-11 14:51:31",
+    "model": "fixed_t1_v2.onnx",
+    "search_policy": "fixed_t1",
+    "time_budget_ms": 250
+  },
+  "corpus_benchmark": {
+    "fixed_nodes": {
+      "500": {
+        "SEE_ON": {
+          "solved": 10,
+          "total": 36,
+          "solve_rate_pct": 27.77777777777778,
+          "mean_depth": 12.277777777777779,
+          "mean_nodes": 390.6111111111111,
+          "mean_time_ms": 15.764527776090997
+        },
+        "SEE_OFF": {
+          "solved": 10,
+          "total": 36,
+          "solve_rate_pct": 27.77777777777778,
+          "mean_depth": 12.222222222222221,
+          "mean_nodes": 390.6111111111111,
+          "mean_time_ms": 14.970669445057865
+        }
+      },
+      "1000": {
+        "SEE_ON": {
+          "solved": 10,
+          "total": 36,
+          "solve_rate_pct": 27.77777777777778,
+          "mean_depth": 12.527777777777779,
+          "mean_nodes": 779.5,
+          "mean_time_ms": 29.365116669485968
+        },
+        "SEE_OFF": {
+          "solved": 10,
+          "total": 36,
+          "solve_rate_pct": 27.77777777777778,
+          "mean_depth": 12.472222222222221,
+          "mean_nodes": 779.5,
+          "mean_time_ms": 27.153130558254716
+        }
+      },
+      "2500": {
+        "SEE_ON": {
+          "solved": 12,
+          "total": 36,
+          "solve_rate_pct": 33.33333333333333,
+          "mean_depth": 13.38888888888889,
+          "mean_nodes": 1946.1666666666667,
+          "mean_time_ms": 68.0734833349448
+        },
+        "SEE_OFF": {
+          "solved": 12,
+          "total": 36,
+          "solve_rate_pct": 33.33333333333333,
+          "mean_depth": 13.25,
+          "mean_nodes": 1946.1666666666667,
+          "mean_time_ms": 74.95215277816169
+        }
+      },
+      "5000": {
+        "SEE_ON": {
+          "solved": 14,
+          "total": 36,
+          "solve_rate_pct": 38.88888888888889,
+          "mean_depth": 14.027777777777779,
+          "mean_nodes": 3890.6111111111113,
+          "mean_time_ms": 138.86659444424245
+        },
+        "SEE_OFF": {
+          "solved": 15,
+          "total": 36,
+          "solve_rate_pct": 41.66666666666667,
+          "mean_depth": 14.027777777777779,
+          "mean_nodes": 3890.6111111111113,
+          "mean_time_ms": 137.90756388717435
+        }
+      }
+    },
+    "fixed_time": {
+      "50": {
+        "SEE_ON": {
+          "solved": 10,
+          "total": 36,
+          "solve_rate_pct": 27.77777777777778,
+          "mean_depth": 12.61111111111111,
+          "mean_nodes": 318.97222222222223,
+          "nps": 6379,
+          "solved_ids": [
+            "TAC-FORK-03",
+            "TAC-MATE-03",
+            "TAC-MATE-04",
+            "TAC-HANG-02",
+            "TAC-WAC-03",
+            "END-MOPUP-02",
+            "END-PROMO-01",
+            "END-PROMO-02",
+            "POS-CENTER-01",
+            "TOURN-BLUNDER-02"
+          ]
+        },
+        "SEE_OFF": {
+          "solved": 11,
+          "total": 36,
+          "solve_rate_pct": 30.555555555555557,
+          "mean_depth": 12.277777777777779,
+          "mean_nodes": 241.86111111111111,
+          "nps": 4837,
+          "solved_ids": [
+            "TAC-FORK-03",
+            "TAC-MATE-03",
+            "TAC-HANG-02",
+            "TAC-WAC-03",
+            "END-MOPUP-02",
+            "END-PROMO-01",
+            "END-PROMO-02",
+            "POS-CENTER-01",
+            "POS-STRUCTURE-01",
+            "TOURN-BLUNDER-02",
+            "TOURN-BLUNDER-04"
+          ]
+        }
+      },
+      "100": {
+        "SEE_ON": {
+          "solved": 13,
+          "total": 36,
+          "solve_rate_pct": 36.11111111111111,
+          "mean_depth": 13.666666666666666,
+          "mean_nodes": 1363.7777777777778,
+          "nps": 13637,
+          "solved_ids": [
+            "TAC-FORK-03",
+            "TAC-MATE-03",
+            "TAC-MATE-04",
+            "TAC-WAC-02",
+            "END-MOPUP-02",
+            "END-PROMO-01",
+            "END-PROMO-02",
+            "POS-CENTER-01",
+            "POS-STRUCTURE-01",
+            "TOURN-BLUNDER-02",
+            "TOURN-BLUNDER-03",
+            "TOURN-BLUNDER-04",
+            "TOURN-BLUNDER-08"
+          ]
+        },
+        "SEE_OFF": {
+          "solved": 11,
+          "total": 36,
+          "solve_rate_pct": 30.555555555555557,
+          "mean_depth": 13.555555555555555,
+          "mean_nodes": 1198.5833333333333,
+          "nps": 11985,
+          "solved_ids": [
+            "TAC-FORK-03",
+            "TAC-MATE-03",
+            "TAC-WAC-02",
+            "END-MOPUP-02",
+            "END-PROMO-01",
+            "END-PROMO-02",
+            "POS-CENTER-01",
+            "TOURN-BLUNDER-02",
+            "TOURN-BLUNDER-03",
+            "TOURN-BLUNDER-04",
+            "TOURN-BLUNDER-08"
+          ]
+        }
+      },
+      "250": {
+        "SEE_ON": {
+          "solved": 15,
+          "total": 36,
+          "solve_rate_pct": 41.66666666666667,
+          "mean_depth": 14.36111111111111,
+          "mean_nodes": 4245.416666666667,
+          "nps": 16981,
+          "solved_ids": [
+            "TAC-PIN-02",
+            "TAC-FORK-03",
+            "TAC-MATE-03",
+            "TAC-MATE-04",
+            "TAC-WAC-02",
+            "TAC-WAC-03",
+            "END-ROOK-02",
+            "END-MOPUP-02",
+            "END-PROMO-01",
+            "END-PROMO-02",
+            "POS-CENTER-01",
+            "TOURN-BLUNDER-02",
+            "TOURN-BLUNDER-03",
+            "TOURN-BLUNDER-04",
+            "TOURN-BLUNDER-08"
+          ]
+        },
+        "SEE_OFF": {
+          "solved": 16,
+          "total": 36,
+          "solve_rate_pct": 44.44444444444444,
+          "mean_depth": 14.277777777777779,
+          "mean_nodes": 3946.777777777778,
+          "nps": 15787,
+          "solved_ids": [
+            "TAC-FORK-03",
+            "TAC-MATE-03",
+            "TAC-MATE-04",
+            "TAC-WAC-02",
+            "TAC-WAC-03",
+            "END-ROOK-01",
+            "END-ROOK-02",
+            "END-MOPUP-02",
+            "END-PROMO-01",
+            "END-PROMO-02",
+            "POS-CENTER-01",
+            "POS-STRUCTURE-01",
+            "TOURN-BLUNDER-02",
+            "TOURN-BLUNDER-03",
+            "TOURN-BLUNDER-04",
+            "TOURN-BLUNDER-08"
+          ]
+        }
+      }
+    },
+    "regressions_at_250ms": {
+      "gained_by_see": [
+        "TAC-PIN-02"
+      ],
+      "lost_by_see": [
+        "END-ROOK-01",
+        "POS-STRUCTURE-01"
+      ],
+      "identical": [
+        "END-MOPUP-02",
+        "END-PROMO-01",
+        "END-PROMO-02",
+        "END-ROOK-02",
+        "POS-CENTER-01",
+        "TAC-FORK-03",
+        "TAC-MATE-03",
+        "TAC-MATE-04",
+        "TAC-WAC-02",
+        "TAC-WAC-03",
+        "TOURN-BLUNDER-02",
+        "TOURN-BLUNDER-03",
+        "TOURN-BLUNDER-04",
+        "TOURN-BLUNDER-08"
+      ]
+    }
+  },
+  "paired_match": {
+    "candidate": "Variant_D_SEE_ON",
+    "baseline": "Variant_D_SEE_OFF",
+    "total_pairs": 25,
+    "total_games": 50,
+    "score_see_on": 24.0,
+    "score_see_off": 26.0,
+    "score_percentage": 48.0,
+    "record": {
+      "wins_see_on": 23,
+      "draws": 2,
+      "wins_see_off": 25
+    },
+    "paired_statistics": {
+      "mean_score_diff_per_pair": -0.08,
+      "std_score_diff": 1.3820274961085255,
+      "standard_error": 0.2764054992217051,
+      "t_statistic": -0.28942984211696865,
+      "degrees_of_freedom": 24,
+      "p_value": 0.7747380615485295,
+      "significant_at_05": false
+    },
+    "elo": {
+      "net_elo": -13.904842503684801,
+      "ci_95_low": -114.0521317314827,
+      "ci_95_high": 83.92482039970137
+    },
+    "timing_compliance": {
+      "total_moves": 4993,
+      "moves_exceeding_250ms": 0,
+      "compliance_rate_pct": 100.0,
+      "peak_latency_ms": 226.0999999998603
+    },
+    "elapsed_seconds": 696.5914335999987,
+    "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_d_see_on_vs_see_off.pgn"
+  }
+}

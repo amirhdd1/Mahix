@@ -1,0 +1,700 @@
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "1.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Reti Opening"]
+[ECO "A04"]
+[Termination "checkmate"]
+[PlyCount "60"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 c6 4. d4 Bf5 5. Kd2 Ne4+ 6. Kd3 Nxg3+ 7. Kd2 Nxh1 8. Nc3 Nxf2 9. Qe1 Ng4 10. Bh3 Nd7 11. Qd1 Qb8 12. e3 Qd6 13. Rb1 Rd8 14. Nb5 Qb4+ 15. Nc3 Qb6 16. Nxd5 cxd5 17. c4 Qb4+ 18. Ke2 Qb6 19. Kd2 Be6 20. Ra1 dxc4 21. e4 Rb8 22. d5 c3+ 23. Kc2 Qf2+ 24. Kxc3 Ne3 25. dxe6 Nxd1+ 26. Kc4 Rc8+ 27. Kb4 Qb6+ 28. Ka4 Qa6+ 29. Kb4 Qd6+ 30. Ka4 b5+ 31. Kxb5 Qb6+ 32. Ka4 Rc4+ 33. Ka3 Qb4# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "1.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Reti Opening"]
+[ECO "A04"]
+[Termination "checkmate"]
+[PlyCount "35"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 c6 4. c3 Bg4 5. h3 Qd7 6. Ne5 Qc7 7. Bxd5 Nh5 8. hxg4 e6 9. d4 Bb4 10. Bf3 g5 11. Qa4 Qxe5 12. gxh5 Qxd4 13. O-O Bxc3 14. Qb3 Qxf2+ 15. Rxf2 Bxb2 16. Be3 Rf8 17. Nd2 e5 18. Raf1 Ke7 19. Bc5+ Ke8 20. Qxb7 Bc3 21. Qc8# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "2.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "English: Anglo-Scandinavian"]
+[ECO "A10"]
+[Termination "checkmate"]
+[PlyCount "62"]
+
+1. c4 d5 2. cxd5 Qxd5 3. Nc3 Qa5 4. e4 Nc6 5. Be2 Nd4 6. Nb5 Nxe2 7. Rb1 Nf4 8. Qf3 Nxg2+ 9. Kd1 Nh4 10. Qxf7+ Kxf7 11. Nf3 Qa4+ 12. b3 Qxb5 13. a4 Qh5 14. Rf1 Qxf3+ 15. Kc2 Bg4 16. Rb2 Qxe4+ 17. d3 Qc6+ 18. Kd2 Qh6+ 19. f4 a6 20. Rc2 Nf6 21. h3 Nf3+ 22. Rxf3 Bxf3 23. Rc4 Ne4+ 24. Rxe4 e5 25. Rb4 Bxb4+ 26. Kc2 Qc6+ 27. Kb1 e4 28. d4 e3 29. Bb2 e2 30. f5 e1=Q+ 31. Ka2 Qd5 32. h4 Qxf5 33. Bc1 Qc2+ 34. Bb2 Qeb1# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "2.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "English: Anglo-Scandinavian"]
+[ECO "A10"]
+[Termination "checkmate"]
+[PlyCount "73"]
+
+1. c4 d5 2. cxd5 Qxd5 3. Nc3 Qa5 4. Nf3 Nd7 5. a3 e5 6. h3 Ne7 7. Rb1 e4 8. Nd4 Qg5 9. Ndb5 g6 10. Nxc7+ Kd8 11. d3 e3 12. Bxe3 Qxe3 13. fxe3 Nc6 14. Nxa8 g5 15. g4 Nc5 16. b4 Ne6 17. h4 Bg7 18. Nb5 Bc3+ 19. Nxc3 Bd7 20. Bg2 Rg8 21. d4 h6 22. Bd5 Ke7 23. a4 Rxa8 24. b5 Ncxd4 25. Qd3 Nf3+ 26. Bxf3 Rg8 27. Rd1 Bxb5 28. Nd5+ Kd7 29. Nf6+ Kc8 30. Qc3+ Bc6 31. e4 Rg6 32. Rd3 Rxf6 33. Qxf6 Bd5 34. exd5 Nc5 35. Rc3 Kd7 36. e3 Nd3+ 37. Ke2 Nc1+ 38. Rhxc1 Ke8 39. Rc8+ Kd7 40. Qd8# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "3.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "English: Symmetrical"]
+[ECO "A30"]
+[Termination "checkmate"]
+[PlyCount "36"]
+
+1. c4 c5 2. Nf3 Nf6 3. g3 b6 4. Bg2 Bb7 5. e4 Nc6 6. Bh3 g6 7. d4 cxd4 8. Bg5 h6 9. Bxf6 exf6 10. O-O Bc5 11. a4 h5 12. Qc1 Ne5 13. Nxe5 fxe5 14. f3 Qf6 15. f4 h4 16. gxh4 Rxh4 17. fxe5 d3+ 18. Kg2 Qxe5 19. Bxd7+ Kxd7 20. Rxf7+ Ke8 21. Rxb7 Qxh2+ 22. Kf1 Qg1# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "3.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "English: Symmetrical"]
+[ECO "A30"]
+[Termination "checkmate"]
+[PlyCount "111"]
+
+1. c4 c5 2. Nf3 Nf6 3. g3 b6 4. Bg2 Bb7 5. b3 Bxf3 6. Bxf3 d5 7. cxd5 Qd7 8. Nc3 h5 9. e4 e6 10. Qe2 Nxe4 11. Qxe4 g5 12. dxe6 Bh6 13. Bxh5 Nc6 14. exd7+ Kd8 15. Bg4 c4 16. bxc4 f5 17. Qxc6 fxg4 18. a3 Ke7 19. Nd5+ Kf7 20. d8=N+ Kf8 21. Ne6+ Kg8 22. Qxa8+ Kf7 23. Qxa7+ Kg6 24. Ne7+ Kf6 25. Nd5+ Kxe6 26. Qxb6+ Ke5 27. Qe3+ Kf5 28. Qd3+ Ke6 29. Nc7+ Ke7 30. Qe2+ Kd6 31. Nb5+ Kd7 32. d3 Re8 33. Qxe8+ Kxe8 34. Kf1 Bg7 35. Rb1 Bc3 36. Nxc3 Kf7 37. h3 gxh3 38. Bxg5 Kg6 39. Bf4 Kg7 40. Ke2 Kg6 41. Nd5 Kh7 42. g4 Kg7 43. Rb8 h2 44. Ke3 Kf7 45. Kd2 Kg6 46. Ke3 Kf7 47. a4 Kg6 48. Bg3 Kh6 49. Bf4+ Kh7 50. Rxh2+ Kg6 51. f3 Kf7 52. Rh7+ Kg6 53. Rh6+ Kf7 54. Rh7+ Kg6 55. Rh6+ Kg7 56. Rb7+ Kg8 57. Ne7+ Kf7 58. Rh7+ Ke8 59. d4 Kf8 60. Rb8# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "4.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "English: Four Knights"]
+[ECO "A35"]
+[Termination "checkmate"]
+[PlyCount "153"]
+
+1. c4 c5 2. Nc3 Nc6 3. Nf3 Nf6 4. d4 cxd4 5. Nxd4 e6 6. Nxc6 dxc6 7. Qxd8+ Kxd8 8. Bh6 gxh6 9. O-O-O+ Nd7 10. Rxd7+ Bxd7 11. e4 Be7 12. Be2 Bc5 13. Rf1 a6 14. f4 Bd4 15. Rf3 e5 16. fxe5 Bxe5 17. Rd3 Kc7 18. Nd5+ cxd5 19. exd5 Kd8 20. c5 Re8 21. c6 Bf5 22. cxb7 Rb8 23. Bg4 Bxg4 24. Rb3 Bf4+ 25. Kb1 Re1+ 26. Kc2 Re2+ 27. Kd3 Re7 28. Rc3 Bf5+ 29. Kd4 Re4+ 30. Kc5 Ke8 31. Ra3 h5 32. Rd3 Kd7 33. Kb6 Bc7+ 34. Kc5 Bf4 35. h4 f6 36. Rc3 Bg6 37. Rd3 Bd6+ 38. Kb6 Ree8 39. Kxa6 Bxd3+ 40. Kb6 Be4 41. Ka6 Bxd5 42. Ka5 h6 43. Ka4 f5 44. Ka5 Bc7+ 45. Kb4 Re4+ 46. Kc3 Be5+ 47. Kd2 Rd4+ 48. Kc1 Rxb7 49. g3 Rc4+ 50. Kd1 Rd4+ 51. Kc1 Rc4+ 52. Kd1 Bxg3 53. b3 Rg4 54. Kd2 Bg2 55. a3 Rxb3 56. Kc2 Bd5 57. a4 Kd6 58. Kc1 Re4 59. a5 Bh2 60. a6 Bg1 61. a7 Ra3 62. a8=B Be3+ 63. Kb1 Raa4 64. Bxd5 Rab4+ 65. Kc2 Kxd5 66. Kd3 Rbd4+ 67. Ke2 Bd2+ 68. Kd1 Re1+ 69. Kc2 Bb4 70. Kb3 Bd2 71. Kb2 f4 72. Kb3 Rb4+ 73. Kc2 Rd4 74. Kb2 Ree4 75. Kb1 Re1+ 76. Kb2 f3 77. Kc2 f2 78. Kb2 f1=Q 79. Kc2 Qc4+ 80. Kb2 Bc1+ 81. Kb1 Ba3# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "4.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "English: Four Knights"]
+[ECO "A35"]
+[Termination "checkmate"]
+[PlyCount "52"]
+
+1. c4 c5 2. Nc3 Nc6 3. Nf3 Nf6 4. d4 cxd4 5. Nxd4 Nxd4 6. Qxd4 d5 7. Bd2 Qc7 8. Nxd5 Nxd5 9. a3 Be6 10. cxd5 b6 11. e4 g5 12. Qxh8 Bg4 13. Bb5+ Bd7 14. Rc1 Qxc1+ 15. Bxc1 Bxb5 16. Qxh7 Ba4 17. Bxg5 e5 18. Qh5 Bg7 19. Bd2 b5 20. Qg5 Kf8 21. h4 Bd1 22. O-O Bf3 23. gxf3 a5 24. d6 f6 25. Qf5 Ra7 26. b3 Ke8 27. Qe6+ Kf8 28. d7 Rxd7 29. Rc1 Rxd2 30. Rc8+ Rd8 31. Rxd8# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "5.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Bird's Opening"]
+[ECO "A02"]
+[Termination "checkmate"]
+[PlyCount "158"]
+
+1. f4 d5 2. Nf3 Nf6 3. e3 g6 4. b3 Bg7 5. Be2 c5 6. Nc3 O-O 7. Nb5 Nc6 8. d4 Ng4 9. Bd2 a6 10. O-O Bf5 11. Ba5 Nxa5 12. dxc5 h6 13. c4 dxc4 14. Qxd8 Raxd8 15. h4 cxb3 16. Nbd4 Nc6 17. Nxb3 Bc8 18. Na5 Na7 19. Nc4 Be6 20. Kh1 h5 21. f5 Bc8 22. f6 b5 23. cxb6 Bxf6 24. bxa7 Bb7 25. a8=Q Rxa8 26. e4 a5 27. Nxa5 Rxa5 28. Rab1 Ba6 29. Ra1 Bb7 30. Rad1 Ne3 31. Rd3 Ng4 32. Rb1 Ba8 33. Rf1 Rxa2 34. Rd8 Ne3 35. Rxf8+ Kxf8 36. Rc1 Bb7 37. Rc8+ Bxc8 38. Kh2 Kg7 39. Kg3 Be5+ 40. Nxe5 Rxe2 41. Nf3 Rxg2+ 42. Kf4 Nc4 43. Nd4 Rg4+ 44. Kf3 Bb7 45. Ke2 Bxe4 46. Kf1 Bd3+ 47. Kf2 Rxh4 48. Nf3 Rg4 49. Ke1 Re4+ 50. Kd1 Be2+ 51. Kc1 Rg4 52. Nd2 Nd6 53. Nb3 Re4 54. Kc2 f5 55. Kc1 Bf1 56. Nd2 Bg2 57. Nb3 h4 58. Nc5 Rc4+ 59. Kd1 Rxc5 60. Ke2 h3 61. Kf2 Rc2+ 62. Ke1 Rc8 63. Ke2 Rc4 64. Kd1 Rg4 65. Kc1 Bf1 66. Kd1 Nc4 67. Kc2 h2 68. Kc3 Rg3+ 69. Kc2 Rg2+ 70. Kb3 h1=R 71. Ka4 Ra2+ 72. Kb3 Rd2 73. Kb4 f4 74. Ka4 Rg2 75. Kb3 Rg3+ 76. Kc2 Na3+ 77. Kc1 Bd3+ 78. Kb2 Nc4+ 79. Kc3 Bf1+ 80. Kc2 Rh2+ 81. Kc1 e5 82. Kb1 Bd3+ 83. Kc1 Rg1# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "5.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Bird's Opening"]
+[ECO "A02"]
+[Termination "checkmate"]
+[PlyCount "71"]
+
+1. f4 d5 2. Nf3 Nf6 3. e3 g6 4. b3 Bg7 5. h3 Bg4 6. hxg4 e6 7. Ne5 Nfd7 8. Bb2 Nxe5 9. a3 Qd7 10. Bc3 d4 11. Bxd4 Bh6 12. Bxe5 f6 13. Bxf6 c6 14. Bc3 b6 15. Qc1 g5 16. Bd3 Qxd3 17. Bxh8 Qxc2 18. Qxc2 c5 19. Qc4 Nc6 20. Qxe6+ Kf8 21. Qxh6+ Ke7 22. Qxh7+ Kf8 23. Bg7+ Ke8 24. Qh5+ Kd7 25. d3 gxf4 26. Qf5+ Kd6 27. Rh6+ Ke7 28. Qf6+ Ke8 29. Qxc6+ Kf7 30. Qf6+ Ke8 31. Qg6+ Kd8 32. Qf6+ Kd7 33. Qe6+ Kd8 34. Rh8+ Kc7 35. Qe7+ Kc6 36. Qf6+ Kd7 37. Qf7+ Kc6 38. Rh6+ Kb5 39. Qc4+ Ka5 40. Qa4# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "6.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "King's Indian Attack"]
+[ECO "A07"]
+[Termination "checkmate"]
+[PlyCount "49"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. d3 h6 6. d4 c5 7. Bxh6 gxh6 8. Bh3 cxd4 9. Qc1 Qa5 10. Nc3 Bd7 11. Nb5 Bxb5 12. c4 dxc4 13. e4 dxe3 14. fxe3 Qa6 15. Kh1 Nbd7 16. Nd4 Rb8 17. Rxf6 Nxf6 18. Nf3 Ra8 19. e4 Ba4 20. Kg1 Nxe4 21. Ne5 Qb6+ 22. Kh1 c3 23. Nf3 cxb2 24. Qxb2 Qxb2 25. Kg1 Qxa1+ 26. Bf1 Bc5+ 27. Kg2 e5 28. Bd3 Qb2+ 29. Kf1 Qf2# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "6.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "King's Indian Attack"]
+[ECO "A07"]
+[Termination "checkmate"]
+[PlyCount "44"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. d3 Bb4 6. d4 Qd7 7. c4 dxc4 8. Qc2 h5 9. Rd1 Nd5 10. Ne5 Bc3 11. bxc3 g5 12. e4 c6 13. Bxg5 Qc7 14. Nf3 e5 15. Na3 Bg4 16. dxe5 Bxf3 17. Bxf3 Qd8 18. Bc1 Qg5 19. h4 Rf8 20. Nxc4 Nxc3 21. Bxg5 f6 22. Nd6+ Kd7 23. Ne8+ Nd5 24. e6+ Kxe6 25. exd5+ cxd5 26. Re1+ Kf7 27. Bxd5# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "7.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Larsen's Opening"]
+[ECO "A01"]
+[Termination "checkmate"]
+[PlyCount "26"]
+
+1. b3 e5 2. Bb2 Nc6 3. e3 d5 4. Bb5 Bd6 5. Bxc6+ bxc6 6. Nf3 Qe7 7. O-O Bg4 8. Nc3 f5 9. h4 Nf6 10. d4 e4 11. Qd2 exf3 12. gxf3 Bxf3 13. Nb5 Ne4 14. Nxd6+ Qxd6 15. Qa5 Kd7 16. c4 Qg6+ 17. Kh2 Qg2# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "7.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Larsen's Opening"]
+[ECO "A01"]
+[Termination "checkmate"]
+[PlyCount "73"]
+
+1. b3 e5 2. Bb2 Nc6 3. e3 d5 4. Bb5 Bd6 5. d4 Bb4+ 6. c3 Qg5 7. Bxc6+ bxc6 8. Kf1 Ba6+ 9. c4 dxc4 10. Qe2 Kd8 11. Nf3 cxb3 12. Qxa6 Bc3 13. Nxc3 Nf6 14. axb3 h6 15. Ba3 c5 16. Qc6 Rf8 17. d5 Rc8 18. Qa6 Ra8 19. h3 e4 20. Nxg5 hxg5 21. d6 cxd6 22. Qxd6+ Nd7 23. h4 gxh4 24. Qd1 h3 25. Nxe4 hxg2+ 26. Kxg2 Rb8 27. Rh4 Rb4 28. Kf1 Rxe4 29. Rxe4 c4 30. Rg4 cxb3 31. f3 Rh8 32. Rg1 Rg8 33. Kf2 g5 34. e4 g4 35. Be7+ Kxe7 36. Rxa7 g3+ 37. Rxg3 Rf8 38. f4 Ke6 39. Qd5+ Ke7 40. Qxd7+ Kf6 41. Qe7# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "8.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Dutch Defense: Stonewall"]
+[ECO "A90"]
+[Termination "checkmate"]
+[PlyCount "94"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 d5 5. O-O Bd6 6. Nc3 Bd7 7. Be3 Nc6 8. Nb5 a6 9. Nxd6+ cxd6 10. Qd2 Rc8 11. Nh4 Qb6 12. f4 Na5 13. c4 Rxc4 14. Rab1 Rc8 15. Bh3 Ne4 16. Qb4 Qxb4 17. b3 Rc6 18. Ra1 Kd8 19. Rf3 g5 20. fxg5 Re8 21. Kf1 f4 22. gxf4 Ng3+ 23. Rxg3 Kc7 24. Rf3 Kd8 25. Bg4 Rc3 26. f5 Nc6 27. f6 Rh8 28. Ke1 Rxe3+ 29. Kf1 Qxd4 30. Rxe3 Ne5 31. Rxe5 Qxg4 32. Nf3 Qh3+ 33. Kg1 Qg4+ 34. Kf2 Rf8 35. Rf5 Qe4 36. Ke1 Rh8 37. Rf4 Qxf4 38. e3 Qxe3+ 39. Kf1 d4 40. h4 Qxf3+ 41. Ke1 Qc3+ 42. Ke2 Qc2+ 43. Kf1 Qd3+ 44. Kg1 Qe3+ 45. Kf1 Bb5+ 46. Kg2 Qd2+ 47. Kg1 d3 48. g6 Qe3+ 49. Kf1 d2+ 50. Kg2 Bc6+ 51. Kf1 Qf3+ 52. Kg1 Qg2# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "8.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Dutch Defense: Stonewall"]
+[ECO "A90"]
+[Termination "checkmate"]
+[PlyCount "53"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 d5 5. O-O Bd6 6. c3 Nfd7 7. Re1 f4 8. gxf4 Bb4 9. Qc2 g5 10. cxb4 h6 11. b5 g4 12. Ne5 Nxe5 13. fxe5 Kf7 14. b3 Qd7 15. a4 Rf8 16. Qa2 a5 17. Rf1 Ra7 18. f4 gxf3 19. Rxf3+ Ke8 20. Rxf8+ Kxf8 21. Bxh6+ Ke8 22. Qd2 b6 23. Nc3 Qh7 24. e4 Qxh6 25. Qxh6 dxe4 26. Qh8+ Kd7 27. Qg7+ Ke8 28. Qh8+ Kf7 29. Rf1+ Kg6 30. Rf6+ Kg5 31. Nxe4+ Kg4 32. Qh3# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "9.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Dutch Defense: Leningrad"]
+[ECO "A87"]
+[Termination "checkmate"]
+[PlyCount "110"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 g6 4. Nf3 Bg7 5. O-O O-O 6. c4 c6 7. Bf4 d6 8. Nc3 Qe8 9. Nb5 Na6 10. Bh6 cxb5 11. e3 Bxh6 12. d5 Qd8 13. g4 f4 14. g5 b4 15. gxh6 Bg4 16. Bh3 fxe3 17. Bxg4 e5 18. dxe6 Nxg4 19. fxe3 Qe7 20. Qd2 Nxh6 21. c5 Nf5 22. cxd6 Nxd6 23. Kh1 Rad8 24. Rfb1 Rxf3 25. Qc1 Ne8 26. Qc4 Rf6 27. Qc1 Rd6 28. Qc4 Rdxe6 29. Qg4 Kf8 30. Rf1 Rd6 31. Rxf6+ Nxf6 32. Qc8+ Kg7 33. Qc1 Re6 34. e4 b3 35. axb3 b5 36. e5 Ng4 37. Kg1 Qb7 38. Qd1 Qb6+ 39. Kh1 Qc6+ 40. Kg1 Qb6+ 41. Kg2 Ne3+ 42. Kg3 Nxd1 43. Rxd1 Qe3+ 44. Kg4 h5+ 45. Kh4 Qe4+ 46. Kg3 Qxe5+ 47. Kh3 Qf5+ 48. Kg3 Qg4+ 49. Kf2 Qe2+ 50. Kg3 Qe5+ 51. Kf3 Rf6+ 52. Kg2 Rf2+ 53. Kxf2 Qf5+ 54. Ke1 Qe4+ 55. Kd2 Nc5 56. Rf1 Qb4+ 57. Kc2 Qe4+ 58. Kc3 Qe3+ 59. Kc2 Qd3+ 60. Kc1 Nxb3# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "9.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Dutch Defense: Leningrad"]
+[ECO "A87"]
+[Termination "checkmate"]
+[PlyCount "69"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 g6 4. Nf3 Bg7 5. O-O O-O 6. c4 d6 7. b3 Nfd7 8. Nc3 e5 9. dxe5 dxe5 10. Ng5 Bh6 11. Bd5+ Kg7 12. Ne6+ Kf7 13. Nxd8+ Kg7 14. a3 f4 15. Ne6+ Kf6 16. Ne4+ Kf5 17. a4 f3 18. g4+ Kxg4 19. Bxh6 fxe2 20. h3+ Kh5 21. Qe1 exf1=Q+ 22. Qxf1 Kxh6 23. Qe1 Rf6 24. Qc1+ Rf4 25. b4 g5 26. N4xg5 Rg4+ 27. hxg4 c6 28. Nf3+ Kg6 29. Qb1+ Kf6 30. Qf5+ Ke7 31. Qxh7+ Kd6 32. c5+ Nxc5 33. Qc7+ Kxd5 34. Qxe5+ Kc4 35. Rc1+ Kxb4 36. Qe1+ Ka3 37. Qc3+ Kxa4 38. Ra1+ Kb5 39. Nfd4+ Kb6 40. Qb4# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "10.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Old Indian Defense"]
+[ECO "A53"]
+[Termination "checkmate"]
+[PlyCount "34"]
+
+1. d4 Nf6 2. c4 d6 3. Nc3 e5 4. Nf3 Nbd7 5. dxe5 Nxe5 6. Bh6 Nxf3+ 7. exf3 Qe7+ 8. Be2 gxh6 9. Nb5 Be6 10. Qd2 c6 11. O-O cxb5 12. h3 Rg8 13. f4 bxc4 14. f5 Bxf5 15. h4 Ne4 16. Qc1 Qxh4 17. f4 d5 18. Bd3 Bc5+ 19. Rf2 Qxf2+ 20. Kh2 Qg3+ 21. Kh1 Qh4# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "10.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Old Indian Defense"]
+[ECO "A53"]
+[Termination "checkmate"]
+[PlyCount "69"]
+
+1. d4 Nf6 2. c4 d6 3. Nc3 e5 4. Nf3 Nbd7 5. Qc2 e4 6. Nxe4 Nxe4 7. Qxe4+ Be7 8. e3 Kf8 9. Be2 Bg5 10. Bd2 c6 11. Qc2 Rg8 12. h4 Bxh4 13. Rxh4 g5 14. Rxh7 g4 15. Nh2 Qg5 16. e4 Nb8 17. Qc3 Bf5 18. Rxf7+ Kxf7 19. Nxg4 Bxg4 20. Bxg5 Bxe2 21. Bf4 Bg4 22. f3 Bh5 23. Qd2 Rxg2 24. Qxg2 c5 25. Bxd6 Nc6 26. Qh2 Nxd4 27. Qxh5+ Kg7 28. Kf2 Rg8 29. Qe5+ Kf7 30. Qf4+ Ke6 31. Qe5+ Kf7 32. a3 Nc6 33. Qd5+ Kg7 34. b3 Kf6 35. e5+ Kf5 36. Qf7+ Kg5 37. a4 Nd4 38. Qxg8+ Kf5 39. Qg4# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "11.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Polish Opening"]
+[ECO "A00"]
+[Termination "checkmate"]
+[PlyCount "28"]
+
+1. b4 e5 2. Bb2 Bxb4 3. Bxe5 Nf6 4. c4 O-O 5. e4 Nc6 6. Nf3 Nxe4 7. Qc1 d5 8. Bd3 Ng5 9. cxd5 Nxe5 10. Nxe5 Qxd5 11. Nc3 Qxe5+ 12. Ne4 Nxe4 13. f4 Qe6 14. f5 Qd5 15. f6 Nxd2 16. Rb1 Re8+ 17. Kf2 Qd4+ 18. Kg3 Bd6# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "11.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Polish Opening"]
+[ECO "A00"]
+[Termination "checkmate"]
+[PlyCount "19"]
+
+1. b4 e5 2. Bb2 Bxb4 3. Bxe5 Nf6 4. c4 O-O 5. e3 d6 6. Bd4 Bg4 7. Nf3 Bxf3 8. Qxf3 Nh5 9. Qxh5 c5 10. Bc3 Qh4 11. Qf3 Qxh2 12. Qg4 Qh6 13. Bb2 Qxh1 14. Qxg7# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "12.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Scandinavian: Mieses-Kotroc"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "30"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Be2 Nc6 6. Be3 Nd5 7. Rc1 e5 8. Bh6 gxh6 9. Nf3 Bb4 10. O-O Nf4 11. Nb5 e4 12. Nd6+ Ke7 13. Nf5+ Qxf5 14. Ra1 Bd6 15. h4 exf3 16. gxf3 Nh3+ 17. Kg2 Qg6+ 18. Kh1 Rg8 19. f4 Qg2# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "12.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Scandinavian: Mieses-Kotroc"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "23"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Bb5+ Nfd7 6. Nf3 e5 7. Nxe5 Bb4 8. Bd2 h5 9. Qe2 O-O 10. Nc4 Qb6 11. O-O-O Qxd4 12. Rhe1 Bxc3 13. Bxc3 Qxc4 14. Bxc4 Nc6 15. Qxh5 g5 16. Qg6# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "13.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Alekhine Defense: Modern"]
+[ECO "B04"]
+[Termination "checkmate"]
+[PlyCount "40"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. Bc4 c6 6. Be2 Bf5 7. Be3 Nxe3 8. fxe3 dxe5 9. Nc3 Nd7 10. Nxe5 Bg7 11. Nxd7 Bxd7 12. O-O e5 13. dxe5 Bf5 14. Qxd8+ Rxd8 15. h4 Rd2 16. Nb5 cxb5 17. Bxb5+ Ke7 18. Be2 Bh6 19. c4 Rxe2 20. c5 Bg4 21. Rxf7+ Ke8 22. Rxb7 Bxe3+ 23. Kf1 Rf8+ 24. Rf7 Rxf7# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "13.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Alekhine Defense: Modern"]
+[ECO "B04"]
+[Termination "checkmate"]
+[PlyCount "21"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. c4 dxe5 6. Qa4+ c6 7. cxd5 Bg4 8. dxc6 Nxc6 9. dxe5 Bxf3 10. gxf3 Bh6 11. Bxh6 b5 12. Qe4 g5 13. Qxc6+ Qd7 14. Qxa8+ Qc8 15. Qxc8# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "14.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Pirc Defense: Classical"]
+[ECO "B08"]
+[Termination "checkmate"]
+[PlyCount "114"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O c6 7. a4 a5 8. h3 Nfd7 9. Bg5 Re8 10. h4 Qc7 11. Bf4 Na6 12. Nd5 cxd5 13. exd5 Nf6 14. Be3 h5 15. c4 Qd8 16. Kh2 e6 17. Kg3 exd5 18. cxd5 Nc7 19. Kf4 Bh6+ 20. Kg3 Bxe3 21. fxe3 Bf5 22. Qd2 Be4 23. Ng5 b6 24. Nxe4 Rxe4 25. Qd1 Ncxd5 26. Rxf6 Rxe3+ 27. Rf3 Qe7 28. Rxe3 Qxe3+ 29. Kh2 Re8 30. Bb5 Re6 31. Bc4 Re4 32. Qf3 Rf4 33. Kg3 Rxf3+ 34. gxf3 Nc7 35. Bxf7+ Kh8 36. Bc4 g5 37. d5 gxh4+ 38. Kxh4 Qd4+ 39. Kxh5 b5 40. Be2 Qxd5+ 41. Kh6 Qe6+ 42. Kh5 Qxe2 43. b4 Qh2+ 44. Kg4 Kg8 45. bxa5 Qg2+ 46. Kh4 Qh2+ 47. Kg5 Qg3+ 48. Kf5 b4 49. a6 Qh3+ 50. Kg5 Qg2+ 51. Kh4 Qf2+ 52. Kh5 Qc5+ 53. Kh6 Qc3 54. Rg1+ Kf8 55. Rg8+ Kxg8 56. a7 Na8 57. Kh5 Qe5+ 58. Kg6 b3 59. a5 b2 60. f4 b1=Q+ 61. f5 Qg1+ 62. Kh5 Qeh2# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "14.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Pirc Defense: Classical"]
+[ECO "B08"]
+[Termination "checkmate"]
+[PlyCount "31"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. Be3 Nc6 7. d5 e5 8. dxc6 bxc6 9. Qd3 Nd7 10. a3 Bb7 11. g4 Qc8 12. h4 Nc5 13. Qd2 Ne6 14. Bh6 Bxh6 15. Qxh6 Qd7 16. O-O-O c5 17. h5 c4 18. Bxc4 d5 19. Nxd5 Rac8 20. Nf6+ Kh8 21. Qxh7# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "15.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Caro-Kann: Classical"]
+[ECO "B18"]
+[Termination "checkmate"]
+[PlyCount "26"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 7. Nf3 e6 8. Be2 Nf6 9. Bxh6 gxh6 10. Kd2 c5 11. Kc1 cxd4 12. Bb5+ Nbd7 13. Be2 Bc5 14. Nh5 Bxh5 15. Nxd4 Bxe2 16. Qd2 Bxd4 17. f3 Qb6 18. h5 Qxb2# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "15.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Caro-Kann: Classical"]
+[ECO "B18"]
+[Termination "checkmate"]
+[PlyCount "63"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 7. c3 e6 8. Bd3 Bxd3 9. a3 Bb4 10. Qxd3 Qd7 11. cxb4 Ne7 12. Bd2 Nf5 13. O-O-O Nxd4 14. Nh3 Nb3+ 15. Qxb3 Kf8 16. Bf4 g5 17. Rxd7 gxf4 18. Rxb7 c5 19. Ne2 Nc6 20. Kb1 Nd4 21. Qc3 Rg8 22. Qxc5+ Kg7 23. Qxd4+ Kf8 24. Qc5+ Kg7 25. Qe5+ Kf8 26. Qc5+ Kg7 27. Qe5+ Kf8 28. b3 Rc8 29. Qd6+ Kg7 30. Qe5+ Kf8 31. Qd6+ Kg7 32. f3 Rcf8 33. Qd4+ Kg6 34. Nhxf4+ Kf5 35. Rb5+ e5 36. Ng3+ Kf6 37. Qxe5# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "16.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Caro-Kann: Advance"]
+[ECO "B12"]
+[Termination "checkmate"]
+[PlyCount "42"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 Nd7 6. Bh6 gxh6 7. O-O Qb6 8. Nc3 O-O-O 9. Nb5 Kb8 10. Nxa7 Qxa7 11. Ng5 Bg6 12. Nxf7 Bxf7 13. h4 c5 14. dxc5 Nxc5 15. f4 Ne4+ 16. Kh1 Ng3+ 17. Kh2 Nxf1+ 18. Kh1 Bc5 19. Qc1 Ng3+ 20. Kh2 Nxe2 21. Qd2 Ng1 22. Kg3 Ne7 23. f5 Rhg8+ 24. Kh2 Rg4 25. f6 Rxh4+ 26. Kg3 Nf5# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "16.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Caro-Kann: Advance"]
+[ECO "B12"]
+[Termination "checkmate"]
+[PlyCount "61"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 Nd7 6. a4 Bb4+ 7. c3 Bg4 8. cxb4 Bxf3 9. gxf3 c5 10. Na3 h6 11. bxc5 Qa5+ 12. Kf1 g5 13. h4 Qc7 14. Bd3 Nxc5 15. Bc2 Nf6 16. hxg5 Nfe4 17. gxh6 Nd2+ 18. Bxd2 Qc6 19. Nb5 Nd7 20. Rc1 Qxb5+ 21. axb5 b6 22. Ba4 Rd8 23. Bg5 Ra8 24. Rc7 Rd8 25. f4 Ra8 26. Rg1 Nb8 27. h7 Rxh7 28. f5 exf5 29. Rc8+ Kd7 30. Rc7+ Kxc7 31. b3 Kd7 32. f3 Ke6 33. Bf6 f4 34. Qc2 Nd7 35. Qc6+ Kf5 36. Rg5# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "17.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Caro-Kann: Panov-Botvinnik"]
+[ECO "B13"]
+[Termination "checkmate"]
+[PlyCount "46"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 e6 6. Bd3 dxc4 7. Bh6 cxd3 8. Nb5 Bb4+ 9. Kf1 Bd7 10. Nd6+ Kf8 11. Nf3 Bc6 12. Bxg7+ Kg8 13. Bxh8 Bxd6 14. d5 exd5 15. Bxf6 Qxf6 16. Qd2 d4 17. Qc1 Nd7 18. Ke1 Re8+ 19. Kd1 Bxf3+ 20. gxf3 d2 21. Rg1+ Kh8 22. Qxd2 Nc5 23. Kc2 Bxh2 24. Rg8+ Rxg8 25. Rf1 d3+ 26. Kb1 Bf4 27. Rg1 Rxg1+ 28. Qd1 Rxd1# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "17.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Caro-Kann: Panov-Botvinnik"]
+[ECO "B13"]
+[Termination "checkmate"]
+[PlyCount "97"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 e6 6. Qa4+ Qd7 7. cxd5 Bb4 8. Qxb4 Nc6 9. dxc6 Qxc6 10. Qb3 Ne4 11. Nce2 g5 12. Qe3 h6 13. Nf3 g4 14. Nfg1 g3 15. fxg3 Qc4 16. Qf4 b6 17. Qxe4 Ba6 18. Bd2 Qc7 19. Bf4 e5 20. Bxe5 Rd8 21. Bxc7+ Kd7 22. Bxd8 Rxd8 23. Qg4+ f5 24. Qxf5+ Ke8 25. Qe6+ Kf8 26. Qxh6+ Kf7 27. a3 b5 28. Qf4+ Kg6 29. Qg4+ Kh6 30. Qe6+ Kh7 31. Qe7+ Kh6 32. Qe6+ Kh7 33. Qe7+ Kh6 34. Qf6+ Kh7 35. Qh4+ Kg7 36. Qxd8 b4 37. Qe7+ Kh6 38. Qd6+ Kh7 39. Qe7+ Kh6 40. Qf6+ Kh7 41. Qf5+ Kh6 42. Qf6+ Kh7 43. Qf5+ Kh6 44. Qh3+ Kg7 45. Qd7+ Kh6 46. Qd6+ Kh7 47. Qc7+ Kh6 48. Qc6+ Kh7 49. Qc2+ Kh6 50. Qd2+ Kh7 51. axb4 Bc8 52. Rxa7+ Kh8 53. Qh6+ Kg8 54. Qg7# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "18.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Sicilian: Closed"]
+[ECO "B23"]
+[Termination "checkmate"]
+[PlyCount "52"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. d3 d6 6. Nb5 Qa5+ 7. Qd2 Nb4 8. Nxd6+ exd6 9. b3 Bxa1 10. h3 Nf6 11. d4 Nd7 12. dxc5 Qxc5 13. Nf3 Ne5 14. Nxe5 Bc3 15. f4 Bxd2+ 16. Kd1 Qxc2+ 17. Ke2 Bxf4+ 18. Kf3 Qc3+ 19. Kxf4 Qxe5+ 20. Ke3 Qc5+ 21. Kf3 d5 22. a4 dxe4+ 23. Ke2 Qc2+ 24. Bd2 Bf5 25. a5 Qd3+ 26. Ke1 Nc2+ 27. Kd1 Ne3+ 28. Ke1 Nc2+ 29. Kf2 Qd4+ 30. Be3 Qxe3+ 31. Kf1 Qe1# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "18.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Sicilian: Closed"]
+[ECO "B23"]
+[Termination "checkmate"]
+[PlyCount "59"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. d3 d6 6. h3 Nf6 7. Be3 e6 8. Nf3 Kf8 9. O-O g5 10. d4 Bh6 11. a4 Nxe4 12. Nxe4 cxd4 13. Bd2 Qd7 14. c4 Rg8 15. c5 dxc5 16. Nxc5 Qc7 17. a5 Bd7 18. b4 Qd8 19. Qb3 Qxa5 20. b5 Qxa1 21. Nxd7+ Kg7 22. h4 Qxf1+ 23. Kxf1 g4 24. Bxh6+ Kxh6 25. bxc6 bxc6 26. Nxd4 c5 27. Nf5+ Kg6 28. Qa4 Kh5 29. Nf6+ Kg6 30. Nd7 Kh5 31. f3 gxf3 32. Ng7+ Kg6 33. Qe4+ Kh6 34. Qf4+ Kxg7 35. Qf6# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "19.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Sicilian: Alapin"]
+[ECO "B22"]
+[Termination "checkmate"]
+[PlyCount "40"]
+
+1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 e6 6. Be2 cxd4 7. Bh6 d3 8. c4 Qa5+ 9. Nc3 dxe2 10. Kxe2 e5 11. Nb5 Nc6 12. h4 Be6 13. Rf1 Bxc4+ 14. Ke3 Qxb5 15. Kd2 O-O-O+ 16. Kc2 gxh6 17. Nxe5 Nb4+ 18. Kc1 Bxf1 19. Qxd8+ Kxd8 20. Nxf7+ Kc7 21. Ne5 Qc5+ 22. Kd2 Qd6+ 23. Kc1 Qc5+ 24. Kd1 Qc2+ 25. Ke1 Qe2# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "19.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Sicilian: Alapin"]
+[ECO "B22"]
+[Termination "checkmate"]
+[PlyCount "101"]
+
+1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 e6 6. Be3 Qxf3 7. Qxf3 g5 8. g4 h5 9. Bb5+ Nc6 10. Bxc6+ bxc6 11. Qxc6+ Nd7 12. dxc5 Bxc5 13. Qe4 Nb8 14. Qxa8 Bxe3 15. gxh5 Bxf2+ 16. Kxf2 e5 17. Re1 Bg4 18. Qxb8+ Ke7 19. Qxa7+ Kd6 20. a3 Ra8 21. Qb6+ Kd7 22. Qb7+ Kd6 23. Qb4+ Kc6 24. Qc4+ Kd6 25. b3 Bxh5 26. Rd1+ Bxd1 27. Qd3+ Ke6 28. Qxd1 Ra7 29. a4 g4 30. Qxg4+ Kd5 31. Qg3 e4 32. Ke1 Ra5 33. Kd1 Kc5 34. Qf2+ Kc6 35. Qa2 e3 36. Qg2+ Kd6 37. Qg3+ Kd7 38. Qxe3 Rd5+ 39. Nd2 Ra5 40. Qd4+ Ke8 41. Qe3+ Kd7 42. b4 Rxa4 43. Rxa4 Kc6 44. Qc5+ Kd7 45. h3 Ke6 46. Qc6+ Ke5 47. Qc7+ Ke6 48. Qb6+ Ke5 49. Qd4+ Ke6 50. Qe3+ Kd5 51. Qd4+ Kc6 52. Qc5+ Kd7 53. Ra7+ Ke6 54. Qb6+ Kf5 55. Ra5+ Kf4 56. Qf2# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "20.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Sicilian: Classical"]
+[ECO "B56"]
+[Termination "checkmate"]
+[PlyCount "146"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Be2 e5 7. Nxc6 bxc6 8. Be3 h6 9. Rc1 Rb8 10. f4 exf4 11. b3 fxe3 12. h4 Nd7 13. Nd5 cxd5 14. O-O Bb7 15. Ra1 Ba8 16. exd5 Ne5 17. c4 h5 18. c5 dxc5 19. Rxf7 Qd6 20. Rxa7 Qxd5 21. Qxd5 Bxd5 22. Ra4 Bc6 23. Kh1 Rb6 24. Rf1 Rh6 25. Rxf8+ Kxf8 26. Rf4+ Nf7 27. Rf1 Ke7 28. Bd3 Kf8 29. Kg1 Rb7 30. b4 cxb4 31. Be2 Re7 32. a3 Rg6 33. g3 b3 34. Rb1 b2 35. Rxb2 Re8 36. Rb3 Rxg3+ 37. Kf1 Rf3+ 38. Ke1 Rf2 39. Rd3 Nd8 40. Rxe3 Rf6 41. Rd3 Rf4 42. Kd2 Rf5 43. Kc1 g6 44. Rxd8 Rc5+ 45. Kb2 Rxd8 46. a4 Rd2+ 47. Kb3 Rxe2 48. Kb4 Rc1 49. Kb3 Rd2 50. a5 Bd5+ 51. Kb4 Rb2+ 52. Ka3 Ra2+ 53. Kb4 Rb1+ 54. Kc5 Raa1 55. Kxd5 Kg7 56. a6 Rd1+ 57. Kc6 Rac1+ 58. Kb7 Re1 59. a7 Re7+ 60. Kb8 Re8+ 61. Kb7 Rb1+ 62. Kc7 Re7+ 63. Kd8 Ra1 64. Kxe7 Rxa7+ 65. Kd6 Ra5 66. Kc7 Ra4 67. Kd8 g5 68. hxg5 Ra1 69. Kc8 h4 70. g6 Rg1 71. Kb7 Rg5 72. Kc7 Ra5 73. Kb6 Ra2 74. Kc6 Kxg6 75. Kd7 Ra3 76. Ke8 Ra7 77. Kf8 Ra2 78. Kg8 Ra8# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "20.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Sicilian: Classical"]
+[ECO "B56"]
+[Termination "checkmate"]
+[PlyCount "105"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. h3 Bg4 7. Nxc6 Bxd1 8. Nxd8 Nd7 9. Nxd1 a5 10. Nxb7 Ra7 11. Nxd6+ exd6 12. Bf4 g5 13. Bxg5 h6 14. Bd2 d5 15. Ne3 dxe4 16. Nf5 e3 17. fxe3 Bc5 18. Bc3 Bb4 19. a3 Bxc3+ 20. Ke2 Bxb2 21. Nd6+ Kf8 22. Ra2 Bc3 23. Nb5 Nc5 24. Nxc3 Ne6 25. g3 Nd4+ 26. Kd2 Ne6 27. Ke1 Rd7 28. Bd3 Rxd3 29. cxd3 Nd8 30. a4 Ne6 31. Rf1 Rg8 32. Rg2 Nc5 33. d4 Nd3+ 34. Kd1 Ke7 35. e4 Rb8 36. g4 Ke6 37. Rc2 Rb3 38. d5+ Ke5 39. Rxf7 Rb1+ 40. Kd2 Kd4 41. Nxb1 Kxe4 42. Re7+ Kd4 43. Rcc7 Kxd5 44. Nc3+ Kd6 45. Nb5+ Kd5 46. Kxd3 h5 47. Red7+ Ke5 48. Re7+ Kf4 49. Kd4 Kg3 50. h4 hxg4 51. h5 Kh4 52. h6 Kg5 53. h7 Kf4 54. Ra7 Kg3 55. h8=Q Kg2 56. Re2+ Kg1 57. Qh2+ Kf1 58. Rf7# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "21.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Sicilian: Dragon"]
+[ECO "B70"]
+[Termination "checkmate"]
+[PlyCount "166"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Nxc6 Ng4 9. Be2 Nxe3 10. Qd2 Nxg2+ 11. Kf2 bxc6 12. f4 Rb8 13. Rhb1 Bh3 14. Kg3 e5 15. fxe5 Qh4+ 16. Kf3 Bh6 17. exd6 Bxd2 18. d7+ Bxd7 19. Nb5 Ne1+ 20. Rxe1 Qh5+ 21. Kg3 Qe5+ 22. Kf3 Qf4+ 23. Kg2 Rxb5 24. c4 Rg5+ 25. Kh1 Rg4 26. Rf1 Qe5 27. Rxf7 Rxe4 28. Rxh7 Rf8 29. Rf7 Rxe2 30. Rxf8+ Ke7 31. Rf7+ Kd6 32. Rxd7+ Kc5 33. Rd5+ cxd5 34. Kg1 Qd4+ 35. Kh1 Re1+ 36. Rxe1 Kxc4 37. Kg2 Qxb2 38. Re4+ d4 39. Kg3 g5 40. Re2 Qb8+ 41. Kg4 Bb4 42. Rc2+ Kd5 43. Kxg5 Qd8+ 44. Kh5 Qh8+ 45. Kg6 d3 46. Rg2 d2 47. Rxd2+ Bxd2 48. Kf7 Qxh2 49. a4 Kc4 50. Kg6 Qh3 51. a5 Bh6 52. Kf6 Bd2 53. Ke7 Qh7+ 54. Kd6 Qh6+ 55. Kd7 Qh3+ 56. Ke7 Qh4+ 57. Ke6 Qh7 58. Ke5 a6 59. Ke6 Be3 60. Kd6 Bf4+ 61. Ke6 Bg5 62. Ke5 Qg7+ 63. Ke4 Qb7+ 64. Kf5 Qb5+ 65. Kg6 Qxa5 66. Kh5 Qd2 67. Kg6 Qd5 68. Kg7 Bd2 69. Kh7 Qa5 70. Kg6 Qd5 71. Kg7 Qd8 72. Kg6 Qd7 73. Kh5 Qd6 74. Kg4 a5 75. Kh5 Qf4 76. Kg6 Kc3 77. Kg7 Kb3 78. Kh7 Kc2 79. Kg7 Kb3 80. Kh8 Qf5 81. Kg7 a4 82. Kh8 Kb2 83. Kg7 Bf4 84. Kg8 Kb3 85. Kg7 a3 86. Kh8 a2 87. Kg7 a1=Q+ 88. Kg8 Qa8+ 89. Kg7 Qaf8# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "21.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Sicilian: Dragon"]
+[ECO "B70"]
+[Termination "checkmate"]
+[PlyCount "15"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. h3 Bg4 8. hxg4 e5 9. Ndb5 Nc6 10. Be2 Nd7 11. Qd5 g5 12. Nxd6+ Ke7 13. a3 Kf8 14. Qxf7# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "22.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Sicilian: Scheveningen"]
+[ECO "B80"]
+[Termination "checkmate"]
+[PlyCount "34"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6 6. Be3 a6 7. Be2 Qc7 8. f4 Nc6 9. Nxc6 Bd7 10. Rb1 Bxc6 11. Nb5 axb5 12. e5 Nd5 13. Ra1 Qa5+ 14. c3 Qd8 15. exd6 Nxe3 16. d7+ Ke7 17. Qc1 Nxg2+ 18. Kd2 Kxd7 19. Kd3 Bc5 20. Qd1 Ne3 21. c4 Ke8+ 22. Kc3 b4+ 23. Kb3 Ba4# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "22.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Sicilian: Scheveningen"]
+[ECO "B80"]
+[Termination "checkmate"]
+[PlyCount "21"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6 6. Be3 a6 7. Qe2 Nfd7 8. a3 Qc7 9. h4 Be7 10. O-O-O e5 11. Nf5 a5 12. Nd5 Bxh4 13. g3 g5 14. Nxc7+ Kf8 15. Qh5 Nc6 16. Qh6+ Kg8 17. Qg7# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "23.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf"]
+[ECO "B90"]
+[Termination "checkmate"]
+[PlyCount "26"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be7 8. Be2 Be6 9. Nd4 exd4 10. Bxd4 O-O 11. Bxf6 gxf6 12. f4 f5 13. e5 d5 14. Rc1 Nc6 15. Nxd5 Bxd5 16. c4 Bh4+ 17. Kf1 Bxg2+ 18. Kxg2 Qb6 19. Kf3 Qf2# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "23.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf"]
+[ECO "B90"]
+[Termination "checkmate"]
+[PlyCount "53"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. Nd5 Ra7 9. Bxa7 Nfd7 10. Qe2 a5 11. Qe3 g5 12. Be2 Bxd5 13. exd5 Qc7 14. Kd1 e4 15. Re1 Bh6 16. g4 Ne5 17. Qxe4 f5 18. Bb5+ Kf7 19. Qxf5+ Kg7 20. Nd4 Rf8 21. Ne6+ Kg8 22. Nxf8 Kg7 23. Ne6+ Kg8 24. Re3 Qc8 25. c3 Nec6 26. dxc6 Qxc6 27. Bd3 Qh1+ 28. Kd2 Qd1+ 29. Kxd1 Bg7 30. a3 Nc6 31. Qxh7+ Kf7 32. Bg6+ Ke7 33. Qxg7# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "24.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "Sicilian: Richter-Rauzer"]
+[ECO "B60"]
+[Termination "checkmate"]
+[PlyCount "62"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Bg5 e6 7. Be2 Be7 8. Nxc6 bxc6 9. Rc1 O-O 10. f4 h6 11. Bxf6 gxf6 12. Nb5 cxb5 13. e5 d5 14. O-O b4 15. exf6 Bxf6 16. c3 Re8 17. cxb4 Bd7 18. Rb1 a5 19. bxa5 Rxa5 20. b4 Ra3 21. Rb3 Qb6+ 22. Kh1 Ra7 23. Ra3 Rxa3 24. f5 exf5 25. h4 Ree3 26. Kg1 Rf3+ 27. Rf2 Rfe3 28. Rf1 Rxe2+ 29. Kh2 Qd6+ 30. Kg1 Rxg2+ 31. Kxg2 Qg3+ 32. Kh1 Qxh4+ 33. Kg1 Rg3+ 34. Kf2 Qh2+ 35. Ke1 Bc3+ 36. Qd2 Re3+ 37. Kd1 Qxd2# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "24.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "Sicilian: Richter-Rauzer"]
+[ECO "B60"]
+[Termination "checkmate"]
+[PlyCount "27"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Bg5 e6 7. Bb5 Nd7 8. Qd2 Qxg5 9. Qxg5 Nxd4 10. O-O-O f5 11. Rxd4 e5 12. exf5 Be7 13. Qg4 exd4 14. Nd5 Bg5+ 15. f4 h5 16. Nc7+ Kf7 17. Qxg5 Rg8 18. Re1 Rf8 19. Re7+ Kg8 20. Qxg7# 1-0
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "25.1"]
+[White "Mahix-VarD"]
+[Black "Stockfish-1320"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "checkmate"]
+[PlyCount "58"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 f5 7. Be3 c4 8. O-O cxd3 9. Nbd2 Nd8 10. Nc4 dxc4 11. d5 Qc7 12. h4 b5 13. Qc1 b4 14. cxb4 exd5 15. Bh6 f4 16. b5 Bf5 17. b6 Qxb6 18. Qd2 Bb4 19. Bxg7 Kf7 20. Bxh8 Bxd2 21. Ng5+ Kf8 22. Bg7+ Ke8 23. Nf3 Ne6 24. Bh6 c3 25. b3 Rc8 26. a3 Ra8 27. Bxf4 Nxf4 28. a4 Ne2+ 29. Kh2 Bf4+ 30. g3 Qg6 31. a5 Be4 32. e6 Bxg3+ 33. fxg3 Qxg3+ 34. Kh1 Qh3# 0-1
+
+[Event "Stockfish 1320 Calibration Benchmark"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.10"]
+[Round "25.2"]
+[White "Stockfish-1320"]
+[Black "Mahix-VarD"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "checkmate"]
+[PlyCount "51"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. O-O Bb4 8. cxb4 d3 9. Qxd3 Nf6 10. h3 Nd7 11. Qc3 Kf8 12. Re1 d4 13. Qa3 Qc7 14. Bg5 Ndb8 15. Rc1 Qd7 16. b5+ Ne7 17. Bxe7+ Ke8 18. Bg5 h6 19. g4 hxg5 20. Bd1 Rg8 21. Rc2 Kd8 22. Nxg5 b6 23. Rc4 d3 24. Bf3 Bb7 25. Nd2 Rf8 26. Bxb7 Ke8 27. Rac1 Qd8 28. Bxa8 Qxg5 29. Qxd3 Nc6 30. Bxc6+ Ke7 31. Qd7# 1-0
+

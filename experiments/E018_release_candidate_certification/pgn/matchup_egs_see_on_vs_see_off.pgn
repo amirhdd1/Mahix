@@ -1,0 +1,700 @@
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "6.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1-0"]
+[Opening "King's Indian Attack"]
+[ECO "A07"]
+[Termination "checkmate"]
+[PlyCount "38"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. d3 Nfd7 6. Bh3 Bb4 7. d4 h5 8. c4 dxc4 9. e4 g5 10. Be3 g4 11. Bg5 Qxg5 12. Nxg5 c3 13. Nxc3 gxh3 14. Nb5 Rf8 15. Nxc7+ Kd8 16. Ngxe6+ fxe6 17. Nxe6+ Ke7 18. Nc7 Kf7 19. Qxh5+ Ke7 20. Qh4+ Kf7 21. Qh7+ Kf6 22. e5+ Kg5 23. f4+ Kg4 24. Qg6# 1-0
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "6.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "King's Indian Attack"]
+[ECO "A07"]
+[Termination "checkmate"]
+[PlyCount "48"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. d3 Nfd7 6. Bh3 Bb4 7. d4 h5 8. c4 dxc4 9. e4 g5 10. Be3 g4 11. Bg5 Qxg5 12. Nxg5 c3 13. Nxc3 gxh3 14. Nb5 Rf8 15. Nxc7+ Kd8 16. Ngxe6+ fxe6 17. Nxe6+ Ke7 18. Nc7 Kf7 19. Qxh5+ Ke7 20. Qh4+ Kd6 21. Rac1 a5 22. e5+ Nxe5 23. dxe5+ Kxe5 24. f4+ Ke4 25. f5+ Kd3 26. Rfd1+ Ke3 27. Qg5+ Ke2 28. Qg4+ Ke3 29. Nd5# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "1.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "Reti Opening"]
+[ECO "A04"]
+[Termination "checkmate"]
+[PlyCount "106"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 c6 4. d4 Bg4 5. Bh3 Bxf3 6. exf3 e5 7. Kd2 Bb4+ 8. Kd3 Ng4 9. c3 Nxf2+ 10. Kc2 Nxd1 11. cxb4 g5 12. dxe5 h5 13. Kd2 Qc7 14. a4 Nf2 15. Bf1 f5 16. Be2 Ne4+ 17. fxe4 dxe4 18. b5 e3+ 19. Kd1 Qd7+ 20. Bd3 Qxd3+ 21. Ke1 Qe4 22. a5 Qxh1+ 23. Ke2 a6 24. Kd3 Qd1+ 25. Bd2 f4 26. Ra4 Qxb1+ 27. Kc3 axb5 28. Bc1 Qxc1+ 29. Kb3 Qd1+ 30. Kc3 Qe1+ 31. Kb3 Qd1+ 32. Kc3 Qd2+ 33. Kb3 Qd3+ 34. Ka2 e2 35. h4 Qb3+ 36. Kxb3 bxa4+ 37. Kc2 f3 38. Kb1 e1=R+ 39. Kc2 f2 40. a6 bxa6 41. hxg5 Rxe5 42. Kd2 Nd7 43. g6 Rg8 44. b4 axb3 45. Kc3 Rxg6 46. Kxb3 Rxg3+ 47. Ka4 Rg1 48. Kb3 Nb8 49. Ka4 a5 50. Kb3 Ra1 51. Kb2 Re2+ 52. Kb3 a4+ 53. Kc4 Raa2 54. Kd4 Rac2 55. Kd3 f1=Q 56. Kd4 Qd1# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "1.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "0-1"]
+[Opening "Reti Opening"]
+[ECO "A04"]
+[Termination "checkmate"]
+[PlyCount "142"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 c6 4. d4 Bg4 5. Bh3 Bxf3 6. exf3 e5 7. O-O Qc7 8. dxe5 Bb4 9. c3 Nh5 10. cxb4 g5 11. Nc3 Qe7 12. Be3 h6 13. f4 d4 14. Nd5 cxd5 15. f5 dxe3 16. f6 Nxf6 17. exf6 Qc7 18. fxe3 d4 19. exd4 h5 20. Qf3 Nc6 21. Rae1+ Kf8 22. Re7 Nxe7 23. fxe7+ Qxe7 24. d5 Rh7 25. d6 f5 26. dxe7+ Rxe7 27. Qxb7 Rxb7 28. Rxf5+ Ke8 29. Rxg5 Rf7 30. Re5+ Kd8 31. Rd5+ Ke8 32. Rd3 Rb8 33. Re3+ Re7 34. Rxe7+ Kxe7 35. g4 Rf8 36. gxh5 Kd6 37. b5 Kd5 38. b6 axb6 39. Bg2+ Ke5 40. Bb7 b5 41. h6 Rf7 42. Ba6 b4 43. Be2 b3 44. axb3 Rh7 45. h4 Rd7 46. Bb5 Rh7 47. Be2 Rxh6 48. Kf2 Rh7 49. Kf3 Rxh4 50. Kg3 Rh7 51. Kg4 Ke4 52. Ba6 Rg7+ 53. Kh5 Ra7 54. Be2 Ke3 55. Bf1 Ke4 56. Be2 Ke3 57. Ba6 Rxa6 58. Kg4 Ra2 59. b4 Rxb2 60. Kh5 Rxb4 61. Kh6 Rg4 62. Kh7 Rg5 63. Kh8 Rg4 64. Kh7 Rf4 65. Kh8 Rf5 66. Kg8 Rf6 67. Kh8 Rg6 68. Kh7 Rg4 69. Kh8 Rg3 70. Kh7 Kf4 71. Kh8 Kf5 72. Kh7 Kf6 73. Kh8 Kf7 74. Kh7 Rh3# 0-1
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "3.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1-0"]
+[Opening "English: Symmetrical"]
+[ECO "A30"]
+[Termination "checkmate"]
+[PlyCount "151"]
+
+1. c4 c5 2. Nf3 Nf6 3. g3 b6 4. Bg2 Bb7 5. e4 Bxe4 6. O-O Qc7 7. d3 Bxf3 8. Qxf3 g5 9. Nc3 Bh6 10. Nb5 Nc6 11. Nxc7+ Kd8 12. Bxg5 Kxc7 13. Bxh6 Raf8 14. d4 cxd4 15. Kh1 e5 16. b4 e4 17. Qf4+ Kd8 18. Bg5 Ne5 19. Bxf6+ Kc7 20. Bxe4 d5 21. Bg6 hxg6 22. Qxe5+ Kc8 23. Bg7 Rxh2+ 24. Kxh2 Rh8+ 25. Kg1 Rh3 26. Kg2 Rh7 27. Bh6 dxc4 28. Qh8+ Rxh8 29. Bg7 Rh7 30. Bxd4 c3 31. Be5 c2 32. Kg1 Rh5 33. Bd4 c1=Q 34. Raxc1+ Kd7 35. Rc3 Ke6 36. Be3 b5 37. Rd3 g5 38. Rc3 g4 39. Rd3 Rh8 40. f4 Rf8 41. Bxa7 Kf6 42. Bd4+ Ke6 43. Be5 Re8 44. Rc3 Kd5 45. Rd3+ Ke6 46. f5+ Kxe5 47. Re1+ Kxf5 48. Rxe8 Kf6 49. Rd5 Kg7 50. Rd3 Kg6 51. Re7 Kf6 52. Re8 Kf5 53. Re7 Kf6 54. Re8 Kg7 55. Ra8 Kh6 56. Ra7 Kg6 57. Rc7 Kf6 58. Ra3 Ke6 59. Rd3 Kf6 60. Ra3 Ke6 61. Rd3 Kf6 62. Rdd7 Ke5 63. Rc3 Ke6 64. Rcc7 Ke5 65. Rc3 Ke6 66. Rdc7 Kf6 67. Rd3 Ke6 68. Rdd7 Kf5 69. Rxf7+ Ke6 70. Rcd7 Ke5 71. Rd3 Ke4 72. Rfd7 Kf5 73. Ra7 Ke4 74. Raa3 Kf5 75. Ra8 Ke4 76. Raa3 Kf5 77. Ra8 Kf6 78. Ra6+ Kg7 79. Rd7+ Kh8 80. Ra8# 1-0
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "3.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "English: Symmetrical"]
+[ECO "A30"]
+[Termination "checkmate"]
+[PlyCount "115"]
+
+1. c4 c5 2. Nf3 Nf6 3. g3 b6 4. Bg2 Bb7 5. e4 Bxe4 6. O-O Qc7 7. d3 Bxf3 8. Qxf3 g5 9. Nc3 Bh6 10. Nb5 Nc6 11. Nxc7+ Kd8 12. Qxf6 exf6 13. Bxg5 fxg5 14. Bxc6 dxc6 15. Nxa8 Ke8 16. Rae1+ Kf8 17. f3 Rg8 18. a4 g4 19. fxg4 Bg5 20. d4 cxd4 21. Ra1 Be7 22. g5 Bb4 23. g6 hxg6 24. c5 bxc5 25. Kf2 Kg7 26. Kf3 Rxa8 27. a5 Rg8 28. Ra4 g5 29. Ke4 Kf8 30. g4 f5+ 31. gxf5 Bxa5 32. Rxa5 Rh8 33. Rxa7 Rh4+ 34. Kd3 Rh3+ 35. Kc4 Rxh2 36. Ra8+ Kf7 37. Ra7+ Kf6 38. Kb3 Rh1 39. Raa1 Rxf1 40. Rxf1 c4+ 41. Kxc4 Ke5 42. f6 d3 43. Kxd3 g4 44. Kc4 g3 45. f7 Ke6 46. f8=Q c5 47. Qf3 Kd6 48. b4 cxb4 49. Ra1 g2 50. Kxb4 Ke6 51. Qxg2 Kf7 52. Kc5 Kf8 53. Qg7+ Ke8 54. Qe7+ Kxe7 55. Kc6 Kf8 56. Ra7 Kg8 57. Re7 Kh8 58. Kd7 Kg8 59. Ke8 Kh8 60. Kf7 Kh7 61. Re6 Kh8 62. Rh6# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "5.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1-0"]
+[Opening "Bird's Opening"]
+[ECO "A02"]
+[Termination "checkmate"]
+[PlyCount "165"]
+
+1. f4 d5 2. Nf3 Nf6 3. e3 g6 4. b3 Bg7 5. Be2 Bg4 6. O-O Nfd7 7. d4 Bxf3 8. Rxf3 e5 9. dxe5 d4 10. e6 Kf8 11. Ba3+ c5 12. Bxc5+ Nxc5 13. e7+ Qxe7 14. f5 Qg5 15. h4 Ne6 16. fxe6 Bh6 17. Rxf7+ Ke8 18. hxg5 Bxg5 19. Nc3 dxc3 20. Rf1 Rf8 21. Bb5+ Ke7 22. Be2 Rxf1+ 23. Kxf1 Nc6 24. Qc1 Rf8+ 25. Ke1 Kxe6 26. Bc4+ Ke5 27. Be2 Bh4+ 28. Kd1 Rf1+ 29. Bxf1 g5 30. Bb5 b6 31. Bxc6 g4 32. Bb5 Bf2 33. Ke2 Bh4 34. Kd3 Bg5 35. Kxc3 Bxe3 36. Qxe3+ Kd6 37. Qc1 Ke6 38. Be2 h5 39. Qe1 Kf7 40. Rb1 b5 41. Kb2 b4 42. Qxb4 Ke6 43. Qa5 Kf6 44. c4 h4 45. Kc1 Kg6 46. Qe5 Kh6 47. Bxg4 Kg6 48. b4 Kh6 49. Ra1 Kh7 50. Be2 Kh6 51. Qe3+ Kg6 52. Qd4 a6 53. c5 Kf7 54. c6 h3 55. c7 h2 56. Qd1 Kf8 57. c8=Q+ Kg7 58. Qe1 h1=Q 59. Qg4+ Kf8 60. Qc8+ Ke7 61. Qxh1 a5 62. Qh4+ Kf7 63. Qh5+ Kf6 64. Qh4+ Kg7 65. bxa5 Kf7 66. Bg4 Kg7 67. a6 Kf7 68. a7 Kg7 69. Rb1 Kf7 70. Rb2 Kg7 71. Rb1 Kf7 72. a3 Kg7 73. Rb3 Kf7 74. Rc3 Kg7 75. Re3 Kf7 76. Rb3 Kg7 77. Rc3 Kf7 78. Re3 Kg7 79. Rd3 Kf7 80. Rd2 Kg7 81. Ra2 Kf7 82. Rc2 Kg7 83. Rc3 Kf7 84. Bd7 Kg7 85. Bg4 Kf7 86. Be6+ Kg7 87. Qg8# 1-0
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "5.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Bird's Opening"]
+[ECO "A02"]
+[Termination "checkmate"]
+[PlyCount "137"]
+
+1. f4 d5 2. Nf3 Nf6 3. e3 g6 4. b3 Bg7 5. Be2 Bg4 6. O-O Nfd7 7. d4 Bxf3 8. Rxf3 O-O 9. Rf1 e5 10. dxe5 g5 11. Nd2 g4 12. c4 d4 13. exd4 Qc8 14. d5 Bh6 15. f5 Be3+ 16. Kh1 Bf2 17. f6 Kh8 18. Ba3 c5 19. dxc6 b5 20. cxd7 Qc6 21. Be7 Nxd7 22. cxb5 Qd5 23. Bf3 Qd4 24. Bd5 Rad8 25. Bxf7 Rb8 26. b6 Bg3 27. bxa7 Bf4 28. Be6 Bxh2 29. axb8=Q Rxb8 30. Ne4 Qxd1 31. Rfxd1 Bg3 32. a4 Nxe5 33. f7 Nd7 34. f8=Q+ Rxf8 35. a5 Rd8 36. Nxg3 Rc8 37. Nf1 h6 38. Bxg4 Rc6 39. Ne3 Kg7 40. Bf8+ Kxf8 41. Ra4 h5 42. Rd3 hxg4 43. Nxg4 Nc5 44. Rd8+ Kg7 45. Ne5 Rh6+ 46. Kg1 Nxa4 47. bxa4 Rg6 48. Rd3 Kf6 49. Nc4 Rg4 50. a6 Rxc4 51. a5 Ke5 52. Kf2 Rc3 53. Rxc3 Kd4 54. Re3 Kc4 55. Ke1 Kd4 56. Re2 Kd3 57. g4 Kd4 58. Rd2+ Kc3 59. a7 Kb3 60. Rd4 Kb2 61. Ra4 Kb3 62. Re4 Kb2 63. Ra4 Kb3 64. Rf4 Kb2 65. Ra4 Kb3 66. Re4 Kb2 67. a6 Ka3 68. g5 Kb3 69. a8=Q Kc2 70. Qb7 Kd3 71. Ra4 Kc2 72. a7 Kc1 73. Rc4# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "7.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "Larsen's Opening"]
+[ECO "A01"]
+[Termination "checkmate"]
+[PlyCount "188"]
+
+1. b3 e5 2. Bb2 Nc6 3. e3 d5 4. Bb5 Bd6 5. Bxc6+ bxc6 6. Bxe5 Bxe5 7. Nf3 Bg4 8. Qc1 Bb2 9. Kd1 Bxf3+ 10. gxf3 Qd7 11. Qxb2 d4 12. Qxd4 Qxd4 13. exd4 Nh6 14. a4 O-O 15. Re1 f5 16. c4 Kf7 17. d5 cxd5 18. Kc2 d4 19. d3 Kg6 20. Nd2 Kg5 21. f4+ Kxf4 22. h4 Kg4 23. Rh1 f4 24. c5 Rg8 25. Rh2 Rab8 26. Rf1 Rbf8 27. Kb2 f3 28. a5 Nf5 29. Rg1+ Kf4 30. Rf1 Ne7 31. a6 Nd5 32. Ra1 Nc3 33. Ra5 Ke5 34. Nxf3+ Rxf3 35. c6+ Nd5 36. Kc2 Rxf2+ 37. Rxf2 g5 38. Re2+ Kd6 39. Kb2 g4 40. Ra4 Kc5 41. Rd2 Kxc6 42. Rxd4 Kd6 43. Rxg4 Rxg4 44. Rf2 Rxh4 45. Re2 Rh5 46. Rf2 Ke6 47. Re2+ Kd7 48. Rf2 Re5 49. Rf8 Re2+ 50. Kc1 Ra2 51. Rf7+ Ke6 52. Rxc7 Nxc7 53. Kb1 Nxa6 54. d4 Nb4 55. Kc1 Nd3+ 56. Kb1 Rb2+ 57. Ka1 Kf5 58. b4 Rxb4 59. Ka2 h6 60. d5 Rb2+ 61. Ka3 a5 62. d6 Kg4 63. d7 Kh5 64. d8=R Rd2 65. Rd5+ Kg4 66. Rxd3 Rxd3+ 67. Ka2 Rd2+ 68. Kb3 Kg3 69. Ka3 a4 70. Kxa4 Kh4 71. Kb5 Kg5 72. Kc6 Kg6 73. Kc7 Kh7 74. Kc8 Kh8 75. Kb8 Kg8 76. Kc8 Kf8 77. Kb8 Ke8 78. Kc8 Kf7 79. Kb8 Kf8 80. Kc8 Kg8 81. Kb8 Kh8 82. Kc8 Kh7 83. Kb8 Kg7 84. Kc8 Kg6 85. Kb8 Kh7 86. Kc8 Kg7 87. Kb8 Kf7 88. Kc8 Ke8 89. Kb8 Kd8 90. Ka8 h5 91. Kb8 h4 92. Ka8 h3 93. Kb8 h2 94. Ka8 h1=Q+ 95. Kb8 Qa8+ 96. Kxa8 Kc7 97. Ka7 Rd6 98. Ka8 Ra6# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "7.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "0-1"]
+[Opening "Larsen's Opening"]
+[ECO "A01"]
+[Termination "checkmate"]
+[PlyCount "88"]
+
+1. b3 e5 2. Bb2 Nc6 3. e3 d5 4. Bb5 Bd6 5. Bxc6+ bxc6 6. Bxe5 Bxe5 7. Nf3 Bg4 8. Qc1 Bb2 9. Kd1 Bxf3+ 10. gxf3 Qd7 11. Qxb2 d4 12. Qxd4 Qxd4 13. exd4 Nh6 14. a4 O-O 15. Re1 f5 16. c4 Kf7 17. d5 cxd5 18. Re7+ Kxe7 19. Kc2 d4 20. d3 Kf6 21. Na3 Ke5 22. c5 Ng4 23. Nc4+ Kd5 24. Nb6+ axb6 25. h4 g5 26. Kb2 gxh4 27. Rh1 h3 28. Re1 Ne5 29. Rxe5+ Kxe5 30. f4+ Kxf4 31. f3 h2 32. a5 Rxa5 33. b4 Raa8 34. b5 bxc5 35. Kb3 Kxf3 36. Kc4 Rab8 37. Kxc5 Ke3 38. Kc4 h1=Q 39. Kc5 Qb7 40. b6 Qe4 41. dxe4 Rxb6 42. Kc4 Kxe4 43. Kc5 Rfb8 44. Kc4 Rb3 45. Kc5 R8b6 46. Kc4 Rb7 47. Kc5 R3b6 48. Kc4 Rc6# 0-1
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "2.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1-0"]
+[Opening "English: Anglo-Scandinavian"]
+[ECO "A10"]
+[Termination "checkmate"]
+[PlyCount "329"]
+
+1. c4 d5 2. cxd5 Qxd5 3. Nc3 Qa5 4. e4 Bg4 5. Bb5+ c6 6. Qxg4 cxb5 7. Qc8+ Qd8 8. Qxd8+ Kxd8 9. Nxb5 a6 10. d4 axb5 11. d5 e5 12. dxe6 Nf6 13. Bd2 Nc6 14. e5 Rxa2 15. exf6 Rxa1+ 16. Ke2 gxf6 17. Kd3 Bc5 18. Nf3 Nb4+ 19. Ke4 f5+ 20. Kf4 Nd3+ 21. Kxf5 fxe6+ 22. Kxe6 Re8+ 23. Kd5 Nb4+ 24. Bxb4 Rd1+ 25. Rxd1 Kd7 26. Kxc5+ Ke6 27. Rd3 Rg8 28. Bd2 Rg4 29. Bh6 b6+ 30. Kxb6 b4 31. Ng5+ Rxg5 32. f4 Rg4 33. Kc7 Kf6 34. Rd6+ Kf5 35. Rd3 Kg6 36. Rd6+ Kf5 37. h4 Rxf4 38. Rd7 Kg6 39. Rd6+ Kh5 40. Bxf4 Kg4 41. Bh6 b3 42. h5 Kh4 43. Ra6 Kg4 44. Kc8 Kh4 45. Ra5 Kg4 46. Kc7 Kh4 47. Kc8 Kg3 48. Ra4 Kxg2 49. Rg4+ Kh2 50. Rg5 Kh3 51. Ra5 Kh2 52. Bf4+ Kh3 53. Ra4 Kg4 54. h6 Kf5 55. Bd6 Kg6 56. Bf4 Kf5 57. Bd2 Kf6 58. Be3 Ke5 59. Bc5 Kf5 60. Be7 Kg6 61. Bf8 Kf7 62. Bc5 Kf6 63. Kc7 Kf5 64. Bd6 Ke6 65. Bc5 Kd5 66. Bf8 Ke5 67. Kd7 Kf6 68. Kd6 Kf5 69. Be7 Kg6 70. Bf8 Kf7 71. Bg7 Kg6 72. Kc7 Kf7 73. Kd7 Kg6 74. Kd6 Kf7 75. Bd4 Kg6 76. Bg7 Kf5 77. Bd4 Kf4 78. Bg7+ Ke3 79. Bc3 Ke2 80. Kc7 Kf2 81. Bg7 Ke1 82. Bc3+ Kf2 83. Be5 Ke2 84. Bf4 Kd3 85. Bg5 Ke2 86. Kc8 Kd3 87. Kc7 Kc2 88. Kc8 Kd1 89. Kc7 Ke2 90. Kd6 Kd3 91. Kc7 Kc2 92. Bf4 Kd3 93. Kd6 Ke2 94. Kc7 Kd3 95. Kc8 Ke2 96. Bg5 Kf3 97. Bf4 Ke2 98. Be5 Kd1 99. Bc3 Kc1 100. Ra5 Kd1 101. Ra4 Kc2 102. Kc7 Kd3 103. Rb4 Ke3 104. Rxb3 Kf4 105. Bh8 Kg5 106. Rh3 Kf5 107. Rh4 Kg6 108. Bf6 Kxf6 109. Rg4 Kf5 110. Ra4 Kg5 111. Ra6 Kh5 112. b3 Kg4 113. Ra5 Kf4 114. Ra8 Kg4 115. Ra5 Kf4 116. Kd6 Kf3 117. Ra6 Kf4 118. Ra5 Kf3 119. Ra8 Kf4 120. Ra5 Ke3 121. Ra8 Kf4 122. Ra3 Ke4 123. Ra5 Ke3 124. Ra7 Kf4 125. Ra3 Ke4 126. Ra5 Kd3 127. Ra2 Kc3 128. Ra3 Kb2 129. Ra7 Kb1 130. Ra8 Kc2 131. Kc7 Kb2 132. Kd6 Kc3 133. Kc7 Kb2 134. Kd6 Kxb3 135. Rc8 Kb2 136. Ra8 Kb3 137. Ra6 Kb4 138. Ra1 Kb3 139. Ra8 Kb4 140. Ra6 Kc4 141. Ra4+ Kb3 142. Rd4 Kc3 143. Ra4 Kb3 144. Rf4 Kc2 145. Rb4 Kc3 146. Ra4 Kb3 147. Ra7 Kb4 148. Rxh7 Kb5 149. Rh8 Kb6 150. Rg8 Kb7 151. Rh8 Ka7 152. h7 Kb7 153. Rg8 Ka7 154. Rf8 Kb7 155. Re8 Ka7 156. Rg8 Kb7 157. Rf8 Ka7 158. Re8 Kb7 159. Rd8 Ka7 160. h8=Q Kb7 161. Qd4 Ka6 162. Rb8 Ka5 163. Ra8+ Kb5 164. Ra6 Kxa6 165. Kc6 Ka5 166. Kc5 Ka6 167. Qg7 Ka5 168. Qa7# 1-0
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "2.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "English: Anglo-Scandinavian"]
+[ECO "A10"]
+[Termination "checkmate"]
+[PlyCount "107"]
+
+1. c4 d5 2. cxd5 Qxd5 3. Nc3 Qa5 4. Nb5 c6 5. e4 cxb5 6. Be2 Bg4 7. f3 Nc6 8. h3 e6 9. fxg4 Bb4 10. g5 Qxa2 11. Nf3 Nf6 12. Nd4 Nxd4 13. Rxa2 Nc2+ 14. Qxc2 Nxe4 15. Bxb5+ Ke7 16. Be2 Nd6 17. Ra4 Nc8 18. Qc7+ Ke8 19. Qxb7 Bxd2+ 20. Kd1 Bc3 21. Qxa8 Bf6 22. Rxa7 Be7 23. Rc7 Bd8 24. Qc6+ Kf8 25. Qd7 Bxc7 26. Qxc8+ Ke7 27. Qxc7+ Ke8 28. Qb8+ Ke7 29. Ke1 Rxb8 30. Be3 Rxb2 31. h4 Rxe2+ 32. Kxe2 e5 33. Rf1 h6 34. gxh6 Kf8 35. h7 g6 36. h5 Kg7 37. Rxf7+ Kxf7 38. Bh6 g5 39. Ke3 g4 40. Kd2 Ke6 41. Kc2 e4 42. h8=Q e3 43. Kd3 g3 44. Qc8+ Kd6 45. Bxe3 Kd5 46. Bh6 Ke5 47. Qc6 Kf5 48. Qc8+ Kf6 49. Kd4 Kf7 50. Kd3 Ke7 51. Qc6 Kf7 52. Qc8 Kf6 53. Qg4 Ke5 54. Qc8 Kf6 55. Qe8 Kf5 56. Qe7 Kg4 57. Qg5# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "4.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "English: Four Knights"]
+[ECO "A35"]
+[Termination "checkmate"]
+[PlyCount "49"]
+
+1. c4 c5 2. Nc3 Nc6 3. Nf3 Nf6 4. d4 cxd4 5. Nxd4 Nxd4 6. Qxd4 g5 7. Qd2 Ne4 8. Nxe4 d6 9. Nxg5 Bh6 10. Nxf7 Bxd2+ 11. Bxd2 e5 12. Bh6 Kxf7 13. e3 Kg6 14. Bd3+ Kxh6 15. O-O-O Qg5 16. h4 Qd8 17. Rd2 e4 18. c5 Bg4 19. Bxe4 Qc7 20. Bd3 dxc5 21. f4 c4 22. Rc2 Rac8 23. Rxc4 Qd7 24. Rxc8 Rxc8+ 25. Kd2 Qc6 26. Rf1 Rd8 27. Ke1 Rxd3 28. Kf2 Rd2+ 29. Kg3 Rxg2# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "4.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1/2-1/2"]
+[Opening "English: Four Knights"]
+[ECO "A35"]
+[Termination "adjudicated_draw"]
+[PlyCount "391"]
+
+1. c4 c5 2. Nc3 Nc6 3. Nf3 Nf6 4. d4 cxd4 5. Nxd4 Nxd4 6. Qxd4 g5 7. Qd2 d5 8. Nb5 Nd7 9. h3 d4 10. b3 e5 11. e4 dxe3 12. Bd3 exd2+ 13. Kxd2 Bb4+ 14. Kd1 Nc5 15. Nd6+ Qxd6 16. Bxg5 Qd4 17. Bf4 Qxa1+ 18. Ke2 Qxa2+ 19. Kd1 Qa1+ 20. Bc1 Qd4 21. Bd2 Qxd3 22. Ke1 Qb1+ 23. Ke2 Qd3+ 24. Ke1 Bc3 25. Bxc3 Qb1+ 26. Ke2 Qd3+ 27. Ke1 Qd4 28. Bxd4 exd4 29. f3 Rg8 30. Kd2 Ne6 31. Re1 Rxg2+ 32. Kd1 Ra2 33. c5 d3 34. b4 f5 35. b5 h5 36. h4 Bd7 37. Re3 d2 38. Ra3 Bc6 39. Rxa2 a5 40. bxc6 b6 41. Rxd2 f4 42. Kc2 bxc5 43. Re2 Kf7 44. Rxe6 Kxe6 45. c7 Kd5 46. Kb1 Rc8 47. Kc1 Rxc7 48. Kd1 Rb7 49. Kc2 Rh7 50. Kd3 Ke5 51. Kc3 Kf5 52. Kb3 Rg7 53. Kc4 Rb7 54. Kc3 Rb1 55. Kc2 Rh1 56. Kc3 Rxh4 57. Kc2 Rh3 58. Kd2 c4 59. Kc2 h4 60. Kb2 Rxf3 61. Kc1 h3 62. Kd1 Ke4 63. Ke2 h2 64. Kd2 Kd4 65. Kd1 Rf2 66. Ke1 Ke3 67. Kd1 Kf3 68. Ke1 Kg3 69. Kd1 Kg2 70. Ke1 Rb2 71. Kd1 Ra2 72. Kc1 Rf2 73. Kb1 Kh3 74. Ka1 Kh4 75. Kb1 Kh5 76. Ka1 Kh6 77. Kb1 Kh7 78. Ka1 Kh8 79. Kb1 Kg8 80. Ka1 Kf8 81. Kb1 Ke8 82. Ka1 Kd8 83. Kb1 Kc8 84. Ka1 Kb8 85. Kb1 Ka8 86. Ka1 Kb7 87. Kb1 Kb8 88. Ka1 Kc8 89. Kb1 Kd8 90. Ka1 Ke8 91. Kb1 Kf8 92. Ka1 Rg2 93. Kb1 Re2 94. Ka1 Kg8 95. Kb1 Kh8 96. Ka1 Rd2 97. Kb1 Rg2 98. Ka1 Kg8 99. Kb1 Re2 100. Ka1 Kh8 101. Kb1 Kh7 102. Ka1 Rf2 103. Kb1 Kh8 104. Ka1 a4 105. Kb1 Kg8 106. Ka1 Kf8 107. Kb1 Ke8 108. Ka1 Kd8 109. Kb1 a3 110. Ka1 Ke8 111. Kb1 Kf8 112. Ka1 Kg8 113. Kb1 Kh8 114. Kc1 Rb2 115. Kd1 Kg8 116. Kc1 Kf8 117. Kd1 Ke8 118. Ke1 a2 119. Kd1 h1=B 120. Kc1 Rf2 121. Kd1 Rb2 122. Kc1 Rf2 123. Kd1 Rh2 124. Ke1 Kf8 125. Kd1 c3 126. Ke1 c2 127. Kf1 Rd2 128. Ke1 Rh2 129. Kf1 Rd2 130. Ke1 Rg2 131. Kf1 f3 132. Ke1 Kg8 133. Kf1 Kh8 134. Ke1 Re2+ 135. Kf1 Kg8 136. Kg1 Rg2+ 137. Kxh1 Re2 138. Kg1 Kh8 139. Kh1 Kh7 140. Kg1 Rg2+ 141. Kh1 Rd2 142. Kg1 Kh8 143. Kh1 Kg8 144. Kg1 Kf8 145. Kh1 Ke8 146. Kg1 Rg2+ 147. Kh1 Re2 148. Kg1 Kf8 149. Kh1 Kg7 150. Kg1 Kh8 151. Kh1 Rd2 152. Kg1 Kg8 153. Kh1 Kf8 154. Kg1 Rg2+ 155. Kh1 Re2 156. Kg1 Kg8 157. Kh1 Kh8 158. Kg1 Kh7 159. Kh1 Kh6 160. Kg1 Rg2+ 161. Kh1 Rd2 162. Kg1 Kh7 163. Kh1 Kg7 164. Kg1 Kg8 165. Kh1 Kf8 166. Kg1 Ke8 167. Kh1 Kd8 168. Kg1 Rg2+ 169. Kh1 Re2 170. Kg1 Ke8 171. Kh1 Kf8 172. Kg1 Kg7 173. Kh1 Kf6 174. Kg1 Kf7 175. Kh1 Ke6 176. Kg1 Rg2+ 177. Kh1 Rd2 178. Kg1 Kf7 179. Kh1 Kf8 180. Kg1 Ke8 181. Kh1 Kd8 182. Kg1 Kc8 183. Kh1 Kb8 184. Kg1 Rg2+ 185. Kh1 Re2 186. Kg1 a1=N 187. Kf1 Rg2 188. Ke1 Kc8 189. Kf1 Kd8 190. Ke1 Ke8 191. Kf1 Kf8 192. Ke1 Kg8 193. Kf1 Kh8 194. Ke1 Rh2 195. Kf1 Re2 196. Kg1 Kg8 197. Kh1 Kf8 198. Kg1 Ke8 199. Kf1 Rg2 200. Ke1 Kf8 1/2-1/2
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "8.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1-0"]
+[Opening "Dutch Defense: Stonewall"]
+[ECO "A90"]
+[Termination "checkmate"]
+[PlyCount "57"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 d5 5. O-O Bd6 6. Nc3 Bb4 7. Nb5 Qe7 8. Be3 Rf8 9. c3 e5 10. dxe5 Nfd7 11. Nxc7+ Kf7 12. Ng5+ Kg6 13. cxb4 f4 14. gxf4 d4 15. Qd3+ Rf5 16. Bxd4 Qd6 17. exd6 Nb6 18. Bxb6 axb6 19. d7 Rxa2 20. dxc8=Q h6 21. Qe6+ Kh5 22. Bf3+ Kh4 23. Rae1 Rxb2 24. Qxh6+ gxh6 25. Rb1 Rxg5+ 26. fxg5 Ra2 27. Qc4+ Kxg5 28. h4+ Kf6 29. Nd5+ Ke5 30. Qf4+ Ke6 31. Ra1 Rxa1 32. Qf6+ Kd7 33. Qe7+ Kc6 34. Nc3# 1-0
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "8.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Dutch Defense: Stonewall"]
+[ECO "A90"]
+[Termination "checkmate"]
+[PlyCount "167"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 d5 5. O-O Bd6 6. Nc3 Bb4 7. Nb5 Qe7 8. Be3 Rf8 9. c3 e5 10. dxe5 Nfd7 11. Nxc7+ Kd8 12. Ne6+ Ke8 13. Nc7+ Kd8 14. Ne6+ Qxe6 15. Bxa7 Qc6 16. e6 Rxa7 17. cxb4 Qc7 18. Rc1 Nc5 19. Qxd5+ Ke8 20. Qxc5 Bxe6 21. Qxf8+ Kxf8 22. Rxc7 Rxa2 23. h4 Rxb2 24. Rxb7 Bd7 25. g4 f4 26. e4 Kf7 27. e5 Ke6 28. Ng5+ Ke7 29. Rxb8 h6 30. Nf3 Kf7 31. Rd8 Ke7 32. Rc8 Bxc8 33. g5 Ba6 34. b5 Bb7 35. b6 hxg5 36. Nxg5 Bxg2 37. Kxg2 Kd8 38. Nf3 Rxb6 39. Rd1+ Ke7 40. Rd3 Rg6+ 41. Kf1 Rg4 42. Nh2 Rxh4 43. Nf3 Rg4 44. Nd4 Kd7 45. Nb5+ Kc6 46. Nd6 Kd7 47. Nb5+ Kc6 48. Nd6 Kd7 49. Nb5+ Kc6 50. Nd6 Kd7 51. f3 Rg6 52. Nf5+ Ke6 53. Nd6 Kxe5 54. Nb5 Rb6 55. Nd4 Rb1+ 56. Kf2 Ra1 57. Kg2 g5 58. Nb5 Ra5 59. Nd4 Ra1 60. Kf2 g4 61. Nc6+ Kf5 62. fxg4+ Kg5 63. Kg2 Ra2+ 64. Kf3 Ra4 65. Ne5 Ra2 66. Nc6 Rb2 67. Ke4 Rb5 68. Rd2 Rb6 69. Nd4 Rb4 70. Kf3 Rb8 71. Ne6+ Kh6 72. g5+ Kh7 73. g6+ Kh6 74. Rh2+ Kxg6 75. Nxf4+ Kf5 76. Rh5+ Kf6 77. Ra5 Rf8 78. Ke4 Re8+ 79. Kf3 Kf7 80. Nh3 Rh8 81. Ng5+ Kg6 82. Ne4 Rf8+ 83. Ke2 Ra8 84. Rxa8 Kh7 85. Re8 Kg7 86. Re7+ Kh8 87. Kf3 Kg8 88. Nf6+ Kh8 89. Rh7# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "10.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "Old Indian Defense"]
+[ECO "A53"]
+[Termination "checkmate"]
+[PlyCount "36"]
+
+1. d4 Nf6 2. c4 d6 3. Nc3 e5 4. Nf3 Nbd7 5. Bg5 e4 6. Nxe4 c5 7. Nxf6+ gxf6 8. Bxf6 Qxf6 9. Qc1 Qxd4 10. e4 Bh6 11. Nxd4 Bxc1 12. Nb5 Bxb2 13. Bd3 Kf8 14. Rc1 Bxc1 15. a4 Bb2 16. f4 Rg8 17. a5 Rxg2 18. f5 Ne5 19. Bb1 Bd7 20. f6 Nf3+ 21. Kf1 Bh3 22. Nd4 Rxh2# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "10.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Old Indian Defense"]
+[ECO "A53"]
+[Termination "checkmate"]
+[PlyCount "99"]
+
+1. d4 Nf6 2. c4 d6 3. Nc3 e5 4. Nf3 Nbd7 5. Bg5 e4 6. Nxe4 c5 7. Nxf6+ gxf6 8. Bxf6 Qxf6 9. Qc1 Qxd4 10. e4 Bh6 11. Nxd4 Bxc1 12. Nb5 Bxb2 13. Bd3 Kf8 14. a4 Bxa1 15. f4 Bc3+ 16. Nxc3 Rg8 17. Nb5 f5 18. exf5 Rxg2 19. Nxd6 Rxh2 20. Rxh2 Nb8 21. Nb5 Bxf5 22. Nc7 Bxd3 23. Kd1 Nc6 24. Rh4 Be4 25. Ne6+ Ke7 26. Kd2 Rg8 27. f5 Rg2+ 28. Kd1 Bf3+ 29. Kc1 Ra2 30. Rxh7+ Kd6 31. Kb1 Ra1+ 32. Kxa1 Ke5 33. Kb2 Bh5 34. Rxh5 Ke4 35. f6 Nd4 36. Nxd4 Kxd4 37. Rh7 Ke5 38. Rxb7 Kxf6 39. Rxa7 Kf5 40. Kc1 Kf4 41. Rd7 Kg3 42. Rd3+ Kg2 43. a5 Kg1 44. a6 Kf1 45. Ra3 Ke1 46. Ra2 Kf1 47. a7 Ke1 48. a8=Q Kf1 49. Qe8 Kg1 50. Qh5 Kf1 51. Qxc5 Ke1 52. Qh5 Kf1 53. Qh4 Kg1 54. Qe1# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "9.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1/2-1/2"]
+[Opening "Dutch Defense: Leningrad"]
+[ECO "A87"]
+[Termination "threefold_repetition"]
+[PlyCount "167"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 g6 4. Nf3 Bg7 5. O-O O-O 6. c4 d6 7. Nc3 c6 8. d5 e5 9. h4 Qc7 10. Qd2 Bh6 11. e3 f4 12. gxf4 exf4 13. Ne4 Nxe4 14. Qa5 Bg4 15. Qxc7 Bxf3 16. Qxb7 c5 17. h5 gxh5 18. Bd2 Bxg2 19. Kxg2 Nxd2 20. Rg1 f3+ 21. Kh2+ Kh8 22. Rad1 Nxc4 23. Rg8+ Rxg8 24. Rd3 h4 25. a4 Nxb2 26. Qxb2+ Bg7 27. Qd2 c4 28. Ra3 c3 29. Qc1 c2 30. Qd2 Bb2 31. Rb3 Be5+ 32. Kh3 c1=Q 33. Qxc1 Kg7 34. Rb7+ Kf6 35. Qd1 Kf5 36. Qxf3+ Kg5 37. Qg4+ Kh6 38. Qxg8 Nd7 39. Qxa8 Nb8 40. Qxb8 Bg3 41. Qg8 Kh5 42. Qg4+ Kh6 43. Qf5 a6 44. Qf6+ Kh5 45. Qf5+ Kh6 46. f4 a5 47. Qe6+ Kh5 48. Qf5+ Kh6 49. Qe6+ Kh5 50. Qf7+ Kh6 51. e4 Be1 52. Qg7+ Kh5 53. Qf7+ Kh6 54. Ra7 Bd2 55. Qg7+ Kh5 56. Qf7+ Kh6 57. Kxh4 Be1+ 58. Kg4 Bd2 59. f5 Bc1 60. f6 Bb2 61. Qg8 Bxf6 62. Rf7 Be7 63. Rg7 Bf6 64. Rf7 Be7 65. Kf5 Bg5 66. Qf8+ Kh5 67. Rxh7+ Bh6 68. Qxd6 Kh4 69. Qg6 Kh3 70. d6 Kh4 71. d7 Kh3 72. d8=Q Kh2 73. Qxa5 Kh1 74. Qa8 Kh2 75. e5 Kh3 76. a5 Kh2 77. a6 Kh3 78. Qgg2+ Kh4 79. Qac6 Kh5 80. a7 Kh4 81. a8=Q Kh5 82. Rh8 Kh4 83. Rh7 Kh5 84. Rh8 Kh4 85. Rh7 Kh5 86. Rh8 Kh4 87. Rh7 Kh5 88. Rh8 Kh4 89. Rh7 1/2-1/2
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "9.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Dutch Defense: Leningrad"]
+[ECO "A87"]
+[Termination "checkmate"]
+[PlyCount "135"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 g6 4. Nf3 Bg7 5. O-O O-O 6. c4 d6 7. Nc3 c6 8. d5 e5 9. h4 Qc7 10. Qd2 Bh6 11. e3 f4 12. gxf4 exf4 13. Ne4 Nxe4 14. Qa5 Bg4 15. Qxc7 Bxf3 16. Qxb7 c5 17. h5 g5 18. b4 fxe3 19. Bxe3 cxb4 20. Bxf3 Nc5 21. Be2 Nxb7 22. f4 Na5 23. fxg5 Rxf1+ 24. Rxf1 Bxg5 25. Bxg5 Nxc4 26. Bh6 Nd7 27. Bxc4 b3 28. axb3 Re8 29. Bd3 Re1 30. Rxe1 Kf7 31. Ra1 Kf6 32. Rxa7 Nb6 33. Rf7+ Kxf7 34. Kf1 Nxd5 35. Bc4 Kf6 36. Bxd5 Ke5 37. Bc4 d5 38. Be2 d4 39. Ke1 Ke4 40. Kd1 d3 41. Bxd3+ Kxd3 42. b4 Ke4 43. Kc1 Kf3 44. b5 Kg4 45. Bg7 Kxh5 46. b6 Kg6 47. Bd4 h6 48. Be3 Kg7 49. Bxh6+ Kh8 50. b7 Kg8 51. b8=Q+ Kh7 52. Qe8 Kxh6 53. Qg8 Kh5 54. Qg7 Kh4 55. Qg8 Kh5 56. Qf7+ Kh6 57. Qe7 Kg6 58. Qf8 Kh7 59. Qe7+ Kh8 60. Kd2 Kg8 61. Qd7 Kh8 62. Ke3 Kg8 63. Qe7 Kh8 64. Kf4 Kg8 65. Qd7 Kh8 66. Qc7 Kg8 67. Qe7 Kh8 68. Qd7 Kg8 69. Qc7 Kh8 70. Kg5 Kg8 71. Qe7 Kh8 72. Kh6 Kg8 73. Qe8# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "11.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1-0"]
+[Opening "Polish Opening"]
+[ECO "A00"]
+[Termination "checkmate"]
+[PlyCount "111"]
+
+1. b4 e5 2. Bb2 Bxb4 3. Bxe5 Nf6 4. c4 O-O 5. e4 d6 6. Nf3 dxe5 7. Bd3 Qxd3 8. Qc1 Ng4 9. h4 Be6 10. Nc3 Bf5 11. a4 Ne3 12. fxe3 b5 13. Nxb5 c6 14. c5 cxb5 15. a5 Qxe3+ 16. Kd1 Rd8 17. exf5 e4 18. Rf1 Bc3 19. h5 g6 20. hxg6 Rd6 21. gxf7+ Kxf7 22. cxd6 Qd3 23. Ke1 Bb4 24. Ne5+ Kf6 25. Nxd3 Kg5 26. f6 exd3 27. Rb1 Nd7 28. Rxb4 Re8+ 29. Kd1 Rf8 30. Rxb5+ Kg6 31. Rb1 Rxf6 32. Rh1 Rf8 33. a6 Kg5 34. Ke1 Re8+ 35. Kd1 Rh8 36. Rf1 Re8 37. Rf7 Re6 38. Rg7+ Kh6 39. Rxd7 Rf6 40. Rf7 Rxf7 41. Ke1 Kg5 42. Qc5+ Rf5 43. Qe3+ Kh4 44. g3+ Kh3 45. g4+ Kxg4 46. Qxa7 Ra5 47. d7 Re5+ 48. Kf1 Rf5+ 49. Kg1 Rg5 50. d8=Q Rh5 51. Qe8 Kf5 52. Qaf7+ Kg4 53. Rb4+ Kg3 54. Qf2+ Kh3 55. Qe6+ Rf5 56. Rd4 h5 57. Kf1 h4 58. Rxd3+ Kg4 59. Ra3 Kg5 60. Qfxf5# 1-0
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "11.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "0-1"]
+[Opening "Polish Opening"]
+[ECO "A00"]
+[Termination "checkmate"]
+[PlyCount "86"]
+
+1. b4 e5 2. Bb2 Bxb4 3. Bxe5 Nf6 4. c4 O-O 5. Nf3 d6 6. Qc1 dxe5 7. a4 Bg4 8. e4 Qd7 9. Bd3 Qxd3 10. a5 Bxf3 11. gxf3 Ng4 12. Na3 Qd4 13. Kd1 b5 14. Nxb5 Nxf2+ 15. Kc2 Qxc4+ 16. Nc3 Rd8 17. Kb2 Rd3 18. Ra4 f6 19. Rxb4 Qxb4+ 20. Ka1 Qxa5+ 21. Na2 Nxh1 22. Kb1 Rb3+ 23. Kc2 Qa3 24. Qxa3 Rxa3 25. Nc3 Ra1 26. Kb2 Nf2 27. Kxa1 Nd3 28. Kb1 a5 29. Nb5 h5 30. h4 g5 31. Na3 gxh4 32. Kc2 Ra6 33. Kb3 Kf7 34. Ka4 Rb6 35. Nb5 Nc5+ 36. Ka3 Rxb5 37. Ka2 Nd3 38. Ka3 Rb2 39. Ka4 Nc6 40. Ka3 Nd4 41. f4 Rb4 42. f5 Nc1 43. d3 Rb1 44. Ka4 Nxd3 45. Kxa5 Rb6 46. Ka4 Rb8 47. Ka5 Ra8# 0-1
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "13.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "Alekhine Defense: Modern"]
+[ECO "B04"]
+[Termination "checkmate"]
+[PlyCount "108"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. Bc4 Nb6 6. Bb3 Bg7 7. a4 dxe5 8. a5 Nd5 9. Bxd5 Be6 10. Bxe6 fxe6 11. Ra4 Nc6 12. Bh6 Bxh6 13. Nxe5 Nxd4 14. Rxd4 Qxd4 15. Qxd4 g5 16. Qd1 Bg7 17. Nc3 Bxe5 18. Nb5 c6 19. Qh5+ Kf8 20. Qf3+ Ke8 21. Nd4 Bxd4 22. h3 Bxb2 23. Rh2 Rf8 24. Qh5+ Rf7 25. Qg4 Bc3+ 26. Kf1 h5 27. Qxh5 Rb8 28. Qd1 Rh7 29. Qf3 Rh8 30. Qxc3 Rf8 31. Qe5 b5 32. Qxb8+ Kf7 33. Qxa7 b4 34. Qb7 g4 35. h4 e5 36. Qxb4 g3 37. Qd2 gxh2 38. Ke2 h1=Q 39. Kf3 Qxh4 40. c3 e4+ 41. Ke2 Qh7 42. f3 e3 43. Kxe3 c5 44. Kf4 Qh6+ 45. Ke4 Qxd2 46. g3 Qg5 47. f4 Qh5 48. g4 Qh1+ 49. Kd3 e5 50. f5 e4+ 51. Kc2 Rg8 52. a6 Qh2+ 53. Kb3 Qh1 54. Kb2 e3 55. g5 e2 56. a7 Qb7+ 57. Kc1 e1=Q+ 58. Kc2 Qbb1# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "13.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Alekhine Defense: Modern"]
+[ECO "B04"]
+[Termination "checkmate"]
+[PlyCount "71"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. Bc4 Nb6 6. Bb3 Bg7 7. a4 dxe5 8. a5 Nd5 9. Bxd5 Be6 10. Bxe6 fxe6 11. Ra4 Nc6 12. Bh6 Bxh6 13. Nxe5 Nxd4 14. Rxd4 Qxd4 15. Qxd4 Bg5 16. Qd1 Rd8 17. Qxd8+ Kxd8 18. Nd2 Bxd2+ 19. Kxd2 c6 20. Nf7+ Ke8 21. Kc1 Kxf7 22. f4 Rg8 23. c4 Kf8 24. c5 e5 25. fxe5 Ke8 26. Rd1 Rf8 27. h4 Rf3 28. gxf3 b5 29. axb6 a5 30. Rd3 g5 31. hxg5 h6 32. gxh6 Kf7 33. b7 Kg6 34. b8=Q Kxh6 35. Qa8 a4 36. Qb7 Kh7 37. f4 Kg7 38. f5 a3 39. Qxe7+ Kh6 40. Rh3# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "12.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "Scandinavian: Mieses-Kotroc"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "86"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Be2 Qxa2 6. Bb5+ Kd8 7. Be2 Bf5 8. Nb5 c6 9. f4 Bxc2 10. Rb1 Qxb2 11. Bxb2 Bxd1 12. Nf3 Bxe2 13. Kxe2 Nfd7 14. Kd2 e5 15. Nxe5 Nxe5 16. dxe5 Bb4+ 17. Kc2 cxb5 18. Rbd1+ Ke8 19. Rd3 h5 20. e6 Rh7 21. Be5 f6 22. Bxb8 g5 23. Ra1 Rxb8 24. fxg5 fxg5 25. Rxa7 Rc8+ 26. Kb3 Rc6 27. Ra8+ Ke7 28. Kxb4 Kxe6 29. Rh8 Rxh8 30. Kb3 Kf5 31. h4 Rh7 32. g3 Kg4 33. Kb2 gxh4 34. gxh4 Kxh4 35. Rd5 Kg4 36. Rxb5 h4 37. Ra5 Kf4 38. Ra4+ Kf5 39. Kb1 Kg5 40. Ra5+ Kg4 41. Ra4+ Kf3 42. Kb2 Ke3 43. Ra1 Kd2 44. Ra4 Kd3 45. Ra7 Rb6+ 46. Kc1 Rc7+ 47. Kd1 Rb1# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "12.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Scandinavian: Mieses-Kotroc"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "191"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Be2 Nc6 6. Bh6 gxh6 7. Nf3 e5 8. O-O Bb4 9. Nb5 e4 10. d5 exf3 11. dxc6 fxe2 12. Qxe2+ Be6 13. cxb7 Rb8 14. Qxe6+ fxe6 15. f4 Qb6+ 16. Kh1 Qxb5 17. c4 Qd7 18. f5 Rxb7 19. Rf4 Nh5 20. a3 Bc3 21. bxc3 Rb1+ 22. Rxb1 e5 23. Rb8+ Kf7 24. Kg1 Rxb8 25. Rf1 Rb2 26. g3 a5 27. Rf2 Ra2 28. Rxa2 Qd1+ 29. Kg2 Nf4+ 30. gxf4 Kf6 31. Ra1 Qe2+ 32. Kg1 Qxh2+ 33. Kxh2 exf4 34. Kg2 Kxf5 35. Kf3 h5 36. Rd1 h4 37. Rd5+ Ke6 38. Kxf4 c5 39. Rd1 a4 40. Rd8 h3 41. Ra8 h2 42. Ra6+ Ke7 43. Rh6 Kf8 44. Rxh7 Ke8 45. Rxh2 Kd7 46. Rh3 Kd6 47. Re3 Kd7 48. Rh3 Ke7 49. Rg3 Kf8 50. Rh3 Kg7 51. Rg3+ Kf8 52. Rh3 Kf7 53. Re3 Kg7 54. Rf3 Kf7 55. Rf1 Kf8 56. Rf3 Kf7 57. Rg3 Kf8 58. Rg6 Ke7 59. Ra6 Kd7 60. Ra7+ Kd8 61. Ra5 Kd7 62. Ra6 Ke8 63. Ra8+ Kd7 64. Ra7+ Ke6 65. Ra5 Kd6 66. Ra7 Ke6 67. Ra6+ Kd7 68. Ra8 Kc6 69. Rd8 Kb7 70. Rd6 Ka7 71. Rd7+ Ka6 72. Rd8 Kb6 73. Rd2 Kc7 74. Rd1 Kc6 75. Rd8 Kb7 76. Rd7+ Kc8 77. Ra7 Kd8 78. Ke5 Ke8 79. Ke4 Kf8 80. Kd5 Ke8 81. Kxc5 Kf8 82. Kd6 Kg8 83. Rxa4 Kh7 84. c5 Kg6 85. c6 Kh6 86. c7 Kh7 87. c4 Kh6 88. Ke7 Kg7 89. Kd6 Kh7 90. Ke7 Kh6 91. Kd6 Kg7 92. Kd7 Kh6 93. Kd6 Kg7 94. Ke7 Kh7 95. Ke6 Kg7 96. Kd6 Kh7 97. Ke7 Kg7 98. c5 Kh7 99. Kf6 Kh6 100. Rh4# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "17.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1-0"]
+[Opening "Caro-Kann: Panov-Botvinnik"]
+[ECO "B13"]
+[Termination "checkmate"]
+[PlyCount "67"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 e6 6. Bd3 Bb4 7. Kd2 dxc4 8. Nf3 Ne4+ 9. Bxe4 Nd7 10. Bb1 Qc7 11. Kc2 e5 12. Nd5 Qc6 13. Nxb4 Qc7 14. Nd5 Qd8 15. Bg5 Qxg5 16. Nc7+ Kf8 17. Ne6+ fxe6 18. Nxg5 Rg8 19. Nxh7+ Ke8 20. Qg4 Nf6 21. Nxf6+ gxf6 22. Qxg8+ Ke7 23. f4 exf4 24. Qg7+ Kd6 25. Rf1 Kd5 26. Qg8 Bd7 27. Qxa8 e5 28. Qxb7+ Bc6 29. Qf7+ Kxd4 30. Qxa7+ Kd5 31. Kc1 Kd6 32. Bg6 Bd7 33. Rd1+ Ke7 34. Qb7 Kf8 35. Rd3 cxd3 36. Qxd7 d2+ 37. Kxd2 Kg8 38. Qf7+ Kh8 39. Qh7# 1-0
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "17.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Caro-Kann: Panov-Botvinnik"]
+[ECO "B13"]
+[Termination "checkmate"]
+[PlyCount "63"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 e6 6. Bd3 Bb4 7. Kd2 dxc4 8. Nf3 Ne4+ 9. Bxe4 Nd7 10. Bb1 Qc7 11. Kc2 e5 12. Nd5 Qc6 13. Nxb4 Qc7 14. Nd5 Qd8 15. Bg5 Qxg5 16. Nc7+ Kf8 17. Ne6+ fxe6 18. Nxg5 Rg8 19. Nxh7+ Ke8 20. Qg4 Nf6 21. Nxf6+ gxf6 22. Qxg8+ Ke7 23. f4 exf4 24. Qg7+ Kd6 25. Rf1 Kd5 26. Qg8 Bd7 27. Qxa8 Ba4+ 28. Kc3 e5 29. dxe5 f5 30. Kb4 Bb5 31. Rd1+ Kxe5 32. Re1+ Kd6 33. Re6+ Kc7 34. Re7+ Kd6 35. Qd8+ Bd7 36. Rxd7+ Ke5 37. Qe7# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "15.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1-0"]
+[Opening "Caro-Kann: Classical"]
+[ECO "B18"]
+[Termination "checkmate"]
+[PlyCount "133"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 7. Nf3 Nd7 8. h5 Bh7 9. Bd3 e6 10. b3 Bb4+ 11. Ke2 Bxd3+ 12. Kxd3 Qc7 13. Ba3 Ne7 14. Bxb4 Ne5+ 15. Nxe5 Rc8 16. Ba5 Qd7 17. Ne4 f5 18. d5 Qxd5+ 19. Kc3 Qxe5+ 20. Kd2 Qd5+ 21. Kc1 Qxd1+ 22. Kxd1 fxe4 23. a4 Rd8+ 24. Bxd8 Kxd8 25. f3 Nf5 26. fxe4 Rg8 27. exf5 e5 28. Kc1 e4 29. Rf1 Rf8 30. c3 Rxf5 31. Rxf5 Ke7 32. Ra5 Kf8 33. Rxa7 Ke7 34. Rxb7+ Kf6 35. c4 c5 36. Ra7 e3 37. Rd7 Kg5 38. Rxg7+ Kf4 39. b4 cxb4 40. c5 e2 41. Rf7+ Kg3 42. Rf3+ Kxg2 43. Re3 b3 44. Rxe2+ Kf3 45. a5 Kxe2 46. Ra3 Ke3 47. a6 Kd4 48. Rxb3 Kxc5 49. Rb1 Kc4 50. Ra1 Kb4 51. a7 Kc4 52. a8=R Kb4 53. R8a4+ Kc5 54. R1a3 Kb5 55. Kb1 Kc6 56. Rb3 Kc5 57. Rba3 Kb5 58. Kc1 Kc5 59. Kb1 Kd6 60. Re3 Kd5 61. Rd3+ Ke5 62. Kb2 Kf6 63. Kc1 Kg7 64. Rc3 Kg8 65. Ra7 Kh8 66. Kc2 Kg8 67. Kb3 Kf8 68. Kb4 Ke8 69. Rd3 Kf8 70. Rg3 Ke8 71. Rf3 Kd8 72. Rf8# 1-0
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "15.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Caro-Kann: Classical"]
+[ECO "B18"]
+[Termination "checkmate"]
+[PlyCount "85"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 7. Nf3 Nd7 8. h5 Bh7 9. Bd3 e6 10. b3 Bb4+ 11. Ke2 Bxd3+ 12. Kxd3 Qc7 13. Ba3 Ne7 14. Bxb4 Ne5+ 15. dxe5 Qd7+ 16. Ke4 Qxd1 17. Rhxd1 O-O 18. Rd3 Rac8 19. Bxe7 b5 20. Bf6 b4 21. Nf5 exf5+ 22. Kf4 Kh7 23. Bxg7 Kxg7 24. Rf1 Rg8 25. e6 Kf8 26. exf7 Rg4+ 27. Kxf5 Rd4 28. Nxd4 c5 29. Nb5 Rb8 30. c4 Rd8 31. Rxd8+ Kxf7 32. Rc8 a6 33. Kg4 axb5 34. f3 Ke6 35. f4 bxc4 36. bxc4 Kd7 37. Rxc5 Ke6 38. Ra5 Ke7 39. Rh1 Ke6 40. Rh3 Kf7 41. Re3 Kg7 42. Rd3 Kf7 43. Ra4 b3 44. axb3 Kf6 45. c5 Kg7 46. Ra7+ Kf8 47. Re3 Kg8 48. Re8# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "16.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1/2-1/2"]
+[Opening "Caro-Kann: Advance"]
+[ECO "B12"]
+[Termination "threefold_repetition"]
+[PlyCount "134"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 Nd7 6. Bg5 Bb4+ 7. Kf1 Be4 8. Bxd8 Bxf3 9. gxf3 Rxd8 10. Nc3 Ra8 11. f4 b6 12. f5 Ne7 13. fxe6 fxe6 14. a3 Bxc3 15. bxc3 c5 16. dxc5 Nc6 17. h4 bxc5 18. f4 d4 19. cxd4 cxd4 20. Rh2 Kf7 21. Kg1 Raf8 22. Rh1 Rhg8 23. Rc1 g5 24. fxg5 h6 25. Kg2 hxg5 26. Rf1+ Ke7 27. Kg3 Rxf1 28. Qd2 gxh4+ 29. Kxh4 Rxc1 30. Qxc1 Ndxe5 31. Kh5 Nc4 32. Bxc4 Kf8 33. Be2 d3 34. Bxd3 Kf7 35. a4 Kf8 36. Qd2 Rg2 37. Qxg2 Nd4 38. Qa8+ Ke7 39. Qxa7+ Kf6 40. Qxd4+ e5 41. Qa7 Ke6 42. Be2 Kf5 43. Qa5 Kf4 44. Qe1 e4 45. a5 Ke5 46. Kg4 e3 47. c4 Kd6 48. a6 Ke7 49. a7 Kf8 50. Bd3 Kg8 51. Qxe3 Kf7 52. Qe5 Kg8 53. Bg6 Kf8 54. c5 Kg8 55. c6 Kf8 56. c7 Kg8 57. a8=B Kf8 58. Kh5 Kg8 59. Kh6 Kf8 60. Bh5 Kg8 61. Bh1 Kf8 62. Bg2 Kg8 63. Bc6 Kf8 64. Qe2 Kg8 65. Bg2 Kh8 66. Bc6 Kg8 67. Bg2 Kh8 68. Bc6 Kg8 69. Bcf3 Kh8 70. Bc6 Kg8 71. Bg2 Kh8 72. Bc6 Kg8 1/2-1/2
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "16.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Caro-Kann: Advance"]
+[ECO "B12"]
+[Termination "checkmate"]
+[PlyCount "43"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 Nd7 6. Bg5 Bb4+ 7. Nc3 Bxc2 8. Qxc2 Qxg5 9. Nxg5 Bxc3+ 10. bxc3 Ngf6 11. exf6 Rf8 12. Nxf7 Kxf7 13. f4 Kxf6 14. c4 e5 15. dxe5+ Ke6 16. f5+ Kxe5 17. cxd5 Kxd5 18. Rd1+ Ke5 19. Qc3+ Kxf5 20. Qh3+ Kf4 21. g3+ Ke5 22. Rd5+ cxd5 23. Qxd7 Rf1+ 24. Rxf1 b6 25. Rf5+ Ke4 26. Qxd5+ Ke3 27. Qe5# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "18.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "Sicilian: Closed"]
+[ECO "B23"]
+[Termination "checkmate"]
+[PlyCount "102"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. d3 d6 6. Nb5 Nf6 7. Qd2 Bh6 8. f4 Nd7 9. b3 e5 10. h3 O-O 11. Nf3 a6 12. fxe5 Bxd2+ 13. Bxd2 Ncxe5 14. Nxe5 Nxe5 15. Bf4 Qa5+ 16. Bd2 Nf3+ 17. Bxf3 Qxd2+ 18. Kxd2 axb5 19. Be2 Rxa2 20. Rxa2 d5 21. exd5 Bg4 22. hxg4 Kg7 23. g5 b6 24. Kc1 c4 25. dxc4 Re8 26. Ra5 bxa5 27. Bg4 Kf8 28. Rxh7 Re1+ 29. Kb2 b4 30. c5 Re8 31. Rh8+ Ke7 32. Be2 Rxh8 33. Kc1 Rh2 34. d6+ Ke6 35. d7 Kxd7 36. c6+ Kxc6 37. Bd3 Rh1+ 38. Kd2 Rh2+ 39. Kc1 Kd5 40. Bc4+ Kd4 41. Bd3 Rh1+ 42. Kd2 Rh2+ 43. Kc1 Kd5 44. Bc4+ Ke4 45. Bd3+ Kf3 46. c3 Ke3 47. Bb1 Rh1+ 48. Kb2 bxc3+ 49. Kc2 Rxb1 50. Kxb1 Kd2 51. b4 c2+ 52. Ka2 a4 53. b5 c1=Q 54. g4 Kc3 55. b6 Qc2+ 56. Ka3 Qb3# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "18.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "0-1"]
+[Opening "Sicilian: Closed"]
+[ECO "B23"]
+[Termination "checkmate"]
+[PlyCount "96"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. d3 d6 6. Nb5 Nf6 7. Qd2 Bh6 8. f4 Nd7 9. b3 e5 10. h3 O-O 11. Nf3 a6 12. fxe5 Bxd2+ 13. Bxd2 Ncxe5 14. Nxe5 Nxe5 15. Bf4 Qa5+ 16. Nc3 Qxc3+ 17. Bd2 Nf3+ 18. Kf1 Qd4 19. Be3 Nd2+ 20. Ke1 Qc3 21. Bxd2 Qxa1+ 22. Ke2 Qd4 23. Rh2 Qg1 24. c3 Re8 25. Bh6 Bxh3 26. Bxh3 Qxh2+ 27. Kf3 f5 28. g4 fxe4+ 29. dxe4 Rf8+ 30. Bxf8 Rxf8+ 31. Ke3 Qh1 32. Bg2 Qxg2 33. Kd3 Qh1 34. a4 d5 35. Kd2 dxe4 36. c4 e3+ 37. Kxe3 h5 38. g5 h4 39. Kd3 Rf2 40. Ke3 Qg2 41. Kd3 h3 42. b4 Rc2 43. bxc5 Rd2+ 44. Kc3 h2 45. c6 bxc6 46. Kb3 Qxg5 47. Ka3 Re2 48. Kb3 Rf2 49. Ka3 Qd2 50. a5 Qxa5+ 51. Kb3 Rd2 52. c5 h1=Q 53. Kc4 Qd5# 0-1
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "21.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Dragon"]
+[ECO "B70"]
+[Termination "threefold_repetition"]
+[PlyCount "150"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 O-O 8. Qd2 Nc6 9. Bc4 Bd7 10. Nxc6 Bxc6 11. Be2 e5 12. Nb5 Bxb5 13. c4 g5 14. Bxg5 Bxc4 15. Bxf6 Bxf6 16. f4 Bh4+ 17. g3 Bxg3+ 18. hxg3 Bxe2 19. f5 Ba6 20. f6 Rc8 21. Rb1 Rc6 22. Qd1 Qa5+ 23. Kf2 Qc5+ 24. Kf3 Qc4 25. Rc1 Qd3+ 26. Qxd3 Bxd3 27. Rxc6 bxc6 28. Rh4 Bc4 29. Kg4 Bd3 30. Kf3 Bc4 31. Kg4 Bd3 32. Kf3 Ba6 33. Rg4+ Kh8 34. Rh4 Bb7 35. a4 c5 36. Ke3 d5 37. exd5 Rg8 38. Ke4 Rf8 39. Kd3 e4+ 40. Kxe4 Re8+ 41. Kd3 Bxd5 42. a5 Be4+ 43. Rxe4 Rd8+ 44. Kc2 h6 45. Re2 Rd6 46. Re8+ Kh7 47. b4 cxb4 48. a6 Rxa6 49. Rc8 Rc6+ 50. Rxc6 Kg6 51. Kc1 h5 52. Ra6 b3 53. Rxa7 Kxf6 54. Ra6+ Ke5 55. Ra5+ Ke6 56. Kb2 Kd6 57. Kxb3 Ke6 58. Kb2 Ke7 59. Kb1 Ke8 60. Ra4 Ke7 61. Kb2 Kd6 62. Ra5 Kd7 63. Kc1 Ke6 64. Ra7 Kf6 65. Ra5 Ke6 66. Ra7 Kf6 67. Ra3 Ke5 68. Rf3 Ke6 69. Rf4 Ke7 70. Rf5 Ke8 71. Rf3 Ke7 72. Re3+ Kd7 73. Rf3 Ke6 74. Rf4 Ke7 75. Rf3 Ke6 76. Rc3 Ke5 77. Rf3 Ke6 78. Rf4 Ke7 79. Rd4 Kf6 80. Rf4+ Ke7 81. Rf3 Ke6 1/2-1/2
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "21.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Sicilian: Dragon"]
+[ECO "B70"]
+[Termination "checkmate"]
+[PlyCount "47"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 O-O 8. Qd2 Nc6 9. Bc4 Bd7 10. Nxc6 Bxc6 11. Be2 e5 12. Nb5 Bxb5 13. c4 g5 14. Bxg5 Bxc4 15. Bxf6 Bxf6 16. f4 Bh4+ 17. g3 Bxg3+ 18. hxg3 Bxe2 19. fxe5 Bg4 20. Qc1 Kh8 21. Qh6 Qa5+ 22. b4 Qxb4+ 23. Qd2 Qxe4+ 24. Kf2 Qd4+ 25. Qxd4 Be6 26. Qd2 Bg4 27. Kg1 dxe5 28. Rh4 Bf3 29. Qh6 a6 30. Qxh7# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "14.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1/2-1/2"]
+[Opening "Pirc Defense: Classical"]
+[ECO "B08"]
+[Termination "threefold_repetition"]
+[PlyCount "275"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O c6 7. a4 a5 8. h3 Na6 9. Be3 Nc7 10. d5 e5 11. h4 Nd7 12. dxc6 bxc6 13. Bg5 f6 14. Bxf6 Rxf6 15. Nxe5 dxe5 16. f4 Ne6 17. Kf2 Bh6 18. Nb5 Rxf4+ 19. Ke3 Rxf1+ 20. Kd3 Rxd1+ 21. Bxd1 Nf4+ 22. Kc3 Nf6 23. Bf3 Qd2+ 24. Kxd2 Ne6+ 25. Kc3 Ba6 26. Be2 Kf7 27. Nd6+ Kg7 28. Bxa6 Nd4 29. Be2 Ng4 30. Bxg4 Ra7 31. Be2 Nxe2+ 32. Kd3 Nd4 33. c3 Ne6 34. Nc8 g5 35. Nxa7 c5 36. Nb5 Kf7 37. Rc1 gxh4 38. Rb1 Bf8 39. g3 Be7 40. gxh4 Bxh4 41. Ke2 Be7 42. Rd1 Nf4+ 43. Kf3 Kg7 44. Rg1+ Kf6 45. Rd1 Ne6 46. Rd3 c4 47. Rd7 Ng5+ 48. Kg4 h5+ 49. Kxh5 Ne6 50. Rxe7 Kxe7 51. Kg4 Kf6 52. Kf3 Kf7 53. Kg3 Ke7 54. Kg4 Kf7 55. Kf3 Kf6 56. Kg4 Ke7 57. Kg3 Kf7 58. Kg2 Kg6 59. Kh2 Kh5 60. Kh3 Kg6 61. Kg4 Kf7 62. Kg3 Ke7 63. Kg2 Ke8 64. Kf3 Kf8 65. Kg4 Ke8 66. Kf5 Kf7 67. Kxe5 Ke7 68. Kf5 Kf7 69. e5 Ke7 70. Kg4 Ke8 71. Nd6+ Kf8 72. Nxc4 Kf7 73. Nxa5 Ke8 74. Nc6 Kd7 75. Nd4 Nc5 76. e6+ Ke8 77. Kf3 Nd3 78. a5 Ne1+ 79. Kg4 Nd3 80. a6 Nf2+ 81. Kg3 Ne4+ 82. Kg2 Nc5 83. a7 Nd3 84. a8=Q+ Ke7 85. Qf3 Ne1+ 86. Kh1 Nxf3 87. Nxf3 Kxe6 88. c4 Kd6 89. Nd4 Ke7 90. Nb5 Kf7 91. b3 Kf6 92. Kg1 Ke5 93. Kf1 Kf4 94. Kf2 Kg4 95. Ke3 Kh4 96. Kd4 Kh3 97. Kc5 Kg2 98. Kd4 Kf2 99. Ke5 Ke2 100. Kd6 Kd2 101. Kc7 Ke1 102. c5 Kd2 103. Kc8 Ke2 104. c6 Ke3 105. c7 Ke2 106. Na3 Kf2 107. Nc4 Kf3 108. Ne5+ Ke3 109. Kd7 Kf4 110. Kd6 Ke3 111. Nc4+ Kf2 112. c8=Q Ke2 113. Nb2 Kd2 114. Kd7 Ke2 115. Qc1 Kf2 116. Kc8 Kg2 117. Qe1 Kh3 118. Qf2 Kg4 119. Qe1 Kf5 120. Nc4 Kg6 121. Kc7 Kg7 122. Kc8 Kg6 123. Qb1+ Kf6 124. b4 Kg7 125. Qf5 Kg8 126. Qe5 Kf7 127. Qe1 Kg6 128. Kc7 Kg7 129. Qe5+ Kg6 130. Qe1 Kh6 131. Qb1 Kg7 132. Qe1 Kh8 133. Qh1+ Kg7 134. Qe1 Kg6 135. Qc3 Kf7 136. Kc8 Kg6 137. Kc7 Kf7 138. Kc8 Kg6 139. Kc7 Kf7 140. Kc8 Kg6 141. Kc7 Kf7 142. Qa1 Kg6 143. Qc3 1/2-1/2
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "14.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Pirc Defense: Classical"]
+[ECO "B08"]
+[Termination "checkmate"]
+[PlyCount "155"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O c6 7. a4 a5 8. h3 Na6 9. Be3 Nc7 10. d5 e5 11. h4 Nd7 12. dxc6 bxc6 13. Bg5 f6 14. Bxf6 Bxf6 15. Kh1 Bxh4 16. Nxh4 Ne6 17. f4 Qxh4+ 18. Kg1 Nd4 19. Nb5 Qf2+ 20. Kxf2 cxb5 21. c4 Bb7 22. c5 Rxf4+ 23. Ke1 Rxf1+ 24. Kxf1 Rf8+ 25. Ke1 bxa4 26. Rxa4 dxc5 27. Rxd4 cxd4 28. Qb3+ Kg7 29. Qxb7 Kf7 30. Qxd7+ Kf6 31. Qa7 Ra8 32. Qxa8 a4 33. Qa5 g5 34. Kf1 d3 35. Bxd3 a3 36. bxa3 Ke6 37. Be2 h5 38. Kg1 h4 39. Qd8 Kf7 40. Qd6 h3 41. gxh3 Kg7 42. Qxe5+ Kg8 43. Bb5 g4 44. hxg4 Kh7 45. g5 Kg8 46. Kh1 Kf7 47. Bc6 Kg6 48. Bb5 Kh5 49. Qf4 Kg6 50. Qc7 Kxg5 51. Qe5+ Kg4 52. Qc7 Kg5 53. Be2 Kf6 54. Qb7 Ke5 55. Bg4 Kd6 56. Qc8 Ke7 57. Qc1 Kd6 58. a4 Ke7 59. a5 Ke8 60. Qe1 Ke7 61. a6 Kf6 62. Qc1 Ke5 63. a7 Kxe4 64. Bh5 Kd5 65. Be2 Kd6 66. Bc4 Kd7 67. Bb5+ Ke6 68. Bc4+ Kd6 69. Bd3 Kd5 70. Be2 Kd6 71. a8=R Kd7 72. Ra4 Ke6 73. Bg4+ Kf6 74. Qc8 Kg7 75. Qe8 Kh6 76. Qe5 Kg6 77. Ra1 Kh6 78. Ra4 Kg6 79. Ra1 Kh6 80. Ra4 Kh7 81. Ra1 Kh6 82. Qe7 Kg6 83. Ra6# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "22.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "Sicilian: Scheveningen"]
+[ECO "B80"]
+[Termination "checkmate"]
+[PlyCount "74"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6 6. Be3 a6 7. Bb5+ axb5 8. Rb1 e5 9. Ndxb5 Be7 10. Ra1 Nfd7 11. f4 Rxa2 12. Qd5 Rxa1+ 13. Kd2 Nb6 14. Bxb6 Qd7 15. h3 Rxh1 16. Ba7 Rd1+ 17. Kxd1 exf4 18. Qd2 f3 19. gxf3 Bg5 20. f4 Be7 21. Bxb8 Rf8 22. f5 f6 23. Bc7 Kf7 24. Ba5 g5 25. fxg6+ hxg6 26. Kc1 d5 27. exd5 b6 28. Bxb6 Bb4 29. Qd1 Ba6 30. Bc5 Bxc5 31. Qd2 Bb4 32. Ne4 Bxd2+ 33. Nxd2 Qxd5 34. Nd6+ Qxd6 35. Nf3 Qf4+ 36. Kb1 Ke6 37. h4 Kd5 38. Nd2 Qd4 39. Nf3 Qd1+ 40. Ka2 Bc4+ 41. b3 Qxc2+ 42. Ka1 Bxb3 43. Ne1 Ra8# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "22.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "0-1"]
+[Opening "Sicilian: Scheveningen"]
+[ECO "B80"]
+[Termination "checkmate"]
+[PlyCount "150"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6 6. Be3 a6 7. Bb5+ axb5 8. Rb1 e5 9. Ndxb5 Be7 10. Ra1 Nfd7 11. f4 Rxa2 12. Qd5 Rxa1+ 13. Kd2 Nb6 14. Bxb6 Qd7 15. h3 Rxh1 16. Ba7 Rd1+ 17. Kxd1 exf4 18. Qd2 f3 19. gxf3 Bg5 20. f4 Be7 21. Bxb8 Rf8 22. f5 f6 23. Bc7 Kf7 24. Ba5 g5 25. fxg6+ hxg6 26. Kc1 g5 27. Qd1 g4 28. Qxg4 Qxg4 29. Nxd6+ Bxd6 30. hxg4 Bf4+ 31. Kb1 Bg5 32. e5 Be6 33. Ne4 fxe5 34. Nxg5+ Ke8 35. Bd2 Ba2+ 36. Kxa2 Rf2 37. Nf3 Rxf3 38. Kb1 Rf8 39. g5 Kf7 40. c4 e4 41. c5 Ke6 42. g6 Rf1+ 43. Kc2 Ke5 44. Kc3 Rf3+ 45. Kc2 Rf8 46. g7 Rg8 47. Bh6 Kd5 48. c6 bxc6 49. Bf4 Rxg7 50. Bh6 Rh7 51. Bf8 c5 52. Kc1 Rh8 53. Bg7 Rh1+ 54. Kc2 e3 55. Bc3 Rh2+ 56. Kb1 Rh3 57. Bf6 Rh1+ 58. Kc2 Ke4 59. Bg5 Kf3 60. Bh4 Rxh4 61. Kc1 Kg3 62. Kc2 Rh2+ 63. Kb3 Kg4 64. Kc3 Kg3 65. Kb3 Rh1 66. Kc3 Rc1+ 67. Kd3 Kf3 68. b3 e2 69. Kd2 e1=Q+ 70. Kd3 Kg4 71. b4 Kf3 72. bxc5 Rxc5 73. Kd4 Rc8 74. Kd5 Rc7 75. Kd6 Rc8 76. Kd7 Rc7+ 77. Kd8 Kg4 78. Kxc7 Kf5 79. Kd8 Qe5 80. Kc8 Ke6 81. Kd8 Qb8# 0-1
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "20.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "Sicilian: Classical"]
+[ECO "B56"]
+[Termination "checkmate"]
+[PlyCount "118"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Nxc6 bxc6 7. Be2 Ba6 8. Nb5 Bxb5 9. Bh6 g5 10. Bxf8 Bxe2 11. Kxe2 Kxf8 12. Rf1 e5 13. h4 gxh4 14. Qxd6+ Qxd6 15. Rad1 Qc7 16. Rd8+ Qxd8 17. a4 Qd4 18. c3 Qc4+ 19. Ke1 Ke7 20. f3 Nh5 21. g4 Rag8 22. Rh1 Rxg4 23. fxg4 Qxe4+ 24. Kf2 Qxh1 25. Ke2 Qc1 26. Kd3 Qf4 27. Kc2 Rg8 28. gxh5 Qg5 29. c4 f6 30. a5 e4 31. c5 Kf7 32. Kb3 e3 33. Ka4 e2 34. b4 Qc1 35. Kb3 Rh8 36. b5 cxb5 37. c6 Qxc6 38. Kb4 Qc4+ 39. Ka3 Qc3+ 40. Ka2 Qxa5+ 41. Kb2 Qc7 42. Kb1 f5 43. Kb2 b4 44. Kb3 a5 45. Kb2 Ra8 46. Kb3 Rc8 47. Ka4 Rh8 48. Kb3 h6 49. Kb2 Qd7 50. Kc2 Qd4 51. Kb3 Ra8 52. Ka4 Qc3 53. Kb5 Qd4 54. Ka4 Rh8 55. Kxa5 Rh7 56. Kb5 Ke8 57. Ka4 Rf7 58. Kb3 Rh7 59. Kc2 Rf7 60. Kb3 Ra7 61. Kc2 Qc3+ 62. Kb1 Qb3+ 63. Kc1 Ra1+ 64. Kd2 e1=Q# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "20.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Sicilian: Classical"]
+[ECO "B56"]
+[Termination "checkmate"]
+[PlyCount "121"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Nxc6 bxc6 7. Be2 Ba6 8. Nb5 Rb8 9. Kd2 e5 10. h4 Rxb5 11. Bxb5 cxb5 12. Rf1 Nxe4+ 13. Kd3 Qc7 14. Kxe4 Bb7+ 15. Kf5 g6+ 16. Kg4 e4 17. Bf4 Qd7+ 18. Kg3 g5 19. hxg5 Bh6 20. gxh6 Rg8+ 21. Kh2 Rf8 22. Kg3 Rg8+ 23. Kh2 b4 24. Kg1 Rxg2+ 25. Kxg2 b3 26. cxb3 Kf8 27. Qxd6+ Qxd6 28. Bxd6+ Ke8 29. Kg1 Ba6 30. Be5 Bxf1 31. f3 Bg2 32. Kxg2 f6 33. Bxf6 e3 34. Be5 e2 35. f4 e1=Q 36. Rxe1 Ke7 37. Re4 Kf7 38. Ra4 Kg6 39. Rxa7 Kh5 40. Ra6 Kg4 41. Kh1 Kh4 42. Rc6 Kg4 43. Ra6 Kh4 44. Ra5 Kh5 45. Ra8 Kg6 46. Ra6+ Kh5 47. b4 Kh4 48. Rd6 Kh5 49. Rc6 Kg4 50. Rd6 Kh5 51. Rc6 Kg4 52. Rd6 Kh5 53. Rc6 Kg4 54. Rc3 Kh5 55. b3 Kg4 56. b5 Kh5 57. b6 Kg4 58. b7 Kf5 59. b8=Q Kg6 60. Qc8 Kf7 61. Rc7+ Kg6 62. Rc3 Kf7 63. Rc6 Ke7 64. Re6+ Kf7 65. Qc6 Kf8 66. Qe8# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "19.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Alapin"]
+[ECO "B22"]
+[Termination "threefold_repetition"]
+[PlyCount "183"]
+
+1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 e6 6. Be2 g5 7. Bxg5 Nfd7 8. O-O Nc6 9. dxc5 Qxd1 10. Rxd1 Bxc5 11. Rd3 Bb4 12. Bh6 Bf8 13. Bxf8 Rxf8 14. h4 Nc5 15. Rd8+ Kxd8 16. Nbd2 e5 17. Rf1 Ne6 18. Nb3 e4 19. Nfd2 Bd7 20. Nxe4 f5 21. Ned2 f4 22. Nf3 Rc8 23. c4 Ke8 24. c5 Kf7 25. a3 Ra8 26. Ng5+ Nxg5 27. Bh5+ Kf6 28. hxg5+ Kxg5 29. Be2 f3 30. gxf3 Bg4 31. fxg4 a5 32. f4+ Rxf4 33. Rxf4 Kxf4 34. Kf2 Ke5 35. Kg3 Rf8 36. g5 Kd5 37. g6 hxg6 38. Bf3+ Rxf3+ 39. Kxf3 a4 40. Ke2 axb3 41. Kd2 Kxc5 42. a4 Nd4 43. a5 Kd5 44. Kc1 Kc5 45. a6 bxa6 46. Kd1 Kc4 47. Kd2 a5 48. Ke3 g5 49. Kd2 g4 50. Ke3 g3 51. Ke4 Kc5 52. Ke5 a4 53. Ke4 g2 54. Ke3 g1=Q+ 55. Kd3 Qg2 56. Ke3 Qc2 57. Kf4 Qg6 58. Ke3 Qc2 59. Kf4 Qg6 60. Ke3 Qc2 61. Kf4 a3 62. bxa3 b2 63. Ke3 Qc1+ 64. Kf2 Qc4 65. Ke3 Qc1+ 66. Kf2 Qh1 67. Kg3 Kd5 68. Kf4 Qe1 69. Kg5 Qh1 70. Kg6 Ke5 71. Kf7 Kf4 72. a4 Ke3 73. a5 Qh4 74. Kg6 Qg3+ 75. Kf7 Qg5 76. a6 Qf4+ 77. Ke7 Qe4+ 78. Kf7 Qf4+ 79. Ke7 Nc6+ 80. Kd7 Ne5+ 81. Ke6 Qe4 82. Kd6 Qd4+ 83. Kc7 Nd3 84. Kc6 Ne5+ 85. Kb5 b1=Q+ 86. Ka5 Nd3 87. a7 Qdb6+ 88. Ka4 Nc5+ 89. Ka3 Qc1+ 90. Ka2 Qcb1+ 91. Ka3 Qc1+ 92. Ka2 Qcb1+ 93. Ka3 Qc1+ 94. Ka2 Qcb1+ 95. Ka3 Qc1+ 96. Ka2 Qcb1+ 97. Ka3 1/2-1/2
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "19.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Sicilian: Alapin"]
+[ECO "B22"]
+[Termination "checkmate"]
+[PlyCount "127"]
+
+1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 e6 6. Be2 g5 7. Bxg5 Nfd7 8. O-O Nc6 9. dxc5 Qxd1 10. Rxd1 Bxc5 11. Rd3 Bb4 12. Bh6 Bf8 13. Bxf8 Kxf8 14. Na3 Nc5 15. Nb5 Nxd3 16. Bxd3 a6 17. Be2 axb5 18. Rf1 e5 19. h4 Bg4 20. Nxe5 Nxe5 21. f3 Rxa2 22. Rb1 Nc6 23. fxg4 Nd8 24. Bc4 bxc4 25. Re1 Rxb2 26. g5 Rb3 27. Ra1 Ne6 28. Ra8+ Ke7 29. Ra5 Rb1+ 30. Kf2 Ra8 31. Rxa8 Rb2+ 32. Kg3 Rxg2+ 33. Kxg2 Nf4+ 34. Kf3 Nd3 35. Ra4 b5 36. Ra5 Ke6 37. Rxb5 Ne1+ 38. Ke4 Nd3 39. Ra5 Nf2+ 40. Kf4 Nd3+ 41. Kg3 Kd6 42. Ra4 Kd5 43. Ra5+ Ke6 44. Kf3 Kd6 45. g6 hxg6 46. Ra4 Ke6 47. Ra5 Kd6 48. Kg4 Kd7 49. Ra4 Ke6 50. Kg5 Ke5 51. Rxc4 Ke6 52. Re4+ Ne5 53. Ra4 Nc6 54. c4 Ke5 55. Kh6 Kf4 56. Kg7 Kf5 57. Kxf7 g5 58. hxg5 Kxg5 59. c5 Kh6 60. Ke6 Nb8 61. Kd6 Kh7 62. c6 Kg7 63. c7 Nd7 64. Kxd7 Kh8 65. c8=Q+ Kh7 66. Qg8+ Kxg8 67. Ke7 Kh8 68. Kf7 Kh7 69. Rh4# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "24.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "Sicilian: Richter-Rauzer"]
+[ECO "B60"]
+[Termination "checkmate"]
+[PlyCount "48"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Bg5 e6 7. Nxc6 bxc6 8. Be2 Qe7 9. Bxf6 gxf6 10. O-O Bh6 11. Nd5 cxd5 12. Bb5+ Kf8 13. Bd3 dxe4 14. c4 Qd7 15. Qg4 f5 16. Qh4 exd3 17. Qxh6+ Ke8 18. Qc1 Bb7 19. f4 Rf8 20. h4 Rd8 21. h5 Qc6 22. Qd2 h6 23. Kh1 Rc8 24. Rf3 e5 25. Rxd3 e4 26. Qc1 exd3 27. Qd2 Rg8 28. Kg1 Rxg2+ 29. Kf1 Qf3+ 30. Ke1 Rg1# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "24.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "0-1"]
+[Opening "Sicilian: Richter-Rauzer"]
+[ECO "B60"]
+[Termination "checkmate"]
+[PlyCount "88"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Bg5 e6 7. Nxc6 bxc6 8. Be2 Qe7 9. Bxf6 gxf6 10. O-O Bg7 11. h4 Ba6 12. Qd2 Bxe2 13. Nxe2 Bh6 14. Nd4 e5 15. Nxc6 Bxd2 16. Nxe7 Kxe7 17. f4 Ba5 18. a4 Bb6+ 19. Kh1 Bf2 20. Rxf2 f5 21. Rff1 fxe4 22. fxe5 dxe5 23. Rxf7+ Kxf7 24. Rf1+ Ke7 25. Kg1 Rab8 26. b3 Ke8 27. c4 e3 28. c5 e4 29. a5 Rxb3 30. c6 Rb2 31. a6 e2 32. Re1 Kf7 33. c7 Rg8 34. g3 Rxg3+ 35. Kh2 Rg8 36. Kh3 h6 37. c8=Q Rxc8 38. Kg4 Rc5 39. Kf4 Rc4 40. Kg4 Ra4 41. Kh5 Rxa6 42. Kg4 Ra5 43. Kf4 Ra4 44. Ke5 a5 45. Rc1 Raa2 46. Rc7+ Kg6 47. Rb7 e1=Q 48. Ra7 Qc3+ 49. Kd5 Rd2+ 50. Ke6 Qf6# 0-1
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "23.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf"]
+[ECO "B90"]
+[Termination "checkmate"]
+[PlyCount "76"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. Bd3 Nfd7 11. f4 Bh4+ 12. Kf1 f5 13. exf5 exf4 14. Bxf4 Bxb3 15. cxb3 g5 16. Bxd6 Rxf5+ 17. Bf4 Rxf4+ 18. Qxf4 gxf4 19. Nb5 Qg5 20. Nd4 Ne5 21. Ne6 Qf5 22. Nd4 Qxd3+ 23. Ne2 Qd7 24. Ng1 Qd4 25. Nh3 a5 26. a3 f3 27. g3 Nd3 28. gxh4 Kf7 29. Ng5+ Ke8 30. Ne4 Qxe4 31. h3 Qd4 32. Rh2 h6 33. Rc2 a4 34. bxa4 Kd7 35. a5 Rxa5 36. a4 Rf5 37. a5 Kd8 38. Ra4 Qxa4 39. Rc8+ Kxc8 40. Kg1 Qd4+ 41. Kh2 f2 42. Kg2 Qe3 43. Kh2 Qf4+ 44. Kg2 f1=Q# 0-1
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "23.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf"]
+[ECO "B90"]
+[Termination "checkmate"]
+[PlyCount "125"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. Bd3 Nfd7 11. f4 Bh4+ 12. Kf1 f5 13. exf5 exf4 14. Bxf4 g5 15. Ne4 Bxf5 16. Bxd6 Bxe4+ 17. Bxf8 Qf6+ 18. Kg1 Qf2+ 19. Qxf2 Bxf2+ 20. Kxf2 Kxf8 21. Nd4 Bxd3 22. Kf3 a5 23. c4 Ne5+ 24. Kg3 Be4 25. Rae1 Ra7 26. Ref1+ Ke8 27. Nb5 Ned7 28. Nxa7 h6 29. Nb5 Ke7 30. h4 Ne5 31. Rf5 Ke8 32. Rxe5+ Kf8 33. Rxe4 gxh4+ 34. Rexh4 Nc6 35. Kg4 Ne5+ 36. Kg3 Ke7 37. Kf4 Ng6+ 38. Kg4 Ne5+ 39. Kf5 Nc6 40. Kg4 Ne5+ 41. Kf5 Nc6 42. Re4+ Kf8 43. Kg4 h5+ 44. Rxh5 Kf7 45. Rf5+ Kg7 46. Rf1 Kh6 47. Rh1+ Kg7 48. Re3 Kf7 49. Rd3 Ne5+ 50. Kf4 Nxd3+ 51. Ke4 Nc5+ 52. Kf3 Kf8 53. Rh8+ Kg7 54. Ra8 a4 55. Kg4 Kh6 56. Rh8+ Kg7 57. Rd8 Kh6 58. Rh8+ Kg7 59. Rc8 Nd3 60. Rd8 Ne5+ 61. Kf5 Nc6 62. Rd3 Nb4 63. Rd7+ Kh6 64. Rd6+ Kh5 65. Rd8 Kh4 66. Kf4 Nd5+ 67. Rxd5 a3 68. Nd4 axb2 69. Nf3# 1-0
+
+[Event "SEE x Policy: EGS_SEE_ON vs EGS_SEE_OFF"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "25.1"]
+[White "EGS_SEE_ON"]
+[Black "EGS_SEE_OFF"]
+[Result "1/2-1/2"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "threefold_repetition"]
+[PlyCount "131"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 g5 7. O-O Bh6 8. Be3 Qc7 9. dxc5 d4 10. cxd4 Qe7 11. Nc3 g4 12. Nb5 gxf3 13. Bxh6 fxg2 14. Kxg2 Nxh6 15. f4 Nf5 16. Nc7+ Qxc7 17. a4 Ne3+ 18. Kf3 Nxd4+ 19. Kxe3 Nc2+ 20. Qxc2 h6 21. a5 Qxc5+ 22. Qxc5 Bd7 23. Qc1 Rc8 24. Ke4 Rxc1 25. Raxc1 Bc6+ 26. Kd4 b6 27. axb6 axb6 28. Rc3 Bd7 29. Ke4 Bc6+ 30. Rxc6 b5 31. Bxb5 Kf8 32. Rc3 Kg7 33. Rff3 Rb8 34. Be2 Rxb2 35. Rc2 Rxc2 36. Rg3+ Kh7 37. Re3 Rb2 38. Kd3 Rxe2 39. Rxe2 Kg6 40. Ra2 Kf5 41. Rg2 Kxf4 42. Rg7 Kxe5 43. Rxf7 Kd5 44. h4 e5 45. Ke2 Ke6 46. Ra7 e4 47. Ra4 Kd5 48. Kd2 Ke5 49. Kc1 e3 50. Ra5+ Kf4 51. Ra4+ Kg3 52. Rd4 Kh3 53. h5 e2 54. Rd3+ Kg2 55. Kd2 Kf2 56. Kc1 e1=Q+ 57. Kc2 Qe2+ 58. Rd2 Ke1 59. Rxe2+ Kxe2 60. Kc3 Kf3 61. Kd4 Kg4 62. Ke5 Kxh5 63. Kf5 Kh4 64. Kf4 Kh5 65. Kf5 Kh4 66. Kf4 Kh5 67. Kf5 Kh4 68. Kf4 Kh5 69. Kf5 Kh4 70. Kf4 Kh5 71. Kf5 1/2-1/2
+
+[Event "SEE x Policy: EGS_SEE_OFF vs EGS_SEE_ON"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "25.2"]
+[White "EGS_SEE_OFF"]
+[Black "EGS_SEE_ON"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "checkmate"]
+[PlyCount "58"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 g5 7. O-O Bh6 8. Be3 Qc7 9. dxc5 d4 10. cxd4 Qe7 11. Nc3 g4 12. Nb5 gxf3 13. Bxh6 Nxh6 14. Nd6+ Kd7 15. Nb5 Ng4 16. Qxf3 Qh4 17. Qxc6+ bxc6 18. h3 Ba6 19. hxg4 Bxb5 20. d5 Bc4 21. dxc6+ Kxc6 22. Bxc4 Kxc5 23. Bd3 Qd8 24. Rfc1+ Kd5 25. Rf1 h6 26. g5 Rb8 27. Be4+ Kxe4 28. f3+ Kf4 29. g3+ Kxg3 30. Rfb1 Qb6+ 31. Kf1 Qe3 32. gxh6 Rxh6 33. a4 Rxb2 34. Rxb2 Rh1# 0-1
+

@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-10-11 21:49:41",
+  "hardware_envelope": {
+    "os": "Windows 11",
+    "cpu_architecture": "x86_64 AVX2/BMI2",
+    "concurrent_workers_tested": 8,
+    "target_wall_budget_ms": 250,
+    "hard_deadline_cap_ms": 250.0
+  },
+  "results": {
+    "test_1_concurrent_load": {
+      "searches": 80,
+      "overshoots": 0,
+      "peak_ms": 167.18039999250323,
+      "p50_ms": 154.69640000083018,
+      "p95_ms": 160.82183499238454,
+      "passed": true
+    },
+    "test_2_tactical_corpus": {
+      "positions": 36,
+      "overshoots": 0,
+      "peak_ms": 158.38249999796972,
+      "p50_ms": 113.56544999580365,
+      "p95_ms": 154.4301500034635,
+      "passed": true
+    },
+    "test_3_long_games": {
+      "plies": 80,
+      "overshoots": 0,
+      "peak_ms": 154.39940002397634,
+      "p50_ms": 119.94220000633504,
+      "p95_ms": 154.32611998548964,
+      "passed": true
+    },
+    "test_4_repeated_searches": {
+      "iterations": 50,
+      "mean_ms": 123.81558200228028,
+      "std_ms": 33.10313559208422,
+      "peak_ms": 154.4616000028327,
+      "overshoots": 0,
+      "passed": true
+    },
+    "test_5_cancellation": {
+      "latencies": [
+        [
+          5,
+          0.07819998427294195
+        ],
+        [
+          20,
+          0.09879999561235309
+        ],
+        [
+          50,
+          0.13349999790079892
+        ],
+        [
+          100,
+          0.18210001871921122
+        ]
+      ],
+      "max_cancel_latency_ms": 0.18210001871921122,
+      "passed": true
+    },
+    "test_6_uci_edge_cases": {
+      "passed": true
+    }
+  },
+  "overall_passed": true
+}

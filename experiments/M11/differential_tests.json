@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "positions_tested": 100000,
+  "mismatches": 0,
+  "elapsed_seconds": 21.419904499998665,
+  "positions_per_second": 4668.554894817866,
+  "verified_edge_cases": [
+    "en_passant",
+    "castling_all_4_wings",
+    "promotions_all_4_pieces",
+    "discovered_checks",
+    "double_checks",
+    "pins",
+    "stalemate",
+    "insufficient_material"
+  ]
+}

@@ -11,6 +11,7 @@ Supports:
 """
 
 import os
+import time
 from typing import Optional, Tuple, List, Dict
 import chess
 try:
@@ -94,7 +95,7 @@ class TablebaseManager:
                 return None
         return None
 
-    def select_root_move(self, board: chess.Board) -> Optional[Tuple[chess.Move, int, int]]:
+    def select_root_move(self, board: chess.Board, max_time_s: Optional[float] = None) -> Optional[Tuple[chess.Move, int, int]]:
         """
         Selects the optimal root move using Syzygy WDL and DTZ:
         1. Evaluates each legal move by probing child position WDL from root player's perspective.
@@ -106,6 +107,8 @@ class TablebaseManager:
         """
         if self.tablebase is None or len(board.piece_map()) > 5:
             return None
+
+        deadline = (time.perf_counter() + max_time_s) if max_time_s is not None else None
 
         # Check if current position is solvable
         root_wdl = self.probe_wdl(board)
@@ -120,6 +123,11 @@ class TablebaseManager:
         moves_left_before_draw = 100 - board.halfmove_clock
 
         for m in moves:
+            if deadline is not None and time.perf_counter() >= deadline:
+                # If deadline reached, only accept if we already have a decisive winning move
+                if not any(c[1] >= 2 for c in candidates):
+                    return None
+                break
             is_zero = board.is_zeroing(m)
             board.push(m)
             child_wdl = self.probe_wdl(board)

@@ -1,0 +1,215 @@
+{
+  "analysis_name": "Mahix Factorial Search Policy and Model Architecture Analysis",
+  "design": {
+    "factors": {
+      "Factor_A_Search_Policy": [
+        "Tactical-Adaptive (TA)",
+        "Enhanced-Game-Search (EGS)",
+        "Fixed-Tree-4 (Fixed-T4)"
+      ],
+      "Factor_B_Model_Architecture": [
+        "Model V1 (Pre-trained)",
+        "Model V2 (Distilled/Fine-tuned)"
+      ],
+      "Factor_Block_Openings": "50 independent opening pairs (100 games per cell, colors reversed)"
+    },
+    "sample_size": {
+      "n_pairs_per_cell": 50,
+      "n_games_per_cell": 100,
+      "total_observations": 300,
+      "total_games": 600
+    },
+    "response_variable": "Paired score difference relative to Fixed-T1 baseline: Y_ijk = (S_cand - S_base) / 2 in [-1.0, +1.0]"
+  },
+  "cell_statistics": {
+    "TA_V1": {
+      "policy": "TA",
+      "model": "V1",
+      "mean_diff": 0.43,
+      "std_diff": 0.5803763733077679,
+      "se_diff": 0.08207761384127557,
+      "score_pct": 71.5,
+      "net_elo": 159.78447271702808,
+      "ci_95_low": 0.26912787687109985,
+      "ci_95_high": 0.5908721231289001
+    },
+    "TA_V2": {
+      "policy": "TA",
+      "model": "V2",
+      "mean_diff": 0.33,
+      "std_diff": 0.5588800754862444,
+      "se_diff": 0.0790375782492746,
+      "score_pct": 66.5,
+      "net_elo": 119.11073530650378,
+      "ci_95_low": 0.1750863466314218,
+      "ci_95_high": 0.4849136533685782
+    },
+    "EGS_V1": {
+      "policy": "EGS",
+      "model": "V1",
+      "mean_diff": 0.37,
+      "std_diff": 0.5697296172174078,
+      "se_diff": 0.08057193515544901,
+      "score_pct": 68.5,
+      "net_elo": 134.95200708113003,
+      "ci_95_low": 0.21207900709531993,
+      "ci_95_high": 0.5279209929046801
+    },
+    "EGS_V2": {
+      "policy": "EGS",
+      "model": "V2",
+      "mean_diff": 0.13,
+      "std_diff": 0.6373574270344061,
+      "se_diff": 0.09013595173912775,
+      "score_pct": 56.49999999999999,
+      "net_elo": 45.42367634592046,
+      "ci_95_low": -0.04666646540869038,
+      "ci_95_high": 0.30666646540869036
+    },
+    "FIXED_T4_V1": {
+      "policy": "FIXED_T4",
+      "model": "V1",
+      "mean_diff": -0.48,
+      "std_diff": 0.5146823867043377,
+      "se_diff": 0.07278708115918284,
+      "score_pct": 26.0,
+      "net_elo": -181.70334870406327,
+      "ci_95_low": -0.6226626790719983,
+      "ci_95_high": -0.3373373209280016
+    },
+    "FIXED_T4_V2": {
+      "policy": "FIXED_T4",
+      "model": "V2",
+      "mean_diff": -0.49,
+      "std_diff": 0.6185070900225504,
+      "se_diff": 0.08747011151338076,
+      "score_pct": 25.5,
+      "net_elo": -186.24643692573505,
+      "ci_95_low": -0.6614414185662263,
+      "ci_95_high": -0.3185585814337737
+    }
+  },
+  "standard_anova": {
+    "policy_main_effect": {
+      "SS": 43.51166666666666,
+      "df": 2,
+      "MS": 21.75583333333333,
+      "F": 64.38386431123861,
+      "p_value": 0.0,
+      "partial_eta_squared": 0.3045826819422731
+    },
+    "model_main_effect": {
+      "SS": 1.0208333333333335,
+      "df": 1,
+      "MS": 1.0208333333333335,
+      "F": 3.021037797574111,
+      "p_value": 0.08323785452836396,
+      "partial_eta_squared": 0.010171123971471038
+    },
+    "interaction_effect": {
+      "SS": 0.6716666666666691,
+      "df": 2,
+      "MS": 0.33583333333333454,
+      "F": 0.9938597815692825,
+      "p_value": 0.37138533006276786,
+      "partial_eta_squared": 0.00671554740876523
+    },
+    "residual_error": {
+      "SS": 99.345,
+      "df": 294,
+      "MS": 0.3379081632653061
+    },
+    "total": {
+      "SS": 144.54916666666668,
+      "df": 299
+    }
+  },
+  "repeated_measures_anova": {
+    "policy_main_effect": {
+      "SS": 43.51166666666666,
+      "df": 2,
+      "MS": 21.75583333333333,
+      "error_term": "Policy x OpeningBlock",
+      "SS_error": 32.571666666666665,
+      "df_error": 98,
+      "MS_error": 0.3323639455782313,
+      "F": 65.45786215013048,
+      "p_value": 0.0,
+      "partial_eta_squared": 0.571894852135816
+    },
+    "model_main_effect": {
+      "SS": 1.0208333333333335,
+      "df": 1,
+      "MS": 1.0208333333333335,
+      "error_term": "Model x OpeningBlock",
+      "SS_error": 17.854166666666664,
+      "df_error": 49,
+      "MS_error": 0.3643707482993197,
+      "F": 2.801633605600934,
+      "p_value": 0.10054108849803389,
+      "partial_eta_squared": 0.054083885209713044
+    },
+    "interaction_effect": {
+      "SS": 0.6716666666666691,
+      "df": 2,
+      "MS": 0.33583333333333454,
+      "error_term": "Policy x Model x OpeningBlock",
+      "SS_error": 33.57833333333333,
+      "df_error": 98,
+      "MS_error": 0.3426360544217687,
+      "F": 0.9801459274333683,
+      "p_value": 0.37890422761643294,
+      "partial_eta_squared": 0.019610705596107128
+    },
+    "block_main_effect": {
+      "SS": 15.340833333333332,
+      "df": 49,
+      "MS": 0.313078231292517
+    }
+  },
+  "orthogonal_contrasts": {
+    "routing_vs_fixed_expansion": {
+      "description": "(TA + EGS) vs (2 * Fixed-T4)",
+      "contrast_estimate": 1.6,
+      "SS": 42.66666666666668,
+      "F": 128.37333060430848,
+      "p_value": 0.0,
+      "significant": true
+    },
+    "ta_vs_egs": {
+      "description": "TA vs EGS",
+      "contrast_estimate": 0.13,
+      "SS": 0.8450000000000001,
+      "F": 2.5423936959525153,
+      "p_value": 0.11404680762049191,
+      "significant": false
+    }
+  },
+  "head_to_head_co_parity": {
+    "v1": {
+      "matchup": "TA_V1 vs EGS_V1",
+      "score_pct": 58.5,
+      "net_elo": 59.643107748035064,
+      "t_stat": 1.706805960594816,
+      "p_value": 0.09418874668190202,
+      "p_holm": 0.2825662400457061,
+      "significant_at_05": false
+    },
+    "v2": {
+      "matchup": "TA_V2 vs EGS_V2",
+      "score_pct": 53.0,
+      "net_elo": 20.87120466602867,
+      "t_stat": 0.6938595304778443,
+      "p_value": 0.4910467764886979,
+      "p_holm": 0.4910467764886979,
+      "significant_at_05": false
+    }
+  },
+  "cross_model_bridge": {
+    "matchup": "Variant D (Fixed-T1 V2) vs Variant C (Fixed-T1 V1)",
+    "score_pct": 86.0,
+    "net_elo": 315.3481662261318,
+    "t_stat": 13.893209729783276,
+    "p_value": 0.0
+  }
+}

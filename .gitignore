@@ -4,3 +4,11 @@ __pycache__/
 *.pyd
 .pytest_cache/
 tools/stockfish.zip
+tools/toolchain/
+*.zip
+*.parquet
+scratch/
+scratch_*
+native/build/
+native/tests/*.exe
+

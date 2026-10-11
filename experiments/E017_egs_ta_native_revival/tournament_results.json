@@ -1,0 +1,737 @@
+{
+  "tournament_name": "Mahix Native Revival Championship Results",
+  "date": "2026-10-11",
+  "matchups": {
+    "egs_v2_vs_d": {
+      "candidate": "EGS_V2",
+      "baseline": "D",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 56.5,
+      "baseline_points": 43.5,
+      "score_percentage": 56.49999999999999,
+      "record": {
+        "candidate_wins": 45,
+        "draws": 23,
+        "baseline_wins": 32,
+        "truncated_games": 0
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.13,
+        "std_score_diff": 0.6373574270344061,
+        "standard_error": 0.09013595173912775,
+        "t_statistic": 1.4422657939669525,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 0.15558915813040763,
+        "p_holm_adjusted": 0.4667674743912229,
+        "significant_at_05": false
+      },
+      "elo": {
+        "net_elo": 45.42367634592046,
+        "ci_95_low": -22.383791853462576,
+        "ci_95_high": 116.90725037057742
+      },
+      "timing_and_search": {
+        "timing_protocol": "External wall-clock measured immediately prior to search invocation to move return",
+        "candidate_mean_movetime_ms": 156.88400000000001,
+        "candidate_max_movetime_ms": 240.2,
+        "candidate_overshoots_gt_250ms": 0,
+        "candidate_overshoots_gt_255ms": 0,
+        "candidate_overshoots_gt_280ms": 0,
+        "candidate_mean_nodes": 1344.2079999999999,
+        "candidate_mean_depth": 6.4239999999999995,
+        "baseline_mean_movetime_ms": 153.762,
+        "baseline_max_movetime_ms": 244.8,
+        "baseline_overshoots_gt_250ms": 0,
+        "baseline_overshoots_gt_255ms": 0,
+        "baseline_overshoots_gt_280ms": 0,
+        "baseline_mean_nodes": 1437.1569999999995,
+        "baseline_mean_depth": 6.773
+      },
+      "elapsed_seconds": 355.8846671000065,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_egs_v2_vs_d.pgn"
+    },
+    "ta_v2_vs_d": {
+      "candidate": "TA_V2",
+      "baseline": "D",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 66.5,
+      "baseline_points": 33.5,
+      "score_percentage": 66.5,
+      "record": {
+        "candidate_wins": 55,
+        "draws": 23,
+        "baseline_wins": 22,
+        "truncated_games": 0
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.33,
+        "std_score_diff": 0.5588800754862444,
+        "standard_error": 0.0790375782492746,
+        "t_statistic": 4.175229141753578,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 0.00012168304579640576,
+        "p_holm_adjusted": 0.0006084152289820288,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 119.11073530650378,
+        "ci_95_low": 50.72855763231301,
+        "ci_95_high": 197.8779389594804
+      },
+      "timing_and_search": {
+        "timing_protocol": "External wall-clock measured immediately prior to search invocation to move return",
+        "candidate_mean_movetime_ms": 153.8,
+        "candidate_max_movetime_ms": 244.7,
+        "candidate_overshoots_gt_250ms": 0,
+        "candidate_overshoots_gt_255ms": 0,
+        "candidate_overshoots_gt_280ms": 0,
+        "candidate_mean_nodes": 1302.8400000000001,
+        "candidate_mean_depth": 6.361999999999999,
+        "baseline_mean_movetime_ms": 153.64600000000002,
+        "baseline_max_movetime_ms": 244.0,
+        "baseline_overshoots_gt_250ms": 0,
+        "baseline_overshoots_gt_255ms": 0,
+        "baseline_overshoots_gt_280ms": 0,
+        "baseline_mean_nodes": 1430.9360000000001,
+        "baseline_mean_depth": 6.7509999999999994
+      },
+      "elapsed_seconds": 337.79310420001275,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_ta_v2_vs_d.pgn"
+    },
+    "fixed_t4_v2_vs_d": {
+      "candidate": "FIXED_T4_V2",
+      "baseline": "D",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 25.5,
+      "baseline_points": 74.5,
+      "score_percentage": 25.5,
+      "record": {
+        "candidate_wins": 24,
+        "draws": 3,
+        "baseline_wins": 73,
+        "truncated_games": 0
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": -0.49,
+        "std_score_diff": 0.6185070900225504,
+        "standard_error": 0.08747011151338076,
+        "t_statistic": -5.601913516767864,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 9.548106412182733e-07,
+        "p_holm_adjusted": 7.638485129746186e-06,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": -186.24643692573505,
+        "ci_95_low": -275.9801216308714,
+        "ci_95_high": -114.89415726282513
+      },
+      "timing_and_search": {
+        "candidate_mean_movetime_ms": 232.64700000000002,
+        "candidate_max_movetime_ms": 312.5,
+        "candidate_overshoots_gt_280ms": 161,
+        "candidate_mean_nodes": 1300.643,
+        "candidate_mean_depth": 4.061000000000001,
+        "baseline_mean_movetime_ms": 215.80400000000006,
+        "baseline_max_movetime_ms": 298.3,
+        "baseline_overshoots_gt_280ms": 2,
+        "baseline_mean_nodes": 2724.5989999999997,
+        "baseline_mean_depth": 4.593
+      },
+      "elapsed_seconds": 214.32183960001566,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_fixed_t4_v2_vs_d.pgn"
+    },
+    "ta_v2_vs_fixed_t4_v2": {
+      "candidate": "TA_V2",
+      "baseline": "FIXED_T4_V2",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 80.5,
+      "baseline_points": 19.5,
+      "score_percentage": 80.5,
+      "record": {
+        "candidate_wins": 75,
+        "draws": 11,
+        "baseline_wins": 14,
+        "truncated_games": 0
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.61,
+        "std_score_diff": 0.5179433425795229,
+        "standard_error": 0.07324824996168154,
+        "t_statistic": 8.327844014281709,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 6.05016037269479e-11,
+        "p_holm_adjusted": 6.050160372694791e-10,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 246.30450760214026,
+        "ci_95_low": 170.4505000423521,
+        "ci_95_high": 350.53112632891737
+      },
+      "timing_and_search": {
+        "candidate_mean_movetime_ms": 227.25999999999996,
+        "candidate_max_movetime_ms": 308.4,
+        "candidate_overshoots_gt_280ms": 14,
+        "candidate_mean_nodes": 2125.859,
+        "candidate_mean_depth": 3.826,
+        "baseline_mean_movetime_ms": 234.817,
+        "baseline_max_movetime_ms": 447.5,
+        "baseline_overshoots_gt_280ms": 464,
+        "baseline_mean_nodes": 1084.298,
+        "baseline_mean_depth": 3.7680000000000002
+      },
+      "elapsed_seconds": 220.13889520001248,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_ta_v2_vs_fixed_t4_v2.pgn"
+    },
+    "egs_v2_vs_fixed_t4_v2": {
+      "candidate": "EGS_V2",
+      "baseline": "FIXED_T4_V2",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 86.0,
+      "baseline_points": 14.0,
+      "score_percentage": 86.0,
+      "record": {
+        "candidate_wins": 81,
+        "draws": 10,
+        "baseline_wins": 9,
+        "truncated_games": 0
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.72,
+        "std_score_diff": 0.4421653583012046,
+        "standard_error": 0.06253162465211226,
+        "t_statistic": 11.514173892100835,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 1.5543122344752192e-15,
+        "p_holm_adjusted": 1.865174681370263e-14,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 315.3481662261318,
+        "ci_95_low": 232.2547649707785,
+        "ci_95_high": 444.11078409704936
+      },
+      "timing_and_search": {
+        "candidate_mean_movetime_ms": 227.35600000000002,
+        "candidate_max_movetime_ms": 334.9,
+        "candidate_overshoots_gt_280ms": 49,
+        "candidate_mean_nodes": 2010.2510000000004,
+        "candidate_mean_depth": 4.535999999999999,
+        "baseline_mean_movetime_ms": 234.227,
+        "baseline_max_movetime_ms": 360.8,
+        "baseline_overshoots_gt_280ms": 665,
+        "baseline_mean_nodes": 1029.6570000000002,
+        "baseline_mean_depth": 4.308000000000001
+      },
+      "elapsed_seconds": 203.93255999998655,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_egs_v2_vs_fixed_t4_v2.pgn"
+    },
+    "ta_v1_vs_c": {
+      "candidate": "TA_V1",
+      "baseline": "C",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 71.5,
+      "baseline_points": 28.5,
+      "score_percentage": 71.5,
+      "record": {
+        "candidate_wins": 65,
+        "draws": 13,
+        "baseline_wins": 22,
+        "truncated_games": 1
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.43,
+        "std_score_diff": 0.5803763733077679,
+        "standard_error": 0.08207761384127557,
+        "t_statistic": 5.238943725039916,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 3.392351825004525e-06,
+        "p_holm_adjusted": 2.3746462775031674e-05,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 159.78447271702808,
+        "ci_95_low": 89.86909140002822,
+        "ci_95_high": 244.62427976656986
+      },
+      "timing_and_search": {
+        "candidate_mean_movetime_ms": 226.991,
+        "candidate_max_movetime_ms": 382.5,
+        "candidate_overshoots_gt_280ms": 39,
+        "candidate_mean_nodes": 2151.1899999999996,
+        "candidate_mean_depth": 4.796,
+        "baseline_mean_movetime_ms": 222.95400000000006,
+        "baseline_max_movetime_ms": 315.6,
+        "baseline_overshoots_gt_280ms": 24,
+        "baseline_mean_nodes": 2324.662,
+        "baseline_mean_depth": 5.369
+      },
+      "elapsed_seconds": 233.36842660000548,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_ta_v1_vs_c.pgn"
+    },
+    "egs_v1_vs_c": {
+      "candidate": "EGS_V1",
+      "baseline": "C",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 68.5,
+      "baseline_points": 31.5,
+      "score_percentage": 68.5,
+      "record": {
+        "candidate_wins": 60,
+        "draws": 17,
+        "baseline_wins": 23,
+        "truncated_games": 0
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.37,
+        "std_score_diff": 0.5697296172174078,
+        "standard_error": 0.08057193515544901,
+        "t_statistic": 4.592169708796887,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 3.083024178773819e-05,
+        "p_holm_adjusted": 0.00018498145072642913,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 134.95200708113003,
+        "ci_95_low": 66.07166965738531,
+        "ci_95_high": 215.89056873103056
+      },
+      "timing_and_search": {
+        "candidate_mean_movetime_ms": 222.69800000000004,
+        "candidate_max_movetime_ms": 354.8,
+        "candidate_overshoots_gt_280ms": 10,
+        "candidate_mean_nodes": 2184.6449999999995,
+        "candidate_mean_depth": 5.355,
+        "baseline_mean_movetime_ms": 218.457,
+        "baseline_max_movetime_ms": 310.4,
+        "baseline_overshoots_gt_280ms": 10,
+        "baseline_mean_nodes": 2369.468,
+        "baseline_mean_depth": 5.7669999999999995
+      },
+      "elapsed_seconds": 227.21289520000573,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_egs_v1_vs_c.pgn"
+    },
+    "ta_v1_vs_fixed_t4_v1": {
+      "candidate": "TA_V1",
+      "baseline": "FIXED_T4_V1",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 90.0,
+      "baseline_points": 10.0,
+      "score_percentage": 90.0,
+      "record": {
+        "candidate_wins": 82,
+        "draws": 16,
+        "baseline_wins": 2,
+        "truncated_games": 0
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.8,
+        "std_score_diff": 0.3642156795423418,
+        "standard_error": 0.05150787536377128,
+        "t_statistic": 15.531605494306415,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 0.0,
+        "p_holm_adjusted": 0.0,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 381.69700377572985,
+        "ci_95_low": 289.6195063692825,
+        "ci_95_high": 546.7323237313926
+      },
+      "timing_and_search": {
+        "candidate_mean_movetime_ms": 229.113,
+        "candidate_max_movetime_ms": 322.2,
+        "candidate_overshoots_gt_280ms": 14,
+        "candidate_mean_nodes": 2127.679,
+        "candidate_mean_depth": 3.4459999999999993,
+        "baseline_mean_movetime_ms": 236.765,
+        "baseline_max_movetime_ms": 334.0,
+        "baseline_overshoots_gt_280ms": 440,
+        "baseline_mean_nodes": 1115.469,
+        "baseline_mean_depth": 3.4989999999999997
+      },
+      "elapsed_seconds": 245.0915616999846,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_ta_v1_vs_fixed_t4_v1.pgn"
+    },
+    "egs_v1_vs_fixed_t4_v1": {
+      "candidate": "EGS_V1",
+      "baseline": "FIXED_T4_V1",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 82.5,
+      "baseline_points": 17.5,
+      "score_percentage": 82.5,
+      "record": {
+        "candidate_wins": 75,
+        "draws": 15,
+        "baseline_wins": 10,
+        "truncated_games": 1
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.65,
+        "std_score_diff": 0.45456864504849487,
+        "standard_error": 0.0642857142857143,
+        "t_statistic": 10.11111111111111,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 1.3922196728799463e-13,
+        "p_holm_adjusted": 1.531441640167941e-12,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 269.36635994545225,
+        "ci_95_low": 191.33659587440062,
+        "ci_95_high": 380.68322486166454
+      },
+      "timing_and_search": {
+        "candidate_mean_movetime_ms": 225.56800000000004,
+        "candidate_max_movetime_ms": 307.4,
+        "candidate_overshoots_gt_280ms": 13,
+        "candidate_mean_nodes": 2103.4309999999996,
+        "candidate_mean_depth": 3.9390000000000005,
+        "baseline_mean_movetime_ms": 231.80399999999997,
+        "baseline_max_movetime_ms": 333.2,
+        "baseline_overshoots_gt_280ms": 476,
+        "baseline_mean_nodes": 1081.049,
+        "baseline_mean_depth": 3.8129999999999997
+      },
+      "elapsed_seconds": 239.80416969998623,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_egs_v1_vs_fixed_t4_v1.pgn"
+    },
+    "ta_v2_vs_egs_v2": {
+      "candidate": "TA_V2",
+      "baseline": "EGS_V2",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 53.0,
+      "baseline_points": 47.0,
+      "score_percentage": 53.0,
+      "record": {
+        "candidate_wins": 46,
+        "draws": 14,
+        "baseline_wins": 40,
+        "truncated_games": 0
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.06,
+        "std_score_diff": 0.6114552731152199,
+        "standard_error": 0.08647283400240888,
+        "t_statistic": 0.6938595304778443,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 0.4910467764886979,
+        "p_holm_adjusted": 0.7064405323461358,
+        "significant_at_05": false
+      },
+      "elo": {
+        "net_elo": 20.87120466602867,
+        "ci_95_low": -47.42084391905446,
+        "ci_95_high": 90.83540422170877
+      },
+      "timing_and_search": {
+        "timing_protocol": "External wall-clock measured immediately prior to search invocation to move return",
+        "candidate_mean_movetime_ms": 156.843,
+        "candidate_max_movetime_ms": 223.4,
+        "candidate_overshoots_gt_250ms": 0,
+        "candidate_overshoots_gt_255ms": 0,
+        "candidate_overshoots_gt_280ms": 0,
+        "candidate_mean_nodes": 1372.4180000000001,
+        "candidate_mean_depth": 5.247000000000002,
+        "baseline_mean_movetime_ms": 158.07,
+        "baseline_max_movetime_ms": 242.0,
+        "baseline_overshoots_gt_250ms": 0,
+        "baseline_overshoots_gt_255ms": 0,
+        "baseline_overshoots_gt_280ms": 0,
+        "baseline_mean_nodes": 1383.573,
+        "baseline_mean_depth": 5.356
+      },
+      "elapsed_seconds": 316.57612879999215,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_ta_v2_vs_egs_v2.pgn"
+    },
+    "ta_v2_vs_egs_v2_1000ms": {
+      "candidate": "TA_V2",
+      "baseline": "EGS_V2",
+      "total_pairs": 25,
+      "total_games": 50,
+      "candidate_points": 28.0,
+      "baseline_points": 22.0,
+      "score_percentage": 56.00000000000001,
+      "record": {
+        "candidate_wins": 23,
+        "draws": 10,
+        "baseline_wins": 17,
+        "truncated_games": 1
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.12,
+        "std_score_diff": 0.6337717780610514,
+        "standard_error": 0.1267543556122103,
+        "t_statistic": 0.9467130294687905,
+        "degrees_of_freedom": 24,
+        "p_value_uncorrected": 0.3532202661730679,
+        "p_holm_adjusted": 0.7064405323461358,
+        "significant_at_05": false
+      },
+      "elo": {
+        "net_elo": 41.89414020800522,
+        "ci_95_low": -54.35521626064441,
+        "ci_95_high": 145.20282637022603
+      },
+      "timing_and_search": {
+        "candidate_mean_movetime_ms": 848.052,
+        "candidate_max_movetime_ms": 1020.3,
+        "candidate_overshoots_gt_255ms": 1245,
+        "candidate_overshoots_gt_280ms": 2782,
+        "candidate_mean_nodes": 9887.18,
+        "candidate_mean_depth": 6.732,
+        "baseline_mean_movetime_ms": 845.4479999999999,
+        "baseline_max_movetime_ms": 1020.4,
+        "baseline_overshoots_gt_255ms": 1247,
+        "baseline_overshoots_gt_280ms": 2802,
+        "baseline_mean_nodes": 9877.198,
+        "baseline_mean_depth": 6.691999999999999
+      },
+      "elapsed_seconds": 546.6942971000099,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_ta_v2_vs_egs_v2_1000ms.pgn"
+    },
+    "fixed_t4_v1_vs_c": {
+      "candidate": "FIXED_T4_V1",
+      "baseline": "C",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 26.0,
+      "baseline_points": 74.0,
+      "score_percentage": 26.0,
+      "record": {
+        "candidate_wins": 13,
+        "draws": 26,
+        "baseline_wins": 61,
+        "truncated_games": 2
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": -0.48,
+        "std_score_diff": 0.5146823867043377,
+        "standard_error": 0.07278708115918284,
+        "t_statistic": -6.59457684462242,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 2.818451649844178e-08,
+        "p_holm_adjusted": 2.53660648485976e-07,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": -181.70334870406327,
+        "ci_95_low": -270.5388552866682,
+        "ci_95_high": -110.62191637439768
+      },
+      "timing_and_search": {
+        "candidate_mean_movetime_ms": 203.128,
+        "candidate_max_movetime_ms": 456.0,
+        "candidate_overshoots_gt_255ms": 19,
+        "candidate_overshoots_gt_280ms": 5,
+        "candidate_mean_nodes": 508.93500000000006,
+        "candidate_mean_depth": 4.931,
+        "baseline_mean_movetime_ms": 206.05299999999997,
+        "baseline_max_movetime_ms": 763.5,
+        "baseline_overshoots_gt_255ms": 42,
+        "baseline_overshoots_gt_280ms": 20,
+        "baseline_mean_nodes": 1071.074,
+        "baseline_mean_depth": 5.39
+      },
+      "elapsed_seconds": 9609.147970299993,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_fixed_t4_v1_vs_c.pgn"
+    },
+    "d_vs_c": {
+      "candidate": "D",
+      "baseline": "C",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 86.0,
+      "baseline_points": 14.0,
+      "score_percentage": 86.0,
+      "record": {
+        "candidate_wins": 78,
+        "draws": 16,
+        "baseline_wins": 6,
+        "truncated_games": 1
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.72,
+        "std_score_diff": 0.3664501525251617,
+        "standard_error": 0.0518238775634773,
+        "t_statistic": 13.893209729783276,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 0.0,
+        "p_holm_adjusted": 0.0,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 315.3481662261318,
+        "ci_95_low": 232.2547649707785,
+        "ci_95_high": 444.11078409704936
+      },
+      "timing_and_search": {
+        "timing_protocol": "External wall-clock measured immediately prior to search invocation to move return",
+        "candidate_mean_movetime_ms": 163.434,
+        "candidate_max_movetime_ms": 240.8,
+        "candidate_overshoots_gt_250ms": 0,
+        "candidate_overshoots_gt_255ms": 0,
+        "candidate_overshoots_gt_280ms": 0,
+        "candidate_mean_nodes": 1651.6129999999998,
+        "candidate_mean_depth": 3.394,
+        "baseline_mean_movetime_ms": 157.06500000000003,
+        "baseline_max_movetime_ms": 230.8,
+        "baseline_overshoots_gt_250ms": 0,
+        "baseline_overshoots_gt_255ms": 0,
+        "baseline_overshoots_gt_280ms": 0,
+        "baseline_mean_nodes": 1676.986,
+        "baseline_mean_depth": 4.087
+      },
+      "elapsed_seconds": 316.0731012999895,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_d_vs_c.pgn"
+    },
+    "ta_v1_vs_egs_v1": {
+      "candidate": "TA_V1",
+      "baseline": "EGS_V1",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 58.5,
+      "baseline_points": 41.5,
+      "score_percentage": 58.5,
+      "record": {
+        "candidate_wins": 47,
+        "draws": 23,
+        "baseline_wins": 30,
+        "truncated_games": 1
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.17,
+        "std_score_diff": 0.7042871631396281,
+        "standard_error": 0.09960124579173346,
+        "t_statistic": 1.706805960594816,
+        "degrees_of_freedom": 49,
+        "p_value_uncorrected": 0.09418874668190202,
+        "p_holm_adjusted": 0.3767549867276081,
+        "significant_at_05": false
+      },
+      "elo": {
+        "net_elo": 59.643107748035064,
+        "ci_95_low": -8.043540823939768,
+        "ci_95_high": 132.20141175369372
+      },
+      "timing_and_search": {
+        "timing_protocol": "External wall-clock measured immediately prior to search invocation to move return",
+        "candidate_mean_movetime_ms": 147.919,
+        "candidate_max_movetime_ms": 202.9,
+        "candidate_overshoots_gt_250ms": 0,
+        "candidate_overshoots_gt_255ms": 0,
+        "candidate_overshoots_gt_280ms": 0,
+        "candidate_mean_nodes": 1134.9009999999998,
+        "candidate_mean_depth": 8.171999999999999,
+        "baseline_mean_movetime_ms": 148.054,
+        "baseline_max_movetime_ms": 217.7,
+        "baseline_overshoots_gt_250ms": 0,
+        "baseline_overshoots_gt_255ms": 0,
+        "baseline_overshoots_gt_280ms": 0,
+        "baseline_mean_nodes": 1160.47,
+        "baseline_mean_depth": 8.404
+      },
+      "elapsed_seconds": 403.8004268000077,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_ta_v1_vs_egs_v1.pgn"
+    }
+  },
+  "holm_correction": {
+    "ta_v1_vs_fixed_t4_v1": {
+      "rank": 1,
+      "p_uncorrected": 0.0,
+      "p_holm_adjusted": 0.0,
+      "significant_at_05": true
+    },
+    "d_vs_c": {
+      "rank": 2,
+      "p_uncorrected": 0.0,
+      "p_holm_adjusted": 0.0,
+      "significant_at_05": true
+    },
+    "egs_v2_vs_fixed_t4_v2": {
+      "rank": 3,
+      "p_uncorrected": 1.5543122344752192e-15,
+      "p_holm_adjusted": 1.865174681370263e-14,
+      "significant_at_05": true
+    },
+    "egs_v1_vs_fixed_t4_v1": {
+      "rank": 4,
+      "p_uncorrected": 1.3922196728799463e-13,
+      "p_holm_adjusted": 1.531441640167941e-12,
+      "significant_at_05": true
+    },
+    "ta_v2_vs_fixed_t4_v2": {
+      "rank": 5,
+      "p_uncorrected": 6.05016037269479e-11,
+      "p_holm_adjusted": 6.050160372694791e-10,
+      "significant_at_05": true
+    },
+    "fixed_t4_v1_vs_c": {
+      "rank": 6,
+      "p_uncorrected": 2.818451649844178e-08,
+      "p_holm_adjusted": 2.53660648485976e-07,
+      "significant_at_05": true
+    },
+    "fixed_t4_v2_vs_d": {
+      "rank": 7,
+      "p_uncorrected": 9.548106412182733e-07,
+      "p_holm_adjusted": 7.638485129746186e-06,
+      "significant_at_05": true
+    },
+    "ta_v1_vs_c": {
+      "rank": 8,
+      "p_uncorrected": 3.392351825004525e-06,
+      "p_holm_adjusted": 2.3746462775031674e-05,
+      "significant_at_05": true
+    },
+    "egs_v1_vs_c": {
+      "rank": 9,
+      "p_uncorrected": 3.083024178773819e-05,
+      "p_holm_adjusted": 0.00018498145072642913,
+      "significant_at_05": true
+    },
+    "ta_v2_vs_d": {
+      "rank": 10,
+      "p_uncorrected": 0.00012168304579640576,
+      "p_holm_adjusted": 0.0006084152289820288,
+      "significant_at_05": true
+    },
+    "ta_v1_vs_egs_v1": {
+      "rank": 11,
+      "p_uncorrected": 0.09418874668190202,
+      "p_holm_adjusted": 0.3767549867276081,
+      "significant_at_05": false
+    },
+    "egs_v2_vs_d": {
+      "rank": 12,
+      "p_uncorrected": 0.15558915813040763,
+      "p_holm_adjusted": 0.4667674743912229,
+      "significant_at_05": false
+    },
+    "ta_v2_vs_egs_v2_1000ms": {
+      "rank": 13,
+      "p_uncorrected": 0.3532202661730679,
+      "p_holm_adjusted": 0.7064405323461358,
+      "significant_at_05": false
+    },
+    "ta_v2_vs_egs_v2": {
+      "rank": 14,
+      "p_uncorrected": 0.4910467764886979,
+      "p_holm_adjusted": 0.7064405323461358,
+      "significant_at_05": false
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "benchmarks": {
+    "ta_v2_vs_sf_skill_0": {
+      "mahix": "TA_V2",
+      "opponent": "SF_SKILL_0",
+      "opponent_nominal_elo": 950,
+      "total_pairs": 25,
+      "total_games": 50,
+      "mahix_points": 1.0,
+      "sf_points": 49.0,
+      "score_percentage": 2.0,
+      "record": {
+        "wins": 1,
+        "draws": 0,
+        "losses": 49
+      },
+      "paired_statistics": {
+        "mean_score_diff": -0.96,
+        "std_score_diff": 0.2,
+        "standard_error": 0.04,
+        "t_statistic": -24.0,
+        "degrees_of_freedom": 24,
+        "p_value": 0.0
+      },
+      "elo": {
+        "net_elo_vs_opponent": -676.0784320114054,
+        "ci_95_low": -1199.826195290393,
+        "ci_95_high": -481.70294089468115,
+        "calibrated_elo": 273.9215679885946,
+        "calibrated_ci_low": -249.8261952903929,
+        "calibrated_ci_high": 468.29705910531885
+      },
+      "timing_and_search": {
+        "mean_time_ms": 227.09600000000003,
+        "max_time_ms": 269.2,
+        "overshoots_gt_255ms": 11,
+        "overshoots_gt_280ms": 0,
+        "mean_nodes": 2473.992,
+        "mean_depth": 3.076
+      },
+      "elapsed_seconds": 174.40300620000926,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\stockfish_ladder\\sf_bench_ta_v2_vs_sf_skill_0.pgn"
+    },
+    "egs_v2_vs_sf_skill_0": {
+      "mahix": "EGS_V2",
+      "opponent": "SF_SKILL_0",
+      "opponent_nominal_elo": 950,
+      "total_pairs": 25,
+      "total_games": 50,
+      "mahix_points": 1.0,
+      "sf_points": 49.0,
+      "score_percentage": 2.0,
+      "record": {
+        "wins": 1,
+        "draws": 0,
+        "losses": 49
+      },
+      "paired_statistics": {
+        "mean_score_diff": -0.96,
+        "std_score_diff": 0.2,
+        "standard_error": 0.04,
+        "t_statistic": -24.0,
+        "degrees_of_freedom": 24,
+        "p_value": 0.0
+      },
+      "elo": {
+        "net_elo_vs_opponent": -676.0784320114054,
+        "ci_95_low": -1199.826195290393,
+        "ci_95_high": -481.70294089468115,
+        "calibrated_elo": 273.9215679885946,
+        "calibrated_ci_low": -249.8261952903929,
+        "calibrated_ci_high": 468.29705910531885
+      },
+      "timing_and_search": {
+        "mean_time_ms": 231.55399999999997,
+        "max_time_ms": 290.9,
+        "overshoots_gt_255ms": 11,
+        "overshoots_gt_280ms": 2,
+        "mean_nodes": 1591.52,
+        "mean_depth": 2.66
+      },
+      "elapsed_seconds": 212.20719029998872,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\stockfish_ladder\\sf_bench_egs_v2_vs_sf_skill_0.pgn"
+    },
+    "d_vs_sf_skill_0": {
+      "mahix": "D",
+      "opponent": "SF_SKILL_0",
+      "opponent_nominal_elo": 950,
+      "total_pairs": 25,
+      "total_games": 50,
+      "mahix_points": 0.5,
+      "sf_points": 49.5,
+      "score_percentage": 1.0,
+      "record": {
+        "wins": 0,
+        "draws": 1,
+        "losses": 49
+      },
+      "paired_statistics": {
+        "mean_score_diff": -0.98,
+        "std_score_diff": 0.1,
+        "standard_error": 0.02,
+        "t_statistic": -49.0,
+        "degrees_of_freedom": 24,
+        "p_value": 0.0
+      },
+      "elo": {
+        "net_elo_vs_opponent": -798.2540778390199,
+        "ci_95_low": -1199.826195290393,
+        "ci_95_high": -563.3648521938193,
+        "calibrated_elo": 151.74592216098006,
+        "calibrated_ci_low": -249.8261952903929,
+        "calibrated_ci_high": 386.6351478061807
+      },
+      "timing_and_search": {
+        "mean_time_ms": 235.048,
+        "max_time_ms": 395.5,
+        "overshoots_gt_255ms": 15,
+        "overshoots_gt_280ms": 2,
+        "mean_nodes": 1478.714,
+        "mean_depth": 2.7279999999999998
+      },
+      "elapsed_seconds": 173.73060650000116,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\stockfish_ladder\\sf_bench_d_vs_sf_skill_0.pgn"
+    }
+  }
+}

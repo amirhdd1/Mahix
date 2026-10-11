@@ -1,0 +1,486 @@
+{
+  "corpus_name": "Mahix Diagnostic Failure Corpus",
+  "version": "1.0",
+  "positions": [
+    {
+      "id": "TAC-PIN-01",
+      "class": "tactical",
+      "subclass": "pin",
+      "fen": "r1bqk2r/pppp1ppp/2n5/1B2p3/4n3/2P2N2/PPP2PPP/R1BQR1K1 b kq - 1 7",
+      "description": "Black must retreat knight or protect pinned piece; Nd6 or d5",
+      "best_move": "d7d5",
+      "acceptable_moves": [
+        "d7d5",
+        "e4f6",
+        "e4d6"
+      ],
+      "source": "Theory"
+    },
+    {
+      "id": "TAC-PIN-02",
+      "class": "tactical",
+      "subclass": "pin",
+      "fen": "6k1/5pp1/7p/8/3q4/1B4QP/P4PPK/4r3 w - - 0 35",
+      "description": "White pins f7 with Bb3, threat Qg6",
+      "best_move": "b3c2",
+      "acceptable_moves": [
+        "b3c2",
+        "g3c7"
+      ],
+      "source": "Curated"
+    },
+    {
+      "id": "TAC-FORK-01",
+      "class": "tactical",
+      "subclass": "fork",
+      "fen": "r1b1k2r/pppp1ppp/5n2/4q3/1bP5/2N1P3/PP3PPP/R1BQKB1R w KQkq - 0 8",
+      "description": "White Queen fork or c3 pin resolution",
+      "best_move": "c1d2",
+      "acceptable_moves": [
+        "c1d2",
+        "d1b3"
+      ],
+      "source": "Opening Trap"
+    },
+    {
+      "id": "TAC-FORK-02",
+      "class": "tactical",
+      "subclass": "fork",
+      "fen": "2r3k1/pp3ppp/4p3/3p4/3N4/1P2P3/P4PPP/5RK1 w - - 0 20",
+      "description": "White knight active outpost/fork threat",
+      "best_move": "d4b5",
+      "acceptable_moves": [
+        "d4b5"
+      ],
+      "source": "Curated"
+    },
+    {
+      "id": "TAC-FORK-03",
+      "class": "tactical",
+      "subclass": "fork",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "description": "Fried Liver setup: Ng5 attacks f7",
+      "best_move": "f3g5",
+      "acceptable_moves": [
+        "f3g5",
+        "d2d3",
+        "b1c3"
+      ],
+      "source": "Theory"
+    },
+    {
+      "id": "TAC-MATE-01",
+      "class": "tactical",
+      "subclass": "back_rank",
+      "fen": "3r2k1/5ppp/8/8/8/8/1R3PPP/6K1 w - - 0 1",
+      "description": "Back rank mate in 1: Rb8#",
+      "best_move": "b2b8",
+      "acceptable_moves": [
+        "b2b8"
+      ],
+      "source": "Elementary"
+    },
+    {
+      "id": "TAC-MATE-02",
+      "class": "tactical",
+      "subclass": "back_rank",
+      "fen": "r5k1/5ppp/8/8/8/8/4QPPP/6K1 w - - 0 1",
+      "description": "Queen back rank threat: Qe8+ Rxe8",
+      "best_move": "e2e1",
+      "acceptable_moves": [
+        "e2e1",
+        "g2g3",
+        "h2h3"
+      ],
+      "source": "Elementary"
+    },
+    {
+      "id": "TAC-MATE-03",
+      "class": "tactical",
+      "subclass": "smothered",
+      "fen": "6k1/5ppp/8/8/8/5N2/4QPPP/6K1 w - - 0 1",
+      "description": "Mate in 1: Qe8#",
+      "best_move": "e2e8",
+      "acceptable_moves": [
+        "e2e8"
+      ],
+      "source": "Elementary"
+    },
+    {
+      "id": "TAC-MATE-04",
+      "class": "tactical",
+      "subclass": "mating_net",
+      "fen": "r1b2rk1/pp3ppp/2n5/2bq4/4n3/1N3N2/PPP2PPP/R1BQKB1R w KQ - 0 10",
+      "description": "Bxf7+ or Qxd5",
+      "best_move": "d1d5",
+      "acceptable_moves": [
+        "d1d5"
+      ],
+      "source": "Curated"
+    },
+    {
+      "id": "TAC-HANG-01",
+      "class": "tactical",
+      "subclass": "hanging_piece",
+      "fen": "r1bqkb1r/pppp1ppp/2n5/4p3/2B1n3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+      "description": "White captures hanging/tactical knight on e4: Nxe4",
+      "best_move": "c3e4",
+      "acceptable_moves": [
+        "c3e4",
+        "c4f7"
+      ],
+      "source": "Curated"
+    },
+    {
+      "id": "TAC-HANG-02",
+      "class": "tactical",
+      "subclass": "hanging_piece",
+      "fen": "r2q1rk1/ppp2ppp/2n5/3pP3/3P2b1/2PB1N2/P4PPP/R2Q1RK1 b - - 0 12",
+      "description": "Black must preserve bishop and counterattack",
+      "best_move": "g4f3",
+      "acceptable_moves": [
+        "g4f3",
+        "g4h5",
+        "f7f6"
+      ],
+      "source": "Curated"
+    },
+    {
+      "id": "TAC-DISC-01",
+      "class": "tactical",
+      "subclass": "discovered_attack",
+      "fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/2B1P1n1/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 2 7",
+      "description": "White protects f2 from double attack: 0-0 or d4",
+      "best_move": "e1g1",
+      "acceptable_moves": [
+        "e1g1",
+        "d3d4"
+      ],
+      "source": "Curated"
+    },
+    {
+      "id": "TAC-WAC-01",
+      "class": "tactical",
+      "subclass": "deflection",
+      "fen": "2r3k1/ppp2ppp/8/8/8/2B5/PPP2PPP/3R2K1 w - - 0 1",
+      "description": "Dominating d-file: Rd7",
+      "best_move": "d1d7",
+      "acceptable_moves": [
+        "d1d7"
+      ],
+      "source": "WAC"
+    },
+    {
+      "id": "TAC-WAC-02",
+      "class": "tactical",
+      "subclass": "sacrifice",
+      "fen": "r1b2rk1/pp1p1ppp/2p5/q7/2B5/5Q2/PPP2PPP/4RRK1 w - - 0 14",
+      "description": "Bxf7+ Rxf7 Re8+ Rf8 Qxf8#",
+      "best_move": "f3f7",
+      "acceptable_moves": [
+        "f3f7",
+        "c4f7"
+      ],
+      "source": "WAC-2"
+    },
+    {
+      "id": "TAC-WAC-03",
+      "class": "tactical",
+      "subclass": "deflection",
+      "fen": "r1b1kb1r/pppp1ppp/8/4q3/4n3/2P5/PP1PQPPP/RNB1KB1R w KQkq - 1 8",
+      "description": "d3 pins and wins the knight on e4",
+      "best_move": "d2d3",
+      "acceptable_moves": [
+        "d2d3"
+      ],
+      "source": "WAC-15"
+    },
+    {
+      "id": "END-PAWN-01",
+      "class": "endgame",
+      "subclass": "opposition",
+      "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+      "description": "Key pawn ending: White takes direct opposition with Kd4/Kf4 or e3",
+      "best_move": "e4d4",
+      "acceptable_moves": [
+        "e4d4",
+        "e4f4"
+      ],
+      "source": "Dvoretsky"
+    },
+    {
+      "id": "END-PAWN-02",
+      "class": "endgame",
+      "subclass": "race",
+      "fen": "8/8/8/p7/P1k5/8/5K2/8 w - - 0 1",
+      "description": "White king rushes to prevent pawn loss: Ke3/Ke2",
+      "best_move": "f2e3",
+      "acceptable_moves": [
+        "f2e3",
+        "f2e2",
+        "f2e1"
+      ],
+      "source": "Curated"
+    },
+    {
+      "id": "END-ROOK-01",
+      "class": "endgame",
+      "subclass": "lucena",
+      "fen": "1K1k4/1P6/8/8/8/8/7r/2R5 w - - 0 1",
+      "description": "Lucena position: White builds bridge with Rc4/Rd1+",
+      "best_move": "c1d1",
+      "acceptable_moves": [
+        "c1d1",
+        "c1c4"
+      ],
+      "source": "Lucena"
+    },
+    {
+      "id": "END-ROOK-02",
+      "class": "endgame",
+      "subclass": "philidor",
+      "fen": "8/8/8/4k3/8/4P3/r7/3K1R2 b - - 0 1",
+      "description": "Philidor defense: Black checks from behind or maintains rank defense",
+      "best_move": "a2a1",
+      "acceptable_moves": [
+        "a2a1",
+        "e5e4"
+      ],
+      "source": "Philidor"
+    },
+    {
+      "id": "END-MOPUP-01",
+      "class": "endgame",
+      "subclass": "kqvk",
+      "fen": "8/8/8/4k3/8/8/8/4K2Q w - - 0 1",
+      "description": "KQvK: White king and queen cut off enemy king",
+      "best_move": "h1e4",
+      "acceptable_moves": [
+        "h1e4",
+        "e1e2",
+        "h1f3",
+        "h1h5"
+      ],
+      "source": "Elementary"
+    },
+    {
+      "id": "END-MOPUP-02",
+      "class": "endgame",
+      "subclass": "krvk",
+      "fen": "8/8/8/3k4/8/8/8/3K3R w - - 0 1",
+      "description": "KRvK: Rook cuts along rank or file",
+      "best_move": "h1h4",
+      "acceptable_moves": [
+        "h1h4",
+        "h1h5",
+        "d1e2"
+      ],
+      "source": "Elementary"
+    },
+    {
+      "id": "END-PROMO-01",
+      "class": "endgame",
+      "subclass": "quiet_promotion",
+      "fen": "8/4P3/8/8/8/5k2/8/4K3 w - - 0 1",
+      "description": "Quiet pawn promotion: e8=Q",
+      "best_move": "e7e8q",
+      "acceptable_moves": [
+        "e7e8q"
+      ],
+      "source": "Elementary"
+    },
+    {
+      "id": "END-PROMO-02",
+      "class": "endgame",
+      "subclass": "capture_promotion",
+      "fen": "4r3/4P3/8/8/8/5k2/8/4K3 w - - 0 1",
+      "description": "Pawn pinned by rook, king must defend: Kd2",
+      "best_move": "e1d2",
+      "acceptable_moves": [
+        "e1d2"
+      ],
+      "source": "Curated"
+    },
+    {
+      "id": "POS-KING-01",
+      "class": "positional",
+      "subclass": "king_safety",
+      "fen": "r1bq1rk1/ppp2ppp/2np4/2b1p3/2B1P1n1/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 7",
+      "description": "White responds to knight incursion on g4: h3 kicks knight",
+      "best_move": "h2h3",
+      "acceptable_moves": [
+        "h2h3",
+        "c1g5"
+      ],
+      "source": "Curated"
+    },
+    {
+      "id": "POS-CENTER-01",
+      "class": "positional",
+      "subclass": "center_control",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "description": "Open game classical continuation: Nf3 or Bc4 or Nc3",
+      "best_move": "g1f3",
+      "acceptable_moves": [
+        "g1f3",
+        "f1c4",
+        "b1c3",
+        "d2d4"
+      ],
+      "source": "Theory"
+    },
+    {
+      "id": "POS-STRUCTURE-01",
+      "class": "positional",
+      "subclass": "pawn_structure",
+      "fen": "r1bqk2r/pp2bppp/2n1pn2/2pp4/2PP4/2N1PN2/PP2BPPP/R1BQK2R w KQkq - 4 7",
+      "description": "Standard QGD/Catalan center tension: 0-0",
+      "best_move": "e1g1",
+      "acceptable_moves": [
+        "e1g1",
+        "c4d5"
+      ],
+      "source": "Theory"
+    },
+    {
+      "id": "TOURN-BLUNDER-01",
+      "class": "tactical",
+      "subclass": "tournament_blunder",
+      "fen": "r2q1k1r/pppn1p1p/2n1P2b/6p1/3P4/1P1P1N2/P1P1B1PP/R1BQ1RK1 b - - 0 14",
+      "description": "Move 14 blunder in matchup_ta_v2_vs_d.pgn: played c6d4, best was d7b6 (drop 273 cp)",
+      "best_move": "d7b6",
+      "acceptable_moves": [
+        "d7b6"
+      ],
+      "blunder_move": "c6d4",
+      "eval_drop_cp": 273,
+      "source": "matchup_ta_v2_vs_d.pgn"
+    },
+    {
+      "id": "TOURN-BLUNDER-02",
+      "class": "tactical",
+      "subclass": "tournament_blunder",
+      "fen": "r4k1r/ppp1qpbp/5n2/5Np1/8/1P1P4/P1P1B1PP/R1BQ1RK1 w - - 0 18",
+      "description": "Move 18 blunder in matchup_ta_v2_vs_d.pgn: played c1a3, best was f5e7 (drop 525 cp)",
+      "best_move": "f5e7",
+      "acceptable_moves": [
+        "f5e7"
+      ],
+      "blunder_move": "c1a3",
+      "eval_drop_cp": 525,
+      "source": "matchup_ta_v2_vs_d.pgn"
+    },
+    {
+      "id": "TOURN-BLUNDER-03",
+      "class": "tactical",
+      "subclass": "tournament_blunder",
+      "fen": "r4k1r/ppp1qpbp/5n2/5Np1/8/BP1P4/P1P1B1PP/R2Q1RK1 b - - 1 18",
+      "description": "Move 18 blunder in matchup_ta_v2_vs_d.pgn: played c7c5, best was e7a3 (drop 627 cp)",
+      "best_move": "e7a3",
+      "acceptable_moves": [
+        "e7a3"
+      ],
+      "blunder_move": "c7c5",
+      "eval_drop_cp": 627,
+      "source": "matchup_ta_v2_vs_d.pgn"
+    },
+    {
+      "id": "TOURN-BLUNDER-04",
+      "class": "tactical",
+      "subclass": "tournament_blunder",
+      "fen": "r4k1r/pp2qpbp/5n2/2p2Np1/8/BP1P4/P1P1B1PP/R2Q1RK1 w - - 0 19",
+      "description": "Move 19 blunder in matchup_ta_v2_vs_d.pgn: played a3c5, best was f5e7 (drop 562 cp)",
+      "best_move": "f5e7",
+      "acceptable_moves": [
+        "f5e7"
+      ],
+      "blunder_move": "a3c5",
+      "eval_drop_cp": 562,
+      "source": "matchup_ta_v2_vs_d.pgn"
+    },
+    {
+      "id": "TOURN-BLUNDER-05",
+      "class": "tactical",
+      "subclass": "tournament_blunder",
+      "fen": "r4k1r/pp1n1pbp/2q5/5N2/2PP2p1/1P6/P3B1PP/R2Q1RK1 w - - 0 23",
+      "description": "Move 23 blunder in matchup_ta_v2_vs_d.pgn: played d4d5, best was e2g4 (drop 481 cp)",
+      "best_move": "e2g4",
+      "acceptable_moves": [
+        "e2g4"
+      ],
+      "blunder_move": "d4d5",
+      "eval_drop_cp": 481,
+      "source": "matchup_ta_v2_vs_d.pgn"
+    },
+    {
+      "id": "TOURN-BLUNDER-06",
+      "class": "tactical",
+      "subclass": "tournament_blunder",
+      "fen": "r4k1r/pp1n1pbp/2q5/3P1N2/2P3p1/1P6/P3B1PP/R2Q1RK1 b - - 0 23",
+      "description": "Move 23 blunder in matchup_ta_v2_vs_d.pgn: played c6c7, best was c6b6 (drop 390 cp)",
+      "best_move": "c6b6",
+      "acceptable_moves": [
+        "c6b6"
+      ],
+      "blunder_move": "c6c7",
+      "eval_drop_cp": 390,
+      "source": "matchup_ta_v2_vs_d.pgn"
+    },
+    {
+      "id": "TOURN-BLUNDER-07",
+      "class": "tactical",
+      "subclass": "tournament_blunder",
+      "fen": "r4k1r/ppqn1pbp/8/3P1N2/2P3p1/1P6/P3B1PP/R2Q1RK1 w - - 1 24",
+      "description": "Move 24 blunder in matchup_ta_v2_vs_d.pgn: played d5d6, best was f5g7 (drop 501 cp)",
+      "best_move": "f5g7",
+      "acceptable_moves": [
+        "f5g7"
+      ],
+      "blunder_move": "d5d6",
+      "eval_drop_cp": 501,
+      "source": "matchup_ta_v2_vs_d.pgn"
+    },
+    {
+      "id": "TOURN-BLUNDER-08",
+      "class": "tactical",
+      "subclass": "tournament_blunder",
+      "fen": "r4k1r/ppqn1pbp/3P4/5N2/2P3p1/1P6/P3B1PP/R2Q1RK1 b - - 0 24",
+      "description": "Move 24 blunder in matchup_ta_v2_vs_d.pgn: played c7c6, best was c7c5 (drop 533 cp)",
+      "best_move": "c7c5",
+      "acceptable_moves": [
+        "c7c5"
+      ],
+      "blunder_move": "c7c6",
+      "eval_drop_cp": 533,
+      "source": "matchup_ta_v2_vs_d.pgn"
+    },
+    {
+      "id": "TOURN-BLUNDER-09",
+      "class": "tactical",
+      "subclass": "tournament_blunder",
+      "fen": "r4k1r/pp1n1pbp/2qP4/5N2/2P3p1/1P6/P3B1PP/R2Q1RK1 w - - 1 25",
+      "description": "Move 25 blunder in matchup_ta_v2_vs_d.pgn: played f5d4, best was f5g7 (drop 628 cp)",
+      "best_move": "f5g7",
+      "acceptable_moves": [
+        "f5g7"
+      ],
+      "blunder_move": "f5d4",
+      "eval_drop_cp": 628,
+      "source": "matchup_ta_v2_vs_d.pgn"
+    },
+    {
+      "id": "TOURN-BLUNDER-10",
+      "class": "tactical",
+      "subclass": "tournament_blunder",
+      "fen": "r4k1r/pp1n1pbp/2qP4/8/2PN2p1/1P6/P3B1PP/R2Q1RK1 b - - 2 25",
+      "description": "Move 25 blunder in matchup_ta_v2_vs_d.pgn: played g7d4, best was c6b6 (drop 583 cp)",
+      "best_move": "c6b6",
+      "acceptable_moves": [
+        "c6b6"
+      ],
+      "blunder_move": "g7d4",
+      "eval_drop_cp": 583,
+      "source": "matchup_ta_v2_vs_d.pgn"
+    }
+  ]
+}

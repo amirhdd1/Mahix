@@ -1,0 +1,34 @@
+{
+  "split_policy": "Cluster-based partition by Opening Family and Source Game",
+  "proportions": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "counts": {
+    "total": 4076,
+    "train": 3276,
+    "validation": 449,
+    "test": 351
+  },
+  "openings_distribution": {
+    "train_openings_count": 41,
+    "val_openings_count": 5,
+    "test_openings_count": 5,
+    "val_openings": [
+      "Alekhine Defense: Modern",
+      "Catalan Opening: Open",
+      "Four Knights Game",
+      "French: Winawer",
+      "Polish Opening"
+    ],
+    "test_openings": [
+      "QGD: Orthodox",
+      "QGD: Tartakower",
+      "Queen's Gambit Accepted",
+      "Sicilian: Classical",
+      "Sicilian: Richter-Rauzer"
+    ]
+  },
+  "zero_fen_leakage_verified": true
+}

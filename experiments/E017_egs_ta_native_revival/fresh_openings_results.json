@@ -1,0 +1,140 @@
+{
+  "fresh_matchups": {
+    "ta_v2_vs_d": {
+      "candidate": "TA_V2",
+      "baseline": "D",
+      "opening_suite": "FRESH_OPENINGS_25",
+      "total_pairs": 25,
+      "total_games": 50,
+      "candidate_points": 31.0,
+      "baseline_points": 19.0,
+      "score_percentage": 62.0,
+      "record": {
+        "candidate_wins": 30,
+        "draws": 2,
+        "baseline_wins": 18
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.24,
+        "std_score_diff": 0.7088723439378913,
+        "standard_error": 0.14177446878757827,
+        "t_statistic": 1.6928294780606357,
+        "degrees_of_freedom": 24,
+        "p_value": 0.10343122227385515,
+        "significant_at_05": false
+      },
+      "elo": {
+        "net_elo": 85.04323715257746,
+        "ci_95_low": -10.107846627365904,
+        "ci_95_high": 195.08273308682
+      },
+      "elapsed_seconds": 242.27184750000015,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_ta_v2_vs_d_fresh25.pgn"
+    },
+    "ta_v2_vs_d_fresh50": {
+      "candidate": "TA_V2",
+      "baseline": "D",
+      "opening_suite": "FRESH_OPENINGS_50",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 67.0,
+      "baseline_points": 33.0,
+      "score_percentage": 67.0,
+      "timing_compliance": {
+        "total_moves": 11549,
+        "moves_exceeding_250ms": 0,
+        "compliance_rate_pct": 100.0,
+        "peak_latency_ms": 206.92440000129864
+      },
+      "record": {
+        "candidate_wins": 60,
+        "draws": 14,
+        "baseline_wins": 26
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.34,
+        "std_score_diff": 0.575343730445779,
+        "standard_error": 0.08136589066227509,
+        "t_statistic": 4.178655173962711,
+        "degrees_of_freedom": 49,
+        "p_value": 0.00012034163856600166,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 123.02434512917564,
+        "ci_95_low": 54.53100285566494,
+        "ci_95_high": 202.3061245604793
+      },
+      "elapsed_seconds": 297.73415830000886,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_ta_v2_vs_d_fresh50.pgn"
+    },
+    "egs_v2_vs_d_fresh50": {
+      "candidate": "EGS_V2",
+      "baseline": "D",
+      "opening_suite": "FRESH_OPENINGS_50",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 54.5,
+      "baseline_points": 45.5,
+      "score_percentage": 54.50000000000001,
+      "record": {
+        "candidate_wins": 49,
+        "draws": 11,
+        "baseline_wins": 40
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.09,
+        "std_score_diff": 0.7470349553332801,
+        "standard_error": 0.10564669653991039,
+        "t_statistic": 0.851896017079914,
+        "degrees_of_freedom": 49,
+        "p_value": 0.3984163254456434,
+        "significant_at_05": false
+      },
+      "elo": {
+        "net_elo": 31.354042247812043,
+        "ci_95_low": -36.6875715033333,
+        "ci_95_high": 101.91620364051266
+      },
+      "elapsed_seconds": 414.7738790999865,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_egs_v2_vs_d_fresh50.pgn"
+    },
+    "ta_v2_vs_egs_v2_fresh50": {
+      "candidate": "TA_V2",
+      "baseline": "EGS_V2",
+      "opening_suite": "FRESH_OPENINGS_50",
+      "total_pairs": 50,
+      "total_games": 100,
+      "candidate_points": 60.5,
+      "baseline_points": 39.5,
+      "score_percentage": 60.5,
+      "timing_compliance": {
+        "total_moves": 13440,
+        "moves_exceeding_250ms": 0,
+        "compliance_rate_pct": 100.0,
+        "peak_latency_ms": 240.89479999383911
+      },
+      "record": {
+        "candidate_wins": 51,
+        "draws": 19,
+        "baseline_wins": 30
+      },
+      "paired_statistics": {
+        "mean_score_diff_per_pair": 0.21,
+        "std_score_diff": 0.5897941529526576,
+        "standard_error": 0.0834094890114,
+        "t_statistic": 2.51769915496423,
+        "degrees_of_freedom": 49,
+        "p_value": 0.015130947586623256,
+        "significant_at_05": true
+      },
+      "elo": {
+        "net_elo": 74.06331161040345,
+        "ci_95_low": 6.383293412786173,
+        "ci_95_high": 147.86521027567073
+      },
+      "elapsed_seconds": 330.6325788999966,
+      "pgn_file": "experiments\\E017_egs_ta_native_revival\\pgn\\matchup_ta_v2_vs_egs_v2_fresh50.pgn"
+    }
+  }
+}

@@ -1,0 +1,1400 @@
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "3.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "checkmate"]
+[PlyCount "4"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nec6 9. Bh6 Kh8 10. Qxg7# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "3.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "checkmate"]
+[PlyCount "116"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 h5 9. Bh6 Nf5 10. dxc5 b5 11. Nf3 hxg4 12. Rb1 Qh4 13. Nxh4 gxh6 14. f4 Nc6 15. Nxf5 exf5 16. c4 dxc4 17. Be2 Bb7 18. Kd2 Nd4 19. Rhf1 c3+ 20. Kxc3 Nxe2+ 21. Kd3 Rad8+ 22. Kxe2 b4 23. Rxb4 Bf3+ 24. gxf3 Rd6 25. Ra4 Ra6 26. Rxa6 Kg7 27. Rxa7 Ra8 28. Rxa8 g3 29. Ra4 gxh2 30. Kd3 Kg6 31. c4 Kg7 32. e6 fxe6 33. Ra7+ Kf6 34. Ra4 e5 35. fxe5+ Ke6 36. f4 h5 37. c6 h4 38. c7 Kd7 39. e6+ Kxc7 40. e7 Kd7 41. e8=Q+ Kxe8 42. Ra7 h3 43. Ra4 Ke7 44. c5 Kf7 45. c6 Ke7 46. c7 Kd7 47. c8=Q+ Kxc8 48. Rd4 Kc7 49. Rh1 Kb6 50. Rxh2 Kb5 51. Rxh3 Kb6 52. Rh1 Ka5 53. Rb4 Ka6 54. Ra4+ Kb5 55. Ra8 Kc6 56. Ra4 Kb5 57. Rc4 Ka5 58. Rc3 Ka6 59. Rf1 Ka5 60. Rc6 Kb5 61. Rc4 Ka6 62. Rb4 Ka5 63. Ra1 Ka6 64. Rf1 Ka7 65. Rfb1 Ka6 66. Ra4# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "6.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Caro-Kann: Two Knights"]
+[ECO "B11"]
+[Termination "checkmate"]
+[PlyCount "51"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Be2 dxe4 8. Nxe4 Bb4+ 9. Kf1 Qd7 10. Nxf6+ gxf6 11. Bh6 b5 12. d5 Rf8 13. dxe6 fxe6 14. Bxb5 cxb5 15. c4 Nc6 16. Rd1 Nd4 17. Qxa8+ Kf7 18. Qe4 Ke8 19. Be3 bxc4 20. Rd2 c3 21. bxc3 Qb5+ 22. Ke1 Qe2+ 23. Rxe2 Bxc3+ 24. Rd2 Bxd2+ 25. Bxd2 e5 26. Bh6 a5 27. Qa8+ Kf7 28. Qb7+ Kg6 29. Qg7+ Kh5 30. g4+ Kh4 31. Bg5+ fxg5 32. Qxh7# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "6.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1/2-1/2"]
+[Opening "Caro-Kann: Two Knights"]
+[ECO "B11"]
+[Termination "fifty_move_rule"]
+[PlyCount "229"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Be2 dxe4 8. Nxe4 Bb4+ 9. Nd2 Qd7 10. O-O O-O 11. h4 h6 12. d5 Nxd5 13. c4 g5 14. cxd5 gxh4 15. Nb3 Kg7 16. dxc6 Nxc6 17. Bd2 Ne5 18. Bxb4 Nxf3+ 19. gxf3 e5 20. f4 exf4 21. Bxf8+ Rxf8 22. Nd2 Re8 23. Ne4 f3 24. Bd3 f5 25. Nd2 h3 26. Nxf3 h2+ 27. Kxh2 Qd6+ 28. Kh1 f4 29. Nh4 Qd8 30. Kg1 Qg5+ 31. Kh1 Rg8 32. Rg1 Kf8 33. Rxg5 hxg5 34. Nf3 g4 35. Nh4 f3 36. Kg1 Ke8 37. Bb5+ Kd8 38. Rd1+ Kc7 39. Rd3 Rf8 40. a3 Kb6 41. Bd7 Rg8 42. Bc6 Kxc6 43. Kf1 Rf8 44. Rxf3 gxf3 45. Nxf3 Kd5 46. Nh4 Rf4 47. Ng2 Rg4 48. a4 Rxg2 49. Kxg2 b5 50. axb5 Kc5 51. b6 Kxb6 52. Kf3 Kc5 53. Kg4 Kc4 54. Kf3 Kd5 55. Kg4 Kc4 56. f4 Kb3 57. f5 Kxb2 58. f6 Kc3 59. f7 Kd4 60. f8=Q Ke5 61. Qb8+ Kf6 62. Qa8 Kg7 63. Qxa7+ Kh8 64. Qe7 Kg8 65. Qd7 Kh8 66. Qc7 Kg8 67. Qe7 Kh8 68. Qd7 Kg8 69. Qc7 Kh8 70. Qb7 Kg8 71. Qa7 Kh8 72. Qb8+ Kh7 73. Qf8 Kg6 74. Qe7 Kh6 75. Qd7 Kg6 76. Qe8+ Kh7 77. Qe7+ Kh8 78. Qa7 Kg8 79. Qb7 Kh8 80. Qc8+ Kh7 81. Qd7+ Kh8 82. Qe8+ Kh7 83. Qd8 Kg7 84. Qe7+ Kh8 85. Qg5 Kh7 86. Qf6 Kg8 87. Qd8+ Kh7 88. Qc7+ Kh8 89. Qd8+ Kh7 90. Qe8 Kg7 91. Qd8 Kh7 92. Qc8 Kg7 93. Qe8 Kh7 94. Qf7+ Kh8 95. Qf8+ Kh7 96. Qd6 Kh8 97. Qh6+ Kg8 98. Qf6 Kh7 99. Qg5 Kh8 100. Qf6+ Kg8 101. Qe6+ Kh8 102. Qd6 Kg8 103. Qb8+ Kh7 104. Qb7+ Kh8 105. Qa8+ Kh7 106. Qa7+ Kh8 107. Qb6 Kg8 108. Qd6 Kh8 109. Qe6 Kh7 110. Qe5 Kg8 111. Kg5 Kf8 112. Kg6 Kg8 113. Qa1 Kf8 114. Qb1 Kg8 115. Qa1 Kf8 116. Qb1 Kg8 117. Qa1 Kf8 118. Qb1 Kg8 119. Qa1 Kf8 120. Qb1 Kg8 121. Qa1 1/2-1/2
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "5.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "checkmate"]
+[PlyCount "120"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Bd3 dxe4 7. fxe4 g5 8. Be5 Ng6 9. Bxh8 Qe7 10. Rc1 Kf8 11. Bf6 Nd7 12. Bxe7+ Nxe7 13. Be2 e5 14. dxe5 Nd5 15. exd5 b5 16. dxc6 Nc5 17. Qd4 Ne6 18. Qd6+ Bxd6 19. Nxb5 Bb4+ 20. c3 Ba5 21. Nf3 Ba6 22. Rb1 Bxb5 23. c7 Bxe2 24. Nxg5 Bxc3+ 25. bxc3 Ke8 26. Rb8+ Ke7 27. c8=Q Rxb8 28. Qxe6+ fxe6 29. Nxh7 Rb1+ 30. Kxe2 Rxh1 31. Ng5 Rxh2 32. Nf3 Rxg2+ 33. Kd3 Rf2 34. c4 Rxf3+ 35. Kc2 Rf2+ 36. Kc1 Rxa2 37. Kb1 Ra5 38. Kc1 Ke8 39. c5 Kf7 40. c6 Rc5+ 41. Kb1 Rxc6 42. Kb2 Kg6 43. Kb1 Kg5 44. Ka1 Rb6 45. Ka2 Rb8 46. Ka1 Kf5 47. Ka2 Kg4 48. Ka3 Kf5 49. Ka4 a5 50. Ka3 a4 51. Kxa4 Kxe5 52. Ka5 Rh8 53. Kb6 Rg8 54. Kc7 Rh8 55. Kd7 Rg8 56. Ke7 Rh8 57. Kf7 Rg8 58. Kxg8 Kf6 59. Kh8 e5 60. Kg8 e4 61. Kh8 e3 62. Kg8 e2 63. Kh8 e1=Q 64. Kg8 Qe7 65. Kh8 Qg7# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "5.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "checkmate"]
+[PlyCount "156"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Bd3 dxe4 7. fxe4 g5 8. Bxb8 h6 9. Rc1 Nd5 10. exd5 Qe7 11. d6 Bxc3+ 12. bxc3 Qd8 13. Bxa7 Qxd6 14. Bc5 Qc7 15. Nh3 Rxa2 16. Bb6 Qe7 17. Bd8 Qd6 18. Be2 Ra7 19. c4 b5 20. c5 Qxd8 21. d5 Qxd5 22. Qxd5 exd5 23. Rd1 Be6 24. Rd3 Ra1+ 25. Kf2 Rxh1 26. Kg3 d4 27. Kf3 g4+ 28. Ke4 Bd5+ 29. Kxd4 Bxg2 30. Bxg4 Bf1 31. Re3+ Kf8 32. Ke4 Bxh3 33. Bxh3 Rxh2 34. Bd7 Ke7 35. Rd3 Rd8 36. Bxc6 Re2+ 37. Kf4 b4 38. Bd5 Rxd5 39. Rxd5 Rf2+ 40. Kg3 Rxc2 41. Re5+ Kf6 42. Re3 Rb2 43. Rf3+ Ke6 44. Rf2 Rxf2 45. Kxf2 b3 46. Ke2 Kd5 47. Kd1 Kc6 48. Kd2 Kxc5 49. Kc3 Kd5 50. Kxb3 Ke6 51. Kc4 Ke7 52. Kd5 f6 53. Kc6 h5 54. Kc7 f5 55. Kc8 h4 56. Kb8 f4 57. Kc8 h3 58. Kb8 Kf8 59. Kc8 f3 60. Kd8 h2 61. Kc8 f2 62. Kd8 h1=Q 63. Kc8 Kg8 64. Kd8 Kh8 65. Ke8 Kg8 66. Kd8 Kh7 67. Ke8 Kh8 68. Kf8 Kh7 69. Ke8 Kg7 70. Kd8 Kg8 71. Ke8 Kh7 72. Kf8 Kh8 73. Ke8 Qa8+ 74. Kf7 Kh7 75. Ke7 Qh8 76. Kf7 f1=Q+ 77. Ke7 Qd8+ 78. Kxd8 Qf7 79. Kc8 Kg8 80. Kd8 Qb7 81. Ke8 Kg7 82. Kd8 Kf6 83. Ke8 Qc8# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "1.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "checkmate"]
+[PlyCount "158"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Nxd4 9. Bxd4 Bg4 10. Bxf6 exf6 11. Be2 g5 12. Nb5 Bh5 13. h4 Kf8 14. O-O g4 15. fxg4 Qb6+ 16. Kh1 Qxb5 17. Qxd6+ Kg8 18. Qd2 Qxe2 19. gxh5 Qxd2 20. Kg1 Qd4+ 21. Kh2 Bh6 22. Kg3 f5 23. exf5 f6 24. Rf4 Qxf4+ 25. Kh3 Kf7 26. c3 Qxh4+ 27. Kxh4 Rhg8 28. Kh3 Raf8 29. a4 Bc1 30. Rxc1 Rc8 31. Rf1 Rc6 32. a5 h6 33. a6 Rxa6 34. c4 Ra2 35. Rf2 a5 36. Rc2 Ra1 37. g4 Ra2 38. Kg2 Rf8 39. Kf3 a4 40. c5 Ra1 41. Ke4 Ra2 42. Kf3 Ra1 43. Ke4 Ra2 44. Kf3 Ra1 45. Ke4 Ra2 46. c6 bxc6 47. Kf3 Rxb2 48. Rxb2 Kg8 49. Rb4 Ra8 50. Rd4 Ra7 51. Rd6 Rd7 52. Rxd7 c5 53. Ra7 a3 54. Ra4 a2 55. Rxa2 Kf7 56. Ra8 Kg7 57. Kf4 Kf7 58. Ra1 Kg7 59. Ra7+ Kg8 60. Ra8+ Kg7 61. Ra7+ Kg8 62. Ra6 Kf7 63. Ra1 Ke7 64. Ra8 Kd6 65. Ra7 Kc6 66. Ra3 Kb5 67. Ra2 Kb4 68. Ra5 Kxa5 69. Ke4 Kb4 70. Kd5 Kb5 71. g5 hxg5 72. h6 c4 73. h7 c3 74. h8=Q c2 75. Qc8 g4 76. Qxc2 Kb4 77. Qd3 Ka4 78. Qc4+ Ka3 79. Qxg4 Kb3 80. Qe2 Kc3 81. Qd1 Kb4 82. Qb1+ Kc3 83. Qd1 Kb2 84. Kc4 Ka2 85. Kc3 Ka3 86. Qe2 Ka4 87. Qa6# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "1.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "checkmate"]
+[PlyCount "122"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Nxd4 9. Bxd4 Bh6 10. Be2 e5 11. Nb5 exd4 12. f4 Nxe4 13. Qc1 Bg4 14. Bd3 Nc5 15. Nxd6+ Qxd6 16. Bb5+ Qd7 17. Bxd7+ Kxd7 18. Kd2 Bxf4+ 19. Ke1 Bxc1 20. Rxc1 Nb3 21. axb3 g5 22. Kd2 f5 23. Rce1 Rhf8 24. c4 dxc3+ 25. Kxc3 Kd8 26. Kd2 h6 27. h4 gxh4 28. Rxh4 Rc8 29. Rf1 Rc6 30. Rxg4 fxg4 31. Rxf8+ Kd7 32. Rf7+ Ke6 33. Rxb7 Rd6+ 34. Kc2 Rc6+ 35. Kd3 Rd6+ 36. Ke4 Rd2 37. Rxa7 Re2+ 38. Kf4 Rxb2 39. Ke4 Re2+ 40. Kd3 Rb2 41. Kc3 Ra2 42. Rxa2 Kd6 43. Ra4 h5 44. Kd4 h4 45. g3 hxg3 46. Ke4 g2 47. Rd4+ Ke6 48. Rd1 Kf7 49. Rd7+ Kf6 50. Ra7 g1=Q 51. Ra6+ Qb6 52. Rxb6+ Ke7 53. Ra6 Kd8 54. Ra7 Ke8 55. Kd5 Kf8 56. Kd6 Kg8 57. Ra4 Kg7 58. Rxg4+ Kh8 59. Rg7 Kxg7 60. Ke7 Kh8 61. b4 Kg8 62. b5 Kh8 63. b6 Kg8 64. b7 Kh8 65. b8=Q+ Kh7 66. Qe8 Kg7 67. Qh5 Kg8 68. Kf6 Kf8 69. Qh8# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "2.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "checkmate"]
+[PlyCount "206"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. Bd3 Qc7 11. Na5 Ra7 12. Bxa7 Nfd7 13. f4 Bh4+ 14. Bf2 Bxf2+ 15. Kxf2 exf4 16. Raf1 f3 17. Kxf3 Bg4+ 18. Kxg4 h5+ 19. Kg3 h4+ 20. Kg4 f5+ 21. Rxf5 Ne5+ 22. Rxe5 dxe5 23. Be2 Nd7 24. Nd5 Qd8 25. c4 h3 26. gxh3 b5 27. Rf1 Rxf1 28. Ne3 Rf8 29. Nc6 Nf6+ 30. Kf3 Qxd2 31. Ne7+ Kf7 32. Nc6 Qxe2+ 33. Kxe2 Nd7 34. Na5 Ke8 35. Ke1 Nb8 36. Nf5 b4 37. c5 g6 38. Nh6 g5 39. h4 g4 40. Nxg4 b3 41. axb3 Nd7 42. h3 Rh8 43. Nf6+ Nxf6 44. c6 Rxh4 45. c7 Rxe4+ 46. Kf1 Rf4+ 47. Kg1 Rg4+ 48. hxg4 Nd7 49. c8=R+ Ke7 50. g5 Kd6 51. Rf8 Kd5 52. Rf3 Ke4 53. Rf8 Nxf8 54. Nc6 Ne6 55. Kf1 a5 56. b4 axb4 57. g6 Kf5 58. g7 b3 59. g8=B Nd4 60. Nxd4+ exd4 61. Bc4 Ke4 62. Bxb3 Ke3 63. Bd1 d3 64. Bb3 Kf3 65. Bd5+ Ke3 66. Bb3 d2 67. Bd1 Kd4 68. Be2 Ke5 69. Bd1 Kf5 70. Kg2 Ke5 71. Kf3 Kf5 72. b3 Ke5 73. Kg2 Ke4 74. Be2 Ke3 75. Bf3 Kd3 76. Kg1 Kd4 77. Be2 Ke3 78. Bh5 Kd3 79. Bg6+ Kd4 80. Bh5 Ke3 81. Bd1 Kf4 82. Kf1 Ke3 83. Bg4 Kd4 84. Ke2 Kc3 85. Kd1 Kd3 86. Be2+ Ke3 87. Bc4 Kd4 88. Kxd2 Ke5 89. Bg8 Kf6 90. Bh7 Kg7 91. Bg8 Kh8 92. b4 Kxg8 93. Kc3 Kh8 94. b5 Kg8 95. b6 Kh8 96. b7 Kg8 97. b8=Q+ Kh7 98. Qg3 Kh8 99. Qc7 Kg8 100. Qe7 Kh8 101. Qd7 Kg8 102. Qc7 Kh8 103. Qe7 Kg8 104. Qd7 Kh8 105. Qb7 Kg8 106. Qa7 Kh8 107. Qg1 Kh7 108. Kd4 Kh8 109. Ke5 Kh7 110. Kf6 Kh8 111. Qg7# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "2.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "checkmate"]
+[PlyCount "145"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. Bd3 Nfd7 11. f4 Bh4+ 12. Kf1 f5 13. exf5 exf4 14. Bxf4 Bxb3 15. Be2 Bxa2 16. f6 gxf6 17. Bh6 Bg5 18. Qxg5+ fxg5+ 19. Ke1 a5 20. Nb5 Bc4 21. Ra4 Bxb5 22. Kd2 Rf1 23. Rxf1 Bxe2 24. Rf8+ Qxf8 25. Rxa5 Qf4+ 26. Ke1 Qf1+ 27. Kd2 Qd1+ 28. Kc3 Qe1+ 29. Kd4 Qg1+ 30. Kd5 Qxg2+ 31. Kxd6 Qxh2+ 32. Ke7 Nc6+ 33. Ke6 Qxh6+ 34. Kxd7 Bg4+ 35. Kc7 Qg7+ 36. Kb6 Ra6+ 37. Rxa6 Qxb2+ 38. Kc7 Qg7+ 39. Kb6 Qb2+ 40. Kc7 Qg7+ 41. Kb6 Qb2+ 42. Kc7 Qg7+ 43. Kb6 Qd4+ 44. Kxb7 Kf7 45. Ra4 Nd8+ 46. Kc7 Ne6+ 47. Kb8 h6 48. Ra7+ Qxa7+ 49. Kxa7 Nd4 50. c3 Nb3 51. Kb6 Nc1 52. c4 Nb3 53. Kc6 Be6 54. Kb6 g4 55. Kc7 Nc5 56. Kc6 Nb3 57. c5 Nxc5 58. Kxc5 g3 59. Kb6 g2 60. Kc6 g1=Q 61. Kd6 Qd4+ 62. Kc7 Bg4 63. Kc6 Bd1 64. Kb7 Bg4 65. Ka6 Ke8 66. Ka5 Kf7 67. Kb5 Bc8 68. Kc6 Bg4 69. Kc7 Ke8 70. Kb8 Kf7 71. Kc7 Ke8 72. Kb7 Kf7 73. Kc7 Kg6 74. Kc6 Kf7 75. Kc7 Ke7 76. Kb8 Kd7 77. Kb7 Bf3+ 78. Ka6 Kc6 79. Ka5 Kc5 80. Ka6 Qa4# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "8.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Ruy Lopez: Archangelsk"]
+[ECO "C78"]
+[Termination "checkmate"]
+[PlyCount "69"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3 d6 9. Rf1 O-O 10. Bc4 bxc4 11. d3 Nd7 12. Bf4 Nd4 13. cxd4 exf4 14. dxc5 dxc5 15. Nbd2 Ra7 16. a4 Kh8 17. Ra3 Rg8 18. a5 h6 19. Ra4 c3 20. d4 cxb2 21. d5 Rf8 22. g3 b1=Q 23. Nxb1 Qc8 24. gxf4 Qd8 25. Kh1 Qe7 26. f5 Qxe4 27. f6 Qxa4 28. fxg7+ Kxg7 29. Rg1+ Kf6 30. Rg6+ Kxg6 31. Qxa4 Ne5 32. Qe4+ f5 33. Qxe5 Bxd5 34. Nd2 Bxf3+ 35. Nxf3 Kh5 36. Kg2 Kg4 37. Qg7+ Kh5 38. Qxf8 Kg4 39. Qb8 Kh5 40. h4 Ra8 41. Qxa8 f4 42. Qe8+ Kg4 43. Qg6# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "8.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Ruy Lopez: Archangelsk"]
+[ECO "C78"]
+[Termination "checkmate"]
+[PlyCount "84"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3 d6 9. Rf1 O-O 10. Bc4 bxc4 11. d3 Nxe4 12. dxe4 Nd4 13. cxd4 Ra7 14. dxc5 Bxe4 15. Nbd2 Bxf3 16. Nxf3 Qe7 17. Bg5 Qxg5 18. Nxg5 dxc5 19. Nf3 e4 20. Kh1 Kh8 21. Nh4 c3 22. bxc3 g5 23. f4 gxh4 24. c4 h3 25. gxh3 a5 26. h4 a4 27. Qc1 Kg7 28. f5 Kf6 29. Qc3+ Ke7 30. Qc1 Kf6 31. Qb2+ Ke7 32. Qb7 Rxb7 33. f6+ Ke6 34. Rf2 Ra7 35. Rff1 Rb7 36. Rf2 Ra7 37. Rff1 h6 38. Kg1 Kd6 39. Rf4 Ke6 40. Rxe4+ Kxf6 41. Re8 Rxe8 42. Kf2 Rf8 43. Re1 Rb7 44. Re6+ Kxe6 45. Kf3 Rb2 46. Kf4 Rxh2 47. a3 Rg8 48. Ke4 Rh3 49. Kf4 f5 50. h5 Rg4# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "4.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1/2-1/2"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "threefold_repetition"]
+[PlyCount "276"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Be3 Bb4+ 9. Kf1 Qc7 10. Nc3 Bxc3 11. bxc3 Ng4 12. Kg1 Nxe3 13. fxe3 g5 14. c4 b6 15. cxd5 exd5 16. h4 Bg4 17. hxg5 Bxf3 18. gxf3 h5 19. Bd3 Rf8 20. Qc1 Qd7 21. f4 Kd8 22. e6 fxe6 23. g6 Ke8 24. g7 Rg8 25. Rh2 Rb8 26. Rh1 Rxg7+ 27. Kf1 Rg4 28. Ke1 Qc7 29. Rf1 Qd7 30. Qd2 h4 31. Qd1 Rg1 32. Qh5+ Kd8 33. Qxh4+ Kc7 34. Qg5 Rxf1+ 35. Kxf1 Rg8 36. Qxg8 e5 37. Qg4 Qxg4 38. dxe5 Qc8 39. f5 Nxe5 40. Bb1 Qxf5+ 41. Bxf5 d4 42. Bh3 Kd6 43. e4 Ke7 44. Rd1 Nc6 45. Rd3 Nb4 46. Rxd4 Nc6 47. Rc4 b5 48. Rxc6 b4 49. Rc7+ Kd6 50. Rxa7 Ke5 51. Ra4 Kf4 52. Rxb4 Kg5 53. Ra4 Kh5 54. Kg1 Kh4 55. Bf1 Kg4 56. Bb5 Kf3 57. Ra3+ Kg4 58. Kh1 Kg5 59. Be2 Kf6 60. Rd3 Kg7 61. Bg4 Kh7 62. Bh5 Kg7 63. Bg4 Kg8 64. Bh5 Kh8 65. e5 Kg8 66. Be2 Kf8 67. Bg4 Kf7 68. Be2 Ke6 69. Bh5 Kf5 70. Be2 Ke6 71. Bh5 Kf5 72. e6 Kxe6 73. Bg4+ Kf7 74. a3 Kf6 75. Rd4 Ke5 76. Rd3 Kf6 77. Rd4 Ke5 78. Rc4 Kd5 79. Rf4 Ke5 80. Ra4 Kd6 81. Bf3 Ke6 82. Bh5 Kd7 83. Bg4+ Ke7 84. Bh5 Kd6 85. Bd1 Kd7 86. Bf3 Ke6 87. Bg2 Ke7 88. Bf3 Ke6 89. Bg2 Ke7 90. Bc6 Ke6 91. Bg2 Kd6 92. Bf1 Kc5 93. Bd3 Kd6 94. Bb5 Ke7 95. Bd3 Kf8 96. Be4 Kg7 97. Bf3 Kg6 98. Bd1 Kg5 99. Bf3 Kf6 100. Bh5 Ke6 101. Be8 Kd5 102. Bh5 Kc5 103. Bd1 Kd5 104. Bf3+ Ke6 105. Be4 Kf6 106. Bf3 Ke5 107. Bc6 Ke6 108. Bb5 Ke5 109. Bc6 Ke6 110. Bb5 Kd5 111. Bd3 Ke5 112. Ba6 Kd6 113. Bf1 Kc6 114. Bd3 Kc5 115. Be2 Kd6 116. Bb5 Kd5 117. Bd3 Kd6 118. Bf5 Ke7 119. Bg4 Kd6 120. Ra7 Kc5 121. Be2 Kd6 122. Ra6+ Ke7 123. a4 Ke8 124. Rd6 Kf8 125. a5 Ke7 126. Rd4 Kf7 127. Ra4 Kg6 128. a6 Kh6 129. Rh4+ Kg7 130. a7 Kg8 131. Ra4 Kg7 132. Bd1 Kh7 133. a8=Q Kg6 134. Bg4 Kg7 135. Qc8 Kh6 136. Qb7 Kg6 137. Qc8 Kh7 138. Ra1 Kh6 139. Ra4 Kh7 140. Ra1 Kg6 141. Ra4 Kh7 142. Qf8 Kg6 143. Qc8 Kh7 144. Ra1 Kh6 145. Ra4 Kh7 1/2-1/2
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "4.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "checkmate"]
+[PlyCount "150"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. O-O Bb4 9. Be3 Ng4 10. Nc3 Nxh2 11. Nb5 Nxf3+ 12. Kh1 g5 13. Nd6+ Bxd6 14. exd6 Nfxd4 15. Kg1 Nxe2+ 16. Qxe2 d4 17. Qg4 f5 18. Qd1 Bd7 19. Bxg5 h5 20. Bh6 f4 21. f3 d3+ 22. Kh2 Nd4 23. Kg1 Nc2+ 24. Kh2 Ne3 25. Qc1 d2 26. Qxd2 Nxf1+ 27. Rxf1 Qc6 28. Qd1 h4 29. Kg1 Qb6+ 30. Kh2 Bb5 31. d7+ Bxd7 32. a4 Bxa4 33. Qc1 Qd4 34. Bxf4 Bb5 35. Be5 Qxe5+ 36. f4 Qd4 37. f5 exf5 38. Rf4 Rc8 39. Qxc8+ Qd8 40. Qxd8+ Kxd8 41. Rxh4 Rxh4+ 42. Kg1 Rb4 43. g4 fxg4 44. Kg2 Rxb2+ 45. Kh1 a5 46. Kg1 Ra2 47. Kh1 Ra1+ 48. Kg2 Bd3 49. Kf2 a4 50. Ke3 Ba6 51. Ke4 Ke7 52. Ke5 Ra2 53. Kf4 Ke6 54. Ke4 Rd2 55. Kf4 Ra2 56. Kxg4 Ke5 57. Kg5 Kd4 58. Kf4 Ra1 59. Kg5 Ke4 60. Kf6 Ke3 61. Ke6 Rc1 62. Kf6 Rc5 63. Kg6 b5 64. Kf6 Rc6+ 65. Ke7 b4 66. Kd7 b3 67. Kxc6 Bd3 68. Kb6 Bh7 69. Kb5 a3 70. Kb4 a2 71. Kc3 a1=Q+ 72. Kxb3 Be4 73. Kc4 Bc6 74. Kc5 Bd7 75. Kd6 Be8 76. Ke7 Kf4 77. Kf8 Bf7 78. Kxf7 Kf5 79. Kg8 Kg6 80. Kf8 Kf6 81. Kg8 Qa7 82. Kh8 Qg7# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "7.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1/2-1/2"]
+[Opening "Ruy Lopez: Open"]
+[ECO "C80"]
+[Termination "threefold_repetition"]
+[PlyCount "175"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. Bc4 bxc4 10. Nc3 Bb4 11. Be3 Nxc3 12. bxc3 Qe7 13. cxb4 Ra7 14. Bc5 Qd8 15. b5 Nxe5 16. Bxa7 Bg4 17. Be3 Bxf3 18. gxf3 d4 19. f4 Qd7 20. Bxd4 Qxd4 21. fxe5 a5 22. b6 Qxd1 23. Raxd1 cxb6 24. h4 g5 25. Ra1 gxh4 26. f4 Rg8+ 27. Kf2 b5 28. Ke1 b4 29. e6 Rf8 30. f5 c3 31. f6 fxe6 32. Rd1 e5 33. Rd5 Rxf6 34. Rxa5 Rxf1+ 35. Kxf1 h3 36. Rxe5+ Kf7 37. Rh5 h2 38. Rxh2 h6 39. Rh3 Kf6 40. Re3 Kf5 41. Rd3 h5 42. Rd5+ Ke6 43. Rd3 h4 44. Kf2 h3 45. Kg1 Ke5 46. Rxh3 Kd5 47. Rd3+ Ke4 48. Kh1 b3 49. axb3 Kf5 50. Rd4 Ke5 51. Ra4 Kd6 52. Ra5 Ke6 53. Kg1 Kd6 54. Kh1 Ke6 55. Ra1 Kd6 56. Ra4 Ke5 57. Kg1 Kf6 58. Rg4 Kf5 59. Ra4 Kg6 60. Kg2 Kh5 61. Kg1 Kg5 62. Kf1 Kg6 63. Ke2 Kf5 64. Ke3 Ke5 65. Kd3 Ke6 66. Ke4 Kf7 67. Kd4 Ke6 68. Kc5 Ke5 69. Kc6 Kf6 70. Kd6 Kg7 71. Kd7 Kh7 72. Kd8 Kg7 73. Kc8 Kh8 74. Ra7 Kg8 75. Ra4 Kg7 76. Rh4 Kf6 77. Ra4 Kg6 78. Kd8 Kh6 79. Kc7 Kg7 80. Rh4 Kg6 81. Rg4+ Kh7 82. Ra4 Kh6 83. Rh4+ Kg6 84. Rg4+ Kh6 85. Rf4 Kg6 86. Rg4+ Kh5 87. Re4 Kh6 88. Rg4 Kh5 89. Rf4 Kg5 90. Re4 Kf5 91. Rd4 Ke5 92. Rh4 Kf5 93. Rd4 Kg6 94. Rg4+ Kf5 95. Rd4 Kg6 96. Rg4+ 1/2-1/2
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "7.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Ruy Lopez: Open"]
+[ECO "C80"]
+[Termination "checkmate"]
+[PlyCount "138"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. Bxd5 Bb4 10. Bxc6+ Bd7 11. Nc3 Qe7 12. Qxd7+ Qxd7 13. Bh6 Qxc6 14. Nxb5 Ra7 15. Nxa7 Qb6 16. Nb5 axb5 17. Bxg7 Ng3 18. Bxh8 c6 19. hxg3 Qc7 20. c4 Qe7 21. Bf6 Qc7 22. Nh4 bxc4 23. Nf3 c3 24. bxc3 Ba5 25. c4 Bb4 26. c5 Bxc5 27. Nh4 Bb4 28. Nf3 Ba5 29. Nh4 Kd7 30. Bg7 Ke6 31. Nf3 Bc3 32. Bh6 Qd7 33. Rac1 Bxe5 34. Kh1 Bg7 35. Bxg7 h5 36. Bh6 c5 37. Rc3 Kf5 38. Rd3 Qxd3 39. Nh4+ Kf6 40. Bg5+ Ke6 41. Re1+ Kd5 42. Re5+ Kd6 43. Re6+ Kxe6 44. Bh6 Qb1+ 45. Kh2 Qh7 46. f4 Kd5 47. Kg1 Qxh6 48. Nf3 f5 49. Ng5 Qh8 50. Kf1 Qd4 51. Nf3 Qd1+ 52. Kf2 Qh1 53. Ke2 Qxg2+ 54. Kd3 Qxf3+ 55. Kc2 Qf2+ 56. Kc1 Qd4 57. a3 Ke4 58. a4 Kd3 59. Kb1 c4 60. Ka2 Kc2 61. g4 fxg4 62. a5 Qd5 63. f5 Qb5 64. f6 g3 65. a6 Qf5 66. a7 Qd5 67. Ka3 Qb5 68. Ka2 Kc3 69. Ka3 Qb7 70. Ka4 Qb6 71. a8=B g2 72. Bxg2 h4 73. Ba8 h3 74. Ka3 h2 75. Ka4 h1=Q 76. Bxh1 Qc5 77. Bd5 Qb4# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "11.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "Scotch: Classical"]
+[ECO "C45"]
+[Termination "checkmate"]
+[PlyCount "126"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8. Bh6 gxh6 9. Bxf7+ Kxf7 10. Qh5+ Ng6 11. Qxg6+ hxg6 12. Nb5 Qg5 13. f4 Bf2+ 14. Kxf2 Qxb5 15. a4 Qc4 16. Nd2 Qxe4 17. Nxe4 d6 18. Nxd6+ cxd6 19. f5 Bxf5 20. Kf3 Bg4+ 21. Kxg4 g5 22. Rhf1+ Kg7 23. h3 Rxf1 24. Rxf1 Rg8 25. Kg3 Nd8 26. Rf8 Kxf8 27. a5 Ne6 28. a6 bxa6 29. Kf3 a5 30. g3 Ke7 31. h4 g4+ 32. Ke2 Kf7 33. Kd2 h5 34. c4 Nd4 35. Kd3 Rb8 36. Kxd4 Rb3 37. Ke4 Rb4 38. b3 Rxb3 39. Kd4 Rb8 40. Kc3 Rc8 41. Kd3 Rg8 42. Kc2 Kg7 43. c5 dxc5 44. Kd3 Kf6 45. Kc2 Ke5 46. Kc1 Rd8 47. Kc2 Kf5 48. Kc1 c4 49. Kc2 Rd6 50. Kc3 Rd8 51. Kb2 Rc8 52. Kc1 c3 53. Kd1 c2+ 54. Kd2 c1=Q+ 55. Ke2 Rc6 56. Kd3 Qd1+ 57. Ke3 Rh6 58. Kf2 Qd4+ 59. Ke1 Rc6 60. Kf1 Ke5 61. Kg2 Rf6 62. Kh2 Rc6 63. Kg2 a4 64. Kf1 a5 65. Kg2 Rf6 66. Kh2 Rf5 67. Kg2 Kd5 68. Kh2 Ke5 69. Kg2 Qd1 70. Kh2 Rf2# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "11.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Scotch: Classical"]
+[ECO "C45"]
+[Termination "checkmate"]
+[PlyCount "4"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8. Bh6 gxh6 9. Nxc6 Qxf2# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "12.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Vienna: Steinitz"]
+[ECO "C25"]
+[Termination "checkmate"]
+[PlyCount "52"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 Qe7 8. Nb5 Bxf3+ 9. Kxf3 Nxd4+ 10. Qxd4 Nf6 11. Be2 Nd7 12. Nxc7+ Kd8 13. Bxd6 Qg5 14. Bf4 Be7 15. Bxg5 Bxg5 16. Qxg7 Kxc7 17. Qxg5 b6 18. Qd2 Rhf8 19. c4 Kd8 20. Kg4 Rg8+ 21. Kf3 Rc8 22. Kf4 Rxg2 23. Rhd1 Rf2+ 24. Kg3 Rf3+ 25. Kxf3 Rc7 26. Kg4 h5+ 27. Kf4 h4 28. c5 h3 29. c6 a5 30. Qd4 Ra7 31. Qxb6+ Ke8 32. Qd4 Nb8 33. Qd8# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "12.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Vienna: Steinitz"]
+[ECO "C25"]
+[Termination "checkmate"]
+[PlyCount "140"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 Qe7 8. Nb5 Qxe4+ 9. Kd2 Nxd4 10. Be2 Qe3+ 11. Bxe3 Ne6 12. Kc1 Bxf3 13. Nxc7+ Nxc7 14. Bb5+ Nxb5 15. Qxf3 Nc7 16. h4 Ne6 17. Rf1 Nf6 18. c4 g5 19. hxg5 Bh6 20. gxf6 Bxe3+ 21. Qxe3 Kf8 22. Qxe6 fxe6 23. Rd1 Rg8 24. Rd3 Rc8 25. g3 e5 26. c5 e4 27. Rxd6 Rxc5+ 28. Kb1 Ra5 29. Rd8+ Kf7 30. Rxg8 Kxg8 31. g4 Rg5 32. Kc2 Kf7 33. Rf1 Rc5+ 34. Kb1 Rg5 35. Kc2 Rc5+ 36. Kb1 Ra5 37. g5 Rxg5 38. Rh1 Kxf6 39. Rh6+ Ke5 40. Rxh7 Rg1+ 41. Kc2 Rg2+ 42. Kb3 Rg3+ 43. Ka4 Rg8 44. Rxb7 Rg2 45. Rxa7 Rxb2 46. Ka3 Rxa2+ 47. Kxa2 Kf6 48. Ra8 Kg7 49. Re8 Kh7 50. Rf8 Kg7 51. Rf4 Kh8 52. Rxe4 Kg8 53. Re7 Kh8 54. Rf7 Kg8 55. Ra7 Kh8 56. Kb3 Kg8 57. Re7 Kh8 58. Rd7 Kg8 59. Rc7 Kh8 60. Rb7 Kg8 61. Kc4 Kh8 62. Rd7 Kg8 63. Rc7 Kh8 64. Rb7 Kg8 65. Rd7 Kh8 66. Rc7 Kg8 67. Kd5 Kh8 68. Rf7 Kg8 69. Rd7 Kh8 70. Ke6 Kg8 71. Rf7 Kh8 72. Rc7 Kg8 73. Re7 Kh8 74. Kf7 Kh7 75. Re8 Kh6 76. Re5 Kh7 77. Rh5# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "9.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Italian: Pianissimo"]
+[ECO "C54"]
+[Termination "checkmate"]
+[PlyCount "199"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Bh6 gxh6 9. Bc4 Bg4 10. Qc1 Bc5 11. Nbd2 Kf8 12. h4 a5 13. a4 Nh5 14. d4 exd4 15. Be2 d3 16. Bxd3 Ra7 17. Be2 Rg8 18. Qd1 Qd7 19. e5 dxe5 20. Bd3 f6 21. c4 Nd4 22. Nxd4 Bxd1 23. Ne6+ Qxe6 24. Ne4 Qd7 25. Nxc5 Rxg2+ 26. Kxg2 Nf4+ 27. Kg1 Nxd3 28. Nxd7+ Kf7 29. Rfxd1 e4 30. Rd2 Nc1 31. Rxc1 c5 32. Kf1 Ke6 33. f4 Kf5 34. Nxf6 Kxf6 35. Rd8 Kg6 36. Rc8 Kh5 37. f5 Kxh4 38. f6 Kg5 39. Rd1 Kxf6 40. Rd3 exd3 41. Rd8 Kf5 42. Rxd3 Ra8 43. Ke2 Ke4 44. Kd2 Rg8 45. Re3+ Kf5 46. Rd3 Rg3 47. Rxg3 b5 48. Kc1 bxc4 49. Rg7 c3 50. Rf7+ Ke5 51. bxc3 Ke6 52. Ra7 Kd5 53. Rxa5 Kc4 54. Ra7 Kd5 55. Rd7+ Ke5 56. a5 Ke4 57. a6 Ke5 58. a7 Ke4 59. Rxh7 Kf3 60. Rxh6 Kg2 61. Rh5 c4 62. Ra5 Kf2 63. Ra4 Kg2 64. a8=Q+ Kf2 65. Qc8 Kg2 66. Kb1 Kf2 67. Kc1 Kg2 68. Kb1 Kg3 69. Rxc4 Kf2 70. Ra4 Ke1 71. c4 Kd1 72. Qe8 Kd2 73. Qe5 Kd1 74. Qb2 Ke1 75. Kc1 Kf1 76. Qe5 Kg2 77. Qe1 Kh2 78. Qh4+ Kg2 79. Qe1 Kh2 80. Ra5 Kg2 81. Ra4 Kh2 82. Kb2 Kg2 83. Kb1 Kh2 84. Kc1 Kh3 85. Kb1 Kg4 86. Kc1 Kg5 87. Kb1 Kh6 88. Kc1 Kh7 89. Qe5 Kh6 90. Ra1 Kh7 91. Ra4 Kh6 92. Ra7 Kg6 93. Ra4 Kh6 94. Ra7 Kg6 95. Ra4 Kh6 96. Qe1 Kh7 97. Kc2 Kh8 98. Kc1 Kg7 99. Qh4 Kg6 100. Qe1 Kh7 101. Kc2 Kg7 102. Kb1 Kh6 103. Kc1 Kg7 104. Qh4 Kg8 105. Qe7 Kh8 106. Qb7 Kg8 107. Ra8# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "9.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Italian: Pianissimo"]
+[ECO "C54"]
+[Termination "checkmate"]
+[PlyCount "91"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Bh6 Ke7 9. d4 Bg4 10. Bc2 Bc5 11. dxc5 gxh6 12. cxd6+ cxd6 13. Bd3 Bxf3 14. Qxf3 Kf8 15. Nd2 Ra7 16. c4 Nd4 17. h4 a5 18. a4 Nd7 19. Qg4 h5 20. Qd1 Qc7 21. Nf3 Ne6 22. Be2 Ke8 23. c5 Rf8 24. cxd6 Qxd6 25. Qxd6 b5 26. Qxe6+ fxe6 27. Bxb5 Rxf3 28. gxf3 h6 29. Ra3 Kf7 30. Bxd7 Rxd7 31. f4 exf4 32. b4 axb4 33. a5 bxa3 34. Ra1 a2 35. Rxa2 Rd1+ 36. Kg2 Rd7 37. Ra4 Rd2 38. Kf1 Kf8 39. a6 f3 40. Ke1 Re2+ 41. Kf1 Ra2 42. Rxa2 e5 43. Ra4 Kf7 44. Kg1 Kf6 45. a7 Kg6 46. a8=Q Kh7 47. Qf8 Kg6 48. Qh8 Kf7 49. Qxe5 Kg6 50. Qc3 Kh7 51. Qe5 Kg6 52. Qc7 Kf6 53. Ra6# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "10.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "Italian: Two Knights"]
+[ECO "C57"]
+[Termination "checkmate"]
+[PlyCount "162"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. d4 Bb4+ 11. c3 exf3 12. cxb4 fxe2 13. Qc2 Bg4 14. h3 Qc8 15. hxg4 Nh5 16. Qe4+ Kd8 17. Rf1 exf1=R+ 18. Kxf1 g5 19. Bxg5+ hxg5 20. Qf3 Ng3+ 21. Ke1 Ne4 22. Nd2 Nxd2 23. Qf6+ Kc7 24. Qxf7+ Kd8 25. Qf6+ Kc7 26. Qe5+ Kd7 27. Qf5+ Ke8 28. Qg6+ Kd8 29. Qxg5+ Ke8 30. Qe3+ Ne4 31. Qxe4+ Kd8 32. Qf3 Rh1+ 33. Kd2 Nc4+ 34. Kc2 Rxa1 35. g5 Kd7 36. Qf7+ Kd6 37. Qf3 Ke6 38. a4 Qd7 39. Qg4+ Kd6 40. Qxd7+ Kxd7 41. f3 Ke6 42. d5+ Kxd5 43. a5 Rg8 44. Kd3 Ke5 45. Kxc4 Kf5 46. b5 Kxg5 47. bxc6 Ra2 48. Kb3 Rxa5 49. c7 Kf5 50. Kc2 Rxg2+ 51. Kc3 Ra2 52. c8=Q+ Ke5 53. Qg4 Rxg4 54. fxg4 Kf4 55. Kb3 Ra5 56. g5 Kxg5 57. Kc2 Ra6 58. Kc1 Ra2 59. Kc2 Kf5 60. Kb1 Ra5 61. Kc1 Kf4 62. Kd1 Kg3 63. Kc1 Rb5 64. Kb1 Rc5 65. Ka2 Rc6 66. Kb3 a5 67. Ka4 Rc1 68. Kb3 Ra1 69. Kc2 Kg4 70. Kb3 Kg3 71. Kc2 Kg4 72. Kc3 Kg3 73. Kc2 Ra4 74. Kc1 Ra1+ 75. Kc2 Kf4 76. Kd3 Ra2 77. Kc3 a4 78. Kc2 a3 79. Kb3 Rxb2+ 80. Kc4 Rb8 81. Kd5 Rh8 82. Ke6 Rg8 83. Kf7 Rh8 84. Kg7 Rg8+ 85. Kxg8 a2 86. Kh8 a1=Q+ 87. Kg8 Kf5 88. Kf8 Kf6 89. Kg8 Qa7 90. Kh8 Qg7# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "10.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Italian: Two Knights"]
+[ECO "C57"]
+[Termination "checkmate"]
+[PlyCount "106"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. Kf1 exf3 11. gxf3 Bb4 12. c4 Qd7 13. Bd3 Qxd3+ 14. Qe2+ Be6 15. Qxd3 Bh3+ 16. Kg1 Be6 17. Qe2 Kf8 18. Qd1 Nh5 19. d4 c5 20. dxc5 Nxc4 21. Nd2 Nf6 22. Nxc4 Bxc4 23. Qd2 Bxd2 24. Bxd2 Ba6 25. h4 Rb8 26. b3 Kg8 27. a3 Rf8 28. f4 Rh7 29. f5 Rh8 30. Rf1 Bxf1 31. Bf4 Bg2 32. Be5 Ng4 33. Bxg7 Kxg7 34. Kxg2 Kf6 35. f3 Ne5 36. Kg3 Kxf5 37. Kg2 Rfg8+ 38. Kh3 Nc6 39. Rd1 Nd4 40. Rxd4 Rh7 41. Rd5+ Kf4 42. Rd3 Ke5 43. a4 Kf5 44. a5 Rf8 45. f4 Ke4 46. Rd7 Rfh8 47. Rxf7 Rxf7 48. Kh2 Kd5 49. a6 Rg7 50. f5 Rf8 51. c6 Rh8 52. f6 Rg6 53. c7 Rxf6 54. c8=Q Rxc8 55. b4 Rg8 56. b5 Rb6 57. Kh3 Rxb5 58. Kh2 Rb2+ 59. Kh3 Kd4 60. h5 Ke3 61. Kh4 Rb5 62. Kh3 Rxh5# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "13.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Four Knights: Spanish"]
+[ECO "C48"]
+[Termination "checkmate"]
+[PlyCount "81"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8. Nb5 Ba5 9. Nxd4 d6 10. Bb5 Be6 11. Nxe6 fxe6 12. Rb1 Nh5 13. f4 e5 14. h3 exf4 15. Bc4+ Kh8 16. h4 g5 17. Bb5 gxh4 18. Qg4 Rg8 19. Qxh4 Qxh4+ 20. Rxh4 Raf8 21. Bc6 Kg7 22. Bd5 f3 23. gxf3 c6 24. Rg4+ Kh6 25. Rxg8 Rxg8 26. Bxg8 Kg7 27. Bc4 Bb4 28. Nxb4 Ng3 29. d4 c5 30. Bb5 cxb4 31. Bf4 b3 32. cxb3 a5 33. Be2 Nxe2 34. Kxe2 h5 35. Bxd6 Kh7 36. Be5 b5 37. f4 h4 38. d5 h3 39. Ke1 h2 40. Ke2 a4 41. Rh1 Kg8 42. Rxh2 axb3 43. axb3 b4 44. Bf6 Kf7 45. e5 Ke8 46. e6 Kf8 47. Rg2 Ke8 48. Rg8# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "13.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Four Knights: Spanish"]
+[ECO "C48"]
+[Termination "checkmate"]
+[PlyCount "35"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8. Nb5 Ba5 9. Nxd4 c6 10. Bb5 d6 11. e5 Bg4 12. Nf3 Bxf3 13. Qxf3 Nh5 14. h4 cxb5 15. Qg4 Qd7 16. Qxd7 dxe5 17. Qxb7 Rae8 18. Qxa7 Ra8 19. Qxa8 Rxa8 20. b4 Bc7 21. Nxe5 Ra7 22. Nc6 Rxa2 23. Rxa2 Bd6 24. Ra8+ Bb8 25. Rxb8# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "19.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "QGA: Central"]
+[ECO "D20"]
+[Termination "checkmate"]
+[PlyCount "46"]
+
+1. d4 d5 2. c4 dxc4 3. e4 e5 4. Nf3 exd4 5. Bxc4 Bb4+ 6. Nbd2 Nc6 7. O-O Bg4 8. Be2 Qd6 9. Nc4 Qe7 10. Bg5 Bxf3 11. Bxe7 Bxe2 12. Nd6+ cxd6 13. Qc1 Bg4 14. f3 Ngxe7 15. fxg4 g5 16. a3 Bc3 17. e5 Nxe5 18. a4 Bxb2 19. Rb1 Nd3 20. Qc2 f5 21. Qxd3 a5 22. Qb5+ Nc6 23. Qxb7 Bc3 24. Rbe1+ Ne5 25. Qxa8+ Kf7 26. Qd5+ Kg6 27. Qxd6+ Kf7 28. Rxf5+ Kg7 29. Qf6+ Kg8 30. Qf8# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "19.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "QGA: Central"]
+[ECO "D20"]
+[Termination "checkmate"]
+[PlyCount "25"]
+
+1. d4 d5 2. c4 dxc4 3. e4 e5 4. Nf3 exd4 5. Bxc4 Bb4+ 6. Nbd2 Nc6 7. O-O Bg4 8. Be2 Nge7 9. e5 Kf8 10. a4 g5 11. a5 d3 12. Bxd3 Qxd3 13. e6 Qxf1+ 14. Kxf1 Rd8 15. exf7 Rd6 16. Ra4 Kxf7 17. Ne5+ Nxe5 18. Nf3 Rxd1+ 19. Ke2 Re1# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "14.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "King's Gambit: Kieseritzky"]
+[ECO "C39"]
+[Termination "checkmate"]
+[PlyCount "68"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Be2 Bh6 9. Bxf4 Bxf4 10. Nxf4 Qd7 11. Nd3 Kf8 12. Nd2 Nxd2 13. Kxd2 Nc6 14. Kc1 Nxd4 15. Kb1 Qc6 16. Nb4 Qd7 17. Rf1 f5 18. Nd3 Qc6 19. Rxf5+ Bxf5 20. Nb4 Bxc2+ 21. Nxc2 Qe4 22. Qxd4 Qxe2 23. Qf4+ Ke7 24. Nd4 Qd1+ 25. Qc1 Qxd4 26. Qxc7+ Kf6 27. Qxd6+ Qxd6 28. Kc2 Qd4 29. a3 Kf7 30. Rf1+ Ke8 31. a4 Rc8+ 32. Kb1 Rc6 33. Rd1 Qxd1+ 34. Ka2 Qd4 35. Ka3 g3 36. a5 b6 37. a6 Rc2 38. b3 Rb2 39. h5 Kf7 40. h6 Rf8 41. b4 Qxb4# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "14.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "King's Gambit: Kieseritzky"]
+[ECO "C39"]
+[Termination "checkmate"]
+[PlyCount "134"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Be2 Bh6 9. Bxf4 Bxf4 10. Nc3 Bd2+ 11. Qxd2 Nxd2 12. Nb5 Nb3 13. cxb3 Qd7 14. h5 h6 15. d5 Kf8 16. Kd2 Qxb5 17. Rhf1 Qd7 18. a4 Rg8 19. Ra3 f5 20. Raa1 Qh7 21. Rxf5+ Kg7 22. Rff1 a5 23. Ra3 Rf8 24. Rxf8 Kxf8 25. Ra1 Kg7 26. Rf1 Bd7 27. Rh1 Bc6 28. dxc6 bxc6 29. Rf1 c5 30. Kc2 c6 31. Bxg4 c4 32. bxc4 Qe4 33. Kd2 Qh7 34. Be2 c5 35. Kc1 Nc6 36. Ne5 Nd4 37. Rf7+ Kg8 38. Rxh7 dxe5 39. Rxh6 Nxe2+ 40. Kd2 Nd4 41. Rd6 Kf8 42. g3 Nf3+ 43. Kc2 Nd4+ 44. Rxd4 exd4 45. h6 Ra7 46. h7 Rxh7 47. Kd2 Rh2+ 48. Kc1 d3 49. g4 d2+ 50. Kd1 Kg7 51. Kc2 Kg6 52. g5 Kxg5 53. Kd1 Kg4 54. Kc2 d1=Q+ 55. Kxd1 Rxb2 56. Kc1 Rb8 57. Kc2 Rd8 58. Kc1 Kg3 59. Kc2 Rd7 60. Kc1 Rd8 61. Kc2 Rh8 62. Kd1 Rh2 63. Ke1 Rf2 64. Kd1 Rg2 65. Kc1 Ra2 66. Kb1 Rxa4 67. Kb2 Kg4 68. Kb3 Ra1 69. Kc2 Kf4 70. Kc3 Ke3 71. Kc2 Rf1 72. Kb2 Kd3 73. Ka2 Kc3 74. Ka3 Ra1# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "17.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Slav: Winawer"]
+[ECO "D10"]
+[Termination "checkmate"]
+[PlyCount "172"]
+
+1. d4 d5 2. c4 c6 3. Nc3 e5 4. dxe5 d4 5. Ne4 Qa5+ 6. Bd2 Qxe5 7. Ng3 Qc7 8. Ba5 Bb4+ 9. Bxb4 Bg4 10. Ba5 Qxa5+ 11. Qd2 Qc7 12. Nf3 Bxf3 13. exf3 f5 14. Bd3 g5 15. Qc1 a5 16. f4 gxf4 17. Qxf4 Qxf4 18. a4 Qg5 19. h4 Qf4 20. Kd1 Kf8 21. f3 Qc7 22. f4 Nf6 23. Kd2 Ne4+ 24. Kc2 Nxg3 25. Kd2 Nh5 26. Rhd1 Nxf4 27. Bxf5 Ne6 28. Bd3 Qf4+ 29. Kc2 Rg8 30. Rf1 Rxg2+ 31. Kb1 Qxf1+ 32. Bxf1 Rxb2+ 33. Kxb2 Kf7 34. c5 Nd7 35. Kc2 Rg8 36. Be2 Ndxc5 37. Rf1+ Ke7 38. Kd2 d3 39. Bxd3 Nxd3 40. Rg1 Rxg1 41. Kxd3 Rg8 42. Kc3 c5 43. Kc2 Nd4+ 44. Kc1 Kf7 45. Kd1 b5 46. axb5 a4 47. Kd2 c4 48. Kc3 Rg4 49. b6 Rxh4 50. b7 h6 51. b8=Q Ne2+ 52. Kb4 c3+ 53. Ka5 Rh5+ 54. Kxa4 Ra5+ 55. Kxa5 Nd4 56. Ka4 c2 57. Qa7+ Kf6 58. Qxd4+ Ke6 59. Qb6+ Kd7 60. Qxh6 Ke8 61. Qg6+ Kf8 62. Qxc2 Kg8 63. Qc7 Kh8 64. Qe7 Kg8 65. Qd8+ Kh7 66. Qe8 Kg7 67. Qe6 Kh8 68. Qd7 Kg8 69. Qe7 Kh8 70. Qc7 Kg8 71. Qd7 Kh8 72. Qb7 Kg8 73. Qa7 Kh8 74. Kb5 Kg8 75. Qe7 Kh8 76. Qd7 Kg8 77. Qc7 Kh8 78. Qe7 Kg8 79. Qd7 Kh8 80. Kc6 Kg8 81. Qe7 Kh8 82. Qc7 Kg8 83. Qd7 Kh8 84. Qe7 Kg8 85. Qc7 Kh8 86. Qb7 Kg8 87. Qa7 Kh8 88. Qc5 Kg8 89. Kd7 Kh8 90. Ke8 Kg8 91. Qe7 Kh8 92. Kf7 Kh7 93. Qh4# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "17.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Slav: Winawer"]
+[ECO "D10"]
+[Termination "checkmate"]
+[PlyCount "29"]
+
+1. d4 d5 2. c4 c6 3. Nc3 e5 4. dxe5 d4 5. Ne4 Qa5+ 6. Bd2 Qxe5 7. Ng3 Qc7 8. Nf3 Bg4 9. e4 Bxf3 10. Be2 Bxe2 11. Kxe2 Bb4 12. Bxb4 f5 13. Ba5 Qd7 14. exf5 Kf8 15. Kf3 Nf6 16. c5 h6 17. Kf4 Nd5+ 18. Kf3 g5 19. fxg6 Rg8 20. Rf1 Rxg6 21. a4 Qg4# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "16.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Slav: Chebanenko"]
+[ECO "D15"]
+[Termination "checkmate"]
+[PlyCount "211"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 a6 5. e3 b5 6. b3 Bg4 7. Be2 e6 8. O-O Bxf3 9. gxf3 Bb4 10. a3 Bxc3 11. f4 Qc7 12. Bd3 bxc4 13. bxc4 dxc4 14. Bb1 h5 15. f5 a5 16. Bd2 exf5 17. Bxc3 Nfd7 18. Bd2 c3 19. Bxc3 g5 20. d5 Rf8 21. Bg7 cxd5 22. h4 d4 23. Qf3 g4 24. Qh1 Ra7 25. Bd3 Nc5 26. Bb5+ Ncd7 27. Qd5 dxe3 28. Rfe1 f4 29. Bd4 f3 30. Bxd7+ Kd8 31. Bxg4+ Nd7 32. Bf6+ Ke8 33. Bxd7+ Qxd7 34. Rxe3+ Qe7 35. Qa8+ Rxa8 36. Rxe7+ Kd8 37. Re3+ Kd7 38. Rd3+ Ke6 39. Bg7 Rg8 40. Kh1 Rxg7 41. Re3+ Kd5 42. Rd3+ Kc4 43. Rxf3 Rg4 44. Rxf7 Kd3 45. Rd7+ Ke4 46. Re1+ Kf5 47. Rf7+ Kg6 48. Ree7 Rb8 49. Rf3 Rxh4+ 50. Kg1 Rg4+ 51. Kf1 Rb2 52. Re2 Rxe2 53. Kxe2 h4 54. Ke1 h3 55. Rf8 h2 56. Rh8 h1=Q+ 57. Rxh1 Kf6 58. f3 Rg8 59. Rh5 Re8+ 60. Kf1 Re5 61. Rh4 Kg5 62. Ra4 Rb5 63. f4+ Kg4 64. f5+ Kxf5 65. Ke1 Rb1+ 66. Kd2 Kg5 67. Kc2 Rb5 68. Kc1 Kf6 69. Rd4 Rc5+ 70. Kd2 Rd5 71. Rxd5 a4 72. Kc1 Kg6 73. Ra5 Kg7 74. Rxa4 Kh8 75. Ra8+ Kh7 76. Rh8+ Kxh8 77. a4 Kg8 78. a5 Kh8 79. a6 Kg8 80. a7 Kh8 81. a8=Q+ Kh7 82. Qg2 Kh8 83. Qb7 Kg8 84. Kd2 Kh8 85. Ke3 Kg8 86. Qe7 Kh8 87. Qf8+ Kh7 88. Qe7+ Kh8 89. Qd7 Kg8 90. Qc7 Kh8 91. Qe7 Kg8 92. Qd7 Kh8 93. Qc7 Kg8 94. Qb7 Kh8 95. Qa7 Kg8 96. Qb8+ Kh7 97. Qg3 Kh8 98. Qg5 Kh7 99. Qg4 Kh8 100. Qc8+ Kh7 101. Qf8 Kg6 102. Qe8+ Kh7 103. Qd8 Kg7 104. Qe8 Kh7 105. Qc8 Kg7 106. Qd7+ Kh8 107. Qg4 Kh7 108. Qg5 Kh8 109. Qg3 Kh7 110. Kf4 Kh8 111. Kf5 Kh7 112. Kf6 Kh8 113. Qg7# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "16.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Slav: Chebanenko"]
+[ECO "D15"]
+[Termination "checkmate"]
+[PlyCount "29"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 a6 5. e3 b5 6. b3 Bg4 7. Be2 e6 8. O-O Bxf3 9. Nxb5 Bxe2 10. Qd2 cxb5 11. e4 dxc4 12. bxc4 Ba3 13. f4 Bb2 14. Bxb2 Bxc4 15. Qc1 Bxa2 16. d5 Ra7 17. Be5 Nbd7 18. f5 Nxe5 19. d6 Nh5 20. f6 Qb6+ 21. Kh1 Qd4 22. Qc8# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "18.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Semi-Slav: Meran"]
+[ECO "D47"]
+[Termination "checkmate"]
+[PlyCount "109"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 Bb7 9. Nxb5 Bb4+ 10. Bd2 cxb5 11. Bxb4 Bxf3 12. Qxf3 h6 13. Qxa8 Qxa8 14. Bf8 Qc6 15. d5 Qc7 16. d6 Qa5+ 17. b4 Qd8 18. Bxg7 Ne5 19. f4 Nxd3+ 20. Kd2 Ne4+ 21. Kxd3 Qxd6+ 22. Bd4 Qd7 23. Rhf1 Ng3 24. hxg3 Rf8 25. e4 Kd8 26. Kc3 Qc8+ 27. Kb2 Qd7 28. Be5 f6 29. Rfd1 fxe5 30. Rxd7+ Kxd7 31. Rd1+ Ke8 32. Rd3 exf4 33. gxf4 h5 34. Kb1 h4 35. Kc1 e5 36. fxe5 Rf1+ 37. Kd2 Rh1 38. e6 h3 39. gxh3 Rxh3 40. Rxh3 Ke7 41. Ke1 Ke8 42. Rf3 Kd8 43. Rf7 a5 44. bxa5 b4 45. Rd7+ Ke8 46. Rd3 Ke7 47. a6 Kxe6 48. a7 b3 49. Rxb3 Ke5 50. Rb4 Kf4 51. Ra4 Kg5 52. a8=R Kg6 53. Rc8 Kg7 54. e5 Kg6 55. Rc3 Kg7 56. Rd3 Kh6 57. Rf3 Kg7 58. Rd3 Kh7 59. Rg4 Kh8 60. Rg5 Kh7 61. Rg2 Kh8 62. Rd4 Kh7 63. Rh4# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "18.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Semi-Slav: Meran"]
+[ECO "D47"]
+[Termination "checkmate"]
+[PlyCount "134"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 Bb7 9. Nxb5 g5 10. d5 Bb4+ 11. Bd2 Bxd2+ 12. Kxd2 exd5 13. Kc1 cxb5 14. Be2 Qc7+ 15. Qc2 Rc8 16. Qxc7 Rxc7+ 17. Kb1 Rc6 18. Nd4 b4 19. Rf1 Ba6 20. Nxc6 Bxe2 21. Nxa7 d4 22. Nc6 Bd3+ 23. Kc1 Bb5 24. Nxd4 Bxf1 25. f4 b3 26. fxg5 Ng4 27. axb3 Ba6 28. Ra4 h6 29. g6 Nge5 30. gxf7+ Kxf7 31. Nf3 Nd3+ 32. Kc2 Bb5 33. Nd4 Ne1+ 34. Kb1 Bxa4 35. bxa4 Nd3 36. Kc2 N7c5 37. Nf3 Rg8 38. a5 Rxg2+ 39. Kd1 Rxb2 40. e4 Ne6 41. e5 Ke7 42. Nd2 Nd4 43. e6 Kxe6 44. a6 Kf5 45. a7 Kg4 46. a8=B Rb1+ 47. Nxb1 Nc5 48. h3+ Kf5 49. Nd2 Nce6 50. Nf3 Nxf3 51. Bxf3 Kf4 52. Be2 Kg3 53. h4 Kxh4 54. Bd3 Kh3 55. Kc1 Kh2 56. Kd1 Nd4 57. Kc1 Kg3 58. Be2 Nxe2+ 59. Kd2 Kh3 60. Ke3 Kg3 61. Ke4 Kh3 62. Kf5 h5 63. Kg6 h4 64. Kh7 Kg4 65. Kh8 Kh5 66. Kg8 Kh6 67. Kh8 h3 68. Kg8 h2 69. Kh8 h1=Q 70. Kg8 Kg6 71. Kf8 Kf6 72. Kg8 Nf4 73. Kf8 Ne6+ 74. Kg8 Nf8 75. Kxf8 Qh8# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "20.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1/2-1/2"]
+[Opening "Grünfeld: Exchange Classical"]
+[ECO "D86"]
+[Termination "threefold_repetition"]
+[PlyCount "72"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Bc4 c5 8. Ne2 O-O 9. Ng3 e5 10. dxe5 Qxd1+ 11. Kxd1 Bg4+ 12. Kc2 Bxe5 13. Bd3 g5 14. c4 Bxg3 15. fxg3 Nc6 16. Be3 Nb4+ 17. Kb3 Nxd3 18. Rad1 Bxd1+ 19. Rxd1 Nf4 20. Bxf4 gxf4 21. Rd3 Rad8 22. Rxd8 f5 23. exf5 Rxd8 24. Kc2 Kf7 25. gxf4 Rg8 26. a4 Rxg2+ 27. Kb1 Rxh2 28. a5 Kf6 29. a6 bxa6 30. Kc1 a5 31. Kb1 a4 32. Kc1 h5 33. Kb1 h4 34. Kc1 Rg2 35. Kb1 Rd2 36. Kc1 Re2 37. Kd1 Ra2 38. Kc1 Re2 39. Kd1 Rh2 40. Kc1 Re2 41. Kd1 Rh2 42. Kc1 Re2 43. Kd1 Rh2 44. Kc1 Re2 1/2-1/2
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "20.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Grünfeld: Exchange Classical"]
+[ECO "D86"]
+[Termination "checkmate"]
+[PlyCount "50"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Bc4 c5 8. Ne2 O-O 9. Ng3 e5 10. dxe5 Qxd1+ 11. Kxd1 Bg4+ 12. Kc2 Bxe5 13. f4 g5 14. fxe5 Nc6 15. Bd3 Nxe5 16. Be2 Nc6 17. Bxg4 f5 18. Nxf5 Kf7 19. Nh6+ Kg6 20. Bxg5 Kxg5 21. Be2 Kxh6 22. Kc1 Kg5 23. h4+ Kh6 24. a4 Rg8 25. Rf1 Rxg2 26. Rf6+ Kg7 27. Rxc6 Rxe2 28. Rc7+ Kh6 29. Rxh7+ Kxh7 30. Rb1 Kh6 31. Rxb7 Rg8 32. Rf7 Rg1+ 33. Rf1 Rxf1# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "15.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "QGD: Tartakower"]
+[ECO "D58"]
+[Termination "checkmate"]
+[PlyCount "131"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3 Bb7 9. Nb5 Bb4+ 10. Qd2 g5 11. Bh7+ Kxh7 12. Bxg5 hxg5 13. Nxg5+ Kg8 14. O-O dxc4 15. Qc1 Qd7 16. Nh3 c3 17. d5 cxb2 18. Qxb2 c6 19. Qd2 cxb5 20. dxe6 Qc7 21. exf7+ Kxf7 22. Ng5+ Ke8 23. Nf3 Bxf3 24. gxf3 Nh5 25. Qc1 Rg8+ 26. Kh1 Qxc1 27. Rfxc1 Rf8 28. Rc8+ Kf7 29. Rxf8+ Bxf8 30. Kg1 Bb4 31. Re1 Bxe1 32. a3 Bc3 33. h4 a6 34. e4 a5 35. Kf1 b4 36. a4 b3 37. f4 b2 38. Kg2 b1=R 39. f3 Ra1 40. Kh3 Ra2 41. f5 Bb4 42. Kg4 b5 43. axb5 Ng7 44. f6 Bc3 45. b6 a4 46. Kg3 Nh5+ 47. Kh3 Ra6 48. b7 Rxf6 49. Kg4 Rh6 50. Kg5 Rh8 51. Kf5 Rh6 52. Kg4 Rh8 53. Kf5 Rh6 54. Kg4 Ng7 55. Kg3 Rxh4 56. Kxh4 Ne6 57. Kh5 Nd4 58. e5 Ne6 59. Kh4 Nd4 60. Kh5 Rh2+ 61. Kg5 Bd2+ 62. Kg4 Bc3 63. e6+ Kf6 64. e7 Ra2 65. e8=R Kf7 66. Rc8 Bb4 67. Kg5 Kg7 68. Rc7+ Kg8 69. Kg6 Rg2+ 70. Kf6 Nd7+ 71. Rxd7 Rb2 72. b8=Q+ Bf8 73. Rg7+ Kh8 74. Qxf8# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "15.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1/2-1/2"]
+[Opening "QGD: Tartakower"]
+[ECO "D58"]
+[Termination "adjudicated_draw"]
+[PlyCount "384"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3 Bb7 9. Nb5 dxc4 10. Bxf6 Bb4+ 11. Kf1 Bxf3 12. Bxd8 Bxd1 13. Bb1 c6 14. Nxa7 Rxa7 15. f4 c3 16. bxc3 Bxc3 17. Bd3 Bc2 18. Bxc2 Bxa1 19. Bd3 Bc3 20. d5 Rxa2 21. e4 Ra1+ 22. Kf2 Bd4+ 23. Kf3 Bc3 24. Rxa1 e5 25. fxe5 g5 26. Ra4 g4+ 27. Kxg4 h5+ 28. Kg3 Bxe5+ 29. Kh4 Kh7 30. Kg5 f6+ 31. Bxf6 b5 32. Bxe5 Nd7 33. Be2 Rg8+ 34. Kf4 Rf8+ 35. Kg3 Rg8+ 36. Kf4 bxa4 37. dxc6 Nxe5 38. Kxe5 Rxg2 39. c7 Rxe2 40. c8=Q h4 41. Qc7+ Kg6 42. Qa5 Rg2 43. Qxa4 Rg5+ 44. Kd6 Rd5+ 45. exd5 h3 46. Qc2+ Kg5 47. Qd2+ Kg6 48. Qc2+ Kg7 49. Qb1 Kh6 50. Qb7 Kg6 51. Qb1+ Kg7 52. Kc7 Kh8 53. Kc8 Kg7 54. Kc7 Kh8 55. Qc2 Kg7 56. Qf5 Kh6 57. Qf7 Kg5 58. Qf8 Kg4 59. Qf6 Kh5 60. Qf4 Kg6 61. Qf8 Kg5 62. Qf1 Kg4 63. Qf6 Kh5 64. Kc8 Kg4 65. Kc7 Kh5 66. Kc8 Kg4 67. Qe5 Kf3 68. Qe7 Kf4 69. Qe6 Kf3 70. Qe5 Kg2 71. Qe4+ Kxh2 72. Qf3 Kg1 73. Qxh3 Kf2 74. Kd8 Ke2 75. Ke8 Kf2 76. Kf8 Ke2 77. Kg8 Kf2 78. Kh8 Ke2 79. Kh7 Kf2 80. Kg8 Ke2 81. Kh8 Kf2 82. Kh7 Ke2 83. Kg7 Kf2 84. Kf7 Ke2 85. Kf8 Kf2 86. Ke8 Ke2 87. Kd8 Kf2 88. Kc8 Ke2 89. Kb8 Kf2 90. Ka8 Ke2 91. Kb7 Kf2 92. Kb8 Ke2 93. Kc8 Kf2 94. Kd7 Ke2 95. Ke7 Kf2 96. Kf6 Ke2 97. Kf7 Kf2 98. Kg7 Ke2 99. Kh6 Kf2 100. Kg6 Ke2 101. Kf6 Kf2 102. Ke7 Ke2 103. Kd7 Kf2 104. Kc7 Ke2 105. Kc6 Kf2 106. Kb7 Ke2 107. Ka8 Kf2 108. Ka7 Ke2 109. Kb6 Kf2 110. Kc6 Ke2 111. Kc7 Kf2 112. Kb6 Ke2 113. Ka7 Kf2 114. Ka6 Ke2 115. Kb5 Kf2 116. Kc5 Ke2 117. Kd4 Kf2 118. Ke5 Ke2 119. Ke6 Kf2 120. Kf5 Ke2 121. Kg6 Kf2 122. Kh6 Ke2 123. d6 Kf2 124. Kh7 Ke2 125. Kh8 Kf2 126. Kg8 Ke2 127. Kf8 Kf2 128. Ke8 Ke2 129. Kd8 Kf2 130. Kc8 Ke2 131. Kb8 Kf2 132. Ka8 Ke2 133. Kb7 Kf2 134. Kb8 Ke2 135. Kc8 Kf2 136. Kd8 Ke2 137. Ke8 Kf2 138. Kf8 Ke2 139. Kg8 Kf2 140. Kh8 Ke2 141. Kh7 Kf2 142. Kg7 Ke2 143. Qc3 Kf2 144. Kh8 Kg2 145. Kg8 Kh2 146. Kh8 Kg2 147. Kh7 Kh2 148. Kg8 Kg2 149. Kh8 Kh2 150. Kh7 Kg2 151. Kg7 Kh2 152. Kf8 Kg2 153. Ke8 Kh2 154. Kd8 Kg2 155. Kc8 Kh2 156. Kb8 Kg2 157. Ka8 Kh2 158. Kb7 Kg2 159. Kb8 Kh2 160. Kc8 Kg2 161. Kd8 Kh2 162. Ke8 Kg2 163. Kf8 Kh2 164. Kg7 Kg2 165. Kf7 Kh2 166. Ke7 Kg2 167. Kf6 Kh2 168. Kf7 Kg2 169. Ke7 Kh2 170. Kf6 Kg2 171. Kg6 Kh2 172. Kh6 Kg2 173. d7 Kh2 174. Kh7 Kg2 175. Kh8 Kh2 176. Kg8 Kg2 177. Kf8 Kh2 178. Ke8 Kg2 179. Kf7 Kh2 180. Kf8 Kg2 181. Kg8 Kh2 182. Kh8 Kg2 183. Kh7 Kh2 184. Kg7 Kg2 185. Kg6 Kh2 186. Kf7 Kg2 187. Ke8 Kh2 188. Ke7 Kg2 189. Kf6 Kh2 190. Kg6 Kg2 191. Kg7 Kh2 192. Kh6 Kg2 193. Kh5 Kh2 194. Kg5 Kg2 195. Kf5 Kh2 196. Kf6 Kg2 197. Ke7 Kh2 198. Ke6 Kg2 199. Kd6 Kh2 200. Kc7 Kg2 1/2-1/2
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "21.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "Grünfeld: Bf4"]
+[ECO "D82"]
+[Termination "checkmate"]
+[PlyCount "108"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Bf4 Bg7 5. e3 c5 6. dxc5 Qa5 7. Rc1 Ne4 8. Bxb8 Bg4 9. Be5 Bxd1 10. a3 Bxe5 11. Rxd1 Bxc3+ 12. bxc3 dxc4 13. Nf3 Qc7 14. Be2 e5 15. O-O Rf8 16. h3 g5 17. Rb1 Qc6 18. Rxb7 g4 19. Re7+ Kxe7 20. Nxe5 Qc7 21. h4 Ke6 22. f4 Rab8 23. a4 Rb2 24. Bxc4+ Kf5 25. Bd3 a5 26. c4 f6 27. Rb1 Ra2 28. Bxe4+ Kxe4 29. Rb7 Ra1+ 30. Kf2 Ra2+ 31. Kg3 Qxb7 32. Kxg4 Qc8+ 33. Kh5 fxe5 34. fxe5 Rf5+ 35. Kh6 Qc6+ 36. Kg7 Qd7+ 37. Kh6 Kxe3 38. e6 Qxe6+ 39. Kg7 Qd7+ 40. Kh6 Qd4 41. g3 Rxc5 42. Kxh7 Rc6 43. c5 Rc2 44. Kg8 Rc1 45. h5 Rc2 46. Kf7 Rc1 47. g4 Rc2 48. Kg8 Rc1 49. g5 Kd3 50. Kf7 Ke3 51. Kg8 Kd3 52. Kf8 Rc2 53. Kg8 Rc3 54. Kf7 Ke3 55. g6 Kd3 56. g7 Rc2 57. Kf8 R2xc5 58. Ke7 Rg5 59. Ke8 Ke3 60. g8=Q Rxg8+ 61. Kf7 Qg7# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "21.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Grünfeld: Bf4"]
+[ECO "D82"]
+[Termination "checkmate"]
+[PlyCount "131"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Bf4 Bg7 5. e3 c5 6. dxc5 Qa5 7. Rc1 Ne4 8. Be2 Bd7 9. Bxb8 Qb6 10. cxb6 Nf6 11. Bxa7 Rxa7 12. bxa7 e5 13. a8=Q+ Ke7 14. Nxd5+ Nxd5 15. f4 Rxa8 16. cxd5 Rxa2 17. Nf3 Ba4 18. Nxe5 Bxd1 19. Rxd1 Rxb2 20. Rd2 Rxd2 21. Nc6+ bxc6 22. Kxd2 Kd6 23. Kc1 Kxd5 24. Rd1+ Ke6 25. f5+ gxf5 26. Bc4+ Ke5 27. Rd3 Bh6 28. Ba6 Bg5 29. Bc4 c5 30. Bb5 Bxe3+ 31. Rxe3+ Kf6 32. Rd3 f4 33. h4 c4 34. Bxc4 h6 35. Rd7 Kg7 36. Rxf7+ Kg6 37. Rxf4 Kh7 38. Rf3 Kh8 39. Bb5 Kg7 40. Be2 h5 41. Rf4 Kg6 42. Re4 Kh6 43. Re7 Kg6 44. Ra7 Kf6 45. Ra4 Kg7 46. Bxh5 Kh8 47. Bg4 Kh7 48. h5 Kh6 49. Ra7 Kg5 50. Ra4 Kh6 51. Ra3 Kg7 52. Rc3 Kh6 53. Rf3 Kg5 54. Rg3 Kh6 55. Rd3 Kg7 56. Rd6 Kg8 57. Rd3 Kg7 58. Rf3 Kh6 59. Rd3 Kg7 60. Rf3 Kh6 61. Rh3 Kg7 62. Rf3 Kg8 63. h6 Kh7 64. Rh3 Kh8 65. h7 Kg7 66. Rh1 Kh8 67. Bf3 Kg7 68. Be4 Kf8 69. h8=Q+ Kf7 70. Qe5 Kg8 71. g3 Kf7 72. Bh7 Kf8 73. Rf1# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "22.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "King's Indian: Mar del Plata"]
+[ECO "E99"]
+[Termination "checkmate"]
+[PlyCount "119"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 8. d5 Ne7 9. Ne1 Nd7 10. Be3 f5 11. f3 f4 12. Nb5 fxe3 13. Nd3 Kf7 14. f4 Nxd5 15. Nc5 Bh6 16. Qxd5+ Kf6 17. fxe5+ Kg5 18. exd6+ Rf5 19. h4+ Kxh4 20. g3+ Kxg3 21. Nxa7 Rxf1+ 22. Kxf1 Qf8+ 23. Qf7 Qxf7+ 24. Ke1 Qf2+ 25. Kd1 Qxe2+ 26. Kxe2 Nb8 27. Rg1+ Kh2 28. dxc7 Be6 29. Rxg6 hxg6 30. cxb8=Q+ Rxb8 31. Nb5 Rf8 32. Kd1 Kg3 33. Kc1 e2+ 34. Kc2 e1=N+ 35. Kc3 g5 36. Kd2 g4+ 37. Kc3 Bxc4 38. Kxc4 Nc2 39. Kc3 Nd4 40. Nxd4 Rf6 41. Nf5+ Rxf5 42. exf5 Bf8 43. f6 Bxc5 44. a3 Bf2 45. Kc4 Kh4 46. Kd5 Bg3 47. Ke6 Kg5 48. a4 Be1 49. f7 Bd2 50. f8=B Ba5 51. Kd5 Kf5 52. Bh6 b5 53. axb5 Bb6 54. Kd6 Bd4 55. b6 Bxb2 56. b7 Be5+ 57. Kd5 Bc7 58. Bd2 Be5 59. Bh6 Bc7 60. Bg7 Bg3 61. Bf8 Kg5 62. Be7+ Kf5 63. Bf8 Kg5 64. Be7+ Kf5 65. Bd6 Be1 66. Be5 Bh4 67. b8=Q Kg6 68. Qc8 Kh5 69. Bf4 Be7 70. Qe8+ Kh4 71. Qh8# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "22.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "King's Indian: Mar del Plata"]
+[ECO "E99"]
+[Termination "checkmate"]
+[PlyCount "126"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 8. d5 Ne7 9. Ne1 Nd7 10. Be3 f5 11. f3 f4 12. Nb5 fxe3 13. Nd3 Kf7 14. f4 Bh6 15. fxe5+ Kg7 16. Rxf8 Kxf8 17. c5 c6 18. Qf1+ Kg7 19. Qd1 Qa5 20. Nd4 Nf5 21. exf5 Qe1+ 22. Nxe1 gxf5 23. Nef3 dxc5 24. Nxf5+ Kg6 25. N3h4+ Kf7 26. Nxh6+ Kf8 27. e6 Ne5 28. e7+ Kg7 29. e8=Q Nd7 30. N4f5+ Kf6 31. Qxd7 Bxd7 32. Nxe3 Re8 33. Nc4 cxd5 34. b4 cxb4 35. Qd4+ Kg5 36. Qf4+ Kxf4 37. Rf1+ Kg5 38. h4+ Kxh4 39. g3+ Kh3 40. Ne3 Rxe3 41. Ba6 Rxg3+ 42. Kf2 Rg2+ 43. Ke1 bxa6 44. Rf3+ Kh4 45. Nf5+ Bxf5 46. Rh3+ Kxh3 47. a3 Bg4 48. axb4 Ra2 49. Kf1 Kg3 50. Ke1 Kg2 51. b5 a5 52. b6 Kg3 53. bxa7 d4 54. a8=B Bf3 55. Bxf3 Kxf3 56. Kd1 a4 57. Kc1 Re2 58. Kd1 a3 59. Kc1 a2 60. Kd1 d3 61. Kc1 h6 62. Kd1 h5 63. Kc1 h4 64. Kd1 h3 65. Kc1 h2 66. Kd1 a1=B 67. Kc1 Rf2 68. Kb1 Bh8 69. Kc1 Ba1 70. Kb1 Rb2+ 71. Kxa1 Rg2 72. Kb1 Rc2 73. Ka1 d2 74. Kb1 d1=Q# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "26.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1/2-1/2"]
+[Opening "Nimzo-Indian: Classical"]
+[ECO "E32"]
+[Termination "threefold_repetition"]
+[PlyCount "127"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2 O-O 5. a3 Bxc3+ 6. Qxc3 b6 7. Bg5 Bb7 8. Qc1 d6 9. Nh3 Qd7 10. f4 Nc6 11. d5 Nd4 12. dxe6 Nxe6 13. f5 Nd4 14. e3 Nh5 15. Bd3 Nf4 16. exf4 Rfe8+ 17. Kd1 Bf3+ 18. gxf3 Kf8 19. Rf1 Qc6 20. Rb1 h5 21. a4 h4 22. a5 bxa5 23. Ng1 a4 24. Ne2 Ne6 25. Nc3 h3 26. Nb5 Qxb5 27. Be2 Qc6 28. fxe6 a3 29. exf7 Rxe2 30. Kxe2 a2 31. Kd3 axb1=Q+ 32. Qxb1 Qxc4+ 33. Kxc4 Rb8 34. Qc1 Rxb2 35. Be7+ Kxf7 36. Kc3 Rb1 37. Qxb1 Ke6 38. Qc1 Kxe7 39. Qa3 Ke8 40. Qa5 d5 41. Qa4+ Kf7 42. Qa5 d4+ 43. Kxd4 g5 44. Kd3 gxf4 45. Ke4 Kg7 46. Kxf4 Kg6 47. Kg4 Kh6 48. f4 Kg6 49. Qxa7 Kh6 50. Qa5 Kg6 51. Rf3 Kh6 52. Qg5+ Kh7 53. Ra3 c6 54. Rb3 c5 55. f5 c4 56. Rg3 Kh8 57. Rc3 Kh7 58. Re3 Kh8 59. Rc3 Kh7 60. Re3 c3 61. Rxc3 Kh8 62. f6 Kh7 63. Ra3 Kh8 64. Rb3 Kh7 65. Ra3 Kh8 66. Rb3 Kh7 67. Ra3 Kh8 68. Rb3 Kh7 69. Ra3 Kh8 70. Rb3 Kh7 71. Ra3 1/2-1/2
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "26.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Nimzo-Indian: Classical"]
+[ECO "E32"]
+[Termination "checkmate"]
+[PlyCount "55"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2 O-O 5. a3 Bxc3+ 6. Qxc3 b6 7. Bg5 Bb7 8. Qc1 c5 9. dxc5 d6 10. Nh3 e5 11. Rb1 Nbd7 12. e3 Be4 13. Be2 Nh5 14. Bxd8 Nf4 15. exf4 dxc5 16. fxe5 Bg6 17. f4 Raxd8 18. e6 fxe6 19. Bg4 Rc8 20. Bxe6+ Kh8 21. Bxd7 Rfe8+ 22. Kf1 b5 23. Bxb5 Bxb1 24. Bxe8 Rxe8 25. Qxb1 Rf8 26. Qe1 Rxf4+ 27. Nxf4 h6 28. Qe5 Kh7 29. Ke1 Kh8 30. Nh3 Kh7 31. b3 h5 32. g3 g6 33. Rf1 h4 34. Rf7+ Kg8 35. Qg7# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "23.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "King's Indian: Averbakh"]
+[ECO "E73"]
+[Termination "checkmate"]
+[PlyCount "171"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Be2 O-O 6. Bg5 c5 7. d5 h6 8. Bf4 e6 9. Be3 exd5 10. cxd5 Bg4 11. Rc1 Bxe2 12. Qxe2 Qc7 13. Nb5 Nc6 14. dxc6 bxc6 15. Nxc7 g5 16. Rxc5 dxc5 17. Qd1 Nd7 18. Ne6 Bc3+ 19. Kf1 g4 20. Qxg4+ Kh7 21. Nxf8+ Nxf8 22. Qf5+ Ng6 23. Qxg6+ Kxg6 24. bxc3 Rg8 25. Bxc5 Kh7 26. Bxa7 Rb8 27. Bxb8 f5 28. exf5 h5 29. Be5 c5 30. f4 Kh6 31. Nh3 Kh7 32. Ke1 Kh6 33. Ng5 c4 34. a3 h4 35. h3 Kh5 36. Rf1 Kh6 37. Rf3 Kh5 38. Rf2 Kh6 39. Kf1 Kh5 40. Ke1 Kh6 41. f6 Kg6 42. Rf3 Kh6 43. Rf2 Kg6 44. Rf3 Kf5 45. Nf7 Ke6 46. Nd6 Kd5 47. Nf7 Kc6 48. Nh6 Kd7 49. f5 Kc6 50. Bh2 Kd5 51. Bc7 Kc6 52. Bf4 Kd5 53. Be3 Ke5 54. Ng4+ Kd5 55. Bh6 Ke4 56. a4 Kd5 57. f7 Kc6 58. Rf2 Kd5 59. a5 Kc5 60. f8=B+ Kc6 61. Ne5+ Kd5 62. Bd6 Kxd6 63. Nxc4+ Kc5 64. Nb2 Kd5 65. c4+ Ke5 66. Rf3 Kd6 67. f6 Ke5 68. Rf1 Kd4 69. f7 Kc3 70. f8=Q Kb3 71. Qb8+ Kc3 72. Rf3+ Kc2 73. Kf1 Kb1 74. Ke1 Ka2 75. a6 Kb1 76. a7 Kc2 77. Bg5 Kb1 78. Bxh4 Kc1 79. Bg5+ Kb1 80. Qe5 Ka2 81. Bh4 Kb1 82. Bg5 Ka2 83. Bh6 Ka1 84. Bg5 Kb1 85. Bh4 Kc1 86. Bg5+ Kb1 87. Bh6 Ka2 88. Bg5 Kb1 89. Bh6 Kc2 90. Bg7 Kc1 91. Bh6+ Kc2 92. Bg5 Kb1 93. a8=Q Kc2 94. Qae4# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "23.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1/2-1/2"]
+[Opening "King's Indian: Averbakh"]
+[ECO "E73"]
+[Termination "fifty_move_rule"]
+[PlyCount "254"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Be2 O-O 6. Bg5 c5 7. d5 h6 8. Bf4 e6 9. Nb5 Bd7 10. Bxh6 Bxb5 11. Rc1 Nxe4 12. Nf3 Be5 13. Ra1 Bc3+ 14. bxc3 Qg5 15. Nxg5 Ba4 16. Qc1 Nxg5 17. f4 Nf3+ 18. gxf3 g5 19. fxg5 Rd8 20. Rf1 Kh8 21. f4 e5 22. fxe5 dxe5 23. Rxf7 e4 24. Rf1 Rg8 25. Rf7 Bb5 26. Qd1 Bxc4 27. Rf3 Bxe2 28. Kxe2 exf3+ 29. Kd3 f2 30. c4 f1=Q+ 31. Qxf1 Nd7 32. Qf3 Rgf8 33. Qd1 Kh7 34. Rc1 b6 35. Rc3 Rac8 36. Qc1 Rf3+ 37. Kc2 Rxc3+ 38. Kxc3 Rf8 39. Bxf8 Nxf8 40. g6+ Kxg6 41. Qc2+ Kg7 42. Qg2+ Kh7 43. Qh3+ Kg7 44. Qg4+ Kh7 45. Qh5+ Kg8 46. Qg4+ Kh7 47. Qh5+ Kg8 48. Qg4+ Kh7 49. Kc2 b5 50. Qh5+ Kg8 51. Qf3 Ne6 52. Kc1 Nd4 53. h3 Nxf3 54. cxb5 Ne5 55. b6 axb6 56. h4 Nf3 57. d6 Nd4 58. d7 Ne2+ 59. Kb1 Nd4 60. d8=Q+ Kf7 61. Qxb6 Ke8 62. Qxc5 Nc6 63. Qxc6+ Ke7 64. Qf3 Ke6 65. Kc1 Ke5 66. h5 Ke6 67. h6 Kd6 68. h7 Ke5 69. Qd1 Kf6 70. Qe1 Kg7 71. Qe7+ Kh8 72. Qe4 Kg7 73. Qe7+ Kh8 74. Qg5 Kxh7 75. Qg7+ Kxg7 76. a4 Kh8 77. a5 Kg8 78. a6 Kh8 79. a7 Kg8 80. a8=Q+ Kh7 81. Qg2 Kh8 82. Kd2 Kh7 83. Qg5 Kh8 84. Qe7 Kg8 85. Qd7 Kh8 86. Qc7 Kg8 87. Qe7 Kh8 88. Qd7 Kg8 89. Qc7 Kh8 90. Qb7 Kg8 91. Qa7 Kh8 92. Qc5 Kg8 93. Qd6 Kh8 94. Qf8+ Kh7 95. Qe8 Kg7 96. Qe7+ Kh8 97. Qa7 Kg8 98. Qb7 Kh8 99. Qc6 Kg8 100. Qe8+ Kh7 101. Qe7+ Kh8 102. Qg5 Kh7 103. Qg4 Kh8 104. Qg3 Kh7 105. Qc7+ Kh8 106. Qd8+ Kh7 107. Qf8 Kg6 108. Qe7 Kh6 109. Qf7 Kg5 110. Qe7+ Kh6 111. Qf8+ Kh7 112. Qd8 Kg7 113. Qe8 Kh7 114. Qf7+ Kh8 115. Qe8+ Kh7 116. Qd7+ Kh8 117. Qe6 Kh7 118. Qf6 Kg8 119. Qd8+ Kh7 120. Qd6 Kh8 121. Qf6+ Kg8 122. Qg6+ Kh8 123. Qg4 Kh7 124. Qe6 Kh8 125. Kc1 Kh7 126. Qe5 Kg8 127. Qe8+ Kh7 128. Qf8 Kg6 129. Qe8+ Kh7 130. Qf8 Kg6 131. Qe8+ Kh7 132. Qf8 Kg6 133. Qe8+ Kh7 134. Qf8 Kg6 135. Qe8+ Kh7 1/2-1/2
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "24.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "King's Indian: Four Pawns"]
+[ECO "E76"]
+[Termination "checkmate"]
+[PlyCount "151"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4 O-O 6. Nf3 c5 7. d5 e6 8. Be2 exd5 9. cxd5 Nc6 10. dxc6 bxc6 11. Be3 Nd7 12. Rc1 Qe7 13. Nh4 Qxh4+ 14. g3 Qe7 15. f5 Bb7 16. f6 g5 17. fxe7 Rfe8 18. h3 Bxc3+ 19. Rxc3 h6 20. Rd3 Ne5 21. Rc3 d5 22. exd5 Nd7 23. dxc6 Ba6 24. Qb3 Bxe2 25. Rxc5 Nxc5 26. Qd5 Nd3+ 27. Kd2 Bh5 28. Qa5 Bg6 29. c7 Bh7 30. Rf1 Rxe7 31. Bxa7 Rxc7 32. Rxf7 Rxf7 33. a4 Rfxa7 34. Qxa7 Rxa7 35. g4 Rxa4 36. h4 Ra1 37. hxg5 hxg5 38. Kc2 Kg7 39. Kc3 Be4 40. Kd4 Kf7 41. Kxe4 Nxb2 42. Ke3 Nc4+ 43. Kd3 Ra2 44. Kxc4 Ra5 45. Kb3 Ra6 46. Kc2 Rd6 47. Kc1 Kg7 48. Kc2 Kf7 49. Kc3 Kg7 50. Kc4 Rd1 51. Kc3 Kf7 52. Kb2 Rh1 53. Kc2 Rh2+ 54. Kd3 Ra2 55. Kc3 Ra8 56. Kb3 Ra6 57. Kc2 Ra1 58. Kb2 Ra6 59. Kc1 Rd6 60. Kc2 Ra6 61. Kb2 Rd6 62. Kc2 Ra6 63. Kb2 Rh6 64. Kc2 Rd6 65. Kb2 Rg6 66. Kc1 Ra6 67. Kb2 Ra8 68. Kb3 Ra6 69. Kc2 Ke7 70. Kb1 Kd7 71. Kc1 Rd6 72. Kc2 Ke8 73. Kc1 Ke7 74. Kc2 Kf7 75. Kb2 Ra6 76. Kb3 Ke6 77. Kc2 Ra1 78. Kc3 Ra2 79. Kb3 Ra1 80. Kb2 Ra5 81. Kb1 Kd5 82. Kc2 Kd4 83. Kb1 Kc3 84. Kc1 Ra1# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "24.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "King's Indian: Four Pawns"]
+[ECO "E76"]
+[Termination "checkmate"]
+[PlyCount "155"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4 O-O 6. Nf3 c5 7. d5 e6 8. Be2 exd5 9. cxd5 Bg4 10. Nb5 Bxf3 11. Be3 Ng4 12. Rc1 Qh4+ 13. Kf1 Qxh2 14. Rxh2 Nxe3+ 15. Kf2 Bd4 16. Kxf3 Nxd1 17. Rxd1 Bxb2 18. Rd3 c4 19. Rd2 Kg7 20. Rxb2 c3 21. Rc2 Nd7 22. Rxc3 Rae8 23. Rd3 b6 24. Rh1 Rc8 25. Kg4 Rc2 26. Rxh7+ Kxh7 27. Kg5 f6+ 28. Kg4 f5+ 29. exf5 Ne5+ 30. fxe5 g5 31. Rh3+ Kg7 32. f6+ Kg6 33. Bd3+ Kf7 34. Rh7+ Kg8 35. f7+ Rxf7 36. Rh8+ Kg7 37. Rg8+ Kxg8 38. exd6 Rb2 39. Be2 Rf8 40. Nxa7 Rxa2 41. Nb5 Rb2 42. Kh5 Kf7 43. Kxg5 Kg7 44. Kg4 Kh6 45. Kg3 Rg8+ 46. Kf3 Rf8+ 47. Kg3 Rb3+ 48. Bd3 Rf1 49. Nd4 Rxd3+ 50. Nf3 Kg7 51. Kf4 Rdxf3+ 52. gxf3 Ra1 53. Ke4 Ra4+ 54. Kd3 Kg6 55. d7 Ra3+ 56. Ke4 Ra4+ 57. Ke5 Ra8 58. Kf4 Rf8+ 59. Kg4 Rd8 60. d6 Kf7 61. Kf5 Kg7 62. Ke6 Kg6 63. f4 Kh5 64. f5 b5 65. Kd5 b4 66. f6 Kg5 67. f7 b3 68. f8=Q Rxf8 69. Kc4 Rb8 70. Kc3 Kf5 71. Kd3 Rd8 72. Kc3 Ke4 73. Kxb3 Rxd7 74. Kc4 Rxd6 75. Kc5 Rd8 76. Kc6 Rh8 77. Kd7 Rg8 78. Ke7 Rh8 79. Kf7 Rh6 80. Kg8 Rf6 81. Kh8 Rg6 82. Kh7 Rg4 83. Kh8 Kf5 84. Kh7 Kf6 85. Kh8 Kf7 86. Kh7 Rh4# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "25.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "Nimzo-Indian: Rubinstein"]
+[ECO "E40"]
+[Termination "checkmate"]
+[PlyCount "223"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Bd3 d5 6. Nf3 c5 7. O-O Nc6 8. a3 Bxc3 9. bxc3 Nd7 10. Bd2 e5 11. dxe5 Kh8 12. cxd5 Qe7 13. dxc6 bxc6 14. Qc1 Bb7 15. c4 Qd8 16. e6 fxe6 17. Ba5 Qxa5 18. Be2 Qc7 19. h4 Rxf3 20. gxf3 Rf8 21. f4 e5 22. fxe5 h6 23. Bd3 Nxe5 24. Be2 Kh7 25. Rb1 Rg8 26. Rxb7 Qxb7 27. f4 Qc8 28. fxe5 g5 29. Rf7+ Kh8 30. Rxa7 gxh4+ 31. Kh2 h3 32. Ra4 Qf5 33. Kh1 Qg5 34. Bg4 Ra8 35. Rxa8+ Kh7 36. Ra5 h2 37. Qd2 Kh8 38. Kxh2 Kh7 39. e4 Qxd2+ 40. Be2 Qg5 41. Kh1 Kh8 42. e6 Qc1+ 43. Kh2 Qf4+ 44. Kg1 Qe3+ 45. Kf1 Qc1+ 46. Kg2 Qg5+ 47. Kf3 Qf6+ 48. Kg4 Qg5+ 49. Kf3 Qf6+ 50. Kg4 Qg6+ 51. Kf3 Qh5+ 52. Ke3 Qg5+ 53. Kd3 Qd8+ 54. Kc2 Qe7 55. Ra8+ Kg7 56. Ra7 Qxa7 57. Kc1 Qe7 58. a4 Qg5+ 59. Kc2 Kf6 60. e7 Kxe7 61. Bf3 Kf6 62. Bh1 Ke7 63. Kb2 Kf8 64. Kc2 Qh5 65. Bf3 Qxf3 66. Kb2 Qxe4 67. Ka2 Qg2+ 68. Kb3 Qd2 69. a5 Qd4 70. a6 Qd1+ 71. Kb2 Qd2+ 72. Kb1 Qe1+ 73. Kc2 Qf2+ 74. Kd1 Qh2 75. a7 Qh5+ 76. Kc2 Qf5+ 77. Kb2 Qe5+ 78. Kc2 Qf5+ 79. Kd2 Qf2+ 80. Kc1 Qe3+ 81. Kc2 Qe4+ 82. Kc1 Qxc4+ 83. Kd2 Qd4+ 84. Kc2 Qe4+ 85. Kb2 Qg2+ 86. Kc3 Kf7 87. a8=Q Qg7+ 88. Kb3 c4+ 89. Kb4 Qh7 90. Qa5 Ke6 91. Kc3 Qf5 92. Qxf5+ Kxf5 93. Kc2 h5 94. Kc3 h4 95. Kxc4 Kg6 96. Kc5 Kh7 97. Kd6 Kh8 98. Ke7 c5 99. Kf8 c4 100. Ke8 h3 101. Kf8 c3 102. Ke8 h2 103. Kf8 c2 104. Ke8 h1=Q 105. Kf8 Kh7 106. Ke8 Kg8 107. Kd8 Kh8 108. Ke8 Kh7 109. Kf8 Kh8 110. Ke8 Kg7 111. Kd8 Kg8 112. Ke8 Qh8 113. Kd8 Qh7 114. Ke8 Qe7+ 115. Kxe7 c1=Q 116. Ke8 Qc5 117. Kd8 Kf8 118. Kd7 Kf7 119. Kd8 Ke6 120. Ke8 Qc8# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "25.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1/2-1/2"]
+[Opening "Nimzo-Indian: Rubinstein"]
+[ECO "E40"]
+[Termination "threefold_repetition"]
+[PlyCount "125"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Bd3 d5 6. Nf3 c5 7. O-O Nc6 8. a3 Bxc3 9. bxc3 Nd7 10. Bd2 e5 11. dxe5 Ncxe5 12. Nxe5 Nxe5 13. Be2 Bg4 14. h4 Bxe2 15. Qxe2 Nd3 16. Qg4 Qd7 17. Qxd7 d4 18. Qg4 dxc3 19. Bc1 g5 20. Qf3 h6 21. hxg5 hxg5 22. a4 a5 23. Ra3 Nxc1 24. Rxc3 Kh7 25. Rcxc1 g4 26. Qxb7 Rae8 27. Rc3 Kh6 28. Qa6+ Kg5 29. Qxa5 Ra8 30. Qxc5+ Kf6 31. Qxf8 Rxf8 32. f4 Rb8 33. Rc2 Kf5 34. c5 Ke4 35. Rc3 Rb2 36. Rf2 Rxf2 37. Kxf2 Kd5 38. Kg3 f5 39. c6 Ke6 40. c7 Kf7 41. c8=R Ke6 42. Rd3 Kf6 43. a5 Kg7 44. Kh2 Kg6 45. Kh1 Kh6 46. a6 Kh7 47. Rdd8 Kh6 48. Rd4 g3 49. Rdc4 Kg6 50. Rd4 Kh6 51. Rdc4 Kg7 52. Rd4 Kf6 53. Rdc4 Ke6 54. Rd4 Ke7 55. Ra4 Kd7 56. Rac4 Ke7 57. Rd4 Kf6 58. Rdc4 Kg6 59. Rd4 Kg7 60. Rdc4 Kh6 61. Rb4 Kg7 62. Rd4 Kf6 63. Rdc4 Kg6 64. Rb4 Kg7 65. Rd4 Kf6 66. Rdc4 Kg6 67. Rb4 Kh7 68. Rd4 Kg7 69. Rdc4 Kh6 70. Rb4 Kh7 71. Rbc4 Kg6 1/2-1/2
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "27.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Queen's Indian: 4.g3 Ba6"]
+[ECO "E15"]
+[Termination "checkmate"]
+[PlyCount "45"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. b3 Bb4+ 6. Bd2 Be7 7. Bg2 c6 8. Bc3 d5 9. Bd2 Qd7 10. Bh3 h6 11. Bf4 Bb4+ 12. Qd2 dxc4 13. Bxb8 Bxd2+ 14. Nbxd2 Rxb8 15. Nxc4 Rd8 16. Nce5 Qc8 17. Rf1 Nd7 18. Nxf7 Kxf7 19. d5 Rdf8 20. dxe6+ Ke7 21. exd7 Qd8 22. e4 Kf7 23. Ne5+ Kg8 24. Nxc6 Rh7 25. e5 Kf7 26. Nxd8+ Rxd8 27. e6+ Kg8 28. e7 Bxf1 29. Be6+ Kh8 30. e8=Q+ Rxe8 31. dxe8=Q# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "27.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Queen's Indian: 4.g3 Ba6"]
+[ECO "E15"]
+[Termination "checkmate"]
+[PlyCount "156"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. b3 Bb4+ 6. Bd2 Be7 7. Bg2 c6 8. Bc3 d5 9. Bd2 Qd7 10. Bh3 dxc4 11. bxc4 Bxc4 12. e4 Nxe4 13. Qc1 Bc5 14. dxc5 e5 15. Bxd7+ Nxd7 16. h4 Bxa2 17. Nc3 Bb1 18. Ra4 Nxc3 19. Bh6 gxh6 20. Qd2 e4 21. Qxd7+ Kxd7 22. Rxa7+ Rxa7 23. cxb6 Ra2 24. Ne5+ Ke6 25. f4 Kd5 26. b7 Bd3 27. Nxc6 Re2+ 28. Kf1 Rb2+ 29. Kg1 Ne2+ 30. Kf1 Nxg3+ 31. Kg1 Ne2+ 32. Kf1 Nxf4+ 33. Ke1 Ng2+ 34. Kd1 Rb1+ 35. Kd2 e3+ 36. Kxd3 Nf4+ 37. Kc2 Rxh1 38. Ne7+ Ke5 39. Nc6+ Ke4 40. b8=R Rxb8 41. Nxb8 Kf5 42. Nc6 Rh2+ 43. Kb3 Nd3 44. Kc4 Rc2+ 45. Kd5 Rxc6 46. Kxc6 Kg4 47. Kb5 Nf4 48. Kb4 Ne6 49. Kc3 Kxh4 50. Kb2 Nd4 51. Kc3 Ne6 52. Kc2 Kg4 53. Kc3 h5 54. Kb3 h4 55. Kc3 f6 56. Kc2 Nc5 57. Kb2 Kf5 58. Kc2 h6 59. Kc3 Ne6 60. Kd3 h3 61. Kxe3 h2 62. Ke2 h1=Q 63. Kd3 Qc1 64. Ke2 Nd4+ 65. Kd3 Ne2 66. Kxe2 Qg5 67. Kd3 Qf4 68. Kc3 Ke5 69. Kb2 Qd4+ 70. Ka2 Ke4 71. Ka3 f5 72. Kb3 Kd5 73. Kc2 Kc4 74. Kb1 Kd3 75. Ka2 Ke3 76. Kb3 f4 77. Ka3 f3 78. Kb3 f2 79. Kc2 Qd2+ 80. Kb3 Qd4 81. Ka3 Qd2 82. Ka4 Qd4+ 83. Ka5 Qd2+ 84. Ka4 Qb2 85. Ka5 f1=Q 86. Ka4 Qfa1# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "29.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Benoni: Four Pawns"]
+[ECO "A68"]
+[Termination "checkmate"]
+[PlyCount "95"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 exd5 5. cxd5 d6 6. e4 g6 7. f4 Bg7 8. Nf3 O-O 9. Be2 Re8 10. Nb5 Nbd7 11. Bd2 Qe7 12. Rc1 Kf8 13. Rc3 g5 14. f5 h6 15. b4 Nxd5 16. exd5 Bxc3 17. Nxc3 Qxe2+ 18. Nxe2 Re7 19. f6 Nxf6 20. bxc5 dxc5 21. Ba5 Bg4 22. Bd8 Rxd8 23. Qd2 Bxf3 24. Qa5 Bg4 25. Qxd8+ Kg7 26. Qa5 b6 27. Qd2 Kf8 28. g3 Nh5 29. d6 Re8 30. O-O Rxe2 31. Qxe2 Bxe2 32. d7 Bxf1 33. d8=Q+ Kg7 34. g4 Bd3 35. Qd7 Kf8 36. gxh5 Be4 37. Qxa7 b5 38. Qxc5+ Kg7 39. Qd4+ Kf8 40. Qb4+ Kg7 41. h4 gxh4 42. Qxe4 b4 43. Qxb4 h3 44. Kh1 h2 45. Qd2 Kg8 46. Qxh6 f5 47. Qc1 Kf8 48. h6 Kg8 49. Kxh2 f4 50. Qxf4 Kh7 51. Qe5 Kg6 52. Kg1 Kf7 53. h7 Kg6 54. Qh2 Kg7 55. h8=Q+ Kf7 56. Q2e5 Kg6 57. Qhh5# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "29.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Benoni: Four Pawns"]
+[ECO "A68"]
+[Termination "checkmate"]
+[PlyCount "52"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 exd5 5. cxd5 d6 6. e4 g6 7. f4 Bg7 8. Nf3 O-O 9. Be2 Re8 10. Nb5 Bf5 11. Be3 Bh3 12. Rc1 Nbd7 13. Nh4 Kf8 14. Rc3 Qc8 15. Rd3 Ng4 16. Qc1 Nb6 17. Nxg6+ Kg8 18. Ne7+ Rxe7 19. Nxa7 Nxd5 20. Nxc8 Rxe4 21. Bxg4 f5 22. Ne7+ Rxe7 23. Be2 Rxa2 24. g3 Kf7 25. Bh5+ Kg8 26. Be2 Ra1 27. Qxa1 Bg4 28. Qc1 Bxe2 29. Rd2 Bb5 30. b3 h6 31. Qd1 Bc3 32. h4 Nxe3 33. Kf2 Nxd1+ 34. Kf3 Bc6+ 35. Rd5 Bxd5# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "28.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1/2-1/2"]
+[Opening "Catalan: Open Classical"]
+[ECO "E05"]
+[Termination "threefold_repetition"]
+[PlyCount "134"]
+
+1. d4 Nf6 2. c4 e6 3. g3 d5 4. Bg2 Be7 5. Nf3 O-O 6. O-O dxc4 7. Qc2 a6 8. Qxc4 b5 9. Qc2 Bb7 10. d5 Qd7 11. dxe6 Bxf3 12. exd7 Nfxd7 13. Qxh7+ Kxh7 14. exf3 a5 15. Bh3 f6 16. Bf5+ Kh8 17. Bd3 Nc5 18. Be2 Ne6 19. Nd2 Nd4 20. h4 Nxe2+ 21. Kh1 Nxc1 22. Rfxc1 Kg8 23. Rxc7 Bb4 24. a3 Bxd2 25. Rxg7+ Kxg7 26. Kg1 Bb4 27. axb4 a4 28. Rc1 Kf7 29. Rc7+ Ke6 30. Rc8 Rxc8 31. Kg2 Rc1 32. g4 Ra1 33. f4 Kd5 34. g5 Ke4 35. gxf6 Kxf4 36. f7 Ra6 37. f3 Ke3 38. f8=R Rg6+ 39. Kh2 Rg8 40. Rxg8 Nc6 41. Re8+ Kd3 42. Re1 Rxe1 43. Kg3 Ra1 44. Kf4 Nd4 45. Kg3 Ke3 46. Kg2 Nxf3 47. Kh3 Nd4 48. Kh2 Kf3 49. b3 Ke3 50. Kh3 Ra2 51. bxa4 bxa4 52. Kg3 Nf5+ 53. Kg4 Nd4 54. Kh5 Nb5 55. Kg6 Nd4 56. Kf7 Rh2 57. b5 Rh1 58. b6 Rxh4 59. b7 Rh6 60. b8=R Rh7+ 61. Kg6 Rg7+ 62. Kxg7 Nf5+ 63. Kf8 Nd4 64. Rb4 Nc2 65. Rxa4 Kd3 66. Kg8 Ke3 67. Kh8 Kf3 68. Kg8 Kg3 69. Kh8 Kh3 70. Kg8 Kg3 71. Kh8 Kh3 72. Kg8 Kg3 73. Kh8 Kh3 74. Kg8 Kg3 75. Kh8 Kh3 76. Kg8 Kg3 1/2-1/2
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "28.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Catalan: Open Classical"]
+[ECO "E05"]
+[Termination "checkmate"]
+[PlyCount "134"]
+
+1. d4 Nf6 2. c4 e6 3. g3 d5 4. Bg2 Be7 5. Nf3 O-O 6. O-O dxc4 7. Qc2 a6 8. Qxc4 b5 9. Qc2 Bb7 10. d5 Qd7 11. e3 Nxd5 12. Qd1 Ra7 13. Bh3 h6 14. a3 b4 15. a4 g6 16. Kh1 Bc5 17. e4 g5 18. exd5 Bxd5 19. Nd2 g4 20. Bxg4 Bxf3+ 21. Nxf3 Qxd1 22. Rxd1 Kh7 23. Rd3 h5 24. Bxe6 a5 25. Bd2 fxe6 26. Bf4 Nc6 27. Rc1 h4 28. gxh4 b3 29. Rxc5 e5 30. Rxe5 Rxf4 31. Rh5+ Kg6 32. Rg5+ Kh7 33. Rh5+ Kg8 34. Rg5+ Kf7 35. Rg7+ Kxg7 36. Rd7+ Kf6 37. Rxc7 Rxc7 38. Kg2 Rg7+ 39. Kf1 Nd4 40. Nxd4 Rg1+ 41. Kxg1 Rxd4 42. Kg2 Rxh4 43. Kg3 Rh7 44. Kg4 Rxh2 45. Kg3 Rh7 46. Kf4 Kg6 47. Ke4 Rh2 48. Kd3 Rh7 49. f4 Kf6 50. Kc3 Rh3+ 51. Kd4 Kf5 52. Kc4 Re3 53. Kd4 Re1 54. Kc3 Rd1 55. Kxb3 Rc1 56. Ka2 Rd1 57. Kb3 Rc1 58. Ka3 Rc5 59. Ka2 Rc1 60. Ka3 Rc8 61. b4 axb4+ 62. Kb2 Rc7 63. a5 Ra7 64. Kc1 Rxa5 65. Kc2 Kxf4 66. Kd3 Ra8 67. Kd4 Rh8 68. Kd5 Rg8 69. Ke6 Rh8 70. Kf7 Rg8 71. Kxg8 b3 72. Kh8 b2 73. Kg8 b1=Q 74. Kh8 Kg5 75. Kg8 Kg6 76. Kh8 Qb8# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "30.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Benoni: Taimanov"]
+[ECO "A67"]
+[Termination "checkmate"]
+[PlyCount "42"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 exd5 5. cxd5 d6 6. e4 g6 7. f4 Bg7 8. Bb5+ Nfd7 9. a4 Bxc3+ 10. bxc3 Qh4+ 11. Kd2 Qe7 12. Be2 g5 13. f5 Kf8 14. f6 Nxf6 15. Nf3 Bg4 16. Ne5 Bxe2 17. Ng6+ fxg6 18. Qxe2 Qxe4 19. Qd1 h6 20. Rf1 Rg8 21. Rxf6+ Ke8 22. Re6+ Qxe6 23. dxe6 Kf8 24. Qf3+ Ke7 25. Qf7+ Kd8 26. e7+ Kc7 27. e8=Q+ Nd7 28. Qfxd7+ Kb6 29. Qxd6+ Ka5 30. Qb5# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "30.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Benoni: Taimanov"]
+[ECO "A67"]
+[Termination "checkmate"]
+[PlyCount "182"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 exd5 5. cxd5 d6 6. e4 g6 7. f4 Bg7 8. Bb5+ Nfd7 9. a4 Bxc3+ 10. bxc3 Qh4+ 11. Ke2 Qe7 12. Bd3 Qxe4+ 13. Bxe4 g5 14. a5 gxf4 15. Ra4 b5 16. axb6 Ba6+ 17. Ke1 Bb7 18. Qf3 Nxb6 19. Bd3 Nxa4 20. Bxf4 c4 21. Be2 Bxd5 22. Bh6 Rg8 23. Qxd5 Nc6 24. Qxc6+ Ke7 25. Qf3 Rxg2 26. Nh3 Rxe2+ 27. Qxe2+ Kd7 28. Qf3 Re8+ 29. Kf1 Re6 30. Qg4 Ke7 31. Qf3 Rxh6 32. Ng1 Rf6 33. Kg2 Rxf3 34. Nxf3 Nc5 35. Re1+ Kf8 36. Ra1 Nd3 37. Rxa7 Nf4+ 38. Kh1 Ne6 39. Ra5 Ke8 40. Ra4 Nc5 41. Ra8+ Ke7 42. h4 d5 43. Ra7+ Kf6 44. Ra5 Ne6 45. Kg1 h6 46. Nd4 Nxd4 47. cxd4 c3 48. Rc5 c2 49. Rxc2 Kg7 50. Rc7 Kg6 51. Ra7 Kh5 52. Rxf7 Kxh4 53. Rf3 Kg5 54. Kh1 Kg4 55. Ra3 Kf4 56. Ra8 h5 57. Ra3 h4 58. Kg1 Kg5 59. Ra1 h3 60. Ra4 Kf4 61. Kh2 Kg4 62. Kg1 Kf4 63. Kh2 Kg4 64. Kg1 Kh4 65. Kh2 Kg4 66. Ra5 Kg5 67. Ra4 Kh4 68. Ra5 Kg4 69. Rxd5 Kf4 70. Kxh3 Ke4 71. Rd8 Kf5 72. Rh8 Kg6 73. Rd8 Kh7 74. Re8 Kg7 75. Rd8 Kh7 76. d5 Kg7 77. Rh8 Kxh8 78. d6 Kg8 79. d7 Kh8 80. d8=Q+ Kh7 81. Qe7+ Kh8 82. Qf8+ Kh7 83. Qe8 Kg7 84. Qe7+ Kh8 85. Qd7 Kg8 86. Qe7 Kh8 87. Qc7 Kg8 88. Qd7 Kh8 89. Qe7 Kg8 90. Qc7 Kh8 91. Qb7 Kg8 92. Qa7 Kh8 93. Qb6 Kg8 94. Qb7 Kh8 95. Qa7 Kg8 96. Qe3 Kh8 97. Kg4 Kg8 98. Kf5 Kh8 99. Kg6 Kg8 100. Qe8# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "33.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "English: Romanishin"]
+[ECO "A13"]
+[Termination "checkmate"]
+[PlyCount "23"]
+
+1. c4 e6 2. Nf3 d5 3. g3 Nf6 4. Bg2 dxc4 5. Qa4+ Nbd7 6. Qxc4 a6 7. Qc2 c5 8. h3 g5 9. Nc3 a5 10. Nb5 Nh5 11. b3 Bh6 12. d4 cxd4 13. Nc7+ Qxc7 14. Qxc7 Ra7 15. Qxc8+ Ke7 16. Ba3+ Kf6 17. Be7+ Kf5 18. Qc2+ d3 19. Qxd3# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "33.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "English: Romanishin"]
+[ECO "A13"]
+[Termination "checkmate"]
+[PlyCount "54"]
+
+1. c4 e6 2. Nf3 d5 3. g3 Nf6 4. Bg2 dxc4 5. Qa4+ Nbd7 6. Qxc4 a6 7. Qc2 c5 8. h3 g5 9. Nc3 a5 10. Nb5 Nh5 11. b3 Bh6 12. d4 cxd4 13. Qd2 g4 14. Nfxd4 Bxd2+ 15. Bxd2 e5 16. Nc6 gxh3 17. Bxh3 bxc6 18. Nd6+ Ke7 19. Bh6 Kxd6 20. e4 Rf8 21. Rd1+ Kc5 22. Rd3 Qc7 23. Bxf8+ Nxf8 24. b4+ Kxb4 25. a3+ Kc4 26. Kd2 Ne6 27. Bxe6+ Bxe6 28. Rxh5 Rd8 29. Rxd8 Qxd8+ 30. Kc1 Qd4 31. Rxe5 Qa1+ 32. Kc2 Qc3+ 33. Kd1 Bg4+ 34. f3 Bxf3# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "32.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "English: Sym Four Knights"]
+[ECO "A35"]
+[Termination "checkmate"]
+[PlyCount "125"]
+
+1. c4 c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. Nf3 Nf6 6. O-O O-O 7. d4 cxd4 8. Nxd4 Nxd4 9. Nb5 Ne6 10. Qd2 d6 11. h3 Nd7 12. b3 Bc3 13. Nxc3 g5 14. Nb5 Nb8 15. Qxg5+ Nxg5 16. Bxg5 Bg4 17. Bxb7 Qd7 18. Bxa8 Qxb5 19. Bh6 Qd7 20. Bxf8 Kxf8 21. e3 e6 22. c5 dxc5 23. e4 Bf3 24. h4 Ke7 25. b4 cxb4 26. Bb7 Qxb7 27. h5 Qc6 28. Rae1 Bxe4 29. f3 Bxf3 30. Rxf3 Qc5+ 31. Kf1 Qb5+ 32. Rd3 Qxd3+ 33. Re2 Qb5 34. a4 Qg5 35. Rb2 Qc1+ 36. Ke2 Qg5 37. Rxb4 Kd7 38. Rb7+ Kc8 39. Rxa7 f6 40. g4 Nc6 41. Ke1 Nxa7 42. a5 Nc6 43. a6 f5 44. gxf5 Qc1+ 45. Kf2 exf5 46. a7 Qg5 47. a8=Q+ Kd7 48. Qxc6+ Kxc6 49. Ke2 Kc5 50. Kd3 Kd5 51. Kc3 Ke4 52. Kb3 Qd2 53. Ka4 Qd4+ 54. Ka3 Ke3 55. Ka2 h6 56. Ka3 Kd3 57. Ka2 Ke3 58. Kb1 Kd2 59. Ka2 Kc2 60. Ka3 Kd2 61. Kb3 f4 62. Ka3 f3 63. Ka2 Ke3 64. Kb3 Kd3 65. Ka2 Kc2 66. Ka3 Kd3 67. Ka2 f2 68. Kb3 f1=Q 69. Ka3 Qe2 70. Kb3 Qeb2# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "32.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "English: Sym Four Knights"]
+[ECO "A35"]
+[Termination "checkmate"]
+[PlyCount "75"]
+
+1. c4 c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. Nf3 Nf6 6. O-O O-O 7. d4 cxd4 8. Nxd4 Nxd4 9. Nb5 Ne6 10. Qd2 d6 11. h3 Nd7 12. e3 g5 13. Bxb7 Bxb7 14. c5 dxc5 15. f3 Bxb2 16. Bxb2 Rb8 17. Bc1 Ba6 18. e4 Qc8 19. Qxg5+ Nxg5 20. a4 Ne5 21. Bf4 Qxh3 22. Bxe5 Qe6 23. a5 Nh3+ 24. Kh2 f6 25. Ra4 Rbc8 26. f4 Qb3 27. Nd4 Qxa4 28. Nf3 Qa2+ 29. Kxh3 Bxf1+ 30. Kg4 h5+ 31. Kxh5 Qf7+ 32. Kg4 Qg6+ 33. Ng5 Be2+ 34. Kh3 Qh5+ 35. Kg2 Bc4 36. Kg1 a6 37. g4 Qxg4+ 38. Kf2 Qh4+ 39. Kg1 Qg4+ 40. Kf2 Ba2 41. Bxf6 Qxf4+ 42. Nf3 Rxf6 43. Kg1 Qg3+ 44. Kh1 Rh6+ 45. Nh4 Rxh4# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "31.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "Dutch: Modern Stonewall"]
+[ECO "A95"]
+[Termination "checkmate"]
+[PlyCount "162"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 Be7 5. O-O O-O 6. c4 d5 7. Nc3 c6 8. Qc2 Qe8 9. Bh6 Qd7 10. Nb5 cxb5 11. Qc1 gxh6 12. e3 Bb4 13. Bh3 dxc4 14. d5 c3 15. dxe6 cxb2 16. Qxb2 Qc7 17. Qc2 Bxe6 18. Qxc7 Bd5 19. Qxb7 Bxb7 20. e4 Bxe4 21. Bxf5 Bxf3 22. Bd3 Be4 23. Bxe4 Nxe4 24. f3 Kf7 25. fxe4+ Kg7 26. Rxf8 Kxf8 27. Rf1+ Ke8 28. Rf3 Bc5+ 29. Kf1 Bb4 30. a3 Nc6 31. axb4 Nd4 32. Rd3 Ne6 33. h4 Rd8 34. Rxd8+ Kxd8 35. Kf2 Ke7 36. Ke1 Nd4 37. Kd2 Kf6 38. h5 Ke6 39. g4 Kd6 40. Kc3 Ke5 41. Kd3 Ne6 42. Ke3 Kf6 43. Kd3 Ke5 44. Ke3 Kf6 45. Kd2 Nd4 46. Ke3 Ne6 47. Kf3 Kg5 48. Ke3 Kxg4 49. Ke2 Kxh5 50. Kd3 Kg4 51. Kc3 Kg3 52. Kd3 Kf2 53. Kc3 Ke3 54. Kc2 Kxe4 55. Kc3 Ke3 56. Kc2 Nd4+ 57. Kc1 Ke2 58. Kb1 Kd3 59. Kc1 h5 60. Kb2 h4 61. Kc1 h3 62. Kb1 h2 63. Ka1 h1=Q+ 64. Ka2 Ke3 65. Kb2 h6 66. Ka2 a5 67. Kb2 a4 68. Ka2 Qe1 69. Kb2 Qxb4+ 70. Kc1 Ne6 71. Kc2 Qd4 72. Kc1 Ng7 73. Kb1 Nf5 74. Kc2 Ng7 75. Kc1 Nf5 76. Kb1 Ng7 77. Kc1 Qd3 78. Kb2 Qd1 79. Ka2 b4 80. Kb2 Qd4+ 81. Ka2 b3+ 82. Kb1 b2 83. Ka2 Ke2 84. Ka3 Ke3 85. Ka2 Ke2 86. Ka3 Kf3 87. Ka2 Ke3 88. Ka3 b1=R 89. Ka2 Ra1# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "31.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Dutch: Modern Stonewall"]
+[ECO "A95"]
+[Termination "checkmate"]
+[PlyCount "143"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 Be7 5. O-O O-O 6. c4 d5 7. Nc3 c6 8. Qc2 Qe8 9. Bh6 Qd7 10. Nb5 gxh6 11. Qc1 dxc4 12. e3 f4 13. gxf4 c3 14. d5 cxb2 15. Qd1 bxa1=R 16. dxc6 Qxd1 17. Rxd1 Rxd1+ 18. Bf1 Bd7 19. cxb7 Bc6 20. bxa8=Q Rxf1+ 21. Kxf1 Bb4 22. Qxc6 Nxc6 23. Nxa7 Nd4 24. exd4 Ng4 25. Nb5 Nxh2+ 26. Nxh2 Rb8 27. Nc7 Bc3 28. Nf3 Rb2 29. d5 Kf7 30. dxe6+ Ke7 31. Nd5+ Kxe6 32. Nxc3 Kf5 33. Ne5 Kxf4 34. Nd3+ Kg4 35. Nxb2 Kg5 36. Nb5 Kf6 37. Nc4 h5 38. f4 h6 39. Nd4 Kg7 40. f5 h4 41. Ke1 h3 42. f6+ Kxf6 43. Nf3 h2 44. Nxh2 h5 45. Nf3 Kf7 46. Ng5+ Ke7 47. Nf3 h4 48. Nd4 h3 49. Nf5+ Kf6 50. Nh6 h2 51. Ng4+ Kg5 52. Nxh2 Kf4 53. Ke2 Ke4 54. Nf3 Kf4 55. Nfe5 Kf5 56. Nc6 Kf4 57. N6e5 Kf5 58. Ke3 Kg5 59. Kd2 Kf4 60. Ke2 Ke4 61. Kd2 Kf4 62. Kd3 Kg5 63. Nf7+ Kf4 64. Nh6 Kg5 65. Kd4 Kxh6 66. Ke5 Kh7 67. Kf6 Kh8 68. Kf7 Kh7 69. Kf8 Kh8 70. a3 Kh7 71. a4 Kh8 72. a5 Kh7 73. a6 Kh8 74. a7 Kh7 75. Ke8 Kh8 76. a8=Q Kg8 77. Qb7 Kh8 78. Kf7 Kh7 79. Kf6+ Kh8 80. Qg7# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "34.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "English: Three Knights"]
+[ECO "A34"]
+[Termination "checkmate"]
+[PlyCount "76"]
+
+1. c4 c5 2. Nc3 Nf6 3. Nf3 d5 4. cxd5 Nxd5 5. g3 Nc6 6. Bg2 Nc7 7. O-O e5 8. d3 Be7 9. Bh6 Ne6 10. Bxg7 Qd4 11. g4 Bh4 12. Nxh4 Rg8 13. Nb5 Rxg7 14. Nf5 Qd7 15. Nbd6+ Kf8 16. Ng3 Ncd4 17. Qc1 Rg8 18. h4 Nxe2+ 19. Nxe2 Ke7 20. Qg5+ Rxg5 21. Nxc8+ Rxc8 22. Ng3 Rgg8 23. g5 Rcf8 24. Bh3 e4 25. dxe4 Kd8 26. Rfd1 Qxd1+ 27. Rxd1+ Ke8 28. Rd3 c4 29. Rc3 Nd4 30. Rxc4 h6 31. Bd7+ Kxd7 32. Rxd4+ Ke6 33. Ra4 b5 34. Ra6+ Ke5 35. Rxa7 hxg5 36. Rxf7 Rxf7 37. f4+ gxf4 38. Kf1 fxg3+ 39. Kg1 Rf2 40. a3 Rxb2 41. Kf1 Ra2 42. Kg1 Kxe4 43. Kf1 Ra1+ 44. Ke2 Ra2+ 45. Kf1 Rc8 46. Kg1 Rc1# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "34.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "English: Three Knights"]
+[ECO "A34"]
+[Termination "checkmate"]
+[PlyCount "173"]
+
+1. c4 c5 2. Nc3 Nf6 3. Nf3 d5 4. cxd5 Nxd5 5. g3 Nc6 6. Bg2 Nc7 7. O-O e5 8. d3 Be7 9. Bh6 e4 10. dxe4 Qxd1 11. Nb5 Qxf1+ 12. Rxf1 Bg4 13. Nxc7+ Kf8 14. Nxa8 Bxf3 15. exf3 gxh6 16. Rd1 a5 17. Kf1 Nd4 18. Rd3 Kg7 19. e5 Rxa8 20. Rxd4 cxd4 21. f4 Bb4 22. Be4 Rg8 23. Bd3 Kf8 24. f5 Bc3 25. bxc3 dxc3 26. Bc2 Rg4 27. f6 b5 28. Bxh7 b4 29. Bc2 Ke8 30. Bd3 Kd8 31. e6 c2 32. Bxc2 fxe6 33. f4 Kd7 34. Bd1 h5 35. Be2 Ke8 36. h3 Rg8 37. h4 Kf7 38. Kg1 Rxg3+ 39. Kf1 Kxf6 40. Kf2 Rg4 41. Bxg4 hxg4 42. Kf1 Kf5 43. Ke1 Kxf4 44. Kd2 Kg3 45. h5 e5 46. h6 e4 47. h7 e3+ 48. Kxe3 Kg2 49. h8=R Kg3 50. Kd2 a4 51. Ra8 a3 52. Ra5 Kh2 53. Kc2 Kg3 54. Kb3 Kf3 55. Kxb4 Kg2 56. Kxa3 Kh2 57. Ra4 Kh3 58. Rxg4 Kxg4 59. Kb4 Kh5 60. a3 Kh6 61. a4 Kh7 62. a5 Kh8 63. a6 Kg8 64. a7 Kh8 65. a8=Q+ Kh7 66. Qc6 Kh8 67. Qd7 Kg8 68. Qe7 Kh8 69. Qc7 Kg8 70. Qd7 Kh8 71. Qe7 Kg8 72. Qc7 Kh8 73. Qb7 Kg8 74. Kc5 Kh8 75. Qe7 Kg8 76. Qd7 Kh8 77. Qc7 Kg8 78. Qe7 Kh8 79. Qd7 Kg8 80. Qc7 Kh8 81. Kd6 Kg8 82. Qe7 Kh8 83. Qd7 Kg8 84. Qc7 Kh8 85. Qe7 Kg8 86. Qd7 Kh8 87. Qb7 Kg8 88. Qa7 Kh8 89. Qb8+ Kh7 90. Qe8 Kg7 91. Qd8 Kh7 92. Qg5 Kh8 93. Ke7 Kh7 94. Kf8 Kh8 95. Qg8# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "39.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Budapest: Adler"]
+[ECO "A52"]
+[Termination "checkmate"]
+[PlyCount "41"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Nf3 Bc5 5. e3 Nc6 6. Be2 Ngxe5 7. O-O O-O 8. Nxe5 Nxe5 9. Nd2 Nc6 10. Nf3 Bb4 11. Bd2 d5 12. Bxb4 Bg4 13. Bxf8 Kxf8 14. Qc1 Bxf3 15. gxf3 Qg5+ 16. Kh1 d4 17. f4 Qe7 18. c5 d3 19. Bxd3 g5 20. Bb5 Qxc5 21. Qxc5+ Kg7 22. Qc1 Nd4 23. Qc3 c5 24. Rg1 Rf8 25. Rxg5+ Kh6 26. Qc1 Nxb5 27. Qxc5 Nd4 28. Qxf8# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "39.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Budapest: Adler"]
+[ECO "A52"]
+[Termination "checkmate"]
+[PlyCount "48"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Nf3 Bc5 5. e3 Nc6 6. Be2 Ngxe5 7. O-O O-O 8. Nxe5 Bb4 9. Nd2 Nxe5 10. Nf3 Nc6 11. Bd2 d5 12. cxd5 Qxd5 13. Bxb4 Qxd1 14. Bxf8 Qxe2 15. Bxg7 Kxg7 16. e4 Bg4 17. e5 Qc4 18. Rac1 Qd5 19. Rxc6 Qxc6 20. Nd4 Qc4 21. Nb5 Qxb5 22. f3 Qc5+ 23. Kh1 Qd4 24. fxg4 Kf8 25. g5 c6 26. a4 Ke8 27. a5 h6 28. g6 fxg6 29. a6 bxa6 30. Ra1 Rb8 31. Ra4 Qd1# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "36.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "Jobava London"]
+[ECO "D00"]
+[Termination "checkmate"]
+[PlyCount "137"]
+
+1. d4 d5 2. Nc3 Nf6 3. Bf4 c5 4. e3 cxd4 5. exd4 a6 6. Nf3 Bg4 7. h3 Bxf3 8. Qxf3 e6 9. Be2 Bb4 10. Bxb8 Rxb8 11. Rf1 Qc7 12. Bd3 h6 13. h4 Ra8 14. Rb1 g6 15. Ra1 Ra7 16. a3 Bxc3+ 17. bxc3 a5 18. c4 dxc4 19. Be2 c3 20. Kd1 e5 21. dxe5 Nd7 22. Kc1 Nxe5 23. Qxc3 Qxc3 24. f4 Nd7 25. f5 Qc7 26. Kd2 gxf5 27. c4 Kf8 28. Bd3 Ne5 29. Be2 Nxc4+ 30. Bxc4 Qxc4 31. g3 Qd4+ 32. Kc2 Ke8 33. Rf4 Qd7 34. Re1+ Kf8 35. a4 Rh7 36. Kb2 Qc7 37. Kb1 Kg7 38. Re7 Qxe7 39. Kc1 Qc7+ 40. Kb2 h5 41. Kb1 Qc3 42. Ka2 Qc7 43. Kb2 f6 44. Rf3 Kf7 45. Rf4 Rh6 46. g4 hxg4 47. Rxg4 fxg4 48. Kb3 Qd7 49. Kc3 Ra8 50. Kc4 Qxa4+ 51. Kc3 Qf4 52. h5 f5 53. Kd3 g3 54. Kc2 Qd4 55. Kb3 Rg8 56. Ka2 a4 57. Kb1 Rh7 58. Ka2 Rh6 59. Kb1 Rh7 60. Ka2 Rh6 61. Kb1 Rh7 62. h6 Rhh8 63. h7 Ke7 64. hxg8=Q Rxg8 65. Ka2 g2 66. Ka3 Kf7 67. Ka2 b6 68. Ka3 b5 69. Ka2 Ke8 70. Ka3 Kd8 71. Ka2 Kc8 72. Ka3 Kd8 73. Ka2 Kc8 74. Ka3 Kd8 75. Ka2 g1=Q 76. Ka3 Qga1# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "36.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1/2-1/2"]
+[Opening "Jobava London"]
+[ECO "D00"]
+[Termination "threefold_repetition"]
+[PlyCount "121"]
+
+1. d4 d5 2. Nc3 Nf6 3. Bf4 c5 4. e3 cxd4 5. exd4 a6 6. Nf3 Bg4 7. h3 Bxf3 8. Qxf3 e6 9. Be2 Bb4 10. Be5 O-O 11. O-O-O Nc6 12. Rd3 Qe7 13. h4 Ne4 14. Nxd5 Qg5+ 15. hxg5 Bd2+ 16. Rxd2 Nxd2 17. Ne7+ Nxe7 18. Qxb7 Nc4 19. f4 Nxe5 20. dxe5 Nc6 21. Qxc6 Ra7 22. Qb7 Rxb7 23. Rf1 Ra7 24. c4 Rb8 25. c5 Kf8 26. b3 Rb5 27. b4 a5 28. Bxb5 h6 29. gxh6 a4 30. hxg7+ Kxg7 31. Ba6 Rxa6 32. b5 Ra5 33. b6 Rxc5+ 34. Kb2 Rb5+ 35. Kc1 Rxb6 36. f5 exf5 37. Rf3 f4 38. Rxf4 Rc6+ 39. Kd2 Kf8 40. Rxa4 Re6 41. Ra8+ Re8 42. Rxe8+ Kxe8 43. e6 f5 44. e7 f4 45. Kc1 Kxe7 46. Kb2 Ke6 47. Kc2 Kd5 48. Kb1 Kc4 49. Kc2 Kd4 50. Kd2 Ke5 51. Ke1 Ke6 52. Ke2 Kd5 53. Kf3 Ke5 54. g3 fxg3 55. Kxg3 Kf6 56. Kh4 Kf7 57. Kh5 Kf8 58. Kh6 Ke8 59. Kh7 Kf8 60. Kh8 Ke8 61. Kg8 Kd8 62. Kh8 Ke8 63. Kg8 Kd8 64. Kh8 Ke8 65. Kg8 Kd8 66. Kh8 Ke8 67. Kg8 Kd8 68. Kh8 Ke8 1/2-1/2
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "35.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1/2-1/2"]
+[Opening "Trompowsky: Raptor"]
+[ECO "A45"]
+[Termination "fifty_move_rule"]
+[PlyCount "353"]
+
+1. d4 Nf6 2. Bg5 Ne4 3. h4 c5 4. dxc5 Qa5+ 5. Nd2 Nxg5 6. hxg5 Qxc5 7. Ngf3 g6 8. Nb3 Nc6 9. Nxc5 e5 10. Na6 Bh6 11. Nc7+ Kf8 12. Qd6+ Kg8 13. Nxe5 Bxg5 14. Qd3 d6 15. Nxf7 Kxf7 16. Qb3+ Kg7 17. Rxh7+ Rxh7 18. Qc3+ Kh6 19. Qf3 Nd4 20. Qc3 Be6 21. f4 Bh4+ 22. Kd2 Rf8 23. Qxd4 b6 24. Kc3 Rxc7+ 25. Kd2 Re7 26. f5 Bg5+ 27. Qf4 Bxf4+ 28. Kd3 Be5 29. f6 Bxf6 30. Kd2 Bg5+ 31. e3 Kg7 32. Be2 Bg4 33. Bxg4 Bh6 34. Be2 g5 35. Rb1 Kf7 36. Kc1 Rg8 37. e4 d5 38. Bh5+ Kf8 39. Be2 g4+ 40. Kd1 dxe4 41. Ra1 Rh8 42. a4 Rg8 43. c4 b5 44. cxb5 g3 45. b6 Bg7 46. bxa7 Rxa7 47. Kc1 Bh6+ 48. Kc2 Be3 49. Rf1+ Bf2 50. Kd2 Rxa4 51. Rh1 Rb4 52. Kc1 Be3+ 53. Kc2 Rxb2+ 54. Kxb2 Bd4+ 55. Kc2 Bg1 56. Rxg1 Ke7 57. Ra1 Rc8+ 58. Kb2 Ra8 59. Rxa8 e3 60. Ra4 Ke6 61. Kc2 Kd7 62. Kb2 Kd6 63. Kc1 Kd5 64. Ra6 Ke5 65. Ra4 Kd5 66. Ra6 Ke5 67. Ra3 Kd5 68. Rxe3 Kc6 69. Rd3 Kb6 70. Bg4 Kc5 71. Kb1 Kc4 72. Kc2 Kb5 73. Kc1 Kc5 74. Be6 Kb5 75. Bg4 Kb6 76. Rf3 Ka5 77. Rxg3 Kb4 78. Be2 Kc5 79. Rd3 Kb6 80. Rd4 Kc5 81. Rd8 Kb6 82. Ra8 Kc6 83. Ra6+ Kc5 84. Ra4 Kd6 85. g4 Kc5 86. g5 Kb6 87. Bg4 Kb5 88. Bd1 Kc5 89. Bh5 Kc6 90. Bd1 Kb5 91. Bc2 Kc5 92. Bf5 Kb5 93. Bd7+ Kc5 94. Bf5 Kd5 95. Bc8 Kc5 96. Bd7 Kd5 97. Bc8 Ke5 98. Bg4 Kd6 99. Ra5 Kc6 100. Ra3 Kb5 101. Be2+ Kc5 102. Ra6 Kb4 103. Rb6+ Kc5 104. Ra6 Kb4 105. g6 Kb3 106. g7 Kb4 107. Bf1 Kc5 108. Ra4 Kd5 109. Be2 Kc6 110. Ra3 Kc5 111. Ra4 Kc6 112. g8=R Kb6 113. Bg4 Kb5 114. Rc8 Kxa4 115. Rh8 Kb5 116. Re8 Kc6 117. Rh8 Kc7 118. Rh6 Kd8 119. Rh7 Ke8 120. Rd7 Kf8 121. Rb7 Kg8 122. Rd7 Kh8 123. Rc7 Kg8 124. Rb7 Kh8 125. Rd7 Kg8 126. Ra7 Kh8 127. Rb7 Kg8 128. Re7 Kh8 129. Ra7 Kg8 130. Rc7 Kh8 131. Bc8 Kg8 132. Be6+ Kh8 133. Bg8 Kxg8 134. Ra7 Kh8 135. Kd2 Kg8 136. Rc7 Kh8 137. Rf7 Kg8 138. Ra7 Kh8 139. Re7 Kg8 140. Rb7 Kh8 141. Ke3 Kg8 142. Re7 Kh8 143. Kf4 Kg8 144. Rd7 Kh8 145. Rc7 Kg8 146. Rb7 Kh8 147. Rd7 Kg8 148. Rc7 Kh8 149. Rb7 Kg8 150. Ra7 Kh8 151. Rf7 Kg8 152. Rf6 Kh8 153. Rg6 Kh7 154. Rf6 Kh8 155. Re6 Kg8 156. Re7 Kh8 157. Ra7 Kg8 158. Ra6 Kh8 159. Rf6 Kg8 160. Re6 Kh8 161. Re8+ Kh7 162. Re6 Kh8 163. Rh6+ Kg8 164. Rd6 Kh8 165. Rd8+ Kh7 166. Rf8 Kg7 167. Rf5 Kh8 168. Rg5 Kh7 169. Rf5 Kh8 170. Re5 Kg8 171. Rf5 Kh8 172. Rd5 Kg8 173. Re5 Kh8 174. Rf5 Kg8 175. Rg5+ Kh8 176. Rc5 Kg8 177. Ra5 Kh8 178. Ra7 Kg8 179. Ra4 Kh8 180. Ra7 Kg8 181. Kg4 Kh8 182. Kf4 Kg8 183. Ra4 Kh8 184. Ra7 1/2-1/2
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "35.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Trompowsky: Raptor"]
+[ECO "A45"]
+[Termination "checkmate"]
+[PlyCount "35"]
+
+1. d4 Nf6 2. Bg5 Ne4 3. h4 c5 4. dxc5 Qa5+ 5. Nd2 Nxg5 6. hxg5 Qxc5 7. Ngf3 g6 8. Nb3 Nc6 9. Nxc5 b5 10. Qd2 Bg7 11. e3 Bb7 12. Bxb5 Bc3 13. bxc3 O-O 14. Bxc6 dxc6 15. Ne4 c5 16. Nf6+ exf6 17. gxf6 g5 18. Nxg5 Rac8 19. f4 Rce8 20. Nxf7 Kxf7 21. Rb1 Kxf6 22. Rxb7 Rxe3+ 23. Qxe3 Kg6 24. Qe5 Rxf4 25. Rg7# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "40.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "Blackmar-Diemer"]
+[ECO "D00"]
+[Termination "checkmate"]
+[PlyCount "116"]
+
+1. d4 d5 2. e4 dxe4 3. Nc3 Nf6 4. f3 exf3 5. Nxf3 e6 6. Bg5 Be7 7. Bd3 O-O 8. Nb5 Bb4+ 9. c3 e5 10. Bxf6 gxf6 11. cxb4 c6 12. dxe5 cxb5 13. Rc1 Qxd3 14. Qxd3 Bg4 15. Qd1 fxe5 16. h3 Bxf3 17. Qxf3 e4 18. Qg4+ Kh8 19. Rc8 Rxc8 20. Qxc8+ Kg7 21. Qxb7 Nc6 22. Qxa8 Kf6 23. Rf1+ Kg5 24. h4+ Kxh4 25. Rh1+ Kg3 26. Qxa7 Nxa7 27. Rh3+ Kxg2 28. Rxh7 Nc6 29. Rg7+ Kf3 30. Rxf7+ Ke3 31. Rf8 Nd4 32. Rc8 Kf3 33. Rc3+ Kg4 34. Rc5 Kf4 35. Rc3 Kg4 36. Rc5 Kf4 37. b3 Kg3 38. Rg5+ Kf4 39. Rc5 e3 40. a3 Kf3 41. Rf5+ Nxf5 42. Kd1 Nd4 43. a4 Ke4 44. a5 Kf4 45. a6 Ke4 46. a7 Kd3 47. Kc1 e2 48. a8=B e1=Q+ 49. Kb2 Qd2+ 50. Ka3 Qc1+ 51. Ka2 Ke3 52. Be4 Qg1 53. Ba8 Qc1 54. Be4 Qg1 55. Ba8 Qc1 56. Be4 Qg1 57. Bg2 Qxg2+ 58. Ka3 Qh1 59. Kb2 Qf1 60. Ka2 Qh1 61. Kb2 Kd2 62. Ka2 Ke3 63. Kb2 Kd2 64. Ka2 Nc2 65. Kb2 Qa1# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "40.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Blackmar-Diemer"]
+[ECO "D00"]
+[Termination "checkmate"]
+[PlyCount "54"]
+
+1. d4 d5 2. e4 dxe4 3. Nc3 Nf6 4. f3 exf3 5. Nxf3 e6 6. Bg5 Be7 7. Bd3 O-O 8. Nb5 Bb4+ 9. c3 e5 10. Bxf6 Bxc3+ 11. bxc3 gxf6 12. d5 Bg4 13. Nxe5 fxe5 14. Qxg4+ Kh8 15. Qf3 Qg5 16. Qf6+ Qxf6 17. h4 Qd8 18. c4 e4 19. Bxe4 Qe7 20. O-O Qxe4 21. Rxf7 Qe3+ 22. Kh1 Qc5 23. Rxf8+ Qxf8 24. d6 Qf6 25. dxc7 Qxh4+ 26. Kg1 Qg5 27. c8=Q+ Kg7 28. Qxb7+ Kh6 29. Qf3 Nc6 30. c5 Qxc5+ 31. Qe3+ Qxe3+ 32. Kh1 Qg5 33. Kg1 Rg8 34. Rf1 Qxg2# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "37.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1/2-1/2"]
+[Opening "Chigorin Defense"]
+[ECO "D07"]
+[Termination "fifty_move_rule"]
+[PlyCount "232"]
+
+1. d4 d5 2. c4 Nc6 3. Nf3 Bg4 4. cxd5 Bxf3 5. gxf3 Qxd5 6. e3 e5 7. Nc3 Bb4 8. Bd2 Bxc3 9. bxc3 Qd7 10. Bd3 Nf6 11. dxe5 Nxe5 12. Be2 h6 13. e4 g5 14. f4 gxf4 15. c4 Nh5 16. Qc1 c6 17. O-O Rg8+ 18. Kh1 Kf8 19. Bxf4 Nxf4 20. Qxf4 Nxc4 21. Qxh6+ Rg7 22. Qc1 Rg4 23. Bxg4 Qc7 24. Be2 Ne5 25. Kg2 f6 26. f4 Nd7 27. Kg3 Kf7 28. h3 Rf8 29. Qd1 c5 30. Kg4 b6 31. Rb1 a5 32. Kg3 a4 33. Ra1 Ke6 34. Bg4+ Kf7 35. Qxd7+ Qxd7 36. Bxd7 Rg8+ 37. Kf3 Rf8 38. Bxa4 Kg6 39. Bb5 c4 40. h4 Kh5 41. Kg3 Rg8+ 42. Kh2 Kxh4 43. Kh1 Rf8 44. Rf3 Ra8 45. Rc3 Ra5 46. e5 Rxb5 47. exf6 Rb2 48. Rg1 b5 49. Rg4+ Kxg4 50. Rc2 Rxc2 51. Kg1 Rb2 52. f5 Kxf5 53. f7 b4 54. f8=Q+ Kg4 55. Qg7+ Kf3 56. Qxb2 b3 57. Qc3+ Ke2 58. a3 Kd1 59. Qe3 Kc2 60. Qf3 Kc1 61. a4 c3 62. Qxc3+ Kd1 63. Qxb3+ Ke2 64. Qg8 Kf3 65. Qh8 Kg4 66. Qg8+ Kh5 67. Qg5+ Kxg5 68. a5 Kh6 69. a6 Kh7 70. a7 Kh8 71. a8=Q+ Kh7 72. Qf8 Kg6 73. Qe8+ Kh7 74. Qe7+ Kh8 75. Qf8+ Kh7 76. Qe8 Kg7 77. Qe7+ Kh8 78. Qd7 Kg8 79. Qe7 Kh8 80. Qc7 Kg8 81. Qd7 Kh8 82. Qe7 Kg8 83. Qc7 Kh8 84. Qb7 Kg8 85. Qa7 Kh8 86. Qb8+ Kh7 87. Qd8 Kg7 88. Qe8 Kh7 89. Qc8 Kg7 90. Qd7+ Kh8 91. Qa7 Kg8 92. Qb7 Kh8 93. Qc8+ Kh7 94. Qb8 Kg7 95. Qd8 Kh7 96. Qa8 Kg7 97. Qc8 Kh7 98. Qd7+ Kh8 99. Qg4 Kh7 100. Qg5 Kh8 101. Qd8+ Kh7 102. Qc7+ Kh8 103. Qd6 Kg8 104. Qg6+ Kh8 105. Qg5 Kh7 106. Qf6 Kg8 107. Qe6+ Kh8 108. Qe8+ Kh7 109. Qf7+ Kh8 110. Qf6+ Kg8 111. Qd6 Kh8 112. Qh6+ Kg8 113. Qf6 Kh7 114. Qe6 Kh8 115. Qe7 Kg8 116. Qa7 Kh8 117. Kh1 Kg8 118. Qa5 Kh8 119. Qa7 Kg8 120. Qa5 Kh8 121. Qa7 Kg8 122. Qa5 Kh8 123. Qa7 Kg8 124. Qa5 Kh8 125. Qa7 1/2-1/2
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "37.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1/2-1/2"]
+[Opening "Chigorin Defense"]
+[ECO "D07"]
+[Termination "threefold_repetition"]
+[PlyCount "173"]
+
+1. d4 d5 2. c4 Nc6 3. Nf3 Bg4 4. cxd5 Bxf3 5. gxf3 Qxd5 6. e3 e5 7. Nc3 Bb4 8. Bd2 Bxc3 9. bxc3 Qd7 10. Bd3 Nf6 11. dxe5 Nxe5 12. Be2 Nxf3+ 13. Bxf3 c6 14. Be2 Rd8 15. O-O Ne4 16. Qc1 Nxd2 17. Qxd2 Qxd2 18. Bd3 Qxd3 19. Rfe1 Qc4 20. f3 Rd1 21. Raxd1 h5 22. Rb1 b6 23. Rb4 Qxb4 24. cxb4 h4 25. b5 c5 26. a4 Rh7 27. e4 c4 28. f4 c3 29. Re2 Kd7 30. Rc2 f5 31. e5 Ke6 32. Rxc3 Kd5 33. Rc8 Kd4 34. Kg2 Ke3 35. Kf1 Ke4 36. a5 Kd3 37. axb6 axb6 38. Rd8+ Ke4 39. e6 g6 40. Ra8 Kxf4 41. Ra6 Kg5 42. Ra4 f4 43. Ke2 Ra7 44. Rxa7 Kf5 45. Ra4 Kxe6 46. Kd2 Kd5 47. Rxf4 g5 48. Ra4 Kc5 49. Kc2 Kd5 50. h3 Kc5 51. Ra3 Kd4 52. Rd3+ Ke4 53. Kc3 g4 54. hxg4 Kf4 55. g5 Kxg5 56. Rd5+ Kf6 57. Rd3 Ke5 58. Kc2 Ke4 59. Ra3 Ke5 60. Kc1 Kd4 61. Kb2 Ke5 62. Ra4 h3 63. Rh4 h2 64. Kc1 Ke6 65. Rxh2 Ke7 66. Rd2 Ke6 67. Ra2 Kf6 68. Ra7 Kg5 69. Rd7 Kf4 70. Rd4+ Ke5 71. Rb4 Kf5 72. Rd4 Ke5 73. Rc4 Kf6 74. Rf4+ Kg6 75. Rf3 Kg5 76. Rh3 Kg4 77. Re3 Kf5 78. Ra3 Ke4 79. Rh3 Kd4 80. Ra3 Kc4 81. Kc2 Kd4 82. Kc1 Ke4 83. Kb2 Ke5 84. Rd3 Ke4 85. Kc2 Kf5 86. Ra3 Ke6 87. Kc1 Ke5 88. Ra4 Ke6 89. Ra3 Kf5 90. Re3 Kf4 91. Ra3 Ke4 92. Kb1 Kf4 93. Kc1 Ke4 94. Kd2 Kf4 95. Kc1 Ke4 1/2-1/2
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "42.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Modern: Gurgenidze"]
+[ECO "B06"]
+[Termination "checkmate"]
+[PlyCount "15"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 c6 4. f4 d5 5. e5 h5 6. Nf3 Nh6 7. Be3 Bg4 8. Bd3 Nd7 9. O-O Bxf3 10. Qxf3 Ng4 11. h4 Nxe3 12. Nxd5 Nxc2 13. Bxc2 g5 14. fxg5 cxd5 15. Qxf7# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "42.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Modern: Gurgenidze"]
+[ECO "B06"]
+[Termination "checkmate"]
+[PlyCount "58"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 c6 4. f4 d5 5. e5 h5 6. Nf3 Nh6 7. Be3 Bg4 8. Be2 Bxf3 9. O-O Bxe2 10. Qc1 Qc7 11. Nxd5 cxd5 12. f5 Bxf1 13. fxg6 Nf5 14. gxf7+ Kf8 15. Kxf1 Nxe3+ 16. Qxe3 Bh6 17. Qf3 Nc6 18. c3 Bc1 19. Rxc1 Nxd4 20. cxd4 Qxc1+ 21. Ke2 Qg5 22. h4 Qxg2+ 23. Qxg2 Kxf7 24. Qxd5+ e6 25. Qf3+ Kg7 26. d5 Raf8 27. Kd3 Rxf3+ 28. Kc2 Rh3 29. a3 Kf7 30. a4 Rg8 31. a5 exd5 32. e6+ Ke7 33. a6 bxa6 34. Kc1 a5 35. Kd1 Rg2 36. Kc1 Rh1# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "41.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Pirc: Austrian Attack"]
+[ECO "B09"]
+[Termination "checkmate"]
+[PlyCount "132"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 Bg7 5. Nf3 O-O 6. Bd3 Na6 7. O-O c5 8. d5 Nc7 9. Be2 Bg4 10. Be3 Bxf3 11. Rxf3 e5 12. fxe5 dxe5 13. Rxf6 Ne6 14. dxe6 Qxd1+ 15. Rxd1 g5 16. Nb5 a6 17. exf7+ Kh8 18. Rxa6 bxa6 19. Rd3 axb5 20. c4 bxc4 21. h4 cxd3 22. Bxd3 Rxa2 23. Bxg5 Rxb2 24. Kf1 Rxf7+ 25. Ke1 Rf8 26. Be3 h6 27. Be2 Kg8 28. Bc1 Rxe2+ 29. Kxe2 Bf6 30. g3 Bg5 31. Bb2 Kf7 32. Ke1 Ke6 33. Bc3 Be7 34. Ba1 Rb8 35. Bc3 Rb1+ 36. Ke2 Rh1 37. Bd2 Rh2+ 38. Ke1 Kf7 39. Kd1 Rf2 40. Kc1 Rxd2 41. Kxd2 Bg5+ 42. hxg5 hxg5 43. Kc2 Ke6 44. Kc1 Kf6 45. Kb2 Kf7 46. Kb3 Kf8 47. Kc4 Kf7 48. Kxc5 Kf6 49. Kd5 Ke7 50. g4 Kf7 51. Kxe5 Kg6 52. Kd5 Kf7 53. Ke5 Ke7 54. Kf5 Kd7 55. Kxg5 Ke8 56. e5 Kf8 57. e6 Kg8 58. e7 Kh8 59. e8=Q+ Kh7 60. Qh8+ Kxh8 61. Kh6 Kg8 62. g5 Kh8 63. g6 Kg8 64. g7 Kf7 65. Kh7 Ke8 66. Kh8 Kd8 67. g8=Q+ Ke7 68. Kg7 Kd7 69. Qc4 Ke8 70. Kg8 Kd8 71. Kf7 Kd7 72. Qc5 Kd8 73. Ke6 Ke8 74. Qc8# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "41.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Pirc: Austrian Attack"]
+[ECO "B09"]
+[Termination "checkmate"]
+[PlyCount "41"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 Bg7 5. Nf3 O-O 6. Bd3 Na6 7. O-O c5 8. d5 Nc7 9. Be2 Bg4 10. Nb5 Bxf3 11. Be3 Bxe2 12. Qxe2 Nxb5 13. e5 dxe5 14. fxe5 Nc3 15. exf6 Nxe2+ 16. Kf2 Nd4 17. Bxd4 exf6 18. Be3 Qc7 19. d6 Qc6 20. Bf4 Bh6 21. Bxh6 f5 22. a4 Kh8 23. d7 Rg8 24. d8=Q Raxd8 25. Ke1 g5 26. a5 Rge8+ 27. Kf2 Rd2+ 28. Kg3 Qxg2# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "43.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "Scandinavian: Portuguese"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "112"]
+
+1. e4 d5 2. exd5 Nf6 3. d4 Bg4 4. f3 Bf5 5. Bb5+ Nbd7 6. c4 e6 7. dxe6 fxe6 8. Bh6 Bb4+ 9. Nc3 gxh6 10. Qc1 Bg4 11. fxg4 c5 12. a3 Bxc3+ 13. Kd1 Ne4 14. Nf3 Qg5 15. Bxd7+ Kxd7 16. Ne5+ Ke8 17. Kc2 Qxc1+ 18. Raxc1 Kf8 19. Rcf1+ Ke8 20. dxc5 Bxe5 21. g5 hxg5 22. h4 Nxc5 23. hxg5 Na4 24. b3 Bc3 25. bxa4 Rf8 26. Kxc3 Rxf1 27. Rxf1 e5 28. c5 e4 29. Kd4 e3 30. Kxe3 b6 31. cxb6 axb6 32. Kf4 Rxa4+ 33. Ke5 Rxa3 34. Ke6 Ra2 35. Kd5 Ra7 36. Rf3 Rd7+ 37. Kc6 b5 38. Kb6 b4 39. Re3+ Re7 40. Rxe7+ Kxe7 41. Kc7 Kf7 42. g6+ hxg6 43. Kb7 b3 44. Kc7 Ke6 45. g4 g5 46. Kc6 b2 47. Kb5 b1=Q+ 48. Kc5 Qd3 49. Kb4 Ke5 50. Ka4 Qc4+ 51. Ka3 Qxg4 52. Kb3 Qc8 53. Kb4 Qh8 54. Kc5 Qg8 55. Kc6 Qh8 56. Kd7 Qg8 57. Ke7 Qe8+ 58. Kxe8 g4 59. Kf8 g3 60. Kg8 g2 61. Kh8 g1=Q 62. Kh7 Kf6 63. Kh8 Qg7# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "43.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Scandinavian: Portuguese"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "81"]
+
+1. e4 d5 2. exd5 Nf6 3. d4 Bg4 4. f3 Bf5 5. Bb5+ Nbd7 6. c4 e6 7. dxe6 fxe6 8. Bh6 Bb4+ 9. Qd2 Bg4 10. fxg4 gxh6 11. g5 hxg5 12. Nf3 Nh5 13. Nc3 Ng3 14. hxg3 Bxc3 15. bxc3 O-O 16. c5 Rxf3 17. gxf3 Nf6 18. Rb1 Qc8 19. d5 exd5 20. f4 c6 21. Be2 Ne4 22. Qc1 Nxc5 23. fxg5 Ne6 24. Qd2 Qd7 25. Rxb7 Qxb7 26. O-O Qd7 27. c4 d4 28. Qa5 Rf8 29. c5 Rxf1+ 30. Kxf1 d3 31. Bxd3 Nd4 32. Kg1 Nf3+ 33. Kg2 Nd4 34. Kg1 Qc7 35. Qxc7 Nc2 36. Bxc2 h5 37. Qxa7 h4 38. Ba4 h3 39. Qb7 Kf8 40. Kh1 Kg8 41. Bxc6 h2 42. Bb5 Kf8 43. g4 Kg8 44. c6 Kf8 45. Be2 Ke8 46. c7 Kf7 47. c8=Q+ Kg6 48. Qf5# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "38.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Albin Counter-Gambit"]
+[ECO "D08"]
+[Termination "checkmate"]
+[PlyCount "193"]
+
+1. d4 d5 2. c4 e5 3. dxe5 d4 4. Nf3 Nc6 5. g3 Bg4 6. Bg2 Qd7 7. O-O O-O-O 8. Bh6 Nxh6 9. e6 fxe6 10. Nbd2 Bb4 11. Bh3 Rdf8 12. Qc1 e5 13. e3 Rxf3 14. Nxf3 Bxf3 15. Bxd7+ Kxd7 16. a4 Rf8 17. h4 Ke7 18. c5 Kf7 19. Qc4+ Ke8 20. Qxb4 Nxb4 21. Rfd1 Nc2 22. Rd3 e4 23. Raa3 Nxa3 24. Rd2 d3 25. c6 bxc6 26. g4 Kf7 27. g5 c5 28. bxa3 c6 29. Rb2 d2 30. Rxd2 Bg4 31. Rb2 Ke7 32. Rb7+ Ke6 33. Rxa7 Nf5 34. Ra5 Nxh4 35. f3 Nxf3+ 36. Kg2 Ne5 37. g6 h6 38. Kh2 Kf5 39. Kg1 Ra8 40. Rxa8 Nf3+ 41. Kh1 Ne5 42. Rf8+ Kg5 43. a5 Kh4 44. a6 Bf3+ 45. Kg1 Nd3 46. a7 Kg4 47. Kh2 c4 48. a8=Q c3 49. Qa5 Kh4 50. Rf4+ Nxf4 51. exf4 c2 52. Qd8+ Kg4 53. Qd2 c5 54. Qxc2 e3 55. Qxc5 e2 56. Qa5 e1=Q 57. Qxe1 Kh5 58. Kg1 Kg4 59. f5 Kh3 60. Qd2 Kg3 61. Qh2+ Kg4 62. Qe5 Be4 63. Qxe4+ Kg5 64. Qe5 Kh4 65. f6 gxf6 66. Qe1+ Kh3 67. g7 f5 68. Qe6 h5 69. Qxf5+ Kh4 70. Qf4+ Kh3 71. Qh2+ Kg4 72. g8=R+ Kf5 73. Qxh5+ Ke6 74. Qe8+ Kd6 75. Kh1 Kd5 76. Qc8 Ke5 77. Qc1 Kd6 78. Rd8+ Ke7 79. Rd3 Ke6 80. Qc8+ Ke5 81. Qc1 Ke6 82. Rd4 Ke7 83. Ra4 Kd8 84. Qd2+ Kc7 85. Qc1+ Kd7 86. Qd2+ Kc6 87. Qc1+ Kd6 88. Qc8 Ke7 89. Qc1 Ke6 90. Qc8+ Ke5 91. Qc1 Kd6 92. Qg5 Ke6 93. Qc1 Ke5 94. Qc6 Kf5 95. Qd6 Kg5 96. Qe5+ Kh6 97. Rd4 Kg6 98. Ra4 Kf7 99. Kg1 Kg6 100. Kh1 Kf7 101. Rg4 Kf8 102. Ra4 Kg8 103. Qc7 Kh8 104. Ra8# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "38.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Albin Counter-Gambit"]
+[ECO "D08"]
+[Termination "checkmate"]
+[PlyCount "147"]
+
+1. d4 d5 2. c4 e5 3. dxe5 d4 4. Nf3 Nc6 5. g3 Bg4 6. Bg2 Qd7 7. O-O O-O-O 8. Bh6 Bc5 9. Nc3 gxh6 10. Nb5 Bxf3 11. exf3 Rf8 12. Bh3 Qxh3 13. Nxa7+ Nxa7 14. a3 Nc6 15. e6 b5 16. a4 Bb4 17. a5 Bc3 18. bxc3 Rd8 19. f4 Nf6 20. Qf3 h5 21. cxd4 Rxd4 22. exf7 Ng4 23. f8=B Qxf1+ 24. Rxf1 Rd3 25. Bh6 Rxf3 26. h4 Rxg3+ 27. fxg3 Nd4 28. Rd1 c5 29. Rxd4 cxd4 30. f5 Kd7 31. c5 Nxh6 32. f6 Rf8 33. c6+ Kxc6 34. a6 Kd5 35. a7 Rxf6 36. a8=Q+ Ke5 37. Qd8 Rf1+ 38. Kxf1 Ng4 39. Qa5 Kd5 40. Qxb5+ Ke4 41. Ke1 Ne5 42. Qe2+ Kd5 43. Qg2+ Kc4 44. Qa2+ Kb4 45. Qd2+ Kc4 46. Qa2+ Kb4 47. Qd2+ Kc4 48. Ke2 Nc6 49. Kd1 Ne5 50. Kc2 h6 51. Qe1 d3+ 52. Kc1 Nc6 53. Qe6+ Kb4 54. Qd5 Nd4 55. Qxd4+ Kb3 56. Qxd3+ Kb4 57. Qd5 Kc3 58. Qb5 Kd4 59. Qxh5 Kc4 60. Qe5 h5 61. Qe3 Kd5 62. Qf3+ Ke5 63. Qd1 Ke6 64. Qb3+ Ke5 65. Qf7 Ke4 66. Qb3 Ke5 67. Qb6 Kf5 68. Qd6 Ke4 69. Qa3 Ke5 70. Qa5+ Ke6 71. Qxh5 Kf6 72. Qg5+ Ke6 73. h5 Kd6 74. Qa5 Ke6 75. g4 Ke7 76. Qe5+ Kf7 77. g5 Kg8 78. h6 Kf8 79. h7 Kf7 80. h8=Q Kg6 81. Qef6# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "45.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Alekhine: Kengis"]
+[ECO "B02"]
+[Termination "checkmate"]
+[PlyCount "131"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. Bc4 Nb6 6. Bb3 Bg7 7. a4 a5 8. O-O O-O 9. Bh6 Bxh6 10. Bc4 dxe5 11. Be2 f5 12. Nbd2 Qxd4 13. Nxd4 N6d7 14. N2f3 exd4 15. c4 e5 16. Nxe5 f4 17. h4 Nxe5 18. c5 Bg4 19. f3 Kf7 20. fxg4 g5 21. Kf2 d3 22. Bxd3 Nxd3+ 23. Kf3 gxh4 24. Qb3+ Kg6 25. Qd1 Kg5 26. Qxd3 h3 27. Qf5+ Rxf5 28. gxf5 hxg2 29. f6 Kxf6 30. Kxg2 Nc6 31. Rxf4+ Bxf4 32. Kf3 Nd4+ 33. Ke4 Be5 34. Rd1 Kg5 35. Rd3 Rg8 36. Kxe5 Nc2 37. Ke4 c6 38. Rg3+ Kf6 39. Rxg8 h6 40. Kd3 Nd4 41. Kxd4 Kf7 42. Rg3 Ke6 43. Ke4 b6 44. Rd3 bxc5 45. Kf4 c4 46. Rd1 c5 47. Rd8 c3 48. bxc3 c4 49. Ra8 Ke7 50. Rxa5 Kd6 51. Ra7 h5 52. a5 h4 53. a6 h3 54. Rh7 Ke6 55. Rxh3 Kd5 56. a7 Kc5 57. Rh7 Kd5 58. a8=Q+ Kc5 59. Qa5+ Kc6 60. Rh6+ Kd7 61. Kg4 Ke7 62. Rh1 Ke6 63. Rd1 Ke7 64. Rb1 Ke6 65. Rh1 Ke7 66. Qe5+ Kf7 67. Kf4 Kg8 68. Ra1 Kh7 69. Ra4 Kh6 70. Kg4 Kg6 71. Kf4 Kh6 72. Kg4 Kg6 73. Qc7 Kh6 74. Ra6# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "45.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Alekhine: Kengis"]
+[ECO "B02"]
+[Termination "checkmate"]
+[PlyCount "18"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. Bc4 Nb6 6. Bb3 Bg7 7. a4 a5 8. O-O O-O 9. Bh6 Bxh6 10. Bc4 dxe5 11. Be2 Bg4 12. Nxe5 Bxe2 13. Qc1 Bxc1 14. Rxc1 Qxd4 15. c3 Qe4 16. f3 Qe3+ 17. Kh1 Qxc1# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "44.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Scandinavian: Gubinsky"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "65"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd6 4. d4 Nf6 5. Nf3 c6 6. Ne5 Nbd7 7. Bf4 Nd5 8. Nxd5 Qxd5 9. Be2 Qd6 10. Nc4 e5 11. Nxd6+ Bxd6 12. Bxe5 Bb4+ 13. c3 Ba5 14. O-O f6 15. b4 fxe5 16. bxa5 e4 17. f4 Rf8 18. d5 Kf7 19. dxc6 bxc6 20. a6 Bxa6 21. Qxd7+ Kf6 22. Qxc6+ Kf7 23. c4 Bxc4 24. Bh5+ Ke7 25. Qc5+ Kd7 26. Qd4+ Ke6 27. Qxe4+ Kd7 28. Bg4+ Kc7 29. Rac1 g5 30. Qxh7+ Kb6 31. Qc2 gxf4 32. Rxf4 Rg8 33. Qf2+ Kb5 34. Bd7+ Ka6 35. Rf6+ Be6 36. g3 Rxg3+ 37. hxg3 Rg8 38. a4 Rxg3+ 39. Qxg3 Kb6 40. Qc7+ Ka6 41. Rxe6# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "44.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Scandinavian: Gubinsky"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "127"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd6 4. d4 Nf6 5. Nf3 c6 6. Ne5 Nbd7 7. Bf4 Nd5 8. Nxd5 Qxd5 9. Be2 Qd6 10. O-O h5 11. Nxf7 Qxd4 12. Qxd4 e5 13. Qxd7+ Bxd7 14. Nxe5 Bb4 15. Be3 Bg4 16. Nxc6 Bxe2 17. h4 bxc6 18. Bh6 gxh6 19. Rae1 Bxe1 20. Rxe1 Kf7 21. f3 Ba6 22. Ra1 Rab8 23. Rb1 Rbg8 24. c4 Ke6 25. c5 Ke5 26. Re1+ Kd4 27. Re7 Kxc5 28. Rxa7 Kd5 29. Rxa6 Rxg2+ 30. Kxg2 Rg8+ 31. Kf1 Rg1+ 32. Kxg1 Kc4 33. f4 Kb5 34. Ra3 Kc4 35. Ra5 c5 36. Ra4+ Kd3 37. f5 Kc2 38. f6 Kd2 39. Kf2 Kd1 40. Ke3 Kc1 41. b3 Kb1 42. Ke4 Kc2 43. Ke3 Kb1 44. Kd2 Kb2 45. Ke2 Kc3 46. Ke3 Kc2 47. Ke2 Kb2 48. Kd3 Kb1 49. f7 Kb2 50. f8=R Kb1 51. Rf7 Kc1 52. Rff4 Kb1 53. Rf8 Kc1 54. Rf7 Kb1 55. Rf8 Kc1 56. Rf7 Kb2 57. Rf1 c4+ 58. Kxc4 Kc2 59. Rf2+ Kd1 60. Kd3 Kc1 61. Rd2 Kb1 62. Re2 Ka1 63. Rc2 Kb1 64. Rf2 Ka1 65. b4 Kb1 66. Rc2 Ka1 67. b5 Kb1 68. b6 Ka1 69. b7 Kb1 70. Rc3 Kb2 71. b8=Q+ Ka1 72. Rc1# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "47.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Scheveningen"]
+[ECO "B81"]
+[Termination "fifty_move_rule"]
+[PlyCount "188"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6 6. g4 h6 7. h4 Nc6 8. Rg1 h5 9. gxh5 Nxh5 10. Bb5 Qc7 11. Bxc6+ bxc6 12. Rf1 Be7 13. Qf3 O-O 14. Nxe6 Bxe6 15. e5 dxe5 16. Kd2 Qd7+ 17. Nd5 e4 18. Qd1 Bb4+ 19. c3 Rac8 20. cxb4 g5 21. hxg5 Rb8 22. f3 Rb5 23. fxe4 Ng7 24. Kc2 Bxd5 25. exd5 Kh7 26. Rxf7 Rxf7 27. g6+ Kxg6 28. Qg4+ Qxg4 29. Kc3 Qd7 30. a4 Rf8 31. Kc2 Kf5 32. dxc6 Qd4 33. c7 Ne6 34. Be3 Qc4+ 35. Kb1 Rxb4 36. Bxa7 Rxb2+ 37. Kxb2 Qxc7 38. Rf1+ Kg4 39. Rxf8 Kg3 40. Bb8 Qxb8+ 41. Rxb8 Kf2 42. Rb5 Kf3 43. Kc2 Nd4+ 44. Kb2 Nxb5 45. axb5 Kg4 46. b6 Kh5 47. b7 Kh6 48. Kc3 Kh7 49. b8=Q Kg7 50. Qe8 Kh7 51. Qf7+ Kh8 52. Qe7 Kg8 53. Qd7 Kh8 54. Qc7 Kg8 55. Qe7 Kh8 56. Qd7 Kg8 57. Qc7 Kh8 58. Qb7 Kg8 59. Qa7 Kh8 60. Qd4+ Kg8 61. Qf6 Kh7 62. Qg5 Kh8 63. Qg4 Kh7 64. Qe6 Kh8 65. Qf6+ Kg8 66. Qg6+ Kh8 67. Qg5 Kh7 68. Qg4 Kh8 69. Qe6 Kh7 70. Qf6 Kg8 71. Qe6+ Kh8 72. Qf5 Kg8 73. Qh5 Kf8 74. Qh7 Ke8 75. Qg7 Kd8 76. Qh7 Ke8 77. Qc7 Kf8 78. Qd7 Kg8 79. Qb7 Kh8 80. Qa7 Kg8 81. Qb6 Kh8 82. Qd8+ Kh7 83. Qf8 Kg6 84. Qe8+ Kh7 85. Qe7+ Kh8 86. Qe5+ Kg8 87. Qf5 Kh8 88. Qf8+ Kh7 89. Qe8 Kg7 90. Qe6 Kh8 91. Qe8+ Kh7 92. Qd7+ Kh8 93. Qc8+ Kh7 94. Qf5+ Kh8 95. Kd3 Kg8 96. Qe5 Kf8 97. Kc3 Kg8 98. Kd3 Kf8 99. Kc3 Kg8 100. Kd3 Kf8 101. Kc3 Kg8 102. Kd3 Kf8 103. Kc3 Kg8 1/2-1/2
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "47.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Sicilian: Scheveningen"]
+[ECO "B81"]
+[Termination "checkmate"]
+[PlyCount "62"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6 6. g4 h6 7. h4 Nc6 8. Rg1 h5 9. gxh5 Nxh5 10. Bb5 Be7 11. Rf1 O-O 12. Bxc6 bxc6 13. Ncb5 cxb5 14. Bh6 gxh6 15. Qg4+ Kh7 16. e5 Qd7 17. Nxb5 Ba6 18. exd6 Nf6 19. dxe7 Nxg4 20. exf8=Q Rxf8 21. h5 Bxb5 22. f3 Ne3 23. Rf2 Bc6 24. a4 Bxf3 25. Rxf3 Nxc2+ 26. Kf1 Qd5 27. Rxf7+ Rxf7+ 28. Ke2 Qxh5+ 29. Kd3 Qf5+ 30. Kd2 Qf2+ 31. Kd3 Rf3+ 32. Kc4 Rf4+ 33. Kd3 Rf3+ 34. Kc4 Rf4+ 35. Kd3 Rd4+ 36. Kc3 Qd2+ 37. Kb3 Qd3+ 38. Ka2 Rxa4+ 39. Kb1 Ne1+ 40. Kc1 Rxa1# 0-1
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "49.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Sicilian: Alapin"]
+[ECO "B22"]
+[Termination "checkmate"]
+[PlyCount "25"]
+
+1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 e6 6. Be2 Nc6 7. O-O cxd4 8. cxd4 Be7 9. Nc3 Qd6 10. Nb5 Nd7 11. Nxd6+ Bxd6 12. Be3 Bb4 13. Ne5 Ncxe5 14. dxe5 g5 15. Qc1 b6 16. Bd2 Bb7 17. Qc7 Be4 18. Bb5 Rf8 19. Bxd7+ Ke7 20. Bxg5+ f6 21. Bc8+ Ke8 22. Qd7# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "49.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Sicilian: Alapin"]
+[ECO "B22"]
+[Termination "checkmate"]
+[PlyCount "109"]
+
+1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 e6 6. Be2 Nc6 7. O-O cxd4 8. cxd4 Be7 9. Nc3 Qd6 10. Nb5 Nd7 11. Nxd6+ Bxd6 12. Be3 Bb4 13. Ne5 Ncxe5 14. dxe5 h6 15. f4 Kf8 16. Bc5+ Bxc5+ 17. Kh1 Rg8 18. Qc1 Bb4 19. Kg1 g5 20. fxg5 hxg5 21. Bd3 b6 22. Rxf7+ Kxf7 23. Kf1 Ba6 24. Bxa6 Kf8 25. Bd3 Nxe5 26. Be2 Nc6 27. Bd3 Nd4 28. Kg1 e5 29. Kf1 Ke7 30. Qc7+ Kf6 31. Qc1 Rac8 32. Qd2 e4 33. Qxb4 Rc1+ 34. Rxc1 exd3 35. Qxd4+ Kf7 36. Qe5 d2 37. Rd1 b5 38. Rxd2 b4 39. Rd3 Kg6 40. Ke1 Kh7 41. b3 g4 42. h4 Kh6 43. Qa5 Re8+ 44. Kd2 Kg7 45. Qxa7+ Re7 46. Qxe7+ Kg6 47. Qe5 Kh6 48. Kc1 Kg6 49. h5+ Kh6 50. a3 bxa3 51. Qe1 a2 52. Kb2 Kh7 53. Kxa2 Kh8 54. Qe5+ Kh7 55. Qe1 g3 56. Kb1 Kg7 57. Kc1 Kg8 58. Rxg3+ Kh8 59. h6 Kh7 60. Rg4 Kh8 61. Re4 Kh7 62. Rg4 Kh8 63. h7 Kxh7 64. Qh1# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "48.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "0-1"]
+[Opening "Sicilian: Grand Prix"]
+[ECO "B23"]
+[Termination "checkmate"]
+[PlyCount "114"]
+
+1. e4 c5 2. Nc3 Nc6 3. f4 g6 4. Nf3 Bg7 5. Bc4 e6 6. f5 Nge7 7. fxe6 fxe6 8. d3 d5 9. Bb3 b5 10. O-O Qd6 11. Nxb5 dxe4 12. Nxd6+ Kf8 13. Nd4+ Kg8 14. Bxe6+ Bxe6 15. Rf8+ Kxf8 16. Qf1+ Kg8 17. Nf3 exf3 18. Qxf3 Bd4+ 19. Kh1 Bd5 20. Ne4 g5 21. Nf6+ Bxf6 22. Qg4 h5 23. Kg1 hxg4 24. a4 Nd4 25. c4 Kf8 26. cxd5 Rxh2 27. Kxh2 Bh8 28. Kg1 Nxd5 29. Bxg5 Nb6 30. Rf1+ Nf3+ 31. Kh1 Bc3 32. bxc3 Ke8 33. gxf3 c4 34. Kg1 cxd3 35. Bh6 a5 36. fxg4 Ra7 37. Rf3 d2 38. Bxd2 Rh7 39. g5 Nd7 40. Kg2 Ne5 41. Kg3 Nxf3 42. Kxf3 Rh3+ 43. Kf4 Rh2 44. c4 Rxd2 45. Kf3 Rd4 46. Ke2 Rxc4 47. Ke1 Rxa4 48. Ke2 Ra2+ 49. Kd3 Kf7 50. Ke4 Ke6 51. Kf4 a4 52. Ke4 Ra1 53. Kf4 Ra2 54. Ke4 Ra1 55. g6 Ra2 56. g7 Rg2 57. Kd3 Rxg7 58. Ke4 Rg8 59. Kf4 Rh8 60. Kg5 Rg8+ 61. Kh6 Rh8+ 62. Kg7 Rg8+ 63. Kxg8 a3 64. Kh8 a2 65. Kg8 a1=Q 66. Kf8 Qh8# 0-1
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "48.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Sicilian: Grand Prix"]
+[ECO "B23"]
+[Termination "checkmate"]
+[PlyCount "85"]
+
+1. e4 c5 2. Nc3 Nc6 3. f4 g6 4. Nf3 Bg7 5. Bc4 e6 6. f5 Nge7 7. fxe6 fxe6 8. d3 d5 9. Bb3 b5 10. O-O c4 11. Nxb5 dxe4 12. dxe4 Qb6+ 13. Be3 Qxe3+ 14. Kh1 Qxf3 15. Qxf3 Nd4 16. Ba4 Nef5 17. Nxd4+ Bd7 18. Bxd7+ Kxd7 19. Nb5 Rab8 20. Rfd1+ Ke7 21. Rd7+ Kxd7 22. Rd1+ Nd4 23. Rxd4+ Bxd4 24. Qf7+ Kc6 25. Nxd4+ Kd6 26. Qf3 Rxb2 27. Nb5+ Rxb5 28. h4 Ke5 29. Qg3+ Kxe4 30. Qg4+ Ke3 31. Qf3+ Kd2 32. Qf2+ Kc1 33. Qe3+ Kxc2 34. Qe2+ Kb1 35. Qd1+ Kb2 36. Kg1 Rf8 37. a4 Ra5 38. Qd2+ Kb3 39. Qxa5 g5 40. Qb5+ Ka3 41. Qxg5 Rf1+ 42. Kxf1 c3 43. Qe7+ Kb3 44. Qxe6+ Kb2 45. Qe7 c2 46. Qb4+ Ka2 47. Qc3 Kb1 48. Qb3+ Kc1 49. Qb4 h6 50. h5 a6 51. a5 Kd1 52. Qe1# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "50.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1-0"]
+[Opening "Sicilian: Smith-Morra"]
+[ECO "B21"]
+[Termination "checkmate"]
+[PlyCount "77"]
+
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 e6 7. O-O Nf6 8. Qe2 Be7 9. Rd1 e5 10. Bd3 Nd7 11. Nb5 g5 12. Be3 g4 13. Nxd6+ Bxd6 14. Nxe5 Ndxe5 15. Bb1 Qc7 16. Bf4 f5 17. Rd3 Bb4 18. exf5 h5 19. Qd1 Nxd3 20. Bxc7 Bxf5 21. a3 Be4 22. axb4 Nd4 23. Be5 Nxe5 24. Qxd4 Nf3+ 25. gxf3 Bxb1 26. Qxh8+ Kf7 27. Qxa8 Be4 28. fxe4 b5 29. Qxa7+ Kf6 30. h4 Ke5 31. Qa5 Kxe4 32. Qxb5 Kd4 33. Qa5 Kd3 34. Ra4 Kc2 35. Qe5 Kb3 36. Qa5 Kc2 37. f4 gxf3 38. b5 f2+ 39. Kf1 Kxb2 40. b6 Kc2 41. b7 Kb3 42. b8=Q+ Kc2 43. Qbe5 Kb1 44. Qae1+ fxe1=R+ 45. Kxe1 Kc2 46. Qb5 Kc3 47. Ke2 Kc2 48. Rc4# 1-0
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "50.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "1-0"]
+[Opening "Sicilian: Smith-Morra"]
+[ECO "B21"]
+[Termination "checkmate"]
+[PlyCount "105"]
+
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 e6 7. O-O Nf6 8. Qe2 Be7 9. Rd1 e5 10. Bd3 Nd7 11. Nb5 h5 12. Be3 b6 13. Qd2 Bb7 14. Rf1 O-O 15. Be2 h4 16. h3 Rc8 17. Bxb6 axb6 18. Qc1 Nd4 19. Nbxd4 Rxc1 20. Bd3 Bxe4 21. Raxc1 exd4 22. Bxe4 Ne5 23. Bb1 Nxf3+ 24. gxf3 f5 25. f4 Qd7 26. a3 Kf7 27. Rc4 Ke6 28. Rxd4 Qc7 29. Re1+ Kf6 30. Ra4 Ra8 31. Rxa8 b5 32. Bd3 Bd8 33. Bxb5 d5 34. Ra4 d4 35. Rd1 Be7 36. Rdxd4 Qc1+ 37. Kg2 Qc5 38. Be2 Qxd4 39. Rxd4 g5 40. Ra4 gxf4 41. Rxf4 Ke6 42. Kf1 Bg5 43. Ra4 f4 44. b3 Kd5 45. Ra5+ Kd4 46. Rxg5 f3 47. Bxf3 Kc3 48. Be2 Kb2 49. Ra5 Kc2 50. Ke1 Kb1 51. f4 Kb2 52. Kd1 Kc3 53. Kc1 Kxb3 54. Rc5 Ka4 55. Rc6 Kxa3 56. Rb6 Ka4 57. Rd6 Ka5 58. Rd7 Kb4 59. Rc7 Kb3 60. Rc4 Ka3 61. Kc2 Ka2 62. Ra4# 1-0
+
+[Event "Preregistered Match: Mahix-EGS-V2 vs Mahix 1.1-D"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "46.1"]
+[White "Mahix-EGS-V2"]
+[Black "Mahix 1.1-D"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Richter-Rauzer"]
+[ECO "B60"]
+[Termination "threefold_repetition"]
+[PlyCount "257"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Bg5 e6 7. Qd2 a6 8. O-O-O Bd7 9. Nxc6 bxc6 10. Be2 Ra7 11. Bxf6 gxf6 12. Rdf1 e5 13. Qd1 Bg7 14. f4 exf4 15. Nd5 cxd5 16. Rxf4 dxe4 17. Rxe4+ Kf8 18. Re8+ Qxe8 19. Bd3 Qe7 20. Qd2 Bb5 21. a3 Bxd3 22. cxd3 Qc7+ 23. Kb1 Qc6 24. Qa5 Bh6 25. Qd8+ Kg7 26. Qxd6 Qc3 27. Qg3+ Kf8 28. Qd6+ Ke8 29. Re1+ Qxe1+ 30. Ka2 Qh1 31. Qb8+ Kd7 32. Qxa7+ Ke6 33. Qxa6+ Kd7 34. Qa5 Ra8 35. Qd5+ Ke7 36. Qe4+ Kd6 37. Qf3 Ke6 38. Qxa8 f5 39. Qc6+ Ke5 40. d4+ Kf4 41. g3+ Kg5 42. Qxh1 Kg4 43. Qd1+ Kh3 44. Qh5+ Kg2 45. h4 Kxg3 46. Qxf5 Kxh4 47. Qf3 Bg5 48. Qxf7 Kg3 49. Qc7+ Bf4 50. Qa5 Bc7 51. Qxc7+ Kh4 52. Qe5 h6 53. Kb1 h5 54. d5 Kh3 55. Kc1 Kh4 56. Qg7 Kh3 57. Qg5 Kh2 58. Qh4+ Kg2 59. Qe1 Kh2 60. Qe5+ Kh3 61. b4 Kg2 62. Qe1 h4 63. Qxh4 Kf1 64. Qg5 Ke2 65. Qg3 Kf1 66. Qe5 Kg1 67. Qe1+ Kg2 68. a4 Kh3 69. a5 Kg4 70. Qe5 Kh3 71. a6 Kg4 72. a7 Kh4 73. Qh2+ Kg5 74. Qe5+ Kh6 75. d6 Kg6 76. Qb5 Kg7 77. Qa5 Kg6 78. a8=Q Kg7 79. d7 Kg6 80. Qf3 Kh6 81. Qe3+ Kg7 82. Qe1 Kg8 83. Qe7 Kh8 84. Qae5+ Kg8 85. Qg3+ Kh8 86. Qc3+ Kg8 87. Qce1 Kh8 88. Q1e2 Kg8 89. Qd2 Kh8 90. Qf2 Kg8 91. Qfe2 Kh8 92. Qd2 Kg8 93. Qf2 Kh8 94. Qfe2 Kg8 95. Qd2 Kh8 96. Qf2 Kg8 97. Qg2+ Kh8 98. Qf2 Kg8 99. Qfe2 Kh8 100. Qf2 Kg8 101. Qa7 Kh8 102. Qd4+ Kg8 103. Qd3 Kh8 104. Qb1 Kg8 105. Qb3+ Kh8 106. Qb1 Kg8 107. Qb3+ Kh8 108. Qbe3 Kg8 109. Q3g5+ Kh8 110. Qge3 Kg8 111. Qb3+ Kh8 112. Qbe3 Kg8 113. Qg1+ Kh8 114. Qg8+ Kxg8 115. Kb1 Kh8 116. Kc2 Kg8 117. Kd3 Kh8 118. Kc2 Kg8 119. Kb1 Kh8 120. b5 Kg8 121. Kc2 Kh8 122. Kd3 Kg8 123. b6 Kh8 124. b7 Kg8 125. b8=N Kh8 126. Ke4 Kg8 127. Na6 Kh8 128. Kf5 Kg8 129. Nb4 Kh8 130. Na6 Kg8 131. Nb4 Kh8 132. Na2 Kg8 133. Nb4 Kh8 134. Na2 Kg8 135. Nb4 Kh8 136. Na2 Kg8 137. Nb4 1/2-1/2
+
+[Event "Preregistered Match: Mahix 1.1-D vs Mahix-EGS-V2"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "46.2"]
+[White "Mahix 1.1-D"]
+[Black "Mahix-EGS-V2"]
+[Result "0-1"]
+[Opening "Sicilian: Richter-Rauzer"]
+[ECO "B60"]
+[Termination "checkmate"]
+[PlyCount "82"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Bg5 e6 7. Qd2 a6 8. O-O-O Bd7 9. Nxc6 Ra7 10. Be2 bxc6 11. Bxf6 gxf6 12. Rdf1 e5 13. f4 Bh6 14. fxe5 Bxd2+ 15. Kxd2 fxe5 16. h4 O-O 17. Kc1 Bg4 18. Bxg4 f6 19. Rxf6 Rxf6 20. Be2 Rf8 21. Rd1 Rf2 22. Bc4+ Kf8 23. Rxd6 Qxh4 24. Rf6+ Rxf6 25. a4 Qe1+ 26. Nd1 Rf2 27. Bd3 Rb7 28. g3 Qd2+ 29. Kb1 Qe1 30. Ka2 Rg2 31. Nf2 Rxg3 32. Ng4 Rg1 33. Bb5 Rxb5 34. axb5 Qa5+ 35. Kb3 Qxb5+ 36. Kc3 a5 37. Kd2 Qxb2 38. Nxe5 Rg2+ 39. Ke3 Qb6+ 40. Kd3 Qb5+ 41. Kd4 Qb6+ 42. Kc3 Qb4+ 43. Kd3 Rd2+ 44. Ke3 Qd4+ 45. Kf4 Rf2+ 46. Kg4 Qxe4+ 47. Kg5 Rf5+ 48. Kh6 Rxe5 49. c3 Qg6# 0-1
+

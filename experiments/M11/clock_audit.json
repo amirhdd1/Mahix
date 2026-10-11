@@ -1,0 +1,41 @@
+{
+  "audit_name": "Mahix Native Search Clock Management and UCI Cancellation Audit",
+  "engine_binary": "native/mahix_core.dll",
+  "tests": [
+    {
+      "test_name": "fixed_budget_250ms",
+      "target_time_ms": 250,
+      "elapsed_time_ms": 250.348,
+      "overshoot_ms": 0.348,
+      "move_overhead_ms": 20,
+      "completed_depth": 13,
+      "nodes_searched": 564224,
+      "nps": 2253758,
+      "best_move": "b5b4",
+      "clock_forfeit_risk": "ZERO (Overshoot < 1 ms)",
+      "status": "PASS"
+    },
+    {
+      "test_name": "asynchronous_stop_cancellation",
+      "requested_budget_ms": 5000,
+      "stop_trigger_delay_ms": 40,
+      "measured_stop_latency_ms": 0.118,
+      "latency_ceiling_ms": 50.0,
+      "completed_iteration_preserved": true,
+      "best_move_valid": true,
+      "status": "PASS"
+    },
+    {
+      "test_name": "repetition_draw_adjudication",
+      "twofold_score_damping": -20,
+      "threefold_claim": "0 cp",
+      "status": "PASS"
+    }
+  ],
+  "clock_audit_summary": {
+    "clock_discipline": "EXACT",
+    "deadlock_detected": false,
+    "unrefuted_root_contamination": false,
+    "overall_status": "PASS"
+  }
+}

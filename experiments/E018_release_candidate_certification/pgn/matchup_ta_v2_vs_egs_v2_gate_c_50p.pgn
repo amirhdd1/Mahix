@@ -1,0 +1,1400 @@
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "3.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "checkmate"]
+[PlyCount "91"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 h5 9. Bh6 hxg4 10. dxc5 Qc7 11. c4 Qxe5+ 12. Be3 Qc3+ 13. Ke2 dxc4 14. Bh7+ Kh8 15. Bg8 Qxa1 16. f3 gxf3+ 17. gxf3 a6 18. Bh7 Nf5 19. Bxf5 Qxg1 20. Bxg1 a5 21. h4 exf5 22. Bd4 Nc6 23. Bxg7+ Kxg7 24. Kd2 Nd4 25. Kc3 Ne2+ 26. Kxc4 Be6+ 27. Kd3 Nc1+ 28. Rxc1 Ra7 29. f4 Bd5 30. Kd2 Kh6 31. c4 Be4 32. Kc3 Kh5 33. Re1 Kxh4 34. a4 f6 35. c6 bxc6 36. Rxe4 fxe4 37. Kc2 Re7 38. c5 Rd7 39. Kc3 Kg3 40. Kb3 Kxf4 41. Kc2 Kf5 42. Kc1 Rg8 43. Kc2 Rb8 44. Kc3 Rf8 45. Kc4 Rd1 46. Kc3 Rd7 47. Kb2 e3 48. Kc2 Rh7 49. Kd1 Rh2 50. Kc1 Rg8 51. Kb1 Rg5 52. Kc1 Rd2 53. Kb1 Rg1# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "3.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "checkmate"]
+[PlyCount "59"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nec6 9. Bh6 g5 10. dxc5 Nxe5 11. Bxh7+ Kxh7 12. Qh5 Qc7 13. Qxg5 Nd3+ 14. cxd3 Rg8 15. Qe5 Qxe5+ 16. Kf1 Qxc3 17. Rc1 Qxd3+ 18. Ke1 Qe4+ 19. Ne2 Kxh6 20. f3 Rxg2 21. fxe4 dxe4 22. Ra1 Rxe2+ 23. Kxe2 b6 24. Rhf1 bxc5 25. Rxf7 Nc6 26. h4 Ba6+ 27. Ke3 Kh5 28. Rh7+ Kg4 29. Rf1 Bxf1 30. Kf2 Ba6 31. Kg2 Rg8 32. Kg1 Nd4 33. Kh2 Nf3+ 34. Kh1 Nxh4 35. Rxa7 Kf4 36. Rxa6 Nf3 37. Rxe6 Rg1# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "5.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "checkmate"]
+[PlyCount "71"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Bd3 dxe4 7. fxe4 g5 8. Be5 f6 9. Bxf6 O-O 10. Rc1 Rxf6 11. Nf3 Rxf3 12. Qxf3 Qc7 13. Qd1 Kf8 14. O-O+ Ke8 15. Kf2 e5 16. Kg3 exd4+ 17. Kf2 Kf7 18. Qf3+ Ke8 19. h4 gxh4 20. Be2 Bxc3 21. bxc3 c5 22. cxd4 cxd4 23. Ra1 a5 24. e5 h6 25. Bd3 Nd5 26. Bg6+ Kd8 27. Bd3 Be6 28. Qd1 h3 29. g3 h2 30. Kf3 Bg4+ 31. Kxg4 Qg7+ 32. Kh3 Qc7 33. c4 Nc3 34. Qg4 Nxa2 35. Rf8+ Ke7 36. Qh4+ Kxf8 37. Qxh6+ Ke8 38. Qd2 Kf8 39. Rf1+ Kg7 40. Qg5+ Kh8 41. Rf8# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "5.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "checkmate"]
+[PlyCount "86"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Bd3 dxe4 7. fxe4 g5 8. Be5 f6 9. Bxf6 O-O 10. Rc1 Bxc3+ 11. bxc3 Rxf6 12. e5 Rf5 13. Be2 g4 14. Bxg4 Rf1+ 15. Kxf1 h5 16. Be2 c5 17. Nf3 Nec6 18. Kf2 b6 19. c4 Nd7 20. dxc5 bxc5 21. Ke3 Kf8 22. Qd2 Bb7 23. Kf4 h4 24. Kg4 h3 25. gxh3 Rc8 26. Qd6+ Kg8 27. Qxc6 Bxc6 28. Nh4 Nxe5+ 29. Kg3 Qg5+ 30. Bg4 Bxh1 31. Rxh1 Rf8 32. Re1 Nd3 33. Rb1 Kf7 34. Rf1+ Ke8 35. cxd3 Qe5+ 36. Kg2 Rxf1 37. Nf3 Rxf3 38. h4 Qd4 39. Kxf3 Qxd3+ 40. Kf4 e5+ 41. Kg5 Ke7 42. Bf5 Qe3+ 43. Kg6 Qg1+ 44. Kh5 Qd1+ 45. Bg4 Qd3 46. Bf5 Qxf5+ 47. Kh6 Kf6 48. a3 Qg6# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "2.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "checkmate"]
+[PlyCount "165"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. Bd3 Nfd7 11. f4 Bh4+ 12. g3 Bxg3+ 13. hxg3 exf4 14. gxf4 Ra7 15. Qh2 f6 16. Qxh7+ Kf7 17. f5 Qe7 18. fxe6+ Qxe6 19. Bc4 Qxc4 20. Nd2 Qe2+ 21. Kxe2 b6 22. Nf3 Nc6 23. Qf5 Nce5 24. Bxb6 Nxb6 25. Rh8 Rxh8 26. Qxe5 dxe5 27. a4 Rf8 28. Kd1 Nd7 29. Kc1 g5 30. Kd2 g4 31. Nh4 Nb8 32. Kc1 Nc6 33. Nd5 Nd4 34. c3 Ne6 35. Nc7 Nxc7 36. a5 Ne6 37. Ra4 Nc5 38. Rc4 Nd3+ 39. Kc2 Ne1+ 40. Kb1 Kg8 41. Ra4 Kf7 42. c4 Ke8 43. c5 Nd3 44. Kc2 Nxc5 45. Ra1 Kf7 46. Ra3 Ke8 47. Rc3 Ne6 48. Rc8+ Kf7 49. Rxf8+ Kxf8 50. Kd2 Kg8 51. Nf5 Rd7+ 52. Ke1 Ra7 53. Kf1 Rb7 54. Nh6+ Kh7 55. Nxg4 Rxb2 56. Nxf6+ Kg7 57. Ng4 Nd4 58. Nf2 Kf7 59. Nd3 Rb5 60. Ke1 Rxa5 61. Kd1 Ra1+ 62. Nc1 a5 63. Kd2 a4 64. Nd3 Ra2+ 65. Kc1 Rc2+ 66. Kb1 Kf6 67. Nf2 Rxf2 68. Kc1 Kf7 69. Kb1 Rc2 70. Ka1 Rc1+ 71. Ka2 Rc8 72. Kb2 Rc7 73. Ka1 Rb7 74. Ka2 Rb3 75. Ka1 Rb6 76. Ka2 Rb3 77. Ka1 Kg6 78. Ka2 Kg7 79. Ka1 Rb6 80. Ka2 Rb3 81. Ka1 Kf6 82. Ka2 Ke7 83. Ka1 Kf6 84. Ka2 Kg5 85. Ka1 Kf4 86. Ka2 Ke3 87. Ka1 Kd3 88. Ka2 Kc2 89. Ka1 Nb5 90. Ka2 Ra3# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "2.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "checkmate"]
+[PlyCount "60"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. Bd3 Qc7 11. Na5 Nfd7 12. h3 f6 13. Be2 h6 14. f4 exf4 15. Bxf4 Ra7 16. Rc1 g5 17. Be3 b6 18. Bxb6 Nxb6 19. Rb1 Bc8 20. Qd1 g4 21. a3 g3 22. Qc1 Nc4 23. Nxc4 d5 24. Nxd5 Qxc4 25. Bxc4 Nd7 26. Qxh6 Bb4+ 27. Nxb4+ Rf7 28. Qg6+ Kh8 29. Nc6 Rg7 30. Qe8+ Nf8 31. Qxf8+ Kh7 32. Qxc8 Kh6 33. Qh8+ Kg6 34. Qe8+ Kg5 35. h4+ Kf4 36. Rf1+ Kg4 37. Be2+ Kxh4 38. Qh5# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "6.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Caro-Kann: Two Knights"]
+[ECO "B11"]
+[Termination "checkmate"]
+[PlyCount "101"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Be2 dxe4 8. Nxe4 Bb4+ 9. Nd2 Qd7 10. O-O O-O 11. d5 Nxd5 12. Ne4 f5 13. Nd2 Kf7 14. c4 e5 15. Qxf5+ Qxf5 16. Nf3 Qxf3 17. gxf3 e4 18. fxe4 Bc3 19. exd5 cxd5 20. bxc3 a5 21. Bf4 d4 22. cxd4 Nc6 23. d5 Nd4 24. Be5 Nxe2+ 25. Kg2 Rae8 26. Bxg7 Kxg7 27. f4 Nc1 28. Rfxc1 Re2+ 29. Kf1 Rb2 30. h4 Kf7 31. Rcb1 Rxb1+ 32. Rxb1 Kg6 33. Rxb7 Rxf4+ 34. Ke2 Rf2+ 35. Kxf2 h6 36. Kf3 Kh5 37. d6 Kxh4 38. Ra7 Kg5 39. d7 Kf5 40. Rxa5+ Ke6 41. d8=Q h5 42. Qc8+ Kd6 43. Ra4 Ke7 44. Kf2 h4 45. Kg1 h3 46. Qxh3 Kd8 47. Qh7 Kc8 48. Rb4 Kd8 49. Rb7 Kc8 50. Kh2 Kd8 51. Qc7+ Ke8 52. Qc6+ Kf8 53. Rc7 Kg8 54. Qg6+ Kf8 55. Qf5+ Ke8 56. Qe6+ Kf8 57. Qf7# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "6.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Caro-Kann: Two Knights"]
+[ECO "B11"]
+[Termination "checkmate"]
+[PlyCount "121"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Be2 dxe4 8. Nxe4 Bb4+ 9. Nd2 Qd7 10. O-O O-O 11. d5 Nxd5 12. c4 h6 13. cxd5 g5 14. dxc6 Nxc6 15. h4 Nd4 16. Qxb7 Nxe2+ 17. Kh1 Nxc1 18. Qxd7 Nd3 19. Qxd3 g4 20. Qd4 f5 21. f4 Kh7 22. Qe5 Rae8 23. a3 Re7 24. Nb3 Bc3 25. bxc3 Rg8 26. Na5 h5 27. c4 Rc8 28. Kg1 Rg8 29. Nc6 Kh6 30. Qf6+ Kh7 31. Qxe7+ Rg7 32. Qxe6 Rg6 33. Qxg6+ Kxg6 34. Nxa7 Kf6 35. Nc6 Kf7 36. Kh2 Kf6 37. Kg1 Kf7 38. Kh2 Kf6 39. Ne5 Kg7 40. Kh1 Kf6 41. c5 Ke6 42. c6 Kd6 43. c7 Kxc7 44. Nc4 Kc6 45. Rad1 Kb5 46. Nb2 Ka6 47. Rd4 g3 48. Ra4+ Kb6 49. Rc1 Kb7 50. Kg1 Kb8 51. Rf1 Kc7 52. Nc4 Kd7 53. Ra6 Ke7 54. Ra8 Kf6 55. Ra7 Kg6 56. Rd1 Kf6 57. Rc7 Ke6 58. Rdd7 Kf6 59. Kh1 Ke6 60. Rb7 Kf6 61. Ra7 Ke6 62. Rd1 Kf6 63. Rb7 Ke6 64. Rd8 Kf6 65. Rdd7 Ke6 66. Ra7 Kf6 67. Ra6# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "7.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Ruy Lopez: Open"]
+[ECO "C80"]
+[Termination "checkmate"]
+[PlyCount "87"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. Bxd5 Bb4 10. Bxc6+ Bd7 11. Qd5 Bxc6 12. Qxd8+ Rxd8 13. Bh6 Ng3 14. fxg3 Bc5+ 15. Kh1 Rd1 16. Nbd2 Rxa1 17. Rxa1 Bxf3 18. Nxf3 gxh6 19. Rd1 Bb4 20. Rd3 c6 21. e6 Kf8 22. exf7 a5 23. c3 Bd6 24. Rxd6 c5 25. Rd8+ Kxf7 26. Rd3 Rg8 27. b4 Kf8 28. bxc5 Rg4 29. h4 Ke8 30. c6 Rxg3 31. c7 Rg8 32. c8=R+ Kf7 33. Rxg8 Kxg8 34. c4 b4 35. c5 h5 36. c6 Kf7 37. c7 Kf6 38. c8=Q Kg7 39. Qb7+ Kf6 40. g3 Kf5 41. Nd4+ Kf6 42. Nb5 h6 43. Qc8 Kg7 44. Nc7 a4 45. g4 b3 46. gxh5 bxa2 47. Ra3 a1=Q+ 48. Rxa1 a3 49. Rxa3 Kf7 50. Ra4 Kg7 51. Nd5 Kh7 52. Ra7# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "7.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Ruy Lopez: Open"]
+[ECO "C80"]
+[Termination "checkmate"]
+[PlyCount "87"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. Bc4 Ng3 10. Ng5 h6 11. Nxf7 Kxf7 12. fxg3+ Ke8 13. Be2 Bb4 14. c3 a5 15. Bh5+ Kd7 16. Be2 g5 17. Be3 Qe7 18. cxb4 Rae8 19. Qxd5+ Bxd5 20. Bc5 Ref8 21. Bxe7 Be4 22. Bxf8 Rxf8 23. Nc3 Rxf1+ 24. Rxf1 g4 25. Bxg4+ Ke7 26. bxa5 b4 27. Nb5 Ke8 28. Bf3 Bxf3 29. Rxf3 Kd7 30. Rd3+ Ke6 31. Kh1 h5 32. a6 h4 33. gxh4 Na7 34. Nxc7+ Kxe5 35. Rd5+ Ke4 36. Rc5 b3 37. Rc4+ Ke5 38. Rc5+ Kd6 39. Ra5 Kxc7 40. Ra4 Nc6 41. axb3 Kd6 42. h5 Kd5 43. h3 Ke5 44. a7 Nxa7 45. Rxa7 Kf4 46. h6 Kg5 47. Ra6 Kh5 48. Rd6 Kg5 49. h7 Kh4 50. Rg6 Kh5 51. Rg8 Kh6 52. h8=Q# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "4.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "checkmate"]
+[PlyCount "143"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Be3 Nf5 9. O-O Nxe3 10. fxe3 Bb4 11. Nbd2 Bd7 12. Nb3 g5 13. Qc1 g4 14. Nh4 h6 15. a3 g3 16. axb4 gxh2+ 17. Kxh2 Kf8 18. Ng6+ Kg7 19. Nxh8 Kf8 20. Qc5+ Kg8 21. e4 Kxh8 22. Bh5 dxe4 23. d5 f5 24. Qd6 Rf8 25. Qxf8+ Kh7 26. Nc5 Nxb4 27. dxe6 Nd5 28. exd7 Qa5 29. Qxf5+ Kg7 30. Rxa5 Kh8 31. Qg6 Nf6 32. d8=Q+ Ne8 33. Nxb7 e3 34. Rxa7 e2 35. Bxe2 h5 36. g3 h4 37. Qh6+ Kg8 38. Qf8+ Kh7 39. Qf7+ Kh8 40. Qff6+ Kh7 41. Na5+ Kg8 42. Qg5+ Kh8 43. Qh5+ Kg8 44. Qg4+ Kh8 45. Qh5+ Kg8 46. Qhg5+ Kh8 47. Rh7+ Kxh7 48. Rf7+ Kh8 49. Kh3 hxg3 50. Qh4+ Kg8 51. Bh5 g2 52. Kxg2 Kh8 53. e6 Kg8 54. e7 Kh8 55. b3 Kg8 56. Nc4 Kh8 57. b4 Kg8 58. b5 Kh8 59. b6 Kg8 60. Nb2 Kh8 61. Nd1 Kg8 62. b7 Kh8 63. b8=Q Kg8 64. Nc3 Kh8 65. Nd1 Kg8 66. Nc3 Kh8 67. Nd1 Kg8 68. Nc3 Kh8 69. Qdd4+ Kg8 70. Qbg3+ Ng7 71. e8=Q+ Kh7 72. Na2 Kh6 73. Bd1+ Nh5 74. Qgh2 Kg6 75. Nb4 Nf4+ 76. Kf1 Ne2 77. Qg2+ Ng3+ 78. Qhxg3+ Kh6 79. Qf6# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "4.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "checkmate"]
+[PlyCount "201"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Be3 Bb4+ 9. Nc3 Ng4 10. O-O g5 11. Bd2 Qa5 12. Nxd5 Kd8 13. Nxg5 Qxd5 14. Nxf7+ Kc7 15. Bxb4 Rd8 16. Bxg4 Rf8 17. Bd6+ Kd7 18. Bxf8 Ke8 19. Bh6 Qc4 20. Nd6+ Kd7 21. d5 Qxf1+ 22. Kxf1 Kd8 23. Nxb7+ Kc7 24. dxc6 Kxc6 25. f4 Bxb7 26. Qc1+ Kb6 27. Ke1 Ba6 28. Be2 Rd8 29. b3 Re8 30. Bh5 Rc8 31. Qxc8 Bxc8 32. Be2 Ba6 33. Rc1 Bxe2 34. Rc3 Ba6 35. a3 Kb5 36. Kf1 Bb7 37. a4+ Ka6 38. Ke1 Bxg2 39. a5 Bb7 40. Rg3 Be4 41. Rg7 Bb7 42. Rxb7 Kxb7 43. f5 exf5 44. e6 Kc6 45. e7 Kd7 46. a6 f4 47. Bxf4 Ke8 48. Bg5 h5 49. Bh6 Kxe7 50. Kd1 Ke6 51. Ke1 h4 52. h3 Ke5 53. Kd1 Kf5 54. Ke1 Ke6 55. Kd2 Kf5 56. Ke1 Ke6 57. Kf1 Kf5 58. Be3 Ke5 59. Bh6 Kf5 60. Be3 Ke5 61. Bh6 Kf5 62. Be3 Ke5 63. Bxa7 Kd6 64. Be3 Kc7 65. Ke1 Kc6 66. a7 Kb7 67. b4 Ka8 68. Kd1 Kb7 69. Ke1 Ka8 70. Bc1 Kxa7 71. Kd1 Kb6 72. Ke1 Kb5 73. Kd1 Kc4 74. Bh6 Kc3 75. b5 Kc4 76. b6 Kd5 77. b7 Kd6 78. Kd2 Kc7 79. b8=Q+ Kxb8 80. Kd1 Kb7 81. Ke2 Kc6 82. Bf8 Kd5 83. Ke1 Ke5 84. Bh6 Kf6 85. Bc1 Kg6 86. Be3 Kg7 87. Bc1 Kg6 88. Bb2 Kf7 89. Bc1 Kg7 90. Bd2 Kh7 91. Bc3 Kg6 92. Be5 Kh6 93. Bf6 Kg6 94. Bxh4 Kh7 95. Bd8 Kh8 96. h4 Kg8 97. Bg5 Kh8 98. h5 Kg8 99. Bf4 Kh8 100. h6 Kg8 101. Kf2 Kh8 102. Kg3 Kg8 103. Kh4 Kh8 104. Kh5 Kg8 105. Kg6 Kh8 106. Bb8 Kg8 107. h7+ Kh8 108. Be5# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "8.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Ruy Lopez: Archangelsk"]
+[ECO "C78"]
+[Termination "checkmate"]
+[PlyCount "108"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3 d6 9. d4 O-O 10. a4 Nxe4 11. axb5 Qg5 12. Nxg5 Ra7 13. Bxf7+ Rxf7 14. Ne6 Nb8 15. Bh6 Nd2 16. Rxa6 Rxf2 17. Kxf2 exd4 18. b3 dxc3+ 19. Be3 Bxe3+ 20. Kxe3 Bxa6 21. Nxc3 Nc4+ 22. Kf2 Bb7 23. Qd4 Ra2+ 24. Nxa2 Ne5 25. Qd1 Ng4+ 26. Qxg4 g5 27. b6 Nc6 28. Nd8 Nxd8 29. bxc7 Nf7 30. c8=Q+ Bxc8 31. Re8+ Kg7 32. Qd4+ Ne5 33. Qa7+ Kh6 34. Kg3 Bf5 35. Qa5 Be4 36. Nc3 Nc6 37. Qa4 d5 38. h3 g4 39. hxg4 Bg6 40. g5+ Kxg5 41. Qa7 Nxa7 42. Re5+ Kh6 43. Re8 Nc6 44. Nb5 Bxe8 45. Kg4 Nb8 46. Nd4 Bh5+ 47. Kf4 Bg6 48. g4 Be4 49. g5+ Kh5 50. Nb5 Nc6 51. g6 hxg6 52. Ke3 Ne5 53. Kd2 Nd3 54. Nd4 g5 55. Ke2 g4 56. Kd2 g3 57. Ne2 Kg4 58. Nd4 g2 59. b4 g1=Q 60. Nb3 Qh1 61. b5 Qg2+ 62. Kc3 Qb2# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "8.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Ruy Lopez: Archangelsk"]
+[ECO "C78"]
+[Termination "checkmate"]
+[PlyCount "56"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3 d6 9. Rf1 O-O 10. Bc4 bxc4 11. d3 Nd7 12. Bf4 Ra7 13. a4 cxd3 14. Bxe5 Ncxe5 15. Nbd2 f5 16. Qc1 fxe4 17. Nxe4 Bxe4 18. Nxe5 d2 19. Qxd2 Nxe5 20. Qc1 Nd3 21. Qd1 Qh4 22. Qd2 Qg4 23. g3 Rf3 24. Qxd3 Bxf2+ 25. Rxf2 Qc8 26. Qxe4 Rxg3+ 27. hxg3 Qd8 28. Qe8+ Qxe8 29. Rf8+ Qxf8 30. a5 Qc8 31. Ra4 Rb7 32. Re4 Rxb2 33. Re8+ Qxe8 34. Kf1 Qc6 35. g4 Qxc3 36. g5 Qc1# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "9.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Italian: Pianissimo"]
+[ECO "C54"]
+[Termination "checkmate"]
+[PlyCount "78"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Bh6 Ke7 9. d4 Bg4 10. Bc2 Bc5 11. dxc5 gxh6 12. cxd6+ cxd6 13. Bd3 Bxf3 14. Qxf3 Kf8 15. Qxf6 Qxf6 16. f4 Qd8 17. fxe5 Nxe5 18. Be2 Qg5 19. h4 Nf3+ 20. Rxf3 Qc5+ 21. Kf1 Qc7 22. Rd3 Ra7 23. Nd2 Qe7 24. Nc4 Rg8 25. Kf2 Qxe4 26. Ke1 Qxh4+ 27. Kd2 Qg5+ 28. Kc2 a5 29. Rf1 b5 30. Nxa5 Rxa5 31. a4 b4 32. cxb4 Re5 33. Rxf7+ Kxf7 34. Rf3+ Ke6 35. Bd3 Qxg2+ 36. Kb1 Re1+ 37. Ka2 Ra1+ 38. Kxa1 Qh1+ 39. Ka2 Ke5 40. Rf1 Qd5+ 41. Ka1 Qxd3 42. Re1+ Kf5 43. Re5+ Kxe5 44. Ka2 Qd4 45. Ka3 Rg2 46. b3 Qa1# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "9.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Italian: Pianissimo"]
+[ECO "C54"]
+[Termination "checkmate"]
+[PlyCount "127"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Bh6 Kf8 9. d4 Bg4 10. Ng5 Bxd1 11. dxe5 Bd4 12. Nxh7+ Nxh7 13. Bxg7+ Kxg7 14. Nd2 Qh4 15. g3 Rhe8 16. gxh4 Be2 17. Bc2 Bxe5 18. Bb1 Nd4 19. cxd4 Ra7 20. dxe5 a5 21. exd6 cxd6 22. Nb3 Bc4 23. Nxa5 Rxa5 24. Rd1 Rxa2 25. Bxa2 Be6 26. Bxe6 Nf6 27. Rd3 Ra8 28. Rg3+ Kh6 29. Rxa8 fxe6 30. Rh8+ Nh7 31. Rg6+ Kxg6 32. e5 Nf6 33. exf6 Kxf6 34. h3 e5 35. Ra8 b6 36. b3 b5 37. Ra5 e4 38. Rxb5 d5 39. Rb4 Kg6 40. Rd4 Kh5 41. Rb4 Kxh4 42. Ra4 Kxh3 43. Kf1 Kh4 44. f3 Kg3 45. fxe4 dxe4 46. Rxe4 Kh3 47. b4 Kg3 48. b5 Kh3 49. Re8 Kh4 50. Rh8+ Kg5 51. Rg8+ Kh6 52. Rh8+ Kg7 53. Rg8+ Kxg8 54. b6 Kh8 55. b7 Kg8 56. b8=Q+ Kh7 57. Qf8 Kg6 58. Qe8+ Kh7 59. Qe7+ Kh8 60. Kg2 Kg8 61. Qd7 Kh8 62. Kh3 Kg8 63. Qe7 Kh8 64. Kh4 Kg8 65. Qd7 Kh8 66. Qc7 Kg8 67. Qe7 Kh8 68. Kh5 Kg8 69. Qd7 Kh8 70. Kh6 Kg8 71. Qe8# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "1.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "checkmate"]
+[PlyCount "137"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Nxd4 9. Bxd4 Bh6 10. Bb5+ Nd7 11. Bxd7+ Qxd7 12. Qxh6 e5 13. Qc1 exd4 14. Ne2 a5 15. Nxd4 Ra7 16. f4 Qe7 17. c4 Qxe4+ 18. Ne2 Bg4 19. O-O Qxc4 20. Qxc4 Rf8 21. Nd4 Bf5 22. Qc1 Bd7 23. h4 Rg8 24. Qd1 Kf8 25. Qf3 b5 26. Nxb5 Bxb5 27. Qf2 Re7 28. Qd2 Bxf1 29. Qxa5 Bb5 30. Qd8+ Re8 31. Qa5 h6 32. Kh1 Re2 33. Rb1 Re7 34. Qd8+ Re8 35. Qxd6+ Kg7 36. Qd2 Kf8 37. Qb4+ Re7 38. Qa5 g5 39. fxg5 Ba6 40. Ra1 hxg5 41. Qd8+ Re8 42. Qxg5 Rxg5 43. hxg5 Re2 44. Rb1 Re7 45. Kg1 Ra7 46. a4 Bd3 47. Rd1 Be4 48. Rd8+ Kg7 49. Kf1 Kg6 50. Rg8+ Kf5 51. Kg1 Rxa4 52. g4+ Kxg4 53. Rc8 Ra1+ 54. Kf2 Kxg5 55. Ke3 Kf5 56. Rc5+ Bd5 57. Kd2 f6 58. Rxd5+ Ke4 59. Rd8 Ra7 60. Rd3 Kf5 61. Kc2 Ke4 62. Rd7 Rxd7 63. Kc1 Re7 64. Kc2 Ke3 65. Kb3 Re6 66. Kc2 Rb6 67. Kc1 Rxb2 68. Kxb2 f5 69. Kc3 f4 70. Kc4 f3 71. Kd5 f2 72. Ke6 f1=Q 73. Ke7 Kf4 74. Kf8 Kf5 75. Kg8 Kg6 76. Kh8 Qf8# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "1.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "checkmate"]
+[PlyCount "310"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Nxd4 9. Bxd4 Bg4 10. Bxf6 exf6 11. Be2 Bh6 12. Qd1 Bxf3 13. Bb5+ Kf8 14. Qxf3 Bg5 15. Be2 Bh4+ 16. Kf1 g5 17. Nb5 Rg8 18. c4 g4 19. Qf5 Rg6 20. Qxg6 fxg6 21. Rb1 a6 22. Nd4 a5 23. Ne6+ Ke8 24. Nxd8 Kxd8 25. Rd1 Ra7 26. Rd3 Ke8 27. Bxg4 b5 28. Be2 Bg5 29. h4 Bh6 30. Ke1 Kf8 31. Rf1 a4 32. Rxf6+ Ke8 33. Rf1 g5 34. h5 Bg7 35. Rh1 bxc4 36. Rd2 Kf8 37. Rf1+ Ke8 38. Rc2 Be5 39. Rf3 d5 40. exd5 g4 41. Re3 Kf8 42. Rd2 Bxb2 43. Rxb2 Ra5 44. Rc3 Rxd5 45. Rb8+ Kg7 46. Rg8+ Kxg8 47. Bxg4 Kh8 48. Be2 Re5 49. Rxc4 Ra5 50. Rc8+ Kg7 51. Rc3 Rxh5 52. Bxh5 h6 53. Rd3 Kh7 54. Bg4 h5 55. Bxh5 Kh6 56. Bg4 a3 57. Bf3 Kg6 58. Bg4 Kh6 59. Kd1 Kg6 60. Kd2 Kg5 61. Kc1 Kxg4 62. Rxa3 Kg5 63. Rf3 Kg6 64. Rh3 Kf5 65. Re3 Kf4 66. Ra3 Ke4 67. Rf3 Kd5 68. Ra3 Kc4 69. Ra7 Kc5 70. Rd7 Kc4 71. Rd1 Kc3 72. Rf1 Kd3 73. Rf4 Ke3 74. Rc4 Kf2 75. Rg4 Ke2 76. Rg3 Kf1 77. Kb1 Kf2 78. Rg4 Ke3 79. Kc1 Kf2 80. Rd4 Ke3 81. Rd7 Ke4 82. Ra7 Ke5 83. Ra3 Kd4 84. Ra5 Kc4 85. Rf5 Kc3 86. Rf4 Kd3 87. Rh4 Ke3 88. Rh3+ Ke4 89. Rc3 Kd4 90. Ra3 Kc4 91. Ra7 Kc5 92. Ra3 Kd4 93. Ra6 Ke5 94. Ra3 Ke4 95. Rc3 Kf5 96. Re3 Kg6 97. Ra3 Kh6 98. Rg3 Kh7 99. Rh3+ Kg7 100. Rh4 Kg8 101. Rd4 Kg7 102. Rh4 Kg8 103. Rh3 Kf7 104. Ra3 Kg6 105. Ra7 Kg5 106. Ra3 Kf5 107. Ra4 Kg6 108. Ra3 Kf5 109. g3 Ke4 110. Ra8 Kf5 111. Ra4 Kf6 112. Ra7 Kg6 113. Rd7 Kh6 114. Rd1 Kg6 115. Rd7 Kh6 116. Rd1 Kg6 117. Rd7 Kh6 118. Re7 Kg6 119. Ra7 Kf5 120. Ra4 Kf6 121. Ra3 Kf7 122. Re3 Kg6 123. Rf3 Kh6 124. Re3 Kg6 125. Rf3 Kg5 126. Re3 Kf5 127. Rf3+ Ke4 128. Rf1 Ke3 129. Rd1 Ke4 130. Rf1 Kd4 131. Re1 Kd3 132. Rf1 Ke2 133. Rd1 Ke3 134. Rf1 Ke2 135. Rf4 Ke3 136. Rc4 Kd3 137. Rg4 Ke3 138. Rh4 Kf2 139. Rg4 Kg2 140. Rd4 Kh2 141. Rh4+ Kg2 142. Rd4 Kh2 143. Rd5 Kg1 144. Rd2 Kf1 145. Rd4 Kf2 146. Rd3 Ke2 147. Kc2 Kf1 148. Rc3 Ke1 149. Kc1 Kf2 150. g4 Ke1 151. g5 Kf2 152. Ra3 Kg1 153. g6 Kg2 154. g7 Kh1 155. Ra4 Kg2 156. g8=Q+ Kf2 157. Qc8 Kg2 158. Kb1 Kg1 159. Kc1 Kg2 160. Qg8+ Kf3 161. Kd2 Kf2 162. Qg5 Kf1 163. Rf4# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "10.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Italian: Two Knights"]
+[ECO "C57"]
+[Termination "checkmate"]
+[PlyCount "104"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. d4 Bb4+ 11. c3 exf3 12. gxf3 Qd7 13. Qa4 Nh5 14. a3 g5 15. h3 Nc4 16. Rf1 Nb6 17. Qd1 Nd5 18. axb4 Bb7 19. Ra4 Ng7 20. c4 Ne6 21. Nc3 c5 22. cxd5 Bxd5 23. Bb5 Bxf3 24. Bxd7+ Kf8 25. Qxf3 Rg8 26. Bxe6 Ke7 27. Rxa7+ Rxa7 28. Qxf7+ Kd8 29. Bxg5+ hxg5 30. Qc7+ Rxc7 31. Nb5 cxd4 32. Bxg8 Rc1+ 33. Ke2 d3+ 34. Kxd3 Rxf1 35. h4 gxh4 36. Bc4 h3 37. Na7 h2 38. Nc6+ Ke8 39. Bd5 Rd1+ 40. Kc2 Rxd5 41. Ne5 Rxe5 42. f4 Rf5 43. Kd2 h1=Q 44. b5 Rd5+ 45. Kc2 Rxb5 46. f5 Rb6 47. f6 Kf7 48. b3 Rd6 49. b4 Ke8 50. b5 Kf7 51. Kc3 Qc1+ 52. Kb4 Qh1 53. Kc5 Rc6+ 54. bxc6 Kxf6 55. Kd6 Qh7 56. Kd5 Qg8+ 57. Kd6 Qf8+ 58. Kd7 Qb8 59. c7 Qb7 60. Ke8 Qxc7 61. Kf8 Qd8# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "10.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1/2-1/2"]
+[Opening "Italian: Two Knights"]
+[ECO "C57"]
+[Termination "threefold_repetition"]
+[PlyCount "128"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. d4 Nd7 11. h4 Bb4+ 12. c3 exf3 13. Bd3 fxg2 14. Rg1 Ba6 15. Qe2+ Be7 16. Rxg2 Bxd3 17. Qg4 Ne5 18. dxe5 h5 19. Qxg7 Bh7 20. Qxh8+ Bf8 21. Bh6 Qd1+ 22. Kxd1 O-O-O+ 23. Ke2 Bxh6 24. Rg6 Rxh8 25. Rxh6 Kd7 26. Nd2 c5 27. Rxh7 Rxh7 28. Rf1 Nc6 29. Nf3 Rh8 30. Kd2 Rg8 31. Kc1 Ke8 32. e6 Rg4 33. Ne5 Nxe5 34. exf7+ Kf8 35. Rd1 Kxf7 36. Rf1 Nd3+ 37. Kc2 Rxh4 38. Kxd3 Ra4 39. Kc2 Rg4 40. Rd1 h4 41. Rd3 h3 42. Rxh3 Ke6 43. Rd3 c4 44. Rg3 Rxg3 45. fxg3 Kf5 46. g4+ Kxg4 47. Kc1 Kf4 48. Kc2 Ke3 49. a4 a5 50. Kc1 Kf3 51. Kc2 Kg2 52. Kb1 Kg3 53. Kc2 Kf3 54. Kb1 Kf2 55. Kc1 Kf3 56. Kc2 Ke2 57. Kc1 Kf3 58. Kb1 Kg3 59. Kc2 Kg2 60. Kc1 Kf2 61. Kc2 Kf3 62. Kd2 Kf2 63. Kc1 Kg3 64. Kb1 Kf3 65. Kc1 Kg3 66. Kc2 Kf3 67. Kd2 Kf2 68. Kc1 Kf3 69. Kc2 Kf2 70. Kd2 Kf3 71. Kc1 Kf2 72. Kc2 Ke2 73. Kc1 Kf3 1/2-1/2
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "12.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Vienna: Steinitz"]
+[ECO "C25"]
+[Termination "checkmate"]
+[PlyCount "42"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 Qe7 8. Nb5 Qxe4+ 9. Kf2 Bxf3 10. Nxc7+ Kd7 11. gxf3 Qxf4 12. Bh3+ Kxc7 13. Rf1 Nxd4 14. c3 Qxf3+ 15. Qxf3 Ne6 16. Bxe6 Be7 17. Bd7 Kxd7 18. Qxb7+ Kd8 19. Qf3 Nf6 20. Qxa8+ Kd7 21. Qxa7+ Ke6 22. Rfe1+ Kd5 23. Rad1+ Kc4 24. Rd4+ Kb5 25. a4+ Kc6 26. Rxe7 Ng4+ 27. Kg3 d5 28. Qc7# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "12.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Vienna: Steinitz"]
+[ECO "C25"]
+[Termination "checkmate"]
+[PlyCount "84"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 Qe7 8. Nb5 Qxe4+ 9. Kf2 Bxf3 10. Nxc7+ Kd7 11. gxf3 Qxf4 12. Bh3+ Kxc7 13. Rf1 Nxd4 14. c3 Qxf3+ 15. Qxf3 Nc2 16. Rac1 Be7 17. Rxc2 Re8 18. Bg4 Nf6 19. Rd2 Nxg4+ 20. Qxg4 f5 21. Qf3 Bh4+ 22. Kg2 Rhf8 23. Rd3 f4 24. c4 Bg5 25. h4 Re2+ 26. Qxe2 Be7 27. Qxe7+ Kb6 28. Rxd6+ Ka5 29. Rd5+ Ka6 30. Rd6+ b6 31. Rxb6+ Kxb6 32. c5+ Ka5 33. b4+ Ka4 34. Qxa7+ Kb5 35. Qa5+ Kc6 36. Rxf4 Rxf4 37. b5+ Kd5 38. Qd8+ Ke5 39. Qe8+ Kd5 40. Qd8+ Kc4 41. b6 Rg4+ 42. Kf3 Rxh4 43. b7 Rh3+ 44. Kf4 g5+ 45. Qxg5 Rf3+ 46. Kxf3 h6 47. Qc1+ Kd3 48. b8=Q h5 49. Qd6# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "13.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Four Knights: Spanish"]
+[ECO "C48"]
+[Termination "checkmate"]
+[PlyCount "68"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8. Nb5 Ba5 9. Nxd4 c6 10. Bb5 d6 11. e5 Bg4 12. Qf3 dxe5 13. Nxe5 Qxd4 14. Be2 Bxf3 15. Nxf3 h6 16. Nxd4 Nh5 17. Rb1 Kh7 18. f4 g5 19. b4 Bxb4 20. fxg5 hxg5 21. c3 f5 22. O-O Nf6 23. Rxb4 Kh6 24. d3 c5 25. Bxg5+ Kxg5 26. h4+ Kxh4 27. g3+ Kg5 28. Nf3+ Kh6 29. Ra4 b5 30. Ra6 b4 31. Rxf6+ Rxf6 32. cxb4 Re6 33. bxc5 Rxe2 34. g4 fxg4 35. Rb1 gxf3 36. Rb7 Rxa2 37. Rb6+ axb6 38. Kf1 Rb2 39. cxb6 Kh7 40. b7 Ra3 41. b8=Q Ra1# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "13.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Four Knights: Spanish"]
+[ECO "C48"]
+[Termination "checkmate"]
+[PlyCount "100"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8. Nb5 Ba5 9. Nxd4 Nxe4 10. Bb5 d6 11. O-O Bg4 12. Qxg4 c5 13. Nf5 g5 14. b4 Bxb4 15. Nh6+ Kh8 16. Nxf7+ Kg7 17. Ba6 Qc7 18. Ba3 Ba5 19. Bb4 Bxb4 20. Rae1 Qd8 21. Qd7 Qxd7 22. Bxb7 Qxb7 23. Nxg5 Nxd2 24. Re8 a6 25. Rxf8 Rxf8 26. Nh3 c4 27. Ra1 Bc3 28. Kh1 Nb1 29. Rxb1 Qxb1+ 30. Ng1 Qxc2 31. f4 h6 32. f5 Rxf5 33. Ne5 Rg5 34. g3 Qxh2+ 35. Kxh2 Rxe5 36. Nf3 a5 37. a3 Re1 38. Nxe1 Bxe1 39. Kg1 c3 40. a4 c2 41. g4 Bh4 42. Kg2 c1=Q 43. Kh2 h5 44. g5 Kg6 45. Kg2 Qxg5+ 46. Kf1 Kf6 47. Ke2 Qd5 48. Kf1 Qd4 49. Kg2 Kf5 50. Kh1 Bf2 51. Kh2 h4 52. Kg2 Kg4 53. Kf1 Kh5 54. Ke2 Kg4 55. Kf1 h3 56. Ke2 Kg3 57. Kf1 Qc4# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "11.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Scotch: Classical"]
+[ECO "C45"]
+[Termination "checkmate"]
+[PlyCount "138"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8. Bh6 gxh6 9. Bxf7+ Kg7 10. Nf3 Qxf3 11. Qxf3 Bxf2+ 12. Kxf2 Rxf7 13. Kg3 Rxf3+ 14. Kxf3 d6 15. Nd2 Be6 16. Kg3 Nf5+ 17. exf5 Kf8 18. Nf3 Bd5 19. f6 Bxf3 20. Kxf3 Ne5+ 21. Ke4 c5 22. Rhf1 Rc8 23. Kf4 Nd3+ 24. Ke4 Ne5 25. Rf3 Nxf3 26. Kxf3 Rc6 27. Rd1 d5 28. Rd3 c4 29. Rd2 Rxf6+ 30. Kg4 Rg6+ 31. Kh5 Rg5+ 32. Kxh6 Rg8 33. Rf2+ Ke8 34. Rf1 Rxg2 35. h4 Rxb2 36. Rf2 Rxf2 37. a4 Kf7 38. a5 Rh2 39. a6 Rxh4+ 40. Kg5 Rh2 41. axb7 Rb2 42. b8=Q Rxb8 43. Kf4 Rb2 44. Kg3 Kg6 45. Kg4 Ra2 46. Kf4 Kf6 47. Kg4 Rb2 48. Kh4 Kf5 49. Kg3 Rb3 50. Kg2 h5 51. Kf1 h4 52. Ke1 Ra3 53. Kf2 a5 54. Kg2 Ra1 55. Kh3 d4 56. cxd4 c3 57. Kg2 c2 58. Kh3 a4 59. Kxh4 Ke4 60. Kh5 Kxd4 61. Kg6 c1=Q 62. Kg7 Ke3 63. Kf6 Qc5 64. Kf7 Qd4 65. Ke6 Ra2 66. Kf5 Ra1 67. Kg6 Ra2 68. Kg5 Ra1 69. Kg6 Rf1 70. Kh7 Rf5 71. Kh6 Rc5 72. Kg6 Rc6+ 73. Kf7 Rh6 74. Kf8 Rc6 75. Kg8 Rc7 76. Kf8 Qd8# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "11.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Scotch: Classical"]
+[ECO "C45"]
+[Termination "checkmate"]
+[PlyCount "151"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8. Bh6 d5 9. Be2 Bg4 10. Nb5 Bd4 11. f4 Qe5 12. fxe5 Nf5 13. Nxc7 f6 14. a3 a6 15. b3 a5 16. g3 a4 17. h3 b6 18. b4 b5 19. c4 g6 20. h4 g5 21. c5 Bxa1 22. h5 Nxg3 23. Bxb5 Bxd1 24. exf6 Bc3+ 25. Nd2 Bxd2+ 26. Kxd1 Rac8 27. f7+ Kh8 28. Bxc6 Rxf7 29. Nb5 Rf6 30. Kc2 Bxb4 31. axb4 Rf2+ 32. Kb1 Rf6 33. Bg7+ Kxg7 34. exd5 Rcf8 35. Bd7 Rf1+ 36. Rxf1 Rxf1+ 37. Kc2 Kf8 38. Nd4 Ra1 39. Bg4 Nxh5 40. Kb2 Nf6 41. Be2 Re1 42. Ne6+ Ke7 43. Nd4 Rxe2+ 44. Nxe2 a3+ 45. Kc1 Nxd5 46. Nd4 a2 47. Kb2 Kf6 48. Kxa2 Nf4 49. Kb1 Ne6 50. Nxe6 Kxe6 51. b5 Kd5 52. b6 g4 53. b7 Kxc5 54. b8=Q Kd5 55. Qb5+ Ke6 56. Qa5 Kf7 57. Kc2 Kf6 58. Kd2 h5 59. Qxh5 Kg7 60. Qg5+ Kh8 61. Qxg4 Kh7 62. Qg5 Kh8 63. Ke3 Kh7 64. Kf4 Kh8 65. Qe7 Kg8 66. Qd7 Kh8 67. Qc7 Kg8 68. Qe7 Kh8 69. Qd7 Kg8 70. Qc7 Kh8 71. Qb7 Kg8 72. Qa7 Kh8 73. Kg5 Kg8 74. Qe7 Kh8 75. Qd7 Kg8 76. Qc7 Kh8 77. Qe7 Kg8 78. Qd7 Kh8 79. Qc7 Kg8 80. Qb7 Kh8 81. Qc8+ Kh7 82. Kf6 Kh6 83. Qh8# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "14.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "King's Gambit: Kieseritzky"]
+[ECO "C39"]
+[Termination "checkmate"]
+[PlyCount "80"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Be2 Bh6 9. O-O Qd7 10. Bxg4 f5 11. Bxf5 Qc6 12. d5 f3 13. dxc6 f2+ 14. Nxf2 Rf8 15. Qh5+ Kd8 16. Qe8+ Kxe8 17. Bxh6 Nf6 18. cxb7 Bxb7 19. Re1+ Kf7 20. Be6+ Kg6 21. Bd5 Nxd5 22. c4 Kxh6 23. Nd2 Kh5 24. Nf3 Rxf3 25. Ne4 Rf8 26. Rf1 Rxf1+ 27. Rxf1 Kxh4 28. cxd5 Kg4 29. Nxd6 cxd6 30. Rf7 Bxd5 31. Rg7+ Kf4 32. Rxh7 Be4 33. Rh3 Kg5 34. Rc3 a5 35. Rc7 Kf4 36. Rc4 Ke3 37. Rxe4+ Kxe4 38. a4 Ke3 39. Kh2 Ra6 40. b4 axb4 41. Kg1 b3 42. g4 Rc6 43. g5 Rc2 44. a5 b2 45. g6 d5 46. g7 d4 47. g8=Q b1=Q# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "14.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "King's Gambit: Kieseritzky"]
+[ECO "C39"]
+[Termination "checkmate"]
+[PlyCount "106"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Be2 Ng3 9. Be3 fxe3 10. Ne5 dxe5 11. Bd3 e2 12. Qc1 Bb4+ 13. Nc3 Bxc3+ 14. bxc3 e4 15. c4 Qxd4 16. Kd2 e3+ 17. Ke1 Qc3+ 18. Qd2 exd2+ 19. Kf2 e1=Q+ 20. Raxe1+ dxe1=Q+ 21. Rxe1+ Kf8 22. Re8+ Kxe8 23. a4 Qd4+ 24. Kxg3 Be6 25. a5 h6 26. a6 Qxd3+ 27. cxd3 Nxa6 28. Kf4 Nc5 29. g3 Rd8 30. Ke5 f6+ 31. Kxf6 Na4 32. Kxe6 Rf8 33. Ke5 Ke7 34. d4 c5 35. d5 a5 36. Ke4 Kd6 37. Kd3 Ke5 38. Kc2 Rf3 39. Kc1 Rd3 40. Kc2 Rxg3 41. d6 Rxd6 42. Kc1 Rg2 43. h5 Rh2 44. Kb1 Rf6 45. Kc1 Rff2 46. Kd1 g3 47. Ke1 Rxh5 48. Kd1 g2 49. Kc1 Rb2 50. Kd1 b6 51. Kc1 b5 52. cxb5 c4 53. Kd1 c3 54. Kc1 Nc5 55. Kd1 Rd2+ 56. Kc1 Ne4 57. Kb1 a4 58. b6 a3 59. b7 Rb2+ 60. Ka1 g1=Q# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "16.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Slav: Chebanenko"]
+[ECO "D15"]
+[Termination "checkmate"]
+[PlyCount "139"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 a6 5. e3 b5 6. b3 Bg4 7. Be2 e6 8. Nxb5 Bxf3 9. gxf3 Bb4+ 10. Bd2 cxb5 11. Bxb4 Qc7 12. Ba5 Qd7 13. f4 b4 14. Rb1 h6 15. f5 exf5 16. f4 Nc6 17. O-O dxc4 18. bxc4 b3 19. axb3 Ra7 20. Bb6 Ra8 21. d5 Nxd5 22. cxd5 Rb8 23. Bc5 Rb5 24. Bxb5 axb5 25. Qf3 Nb8 26. Ba7 Qxa7 27. Rfd1 Qxe3+ 28. Qxe3+ Kf8 29. Qa7 Kg8 30. Rd3 Kh7 31. Qxf7 b4 32. Rg3 Rg8 33. Rd3 Rd8 34. Qxf5+ Kh8 35. Qe5 Nd7 36. Qe7 Kh7 37. f5 Ra8 38. Rg3 Rg8 39. Rd3 Nc5 40. Qxg7+ Rxg7+ 41. Rg3 Rxg3+ 42. hxg3 Nd3 43. f6 Ne5 44. Rd1 Kg6 45. Rf1 Kh5 46. Kg2 Kg6 47. Kg1 Kh5 48. f7 Ng6 49. Rf5+ Kg4 50. f8=R Nxf8 51. Rxf8 Kxg3 52. d6 Kh4 53. d7 Kg3 54. Rb8 Kf3 55. d8=Q Ke2 56. Rxb4 h5 57. Ra4 h4 58. Qe8+ Kd3 59. Kh1 Kc2 60. Qe5 h3 61. Qe8 h2 62. Kg2 Kd2 63. Qe5 Kc2 64. Kxh2 Kxb3 65. Qc7 Kxa4 66. Qb8 Ka5 67. Kg3 Ka6 68. Kf4 Ka5 69. Ke5 Ka6 70. Kd6 Ka5 71. Qb7 Ka4 72. Qb8 Ka5 73. Qe8 Kb6 74. Qb8+ Ka6 75. Qb4 Ka7 76. Kc7 Ka8 77. Qb8# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "16.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Slav: Chebanenko"]
+[ECO "D15"]
+[Termination "checkmate"]
+[PlyCount "82"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 a6 5. e3 b5 6. b3 Bg4 7. Be2 e6 8. O-O b4 9. Nb5 dxc4 10. bxc4 h5 11. Nc7+ Qxc7 12. d5 Bxf3 13. gxf3 Bc5 14. d6 Qd7 15. e4 Ra7 16. Bh6 b3 17. axb3 e5 18. Ra4 Rh7 19. f4 Qh3 20. d7+ Nfxd7 21. Qd6 Bxf2+ 22. Rxf2 Rxh6 23. Qxb8+ Nxb8 24. fxe5 Qd7 25. Rf3 Rh7 26. Rd3 a5 27. Rxd7 Nxd7 28. Rxa5 Rxa5 29. Kf2 Nxe5 30. h4 Ra2 31. Kf1 Rxe2 32. Kxe2 Kd7 33. Kd2 Nf3+ 34. Ke3 Nxh4 35. Ke2 Nf3 36. Kxf3 g5 37. Ke2 f5 38. exf5 Re7+ 39. Kd2 Rf7 40. f6 Rxf6 41. c5 g4 42. Kc1 Rf2 43. Kb1 g3 44. Kc1 g2 45. b4 Ke8 46. b5 cxb5 47. c6 Kf8 48. c7 g1=Q# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "15.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "QGD: Tartakower"]
+[ECO "D58"]
+[Termination "checkmate"]
+[PlyCount "158"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3 Bb7 9. Nb5 dxc4 10. Bg5 Bb4+ 11. Kf1 cxd3 12. d5 Qxd5 13. Bxf6 gxf6 14. Nxc7 Qxf3 15. Qxf3 Bxf3 16. Kg1 Bxg2 17. Nb5 Bxh1 18. a3 Bb7 19. axb4 Kh7 20. f3 Bxf3 21. Nd4 Rg8+ 22. Kf1 Be2+ 23. Nxe2 dxe2+ 24. Kf2 Rg2+ 25. Kxg2 e1=Q 26. Rxe1 Nc6 27. b5 Rd8 28. bxc6 Rd2+ 29. Kg3 Rxb2 30. Rb1 Rxb1 31. c7 f5 32. e4 fxe4 33. c8=R Rb3+ 34. Kf4 Rb4 35. Kg4 Rb2 36. h4 e3 37. Rc7 Kg7 38. Rxa7 b5 39. Kh5 e2 40. Ra1 b4 41. Re1 b3 42. Rg1+ Kh8 43. Rg2 e1=Q 44. Rxb2 Qe5+ 45. Kg4 Qf5+ 46. Kg3 Qd3+ 47. Kg2 Qg6+ 48. Kf1 Qg7 49. Rxb3 Qh7 50. Rb8+ Kg7 51. Kg1 Kf6 52. Rb5 Qg6+ 53. Kh1 Qe4+ 54. Kg1 Qe1+ 55. Kg2 Qxh4 56. Rb7 Qg5+ 57. Kf1 Kg6 58. Ke1 f6 59. Rb5 Qe3+ 60. Kf1 Qd3+ 61. Ke1 Qxb5 62. Kd2 Qg5+ 63. Kc2 Kf5 64. Kb3 Qc1 65. Kb4 Qf4+ 66. Kc3 e5 67. Kb3 Qe4 68. Kb2 Qd3 69. Kc1 e4 70. Kb2 Qc4 71. Ka3 Ke5 72. Kb2 f5 73. Ka3 Qd5 74. Kb4 Qd3 75. Ka5 Qc4 76. Kb6 e3 77. Kb7 e2 78. Kb8 Qd4 79. Kc7 Qc4+ 80. Kd7 Qc5 81. Ke8 Qa7 82. Kf8 Kf6 83. Ke8 Ke6 84. Kd8 Kd6 85. Ke8 Qg7 86. Kd8 e1=Q 87. Kc8 Qc7# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "15.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "QGD: Tartakower"]
+[ECO "D58"]
+[Termination "checkmate"]
+[PlyCount "112"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3 Bb7 9. Nb5 dxc4 10. Bg5 Bb4+ 11. Kf1 cxd3 12. d5 Qxd5 13. Bxf6 gxf6 14. Qc1 d2 15. Nxd2 Bxd2 16. Qxd2 Qxb5+ 17. Kg1 Qd5 18. Qxd5 Bxd5 19. f3 Kh7 20. e4 a5 21. a4 Bc4 22. h4 Ba6 23. Ra3 Nc6 24. Rd3 Rad8 25. Rxd8 Rxd8 26. Rh2 Nd4 27. Rh1 b5 28. axb5 Rb8 29. bxa6 Rxb2 30. g3 Nxf3+ 31. Kf1 Nd2+ 32. Ke2 a4 33. Kd3 Nxe4 34. Re1 Nc3 35. Kxc3 Rb3+ 36. Kc2 Rxg3 37. a7 Rh3 38. Ra1 Rxh4 39. Kc1 Rh1+ 40. Kc2 Rxa1 41. Kb2 Rh1 42. Ka3 f5 43. Ka2 a3 44. Kb3 a2 45. Kxa2 Rg1 46. Kb2 Rg8 47. Kc2 f4 48. Kd3 Kg6 49. a8=R Rxa8 50. Kc2 Kf5 51. Kc1 f3 52. Kc2 f6 53. Kb2 Ra7 54. Kc1 f2 55. Kd2 f1=Q 56. Kc2 Ra2+ 57. Kc3 Qd1 58. Kc4 Kf4 59. Kb4 Qd4+ 60. Kb3 Rb2+ 61. Ka3 Qb6 62. Ka4 Qb7 63. Ka5 Qf3 64. Ka4 Qa8# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "17.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Slav: Winawer"]
+[ECO "D10"]
+[Termination "checkmate"]
+[PlyCount "97"]
+
+1. d4 d5 2. c4 c6 3. Nc3 e5 4. dxe5 d4 5. Ne4 Qa5+ 6. Bd2 Qxe5 7. Ng3 Qc7 8. Ba5 Bb4+ 9. Bxb4 Bg4 10. f3 c5 11. e4 cxb4 12. Be2 g5 13. Qxd4 Ne7 14. Qxh8+ Kd7 15. Rd1+ Kc6 16. Qe8+ Bd7 17. Qxb8 Rxb8 18. f4 Kc5 19. Rxd7 Qxd7 20. fxg5 Nc6 21. Nf3 Ra8 22. Nf5 b3 23. axb3 Qd8 24. Nh6 Nd4 25. Nxd4 Kxd4 26. Nxf7 Qc7 27. e5 Ke3 28. Nh6 Qd8 29. Nf5+ Ke4 30. Nh6 Qe7 31. g6 hxg6 32. e6 Qh4+ 33. Kd2 Qxh6+ 34. Kc2 Qg5 35. h4 Qxg2 36. Re1 Ke3 37. h5 gxh5 38. c5 Qxe2+ 39. Rxe2+ Kxe2 40. e7 Re8 41. Kc3 Rxe7 42. Kc2 Rh7 43. b4 Kf3 44. Kd2 Kg3 45. Kc1 h4 46. c6 Rc7 47. b5 b6 48. Kd2 h3 49. Kc2 h2 50. Kd2 h1=Q 51. Kc2 Re7 52. c7 Re2+ 53. Kb3 Qc1 54. c8=R Rxb2+ 55. Ka3 Qa1# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "17.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Slav: Winawer"]
+[ECO "D10"]
+[Termination "checkmate"]
+[PlyCount "99"]
+
+1. d4 d5 2. c4 c6 3. Nc3 e5 4. dxe5 d4 5. Ne4 Qa5+ 6. Bd2 Qxe5 7. Ng3 Qc7 8. Ba5 Bb4+ 9. Bxb4 Bg4 10. Ba5 Qxa5+ 11. Qd2 Qc7 12. Nf3 Bxf3 13. exf3 f5 14. Bd3 f4 15. Qxf4 Qxf4 16. Kd1 Qg5 17. Ne4 h6 18. Nxg5 hxg5 19. f4 gxf4 20. Kd2 Nf6 21. Rhe1+ Kf8 22. Re8+ Kxe8 23. Re1+ Kf7 24. Re7+ Kxe7 25. Bf1 Ne4+ 26. Kc1 Rxh2 27. f3 g5 28. a4 Rh1 29. fxe4 Rxf1+ 30. Kd2 Rf2+ 31. Kc1 Rxg2 32. Kb1 f3 33. Kc1 g4 34. Kb1 d3 35. a5 Rxb2+ 36. Kxb2 Kf7 37. Kc3 f2 38. Kd2 f1=Q 39. e5 Qe2+ 40. Kc3 Qf1 41. e6+ Kxe6 42. a6 Qd1 43. c5 b6 44. Kd4 bxc5+ 45. Kxc5 Kf7 46. Kd4 Qb3 47. Ke4 Qd5+ 48. Ke3 d2 49. Ke2 Qd4 50. Kf1 Nxa6 51. Kg2 Nb8 52. Kf1 a5 53. Kg2 Ra6 54. Kf1 Qa1+ 55. Ke2 d1=Q+ 56. Kf2 Qf3# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "18.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Semi-Slav: Meran"]
+[ECO "D47"]
+[Termination "checkmate"]
+[PlyCount "101"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 Bb7 9. Nxb5 g5 10. d5 Bb4+ 11. Kf1 cxb5 12. Bd2 g4 13. Bxb4 Nxd5 14. Ba5 Qxa5 15. b4 Qc7 16. Nd4 e5 17. h3 exd4 18. a4 Nxe3+ 19. fxe3 Qg3 20. Rg1 Nc5 21. bxc5 Kd7 22. Bf5+ Ke7 23. Be4 Bxe4 24. Qxd4 Bd3+ 25. Qxd3 Qf2+ 26. Kxf2 bxa4 27. Qe4+ Kf6 28. Qxg4 Ke5 29. Rgf1 Rhg8 30. Ke1 Rxg4 31. Rxf7 Kd5 32. hxg4 Ke6 33. Rxh7 Kd5 34. e4+ Kxe4 35. Rxa4+ Kd5 36. Rd7+ Kxc5 37. Rdxa7 Re8+ 38. Kd1 Re7 39. Rxe7 Kb5 40. Rea7 Kc5 41. Kc1 Kd6 42. Rf7 Kc5 43. g5 Kb6 44. Kb1 Kc6 45. Kc1 Kc5 46. Rf3 Kb5 47. Rfa3 Kc6 48. Rb3 Kc5 49. Rba3 Kb5 50. Kb1 Kc6 51. Kc1 Kb5 52. g6 Kc6 53. g7 Kb7 54. Rc3 Kb6 55. Rca3 Kc6 56. g4 Kb7 57. Rc3 Kb6 58. g8=Q Kb7 59. Qb3# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "18.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1/2-1/2"]
+[Opening "Semi-Slav: Meran"]
+[ECO "D47"]
+[Termination "threefold_repetition"]
+[PlyCount "161"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 Bb7 9. Nxb5 cxb5 10. O-O Bb4 11. Ne5 Qc7 12. Nxf7 Kxf7 13. f3 Nh5 14. d5 e5 15. d6 Qc8 16. f4 Qc4 17. Qxh5+ g6 18. Qxe5 Nxe5 19. Bxc4+ Nxc4 20. f5 gxf5 21. h4 Rhf8 22. Rxf5+ Ke6 23. Rxf8 Rxf8 24. a3 Rf1+ 25. Kxf1 Bc3 26. bxc3 Ne5 27. e4 Bxe4 28. Bh6 Nd3 29. Kg1 Kxd6 30. Rd1 Ke6 31. Rxd3 Bxd3 32. c4 Bxc4 33. a4 bxa4 34. g4 Bd5 35. Bf4 Bb7 36. Bh6 Kd5 37. g5 Ke5 38. Bg7+ Ke6 39. g6 hxg6 40. Ba1 Kf5 41. Bg7 Be4 42. Bh6 a5 43. Kf2 Kg4 44. Ke3 Kf5 45. Kd2 Kg4 46. Ke3 Kf5 47. Kd4 a3 48. Kc3 a2 49. Kb2 g5 50. hxg5 Kg4 51. Kxa2 Kf3 52. Ka3 Kg4 53. Kb2 Kf5 54. Kc1 Kf4 55. g6+ Kg3 56. g7 Bd5 57. Kb2 Bg8 58. Kb1 Bd5 59. Kc1 Bg8 60. Kd2 Bd5 61. Kc1 Bc4 62. Kb2 Be6 63. Kc1 Bc4 64. Bd2 Bg8 65. Bxa5 Bh7 66. Bd2 Bg8 67. Bh6 Bc4 68. Kb2 Be6 69. Kc1 Bg8 70. Kb2 Bh7 71. Kc1 Bg8 72. Kb2 Bh7 73. Kc1 Bg8 74. Kb1 Bd5 75. Kb2 Bc4 76. Kc1 Bg8 77. Kc2 Bh7+ 78. Kc1 Kg2 79. g8=Q+ Bxg8 80. Bf8 Bh7 81. Bg7 Bg8 82. Bh8 Bh7 83. Bg7 Bg8 84. Bh8 Bh7 85. Bg7 Bg8 86. Bh8 Bh7 87. Bg7 Bg8 88. Bh8 Bh7 89. Bg7 1/2-1/2
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "19.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "QGA: Central"]
+[ECO "D20"]
+[Termination "checkmate"]
+[PlyCount "114"]
+
+1. d4 d5 2. c4 dxc4 3. e4 e5 4. Nf3 exd4 5. Bxc4 Bb4+ 6. Nbd2 Nc6 7. O-O Bg4 8. Be2 Nge7 9. e5 Kf8 10. a4 g5 11. a5 d3 12. Bxd3 Qxd3 13. e6 Qxf1+ 14. Qxf1 h5 15. Qd1 Rd8 16. exf7 h4 17. Ra4 Kxf7 18. Nxg5+ Kf6 19. Qxg4 Rdg8 20. Qe6+ Kxg5 21. Nc4+ Kh5 22. Be3 Rxg2+ 23. Kxg2 h3+ 24. Kxh3 Ne5 25. Qxe5+ Kg6+ 26. Qxh8 c5 27. Qe5 Nc6 28. Kh4 Nxe5 29. Nxe5+ Kf5 30. Bh6 Kxe5 31. Kh5 Kf5 32. f3 Bd2 33. f4 Bb4 34. b3 Bc3 35. h3 Kf6 36. Kg4 Kg6 37. Bf8 Bb4 38. f5+ Kf6 39. Bh6 Bc3 40. h4 Bb4 41. Kf3 Kxf5 42. h5 Kf6 43. a6 b5 44. Rxb4 cxb4 45. Kf4 Ke6 46. Bf8 Kd5 47. h6 Kd4 48. Bxb4 Kd5 49. h7 Kd4 50. Kg5 Ke4 51. Bf8 b4 52. Bxb4 Kd4 53. Bf8 Kc3 54. Bc5 Kc2 55. Bxa7 Kc3 56. h8=Q+ Kc2 57. Qe5 Kc1 58. Be3+ Kd1 59. a7 Ke2 60. Kf4 Kf1 61. Bb6 Kg2 62. Be3 Kh1 63. a8=Q+ Kh2 64. Qeh8# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "19.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "QGA: Central"]
+[ECO "D20"]
+[Termination "checkmate"]
+[PlyCount "150"]
+
+1. d4 d5 2. c4 dxc4 3. e4 e5 4. Nf3 exd4 5. Bxc4 Bb4+ 6. Nbd2 Nc6 7. O-O Bg4 8. Be2 d3 9. Bxd3 Qxd3 10. h4 g5 11. e5 Nd4 12. Nxd4 Qxd4 13. Qxg4 Nf6 14. exf6 c5 15. Nb3 Qd6 16. Nxc5 Kf8 17. Bd2 Bxc5 18. hxg5 Qc6 19. Qf3 Qxf3 20. gxf3 Bxf2+ 21. Kxf2 a5 22. Be3 b6 23. Rad1 Rg8 24. Rd3 a4 25. Ke1 Rxg5 26. Bd4 Ra7 27. f4 Rg4 28. Bxb6 Re7+ 29. fxe7+ Kxe7 30. Rg1 Rxg1+ 31. Bxg1 Ke6 32. Bd4 h5 33. Bg7 Kf5 34. Bh6 Kg6 35. f5+ Kxh6 36. Ra3 Kg5 37. Kd1 h4 38. Kc1 h3 39. Rxh3 Kxf5 40. Ra3 Kf4 41. Rxa4+ Ke5 42. Ra7 Kf4 43. Ra3 Kg4 44. Ra7 Kf4 45. Rd7 Kg4 46. Ra7 Kf4 47. Rc7 Kf3 48. Ra7 Kg2 49. Rd7 f6 50. Ra7 Kg1 51. Ra3 Kg2 52. Rb3 Kh2 53. Re3 Kg2 54. Ra3 f5 55. Ra6 f4 56. Ra3 f3 57. Rb3 f2 58. Kc2 Kh1 59. Rf3 Kg1 60. Kc1 Kg2 61. Rf4 f1=Q+ 62. Rxf1 Kxf1 63. b3 Kg2 64. b4 Kh3 65. b5 Kh4 66. b6 Kh5 67. b7 Kh6 68. b8=Q Kh7 69. a3 Kg7 70. Qh8+ Kxh8 71. a4 Kg8 72. a5 Kh8 73. a6 Kg8 74. a7 Kh8 75. a8=Q+ Kh7 76. Qg2 Kh8 77. Kd2 Kh7 78. Ke3 Kh8 79. Kf4 Kh7 80. Kf5 Kh8 81. Kg6 Kg8 82. Qa8# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "21.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Grünfeld: Bf4"]
+[ECO "D82"]
+[Termination "checkmate"]
+[PlyCount "145"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Bf4 Bg7 5. e3 c5 6. dxc5 Qa5 7. Rc1 Ne4 8. Bxb8 Bh3 9. Be2 Bxc3+ 10. bxc3 Qb4 11. cxb4 Be6 12. Be5 Ng3 13. cxd5 b5 14. Bxb5+ Kf8 15. dxe6 Nxh1 16. Qf3 f6 17. Bxf6 exf6 18. Rc3 Ng3 19. Qxa8+ Ke7 20. Qxa7+ Kxe6 21. Bc4+ Kf5 22. Qd7+ Kg5 23. Nh3+ Kh6 24. Qd1 Nf5 25. Bb5 Rf8 26. f4 Nxe3 27. Be2 Nxd1 28. Rf3 Re8 29. Rd3 Kg7 30. Rd7+ Kh8 31. Rd3 Kg7 32. Kxd1 h5 33. f5 Re3 34. Rxe3 gxf5 35. Kc1 f4 36. Nxf4 h4 37. Rd3 h3 38. c6 hxg2 39. Nxg2 Kh7 40. Ne3 Kg8 41. c7 Kf7 42. Nc4 Kg7 43. h3 Kh6 44. Na3 f5 45. Nc4 Kg5 46. Na3 Kh4 47. Nc4 f4 48. Bg4 Kg5 49. a3 Kg6 50. Na5 Kh7 51. Nc4 Kg6 52. a4 Kg7 53. Na5 Kh7 54. Nc4 Kg6 55. Na5 Kg7 56. Nc4 Kf6 57. Rc3 Kg5 58. a5 Kg6 59. b5 Kf6 60. b6 Kg7 61. a6 Kh7 62. a7 f3 63. Rxf3 Kg6 64. a8=Q Kg7 65. Rf4 Kg6 66. Rf3 Kg7 67. b7 Kh7 68. b8=Q Kg7 69. Be6 Kg6 70. Bf5+ Kh5 71. Bg4+ Kh6 72. Qab7 Kg7 73. Nb2 Kh7 74. Nd1 Kg7 75. Nb2 Kh7 76. Nd3 Kg7 77. Nb2 Kh7 78. Qg8+ Kh6 79. Qe6+ Kg5 80. Qf6# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "21.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Grünfeld: Bf4"]
+[ECO "D82"]
+[Termination "checkmate"]
+[PlyCount "33"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Bf4 Bg7 5. e3 c5 6. dxc5 Qa5 7. Rc1 Ne4 8. Bxb8 Bh3 9. Be2 Bxc3+ 10. bxc3 Qb4 11. cxb4 b5 12. Qd4 Nxc5 13. Qxh8+ Kd7 14. cxd5 a6 15. Bf1 Rxb8 16. Qxb8 Nd3+ 17. Bxd3 Bxg2 18. Bxb5+ axb5 19. Qxb5+ Kd8 20. Qb8+ Kd7 21. Qe5 e6 22. f4 exd5 23. Rc7+ Kd8 24. Qe7# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "20.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Grünfeld: Exchange Classical"]
+[ECO "D86"]
+[Termination "checkmate"]
+[PlyCount "149"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Bc4 c5 8. Ne2 O-O 9. Ng3 e5 10. dxe5 Qxd1+ 11. Kxd1 Bg4+ 12. Kc2 Bxe5 13. Bh6 Bg7 14. Be2 Bxh6 15. f3 g5 16. a4 Bxf3 17. gxf3 c4 18. Nf5 Bg7 19. Ne3 Bh6 20. a5 b6 21. Ra4 b5 22. Ra3 Nd7 23. Rf1 Bg7 24. h4 Rac8 25. f4 gxf4 26. Rxf4 Rc6 27. Rf1 b4 28. Ra4 b3+ 29. Kb2 Rf6 30. Rxf6 Bxf6 31. Nf5 Kh8 32. a6 Rg8 33. Nd6 Rg4 34. Nxf7+ Kg7 35. Bxg4 Kxf7 36. Bxd7 Bxh4 37. Bg4 Bg5 38. Kb1 Bf4 39. Bh5+ Kg7 40. Bg4 Kf7 41. Bh5+ Kf8 42. Bg4 Kf7 43. Rxc4 h5 44. Be2 Bg5 45. Rb4 h4 46. Rxb3 h3 47. Rb7+ Kf6 48. Rxa7 Ke6 49. Rh7 h2 50. Rxh2 Be3 51. Rh7 Ke5 52. a7 Bxa7 53. Rxa7 Kf4 54. Ra4 Ke3 55. Ra2 Kf2 56. Kc1 Kg2 57. Ra4 Kf2 58. Bb5 Kf3 59. Kc2 Kg2 60. Be2 Kh3 61. Kd3 Kg3 62. c4 Kh2 63. c5 Kh3 64. c6 Kh4 65. c7 Kg3 66. c8=Q Kg2 67. Bg4 Kg3 68. Ra1 Kh2 69. Ke2 Kg2 70. Kd3 Kf2 71. Ra4 Kg3 72. Ra1 Kh4 73. Ra4 Kg3 74. Bh5 Kh2 75. Bg4 Kg3 76. Ra1 Kf4 77. Ra4 Kg5 78. e5 Kg6 79. Qe8+ Kh6 80. Qc8 Kg7 81. Qe8 Kh6 82. Qe7 Kg6 83. Ra6# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "20.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Grünfeld: Exchange Classical"]
+[ECO "D86"]
+[Termination "checkmate"]
+[PlyCount "127"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Bc4 c5 8. Ne2 O-O 9. Ng3 e5 10. dxe5 Qxd1+ 11. Kxd1 Bg4+ 12. Kc2 Bxe5 13. Bd3 g5 14. c4 f6 15. Be3 a5 16. Kb1 b5 17. f4 gxf4 18. Bxf4 Bxf4 19. h4 Be5 20. a3 a4 21. Rf1 Be6 22. Nh5 Bxa1 23. Kxa1 Bxc4 24. Bxc4+ bxc4 25. Nxf6+ Kh8 26. Kb2 Nc6 27. Rf4 c3+ 28. Kxc3 Nd4 29. Rf3 h6 30. Rd3 Ra7 31. Ng4 c4 32. Rxd4 Rf3+ 33. gxf3 Kg7 34. Rd7+ Rxd7 35. Ne5 Rd3+ 36. Kb4 c3 37. Kxa4 Rd4+ 38. Kb3 Rd2 39. Kxc3 Rd7 40. Nxd7 Kg6 41. Ne5+ Kh5 42. f4 Kxh4 43. f5 Kg5 44. Nc4 h5 45. Kd4 h4 46. Kd5 h3 47. Nd6 h2 48. Nb5 h1=Q 49. a4 Qh7 50. f6 Qd7+ 51. Ke5 Qc6 52. Kd4 Kxf6 53. Kd3 Qxb5+ 54. axb5 Kg7 55. Kd4 Kh8 56. b6 Kg8 57. b7 Kh8 58. b8=Q+ Kh7 59. Qh8+ Kxh8 60. Kd5 Kg8 61. Ke6 Kh8 62. e5 Kg8 63. Ke7 Kh8 64. e6 Kg8 65. Ke8 Kh8 66. e7 Kg8 67. Kd8 Kh8 68. e8=Q+ Kh7 69. Ke7 Kg7 70. Qh5 Kg8 71. Kf6 Kf8 72. Qh8# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "23.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "King's Indian: Averbakh"]
+[ECO "E73"]
+[Termination "checkmate"]
+[PlyCount "92"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Be2 O-O 6. Bg5 c5 7. d5 h6 8. Bf4 e6 9. Nb5 Bd7 10. Be5 Bxb5 11. Bxf6 Ba4 12. Bxd8 Bxd1 13. Rxd1 exd5 14. cxd5 b5 15. Rd3 Nd7 16. Ba5 g5 17. Nf3 g4 18. Nh4 Bxb2 19. Bxg4 Ne5 20. Be2 Nxd3+ 21. Bxd3 Kh7 22. e5+ Kh8 23. f4 dxe5 24. Ng6+ fxg6 25. Bd2 e4 26. Bb1 b4 27. Bc1 Bc3+ 28. Bd2 Bxd2+ 29. Kxd2 b3 30. Bxe4 bxa2 31. Bd3 c4 32. Be2 Rfe8 33. Rf1 Rxe2+ 34. Kxe2 Rb8 35. Ra1 Rb2+ 36. Kf3 c3 37. Rxa2 Rxa2 38. h4 c2 39. Ke2 c1=Q+ 40. Kd3 g5 41. fxg5 Kg7 42. Kd4 hxg5 43. g3 Qc7 44. d6 Qc6 45. d7 Qc7 46. d8=Q Qxd8+ 47. Ke4 Qc7 48. h5 g4 49. h6+ Kf7 50. h7 Qc2+ 51. Ke5 Qc4 52. Kd6 Rh2 53. Ke5 Rh5+ 54. Kd6 Rd5# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "23.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "King's Indian: Averbakh"]
+[ECO "E73"]
+[Termination "checkmate"]
+[PlyCount "139"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Be2 O-O 6. Bg5 c5 7. d5 h6 8. Bf4 e6 9. Be3 exd5 10. cxd5 Bg4 11. Rc1 Bxe2 12. Qxe2 Qc7 13. Nb5 Qd7 14. Nf3 Qxb5 15. Qxb5 g5 16. Qa5 b6 17. b4 bxa5 18. bxa5 g4 19. Bxh6 Bxh6 20. Rc2 Nxe4 21. Ng5 Nxg5 22. f3 Nxf3+ 23. gxf3 gxf3 24. Kf2 f5 25. Kxf3 f4 26. h4 c4 27. Rxc4 Kf7 28. Rxf4+ Bxf4 29. Kxf4 Nd7 30. Kg3 Rg8+ 31. Kf3 Ne5+ 32. Ke4 Rg4+ 33. Kf5 Nd3 34. Kxg4 Rf8 35. Rf1+ Kg8 36. Rf3 Rxf3 37. Kxf3 Kf7 38. Ke2 Nc1+ 39. Kd2 Nxa2 40. Kc2 Nb4+ 41. Kc3 Nxd5+ 42. Kb2 Nf4 43. a6 Ne2 44. Kc2 Kg7 45. Kd3 Nf4+ 46. Ke3 Ne6 47. Ke4 Kf6 48. Kd5 Kf5 49. Kxd6 Nf4 50. Kc6 Ke6 51. h5 Ne2 52. h6 Nd4+ 53. Kc7 Ke5 54. h7 Kf5 55. h8=Q Nb5+ 56. Kc6 Nd4+ 57. Qxd4 Kg5 58. Qxa7 Kh6 59. Qb8 Kh7 60. Qh8+ Kxh8 61. a7 Kg8 62. a8=Q+ Kh7 63. Qe8 Kg7 64. Qd8 Kh7 65. Qf6 Kg8 66. Qe7 Kh8 67. Qd7 Kg8 68. Qc7 Kh8 69. Qe7 Kg8 70. Qd7 Kh8 71. Qc7 Kg8 72. Qb7 Kh8 73. Qa7 Kg8 74. Qc5 Kh8 75. Kd7 Kg8 76. Ke8 Kh8 77. Kf8 Kh7 78. Qh5# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "22.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "King's Indian: Mar del Plata"]
+[ECO "E99"]
+[Termination "checkmate"]
+[PlyCount "99"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 8. d5 Ne7 9. Ne1 Nd7 10. Be3 f5 11. f3 f4 12. Nb5 fxe3 13. f4 c6 14. Nf3 g5 15. Nc3 g4 16. c5 gxf3 17. cxd6 Qa5 18. Nb5 Qe1 19. Rxe1 f2+ 20. Kf1 cxb5 21. dxe7 fxe1=Q+ 22. Kxe1 exf4 23. exf8=Q+ Kxf8 24. Bxb5 Bxb2 25. Bxd7 Bxd7 26. Kf1 Bxa1 27. Qe1 Bb5+ 28. Kg1 Bc3 29. Qxc3 Kf7 30. Qc7+ Bd7 31. Qxd7+ Kf6 32. Qxb7 Rf8 33. Qxa7 f3 34. h4 fxg2 35. Qc7 Rg8 36. Qc3+ Kf7 37. Qc7+ Kf6 38. Qf4+ Kg7 39. Kxg2 Kh8+ 40. Kf3 Re8 41. Ke2 h5 42. Qf3 Ra8 43. Qf6+ Kg8 44. Qe6+ Kg7 45. Qe5+ Kh7 46. Qc7+ Kg8 47. Qc1 Rxa2+ 48. Kxe3 Ra1 49. Qxa1 Kf7 50. Qc1 Ke7 51. e5 Kf7 52. Qa3 Kg7 53. Kd3 Kf7 54. Qc5 Kg7 55. Qc8 Kg6 56. Qc7 Kf5 57. Ke3 Kg4 58. Qc1 Kg3 59. Qh1 Kg4 60. Qg1+ Kf5 61. Qg5# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "22.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "King's Indian: Mar del Plata"]
+[ECO "E99"]
+[Termination "checkmate"]
+[PlyCount "153"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 8. d5 Ne7 9. Ne1 Nd7 10. Be3 f5 11. f3 f4 12. Nb5 Bh6 13. Nd3 a6 14. Bxf4 Bxf4 15. Nd4 Be3+ 16. Kh1 Bh6 17. f4 exd4 18. f5 gxf5 19. exf5 Rxf5 20. Rxf5 a5 21. Rf1 Bg5 22. h4 Bxh4 23. c5 Nxd5 24. cxd6 Qg5 25. Rf5 Qd8 26. Rf6 Ne3 27. dxc7 Qxf6 28. Qd2 Qg5 29. g3 Nc2 30. Qxg5+ Bxg5 31. Rc1 Bxc1 32. a4 Bxb2 33. Nxb2 Ne3 34. Kg1 Kg7 35. g4 Nd5 36. g5 Nxc7 37. Bf3 Nb8 38. Bh1 Bg4 39. Nc4 Kg6 40. Na3 Ne6 41. Bxb7 Bf3 42. Bxf3 Kxg5 43. Bxa8 d3 44. Nc4 Nc6 45. Bxc6 Nd4 46. Nb2 d2 47. Bh1 d1=Q+ 48. Nxd1 Nf3+ 49. Bxf3 Kf4 50. Be2 h6 51. Nc3 Kg3 52. Nb5 Kh3 53. Kf2 Kh2 54. Kf3 Kh3 55. Ke4 Kh2 56. Ke5 Kg2 57. Kd6 Kf2 58. Nd4 Ke3 59. Kd5 Kf2 60. Kd6 Ke3 61. Kd5 Kf2 62. Kd6 Ke3 63. Ke5 Kf2 64. Kd5 Ke1 65. Kd6 Kf2 66. Kc7 Ke1 67. Nf5 Kxe2 68. Nxh6 Ke3 69. Nf5+ Kf4 70. Nd6 Kg4 71. Kc8 Kg3 72. Nc4 Kf4 73. Nxa5 Kg5 74. Nb7 Kh6 75. a5 Kh7 76. a6 Kh8 77. a7 Kg8 78. a8=Q Kh8 79. Qa6 Kg8 80. Nd8 Kh8 81. Qh6+ Kg8 82. Nf7 Kxf7 83. Kd8 Kg8 84. Kd7 Kf7 85. Kd6 Kg8 86. Qh5 Kf8 87. Qh7 Ke8 88. Qg8# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "27.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Queen's Indian: 4.g3 Ba6"]
+[ECO "E15"]
+[Termination "checkmate"]
+[PlyCount "98"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. b3 Bb4+ 6. Bd2 Be7 7. Bg2 c6 8. Bc3 d5 9. Bd2 Qd7 10. Bh3 dxc4 11. bxc4 Bxc4 12. Ne5 Bb4 13. Bxb4 Ba6 14. e4 h6 15. Bf8 Rxf8 16. Nxd7 Kxd7 17. Nc3 Ke8 18. Rc1 Be2 19. Qd2 Nxe4 20. Qf4 Bh5 21. Nb5 Kd7 22. Qc7+ Ke8 23. Qb7 e5 24. Qxa8 a5 25. Nd6+ Nxd6 26. Rc5 bxc5 27. Bd7+ Kxd7 28. Qxa5 Nc4 29. Qxc5 g5 30. dxe5 Bg4 31. Qxc4 Bf3 32. Qxf7+ Rxf7 33. a3 Rf8 34. Kd2 Ke6 35. Rb1 Nd7 36. h4 g4 37. Rb7 Nxe5 38. Kc3 Kf5 39. Rh7 Be4 40. f3 gxf3 41. Rf7+ Rxf7 42. g4+ Kxg4 43. Kd4 Kf4 44. Kc3 Ke3 45. a4 Rb7 46. a5 Rb8 47. a6 Bh7 48. a7 Rf8 49. a8=Q Rxa8 50. h5 Ra1 51. Kb2 Rb1+ 52. Kc3 Kf4 53. Kd2 f2 54. Kc3 Kf5 55. Kd2 f1=Q 56. Ke3 Qd1 57. Kf2 Qf3# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "27.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Queen's Indian: 4.g3 Ba6"]
+[ECO "E15"]
+[Termination "checkmate"]
+[PlyCount "67"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. b3 Bb4+ 6. Bd2 Be7 7. Bg2 c6 8. Bc3 d5 9. Bd2 Qc8 10. O-O dxc4 11. bxc4 Nfd7 12. e4 Bb7 13. Be3 Kf8 14. Bh3 Bb4 15. a4 c5 16. dxc5 Bxe4 17. Nbd2 Nc6 18. cxb6 Bxf3 19. b7 Qxb7 20. Bc5+ Bxc5 21. Nxf3 Qc8 22. Qd2 Ndb8 23. Qc1 h6 24. Bxe6 fxe6 25. Qf4+ Ke7 26. Qg4 h5 27. Qg5+ Ke8 28. Qc1 Bb4 29. a5 Rf8 30. Ra4 Rxf3 31. Rxb4 Rf8 32. Rxb8 Nxb8 33. f3 Qc5+ 34. Kg2 Qd4 35. Rd1 Qxc4 36. Qxc4 Ke7 37. Rd3 e5 38. Qd5 Kf6 39. Qb7 Nc6 40. Rd6+ Kg5 41. Qxg7+ Kf5 42. Qg6# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "29.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Benoni: Four Pawns"]
+[ECO "A68"]
+[Termination "checkmate"]
+[PlyCount "171"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 exd5 5. cxd5 d6 6. e4 g6 7. f4 Bg7 8. Nf3 O-O 9. Be2 Re8 10. Nb5 Bg4 11. O-O Nbd7 12. Be3 Nxd5 13. exd5 Bxb2 14. Kf2 Bxf3 15. f5 Qg5 16. Bxg5 Bxe2 17. Qc2 Bxf1 18. Rxf1 Kf8 19. Bh6+ Bg7 20. Bxg7+ Kxg7 21. Qd2 gxf5 22. Kf3 Rf8 23. Kf4 b6 24. h4 Rac8 25. h5 h6 26. Rf3 a6 27. Rg3+ Kf6 28. Rg6+ fxg6 29. hxg6 axb5 30. g3 Ne5 31. Qc3 b4 32. Qb2 Kxg6 33. Qd2 Nd3+ 34. Qxd3 Ra8 35. a4 b5 36. a5 b3 37. Qxb3 b4 38. a6 Rxa6 39. Qd1 Ra2 40. Qc1 Rf2+ 41. Ke3 Rc2 42. Qxc2 Kg5 43. Kf3 f4 44. gxf4+ Rxf4+ 45. Ke2 Rf8 46. Qa4 Rf2+ 47. Kxf2 Kf4 48. Qa5 Ke5 49. Kg3 h5 50. Kh4 Kd4 51. Kxh5 Ke5 52. Kg5 Ke4 53. Kg4 Kxd5 54. Kf5 Kc4 55. Ke6 Kd3 56. Kxd6 Kc4 57. Qxc5+ Kd3 58. Ke7 Ke4 59. Kf8 Kf4 60. Kg8 Kg4 61. Kh8 Kh4 62. Kg8 Kg4 63. Kf8 Kh4 64. Ke8 Kg4 65. Kd8 Kh4 66. Kc8 Kg4 67. Kb8 Kh4 68. Ka8 Kg4 69. Kb7 Kh4 70. Kb8 Kg4 71. Kc8 Kh4 72. Kd8 Kg4 73. Ke8 Kh4 74. Kf8 Kg4 75. Kg8 Kh4 76. Kh8 Kg4 77. Kh7 Kh4 78. Kg7 Kg4 79. Kf7 Kh4 80. Ke7 Kg4 81. Kd7 Kh4 82. Kc7 Kg4 83. Kd6 Kh4 84. Kd7 Kg4 85. Ke7 Kh4 86. Kf7 Kg4 87. Kg7 Kh4 88. Kh7 Kg4 89. Kh6 Kh4 90. Qxb4+ Kh3 91. Kg6 Kg3 92. Kg5 Kh3 93. Kf4 Kh4 94. Qb7 Kh5 95. Qh7# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "29.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1/2-1/2"]
+[Opening "Benoni: Four Pawns"]
+[ECO "A68"]
+[Termination "threefold_repetition"]
+[PlyCount "107"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 exd5 5. cxd5 d6 6. e4 g6 7. f4 Bg7 8. Nf3 O-O 9. Be2 Re8 10. Nb5 Bg4 11. O-O a6 12. Be3 Rxe4 13. b3 Nxd5 14. Qc1 Rxe3 15. Kf2 Qh4+ 16. Nxh4 Rxe2+ 17. Kg3 Ne3 18. b4 g5 19. bxc5 Nxf1+ 20. Kxg4 Nxh2+ 21. Kxg5 h6+ 22. Kh5 Bb2 23. c6 bxc6 24. Nf5 Kf8 25. Nxh6 Re5+ 26. fxe5 Bxc1 27. Nxf7 Bb2 28. Nbxd6 Bxa1 29. Ne4 Ra7 30. Nh6 Ng4 31. Ng5 Nxh6 32. Nf3 Ng4 33. a3 Bc3 34. a4 Nh2 35. Ng5 Rh7+ 36. Nxh7+ Ke7 37. Nf6 a5 38. Ne4 Nf1 39. Nxc3 Ng3+ 40. Kg4 Ke6 41. Kxg3 Kxe5 42. Kf3 c5 43. Nb5 Nc6 44. g4 Nd4+ 45. Nxd4 cxd4 46. g5 Kf5 47. g6 Kxg6 48. Ke4 Kg5 49. Kxd4 Kg6 50. Ke5 Kh7 51. Kf6 Kh8 52. Kf7 Kh7 53. Kf8 Kh8 54. Ke8 Kg8 55. Kd8 Kf8 56. Kc8 Kg8 57. Kd8 Kf8 58. Kc8 Kg8 59. Kd8 Kf8 60. Kc8 Kg8 61. Kd8 Kf8 62. Kc8 Kg8 63. Kd8 1/2-1/2
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "24.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "King's Indian: Four Pawns"]
+[ECO "E76"]
+[Termination "checkmate"]
+[PlyCount "208"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4 O-O 6. Nf3 c5 7. d5 e6 8. Be2 exd5 9. cxd5 Bg4 10. Nb5 Bxf3 11. gxf3 Qe7 12. Bd2 Nfd7 13. Nc7 g5 14. Bc1 Bc3+ 15. bxc3 h5 16. fxg5 Nc6 17. dxc6 bxc6 18. Qd2 Rae8 19. h3 Kh7 20. g6+ fxg6 21. Qh6+ Kg8 22. Bc4+ d5 23. Bxd5+ cxd5 24. Qxg6+ Qg7 25. Qxe8 Qg3+ 26. Kf1 Qxf3+ 27. Ke1 Qxh1+ 28. Ke2 Qh2+ 29. Ke1 Qh1+ 30. Ke2 Qh2+ 31. Kd1 Qh1+ 32. Kc2 Qg2+ 33. Bd2 Qxe4+ 34. Qxe4 dxe4 35. Bh6 Rf2+ 36. Kb1 Rf1+ 37. Kb2 Rf2+ 38. Ka3 Rf6 39. Nb5 Rxh6 40. h4 Rc6 41. Rf1 Rb6 42. c4 Kg7 43. Kb2 Rxb5+ 44. cxb5 Nb6 45. Kc2 e3 46. Kd3 Kg8 47. Kxe3 Kg7 48. Ke2 Kg8 49. Rf3 Kg7 50. Ke1 Kg6 51. Ra3 Kf5 52. Rxa7 Kg4 53. Ra3 Kxh4 54. Rf3 Kg4 55. Re3 Nd7 56. b6 Nxb6 57. Rc3 Nd7 58. Rd3 Ne5 59. Ra3 Nc6 60. Rd3 Kg5 61. Rg3+ Kh4 62. Rd3 Kg5 63. Kd2 Kh4 64. Kc1 Kg5 65. Kb1 h4 66. Rc3 c4 67. Rxc4 Ne5 68. Ra4 Nc6 69. Rc4 h3 70. Rxc6 h2 71. Rc1 Kf4 72. Rh1 Kg3 73. Rxh2 Kg4 74. Rh8 Kg5 75. Rg8+ Kh6 76. a3 Kh7 77. a4 Kxg8 78. a5 Kh8 79. a6 Kg8 80. a7 Kh8 81. a8=Q+ Kh7 82. Qf8 Kg6 83. Qe8+ Kh7 84. Kc2 Kg7 85. Qe7+ Kh8 86. Qd7 Kg8 87. Qe7 Kh8 88. Qc7 Kg8 89. Qd7 Kh8 90. Kd3 Kg8 91. Ke4 Kh8 92. Qe7 Kg8 93. Kf5 Kh8 94. Qd7 Kg8 95. Qc7 Kh8 96. Qe7 Kg8 97. Qd7 Kh8 98. Qc7 Kg8 99. Qb7 Kh8 100. Qa7 Kg8 101. Qb8+ Kh7 102. Qc7+ Kh8 103. Qb7 Kg8 104. Qa7 Kh8 105. Qb8+ Kh7 106. Qb7+ Kh8 107. Qc8+ Kh7 108. Qd7+ Kh8 109. Qe8+ Kh7 110. Qe7+ Kh8 111. Qg5 Kh7 112. Kf6 Kh8 113. Qg7# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "24.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1/2-1/2"]
+[Opening "King's Indian: Four Pawns"]
+[ECO "E76"]
+[Termination "threefold_repetition"]
+[PlyCount "192"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4 O-O 6. Nf3 c5 7. d5 e6 8. Be2 exd5 9. cxd5 Bg4 10. O-O Bxf3 11. Rxf3 Nbd7 12. Nb5 g5 13. Rd3 c4 14. e5 Qb6+ 15. Nd4 cxd3 16. fxg5 dxe2 17. Qxe2 h6 18. exf6 Bxf6 19. gxf6 Qxd4+ 20. Be3 Qxe3+ 21. Qxe3 Nxf6 22. Qd2 Kh7 23. Rf1 Nd7 24. h4 Kg7 25. Qa5 b6 26. Qd2 Rab8 27. h5 Rbc8 28. Rf3 Ne5 29. Rf1 Rg8 30. Rc1 Rxc1+ 31. Qxc1 b5 32. Qc3 b4 33. Qxb4 Nd3 34. Qa5 Kf8 35. Qxa7 Rg7 36. Qa8+ Ke7 37. Qa7+ Kf6 38. Qd4+ Kg5 39. Qxd3 Kh4 40. Qh3+ Kg5 41. Qg3+ Kf5 42. Qxg7 Kf4 43. Qc3 Kg5 44. Qh3 f5 45. Qg3+ Kf6 46. Qc3+ Kg5 47. Kh1 f4 48. Qc7 Kg4 49. Qc3 Kg5 50. Qf3 Kf5 51. g3 Ke5 52. gxf4+ Kf6 53. f5 Ke7 54. f6+ Kf7 55. b3 Kg8 56. Qg3+ Kh8 57. f7 Kh7 58. Qg6+ Kh8 59. Qxd6 Kg7 60. f8=Q+ Kh7 61. Qff4 Kh8 62. Qff8+ Kh7 63. Qff6 Kg8 64. Qde6+ Kh7 65. Qg6+ Kh8 66. Qgf6+ Kh7 67. Qe3 Kg8 68. Qfe6+ Kg7 69. a4 Kh7 70. a5 Kg7 71. a6 Kh7 72. d6 Kg7 73. a7 Kf8 74. a8=Q+ Kg7 75. Qf4 Kh7 76. Qfe3 Kg7 77. Qf4 Kh7 78. Qfe3 Kg7 79. Qf4 Kh7 80. d7 Kg7 81. Qa1+ Kh7 82. Qb1+ Kg7 83. Qa1+ Kh7 84. Qb1+ Kg7 85. Qfd6 Kh8 86. Qg1 Kh7 87. Qgg3 Kh8 88. d8=Q+ Kh7 89. Qf2 Kg7 90. Qfe1 Kh7 91. Qc1 Kg7 92. Qcd2 Kh7 93. Qf2 Kg7 94. Qfe1 Kh7 95. Qc1 Kg7 96. Qcd2 Kh7 97. Qf2 Kg7 98. Qfe1 Kh7 99. Qc1 Kg7 100. Qcd2 Kh7 101. Qf2 Kg7 102. Qfe1 Kh7 103. Qc1 Kg7 104. Qa1+ Kh7 105. Qc1 1/2-1/2
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "28.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Catalan: Open Classical"]
+[ECO "E05"]
+[Termination "checkmate"]
+[PlyCount "74"]
+
+1. d4 Nf6 2. c4 e6 3. g3 d5 4. Bg2 Be7 5. Nf3 O-O 6. O-O dxc4 7. Qc2 a6 8. Qxc4 b5 9. Qc2 Bb7 10. e3 Bxf3 11. d5 Bxg2 12. Kxg2 Qd7 13. dxe6 fxe6 14. Nd2 Ra7 15. Nf3 e5 16. Nxe5 Qd4 17. a4 bxa4 18. Rxa4 Qxa4 19. Kg1 Qd4 20. Nf3 Qd7 21. Qd1 Ne4 22. Qxd7 Nxd7 23. h4 Nb8 24. Ng5 Nxg5 25. hxg5 a5 26. Rd1 h6 27. f4 hxg5 28. fxg5 a4 29. Rd3 Kf7 30. Bd2 Bxg5 31. g4 Bf6 32. Bc1 g5 33. Kf1 Bxb2 34. Bxb2 Ra5 35. Bd4 Rd5 36. Kg1 Rxd4 37. Rxd4 Ke6 38. e4 a3 39. Rd8 Rxd8 40. Kf2 Kf7 41. Kf1 a2 42. e5 a1=Q+ 43. Kg2 Rd2+ 44. Kf3 Qd4 45. e6+ Ke7 46. Kg3 Qc3# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "28.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Catalan: Open Classical"]
+[ECO "E05"]
+[Termination "checkmate"]
+[PlyCount "180"]
+
+1. d4 Nf6 2. c4 e6 3. g3 d5 4. Bg2 Be7 5. Nf3 O-O 6. O-O dxc4 7. Qc2 a6 8. Qxc4 b5 9. Qc2 Bb7 10. d5 Qd7 11. dxe6 Bxf3 12. Qc3 fxe6 13. Qxf3 Ra7 14. e3 e5 15. Bh3 Qd4 16. a4 bxa4 17. Rxa4 Qxa4 18. Be6+ Kh8 19. Bh3 Qc4 20. Qe2 Qxe2 21. f3 Qc4 22. Nd2 a5 23. Nxc4 Nh5 24. Nxe5 g5 25. g4 Bb4 26. gxh5 Kg7 27. f4 g4 28. Bxg4 c5 29. h4 a4 30. Be2 Nd7 31. Nxd7 Rxf4 32. exf4 Ba5 33. Bd2 Bd8 34. Ne5 Kf8 35. Be3 Be7 36. f5 Bxh4 37. Bh6+ Rg7+ 38. Bxg7+ Kxg7 39. Ra1 a3 40. b4 cxb4 41. Nf3 Bd8 42. Nd4 Kf8 43. f6 Bb6 44. Kg2 Bxd4 45. Rxa3 bxa3 46. Kf3 a2 47. Ke4 Bxf6 48. Kd3 h6 49. Kc2 Bd4 50. Kb3 a1=Q 51. Kc2 Qc3+ 52. Kd1 Bf2 53. Bb5 Bh4 54. Bd3 Qxd3+ 55. Kc1 Qd4 56. Kc2 Kf7 57. Kb3 Bf2 58. Kc2 Bh4 59. Kb1 Bf2 60. Kc1 Be1 61. Kb1 Bf2 62. Kc2 Ke6 63. Kb3 Kd7 64. Kc2 Kc8 65. Kb3 Kd7 66. Kc2 Kc6 67. Kb1 Kd7 68. Ka2 Kd6 69. Ka3 Kd7 70. Kb3 Kc8 71. Kc2 Kd7 72. Kb1 Qc3 73. Ka2 Qd4 74. Ka3 Kd6 75. Ka2 Kc5 76. Kb3 Kd5 77. Kc2 Kc4 78. Kc1 Kc5 79. Kb1 Kd5 80. Ka2 Kc4 81. Kb1 Kd3 82. Ka2 Ke3 83. Ka3 Bh4 84. Ka2 Bf2 85. Kb3 Bh4 86. Kc2 Be1 87. Kb3 Bf2 88. Kc2 Bh4 89. Kb1 Be1 90. Kc2 Bf2 91. Kb3 Kd2 92. Ka3 Kd3 93. Kb3 Be1 94. Ka2 Bf2 95. Ka3 Kc2 96. Ka2 Qc5 97. Ka1 Qxh5 98. Ka2 Qf7+ 99. Ka3 Qb3# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "26.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Nimzo-Indian: Classical"]
+[ECO "E32"]
+[Termination "checkmate"]
+[PlyCount "136"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2 O-O 5. a3 Bxc3+ 6. Qxc3 b6 7. Bg5 Bb7 8. Qc1 c5 9. Nh3 d6 10. dxc5 e5 11. Rb1 Nbd7 12. e3 Be4 13. Bd3 Bxd3 14. Bxf6 gxf6 15. Qd2 dxc5 16. f3 Bxb1 17. Qc1 Bf5 18. Ng1 Kg7 19. Kd2 Nb8+ 20. Ke2 Bg4 21. fxg4 e4 22. a4 Qd3+ 23. Kf2 Qd7 24. Nf3 exf3 25. Kxf3 Nc6 26. g5 Qf5+ 27. Ke2 Qxg5 28. Kd3 Rfd8+ 29. Kc2 Rd6 30. h4 Nd4+ 31. exd4 Qxg2+ 32. Kc3 Qxh1 33. Qxh1 cxd4+ 34. Kd2 Rdd8 35. Qf3 Rg8 36. Qg4+ Kf8 37. Qxg8+ Kxg8 38. a5 bxa5 39. c5 Kf8 40. c6 a4 41. c7 Ke7 42. Kc2 Kd7 43. Kc1 Kxc7 44. Kd1 Rg8 45. Kc2 Kd8 46. Kc1 a3 47. Kb1 d3 48. Kc1 Rg2 49. bxa3 Ra2 50. Kb1 Rxa3 51. Kb2 Ra5 52. Kb3 f5 53. Kc3 Ra3+ 54. Kd2 h6 55. Ke3 Rb3 56. Kd2 Ra3 57. Ke3 Rb3 58. Kd2 Ra3 59. Ke3 Rb3 60. Kd2 Ra3 61. Ke3 Ke8 62. Kf4 d2 63. Kxf5 d1=Q 64. Kf6 Ra2 65. Ke5 Qh5+ 66. Kf4 Qb5 67. Ke4 Qh5 68. Kd4 Qxh4+ 69. Ke5 Qg5+ 70. Kd4 Qf4+ 71. Kc3 Kd8 72. Kb3 Rh2 73. Ka3 Qd4 74. Kb3 a5 75. Ka3 Qb4# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "26.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1/2-1/2"]
+[Opening "Nimzo-Indian: Classical"]
+[ECO "E32"]
+[Termination "threefold_repetition"]
+[PlyCount "204"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2 O-O 5. a3 Bxc3+ 6. Qxc3 b6 7. Bg5 Bb7 8. Qc1 c5 9. Nh3 d6 10. dxc5 e5 11. Rb1 Qc7 12. cxb6 axb6 13. e3 Be4 14. Bd3 Bxd3 15. Bh6 Ne4 16. Ra1 Ng3 17. fxg3 Be4 18. Rb1 Bxg2 19. a4 gxh6 20. a5 Qc6 21. c5 bxc5 22. Ra1 Rd8 23. Ra4 Bxh3 24. e4 Bg2 25. Qg5+ hxg5 26. Ra1 Qxe4+ 27. Kd2 Qd5+ 28. Kc1 Qc4+ 29. Kd2 Qd4+ 30. Kc1 Qe3+ 31. Kc2 Be4+ 32. Kd1 Qd3+ 33. Ke1 Qe3+ 34. Kd1 Bf3+ 35. Kc2 Qe4+ 36. Kc1 Qe3+ 37. Kc2 Qb3+ 38. Kxb3 Be4 39. Rae1 Rf8 40. Rxe4 c4+ 41. Kc2 Rxa5 42. h4 Ra2 43. Rf1 c3 44. Ra4 cxb2 45. Rxa2 b1=Q+ 46. Rxb1 Rc8+ 47. Kd2 e4 48. Ra4 e3+ 49. Kxe3 Rc6 50. Rxb8+ Kg7 51. Kf3 Rc4 52. Rba8 g4+ 53. Ke3 Rxa4 54. Rxa4 Kf6 55. Kf4 Ke6 56. Ra5 h5 57. Ra4 d5 58. Ke3 Ke5 59. Kd2 f6 60. Kc1 Kf5 61. Kb2 Ke5 62. Kc1 d4 63. Kc2 Ke4 64. Ra5 d3+ 65. Kc1 Kf3 66. Ra4 Ke3 67. Kb2 d2 68. Kc2 Ke2 69. Re4+ Kf3 70. Ra4 Ke2 71. Re4+ Kf3 72. Ra4 Ke2 73. Re4+ Kf3 74. Ra4 Ke2 75. Rd4 Kf2 76. Kxd2 Kg2 77. Ra4 Kg1 78. Kc1 Kf2 79. Ra3 Kg2 80. Ra4 Kxg3 81. Kc2 Kxh4 82. Ra3 f5 83. Rd3 f4 84. Ra3 f3 85. Ra4 Kg3 86. Kb1 f2 87. Ra3+ Kh2 88. Rd3 f1=Q+ 89. Kc2 Qh1 90. Kb3 Qc1 91. Ka2 Qc2+ 92. Ka3 Qxd3+ 93. Kb2 h4 94. Ka1 Qd2 95. Kb1 g3 96. Ka1 g2 97. Kb1 h3 98. Ka1 Qe2 99. Kb1 Kg3 100. Ka1 Qf2 101. Kb1 h2 102. Ka1 Qe2 103. Kb1 Qf2 104. Ka1 Qe2 105. Kb1 Qf2 106. Ka1 Qe2 107. Kb1 Qf2 108. Ka1 Qe2 109. Kb1 Qf2 1/2-1/2
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "31.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Dutch: Modern Stonewall"]
+[ECO "A95"]
+[Termination "checkmate"]
+[PlyCount "76"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 Be7 5. O-O O-O 6. c4 d5 7. Nc3 c6 8. Qc2 Qe8 9. Bh6 Qd7 10. Ne5 gxh6 11. g4 Qc7 12. Qd1 fxg4 13. e3 Bb4 14. Nb5 cxb5 15. f4 dxc4 16. e4 c3 17. bxc3 Bxc3 18. Kf2 Nxe4+ 19. Bxe4 Rxf4+ 20. Kg3 Rxe4 21. Rf6 Nd7 22. Rg6+ Kf8 23. Rg8+ Kxg8 24. Qxg4+ Rxg4+ 25. Kxg4 Bxd4 26. Kg3 Bxa1 27. Kh3 Nxe5 28. a3 Bc3 29. Kg2 Qd7 30. Kg1 Qd4+ 31. Kf1 Nc4 32. a4 Nd2+ 33. Ke2 Nf1 34. Kxf1 bxa4 35. Kg2 Kf7 36. Kg3 a6 37. Kg2 a5 38. Kf1 Bd2 39. Kg2 e5 40. h3 e4 41. h4 Bg4 42. Kh1 Rg8 43. Kh2 Ke8 44. Kg2 Be1 45. h5 Rg5 46. Kf1 Qf2# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "31.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Dutch: Modern Stonewall"]
+[ECO "A95"]
+[Termination "checkmate"]
+[PlyCount "59"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 Be7 5. O-O O-O 6. c4 d5 7. Nc3 c6 8. Qc2 Qe8 9. Bh6 Qd7 10. Nb5 cxb5 11. Qc1 gxh6 12. e3 Bb4 13. Bh3 dxc4 14. a3 c3 15. bxc3 Bxc3 16. Qd1 b4 17. d5 f4 18. gxf4 Qg7+ 19. Kh1 Ng4 20. Bxg4 Rd8 21. e4 Rd6 22. Kg1 Qxg4+ 23. Kh1 Qxf4 24. axb4 Kf7 25. Ra4 Qxf3+ 26. Qxf3+ Ke8 27. e5 exd5 28. Rc1 Bg4 29. Qg2 Nc6 30. Rxa7 Rxa7 31. h4 Be6 32. f4 Nd4 33. f5 Bg8 34. Qxg8+ Kd7 35. Qxh7+ Kc8 36. exd6 Nb5 37. Rxc3+ Nxc3 38. Qc7# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "25.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1/2-1/2"]
+[Opening "Nimzo-Indian: Rubinstein"]
+[ECO "E40"]
+[Termination "adjudicated_draw"]
+[PlyCount "383"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Bd3 d5 6. Nf3 c5 7. O-O Nc6 8. a3 Bxc3 9. bxc3 Nd7 10. Bd2 e5 11. cxd5 cxd4 12. dxc6 e4 13. Ne5 Nxe5 14. cxb7 Bxb7 15. Ba6 Qg5 16. f4 exf3 17. Rxf3 Qxg2+ 18. Kxg2 Bxf3+ 19. Qxf3 Nxf3 20. Bd3 Nxd2 21. cxd4 Nc4 22. a4 Nxe3+ 23. Kg3 Nc2 24. Rc1 Nb4 25. Bb1 Nd5 26. Rf1 g5 27. Kg4 Rab8 28. Bd3 Ne3+ 29. Kf3 Nxf1 30. d5 Rb3 31. Ke2 Rxd3 32. Kxd3 Ne3 33. d6 Kg7 34. Kd2 Nc4+ 35. Kc2 f5 36. a5 Nxa5 37. Kb2 Nc6 38. Kc3 Kf7 39. Kd3 g4 40. Kc3 a5 41. h4 h6 42. Kd3 a4 43. Kc4 Rd8 44. Kc5 Ne5 45. Kd4 Nd7 46. Kc3 Ne5 47. Kc2 Nc6 48. Kb1 Nd4 49. Kc1 Rxd6 50. Kb1 Rb6+ 51. Kc1 Rb8 52. Kd2 Rb3 53. Kc1 f4 54. Kd1 Rb2 55. Kc1 Re2 56. Kb1 f3 57. Kc1 f2 58. Kb1 Nb3 59. h5 Na1 60. Kxa1 Kg8 61. Kb1 Kh8 62. Ka1 Kh7 63. Kb1 Kg8 64. Kc1 Kh8 65. Kd1 Rb2 66. Kc1 a3 67. Kd1 Kg8 68. Kc1 Kf8 69. Kd1 Ke8 70. Kc1 Kd8 71. Kd1 Kc8 72. Kc1 Kb8 73. Kd1 Ka8 74. Kc1 Re2 75. Kb1 Kb8 76. Kc1 Kc8 77. Kd1 Ra2 78. Kc1 Rb2 79. Kd1 Kd8 80. Kc1 Ke8 81. Kd1 Kf8 82. Kc1 Kg8 83. Kd1 Kh8 84. Kc1 Re2 85. Kd1 f1=B 86. Kc1 a2 87. Kd1 Kg8 88. Kc1 Rg2 89. Kd1 g3 90. Kc1 Kh8 91. Kd1 Kh7 92. Kc1 Kg8 93. Kd1 Rb2 94. Kc1 Rh2 95. Kd1 Bd3 96. Kc1 Bg6 97. hxg6 Rf2 98. g7 Kxg7 99. Kd1 Kh8 100. Kc1 Kg8 101. Kd1 Rh2 102. Kc1 Kh8 103. Kd1 Kh7 104. Kc1 Kg8 105. Kd1 Kh8 106. Kc1 Rf2 107. Kd1 Rg2 108. Kc1 h5 109. Kd1 h4 110. Kc1 h3 111. Kd1 h2 112. Kc1 Kg8 113. Kd1 Rb2 114. Kc1 Rf2 115. Kd1 Kh8 116. Kc1 h1=B 117. Kd1 Kg8 118. Kc1 g2 119. Kd1 Kh8 120. Kc1 g1=B 121. Kd1 Kg8 122. Kc1 Bh2 123. Kd1 Bg1 124. Kc1 Bh2 125. Kd1 Bg1 126. Kc1 Kf8 127. Kd1 Ke8 128. Kc1 Kd8 129. Kd1 Bg2 130. Kc1 Bh2 131. Kd1 Bg1 132. Kc1 Bh2 133. Kd1 Bg1 134. Kc1 Ke8 135. Kd1 Rb2 136. Kc1 Bd4 137. Kd1 Bd5 138. Kc1 Bb7 139. Kd1 Be5 140. Ke1 Bd6 141. Kd1 Bc5 142. Ke1 Bb6 143. Kd1 Bc6 144. Ke1 Ba5+ 145. Kd1 Bc7 146. Kc1 Be5 147. Kd1 Bf6 148. Ke1 Bd8 149. Kd1 Be4 150. Kc1 Bf6 151. Kd1 Bd5 152. Kc1 Bc6 153. Kd1 Bd8 154. Kc1 Bf6 155. Kd1 Bd8 156. Kc1 Bf6 157. Kd1 Be7 158. Kc1 Ba3 159. Kd1 Bb4 160. Kc1 Ba3 161. Kd1 Bb4 162. Kc1 Ba3 163. Kd1 Bd7 164. Kc1 Bc8 165. Kd1 Bh3 166. Ke1 Bf1 167. Kxf1 Bb4 168. Kg1 Rc2 169. Kf1 Kf8 170. Kg1 Ba3 171. Kf1 Bb2 172. Ke1 Rh2 173. Kd1 Ba3 174. Ke1 Bb2 175. Kd1 Ba3 176. Ke1 Kg8 177. Kd1 Kh8 178. Ke1 Bb2 179. Kd1 Kg8 180. Ke1 Kh7 181. Kd1 Ba3 182. Ke1 Bb2 183. Kd1 Kh8 184. Ke1 Kg8 185. Kd1 Kf8 186. Ke1 Ba3 187. Kd1 Bb2 188. Ke1 Ba3 189. Kd1 Kg8 190. Ke1 Kh8 191. Kd1 Bb4 192. Kc1 Kg8 193. Kd1 Be1 194. Kxe1 Kh8 195. Kf1 Kg8 196. Kg1 a1=Q+ 197. Kxh2 Qg7 198. Kh3 Kh7 199. Kh4 Kh6 200. Kh3 Qg8 1/2-1/2
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "25.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Nimzo-Indian: Rubinstein"]
+[ECO "E40"]
+[Termination "checkmate"]
+[PlyCount "126"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Bd3 d5 6. Nf3 c5 7. O-O Nc6 8. a3 Bxc3 9. bxc3 Nd7 10. Bd2 e5 11. dxe5 Ndxe5 12. Nxe5 Nxe5 13. Be2 Bg4 14. f4 Bxe2 15. Qxe2 Nd3 16. Qg4 h5 17. Qd1 Qd7 18. f5 dxc4 19. e4 Qc6 20. a4 Qxe4 21. Qf3 Qxf3 22. Rxf3 Kh7 23. Raf1 Ne5 24. h4 Rad8 25. Bc1 Rd1 26. Rf4 Rxc1 27. Rxc1 Nd3 28. Rcf1 Kh6 29. Rb1 Nxf4 30. Rxb7 Ne2+ 31. Kf2 Nc1 32. Kf3 Nd3 33. Rxa7 g5 34. hxg5+ Kxg5 35. Rxf7 Rxf7 36. Ke2 Re7+ 37. Kd2 Re2+ 38. Kxe2 Kxf5 39. Kd2 Kg5 40. a5 h4 41. a6 Kg4 42. a7 Kg3 43. Ke3 Ne5 44. Kd2 Nc6 45. a8=Q h3 46. Qxc6 h2 47. Qf3+ Kh4 48. g3+ Kg5 49. Qf4+ Kg6 50. Qg4+ Kh6 51. Qf4+ Kh5 52. Qf3+ Kg6 53. Qg4+ Kh6 54. Kc2 h1=Q 55. Qh4+ Qxh4 56. gxh4 Kh5 57. Kb2 Kxh4 58. Ka3 Kh3 59. Ka4 Kg4 60. Kb5 Kf4 61. Kxc5 Kg5 62. Kxc4 Kh6 63. Kd5 Kh7 64. c4 Kh8 65. c5 Kg8 66. c6 Kh8 67. c7 Kg8 68. c8=Q+ Kh7 69. Qg4 Kh8 70. Ke6 Kh7 71. Kf7 Kh8 72. Qg8# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "30.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Benoni: Taimanov"]
+[ECO "A67"]
+[Termination "checkmate"]
+[PlyCount "174"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 exd5 5. cxd5 d6 6. e4 g6 7. f4 Bg7 8. Bb5+ Nfd7 9. a4 Bxc3+ 10. bxc3 Qh4+ 11. Kd2 Qe7 12. Be2 g5 13. f5 Kf8 14. Nf3 Rg8 15. f6 Nxf6 16. Kc2 Bg4 17. Bf4 Qxe4+ 18. Bd3 Bxf3 19. Bxd6+ Kg7 20. gxf3 Qxd3+ 21. Kxd3 c4+ 22. Kc2 Nfd7 23. a5 b6 24. axb6 Nxb6 25. Be5+ Kh6 26. Kc1 N6d7 27. Ra4 Nxe5 28. f4 Nd3+ 29. Kc2 gxf4 30. Rxc4 Nc5 31. Rxf4 Kg7 32. Qg1+ Kh8 33. Qd4+ f6 34. Qd2 Rg2 35. Qxg2 Ncd7 36. Qf3 Nc5 37. Rc4 f5 38. d6 Ncd7 39. Rc8+ Kg7 40. Rg1+ Kf6 41. Rb1 f4 42. h4 Ke5 43. Re1+ Kf6 44. Rb1 Ke5 45. Rb5+ Kf6 46. Rb4 Ke5 47. Re8+ Kxd6 48. Rd4+ Kc7 49. Rc4+ Kb6 50. Rxf4 Nc6 51. Rf6 Nxf6 52. Re6 Rc8 53. Rxc6+ Rxc6 54. c4 Rxc4+ 55. Kb1 Rb4+ 56. Kc2 Ra4 57. Qxf6+ Kc7 58. Qf3 Ra3 59. Qxa3 Kb6 60. Kc1 h5 61. Qa1 Kb7 62. Qa5 Kb8 63. Qa6 Kc7 64. Qxa7+ Kd6 65. Qa1 Ke7 66. Qa8 Ke6 67. Qf3 Ke5 68. Qxh5+ Kf6 69. Qh8+ Kf7 70. Qd8 Kg7 71. Qe8 Kh7 72. Qf8 Kg6 73. Qh8 Kf7 74. Qc8 Kg7 75. Qd8 Kh7 76. Qe8 Kg7 77. Qc8 Kh7 78. Qd8 Kg7 79. Qb8 Kh7 80. Qc8 Kg7 81. Qa8 Kh7 82. Qb8 Kg7 83. Qc7+ Kh8 84. h5 Kg8 85. Qd8+ Kh7 86. Qe8 Kg7 87. Qd8 Kh7 88. Qc8 Kg7 89. Qe8 Kh7 90. Qd8 Kg7 91. Qc8 Kh7 92. Qb8 Kg7 93. Qa8 Kh7 94. Qb7+ Kh8 95. h6 Kg8 96. Qg7# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "30.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Benoni: Taimanov"]
+[ECO "A67"]
+[Termination "checkmate"]
+[PlyCount "136"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 exd5 5. cxd5 d6 6. e4 g6 7. f4 Bg7 8. Bb5+ Nfd7 9. a4 Bxc3+ 10. bxc3 Qh4+ 11. Kd2 Qe7 12. Be2 Kf8 13. Nf3 Rg8 14. Kc2 Qxe4+ 15. Bd3 Qxd3+ 16. Kxd3 c4+ 17. Kc2 b6 18. Bd2 Bb7 19. a5 g5 20. axb6 axb6 21. fxg5 Rxa1 22. Qxa1 Bxd5 23. Qd1 Be4+ 24. Kc1 Nc6 25. Rf1 b5 26. Nd4 Nxd4 27. cxd4 c3 28. Bf4 b4 29. Qg4 Bxg2 30. Bxd6+ Kg7 31. Be5+ Nxe5 32. Rxf7+ Kxf7 33. Qf5+ Ke8 34. Qxe5+ Kf8 35. Qc5+ Ke8 36. Qe5+ Kd7 37. Qf5+ Ke7 38. Qe5+ Kd7 39. Qf5+ Ke8 40. Qe5+ Kf8 41. Qf5+ Ke7 42. Qe5+ Kf8 43. Qc5+ Ke8 44. Qe5+ Kf8 45. Qb8+ Kf7 46. Qa7+ Bb7 47. Qxb7+ Kg6 48. Qxb4 c2 49. Qa5 Ra8 50. Qxa8 Kxg5 51. Qd5+ Kf6 52. Qe5+ Kg6 53. Kxc2 h5 54. Kc1 Kh7 55. Qxh5+ Kg7 56. Qf5 Kh8 57. Qd7 Kg8 58. d5 Kf8 59. d6 Kg8 60. Qe7 Kh8 61. d7 Kg8 62. h4 Kh8 63. Kb1 Kg8 64. Ka1 Kh8 65. Kb2 Kg8 66. Ka1 Kh8 67. Kb1 Kg8 68. Kc2 Kh8 69. Kd3 Kg8 70. Kc2 Kh8 71. Kb1 Kg8 72. h5 Kh8 73. Kc2 Kg8 74. h6 Kh8 75. Kc3 Kg8 76. h7+ Kh8 77. d8=Q# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "33.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "English: Romanishin"]
+[ECO "A13"]
+[Termination "checkmate"]
+[PlyCount "100"]
+
+1. c4 e6 2. Nf3 d5 3. g3 Nf6 4. Bg2 dxc4 5. Qa4+ Nbd7 6. Qxc4 a6 7. Qc2 c5 8. h3 g5 9. Nc3 a5 10. Nb5 Nh5 11. b3 Bh6 12. Nd6+ Kf8 13. Bb2 g4 14. Nd4 cxd4 15. b4 gxh3 16. Bc6 axb4 17. Bc3 Nb8 18. Qf5 exf5 19. Bd7 b3 20. Bb4 Bxd2+ 21. Kxd2 Qe7 22. Rxh3 Kg7 23. e3 b2 24. Rxh5 b1=Q 25. Rxb1 dxe3+ 26. Kc1 Qxd7 27. Bc5 Kg6 28. Rh6+ Kxh6 29. Rb6 Kh5 30. g4+ Kg5 31. Kc2 Qa4+ 32. Kb2 Qc2+ 33. Kxc2 Rxa2+ 34. Rb2 Kxg4 35. f3+ Kxf3 36. Rxa2 Rg8 37. Ra5 b6 38. Bxb6 Bb7 39. Bd4 Nc6 40. Bb6 Nxa5 41. Bd4 e2 42. Be5 Nc4 43. Nxc4 e1=Q 44. Nd2+ Ke2 45. Nb3 Qh1 46. Nd4+ Ke3 47. Nxf5+ Ke4 48. Ng3+ Kxe5 49. Nxh1 Bc8 50. Ng3 Ba6 51. Ne4 Kxe4 52. Kd2 f5 53. Kc1 Kd3 54. Kb2 Rc8 55. Kb3 Rc2 56. Ka3 Kc4 57. Ka4 Ra2# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "33.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1/2-1/2"]
+[Opening "English: Romanishin"]
+[ECO "A13"]
+[Termination "threefold_repetition"]
+[PlyCount "116"]
+
+1. c4 e6 2. Nf3 d5 3. g3 Nf6 4. Bg2 dxc4 5. Qa4+ Nbd7 6. Qxc4 a6 7. Qc2 c5 8. h3 g5 9. Nc3 Bh6 10. b3 g4 11. d3 gxf3 12. Bxh6 fxg2 13. Rg1 Nb8 14. Rxg2 Qd7 15. Rh2 Nc6 16. Qd2 Ra7 17. e4 Nd4 18. e5 Nf3+ 19. Kf1 Nxd2+ 20. Ke2 Nde4 21. dxe4 Qd4 22. exf6 c4 23. Ke1 Qxc3+ 24. Kf1 Qxa1+ 25. Kg2 Qxf6 26. bxc4 Qd4 27. c5 a5 28. h4 e5 29. a3 Bg4 30. Be3 Rg8 31. Bxd4 exd4 32. f3 d3 33. fxg4 Ke7 34. Kg1 d2 35. Rxd2 Kf6 36. Rd3 Rxg4 37. Kg2 Ke5 38. Kf3 Rxe4 39. g4 Re3+ 40. Kxe3 a4 41. Kf3 h6 42. g5 hxg5 43. hxg5 b6 44. g6 bxc5 45. gxf7 Rxf7+ 46. Kg4 c4 47. Rc3 Rf6 48. Rxc4 Rg6+ 49. Kh5 Rg2 50. Rxa4 Rh2+ 51. Kg4 Rg2+ 52. Kh5 Rb2 53. Rb4 Rxb4 54. axb4 Kf6 55. Kh6 Kf7 56. Kh7 Kf8 57. Kh8 Ke8 58. Kg8 Kd8 59. Kh8 Ke8 60. Kg8 Kd8 61. Kh8 Ke8 62. Kg8 Kd8 63. Kh8 Ke8 64. Kg8 Kd8 65. Kh8 Ke8 1/2-1/2
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "32.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "English: Sym Four Knights"]
+[ECO "A35"]
+[Termination "checkmate"]
+[PlyCount "137"]
+
+1. c4 c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. Nf3 Nf6 6. O-O O-O 7. d4 cxd4 8. Nxd4 Nxd4 9. e3 e5 10. exd4 Qc7 11. Nb5 d6 12. Bh6 Bxh6 13. Nxc7 Nd7 14. dxe5 dxe5 15. Bh3 f5 16. Qd5+ Kh8 17. Qa5 b6 18. Qe1 f4 19. Qd1 Nb8 20. g4 g5 21. Re1 Nc6 22. Qd6 Nd4 23. Qxh6 Ne2+ 24. Rxe2 Bb7 25. Qe6 Rac8 26. Qxe5+ Kg8 27. Nb5 Bg2 28. Qxg5+ Kh8 29. Qe5+ Kg8 30. Qe6+ Kh8 31. Qxc8 Rxc8 32. g5 Bxh3 33. Kh1 Bd7 34. Re8+ Rxe8 35. Nxa7 Ra8 36. Nb5 Bxb5 37. a3 Bc6+ 38. Kg1 Ra7 39. c5 bxc5 40. Rd1 Be4 41. Rd8+ Kg7 42. h4 Kf7 43. f3 Bg6 44. Rd7+ Rxd7 45. h5 Rd1+ 46. Kf2 Rd2+ 47. Ke1 Rxb2 48. a4 Bxh5 49. Kd1 Bxf3+ 50. Kc1 Ra2 51. g6+ hxg6 52. Kb1 Be4+ 53. Kxa2 f3 54. Kb2 c4 55. Kc3 Ke6 56. a5 f2 57. Kxc4 f1=Q+ 58. Kc3 Qh1 59. a6 Kf5 60. Kb4 Bd3 61. a7 Be4 62. Kc3 g5 63. Kc4 Ba8 64. Kd3 Bf3 65. Kc2 Bg4 66. a8=B Qxa8 67. Kc1 Qd8 68. Kb2 Qd4+ 69. Ka2 Ke4 70. Ka3 Ke3 71. Kb3 Kd3 72. Ka3 Kc2 73. Ka2 Qd6 74. Ka1 Qd7 75. Ka2 Qd8 76. Ka3 Qa5# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "32.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "English: Sym Four Knights"]
+[ECO "A35"]
+[Termination "checkmate"]
+[PlyCount "107"]
+
+1. c4 c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. Nf3 Nf6 6. O-O O-O 7. d4 cxd4 8. Nxd4 Nxd4 9. Nb5 Ne6 10. Qd2 Bh6 11. e3 d6 12. h3 a6 13. Nd4 Nxd4 14. exd4 Ng4 15. Qxh6 Ra7 16. Qd2 e6 17. d5 e5 18. c5 Qc7 19. cxd6 Qd8 20. f4 e4 21. Qd4 b6 22. d7 Qxd7 23. Qxb6 a5 24. Qxa7 Qxa7+ 25. Be3 Qc7 26. Rfc1 Qa7 27. Rxc8 Qxe3+ 28. Kh1 Rxc8 29. hxg4 Qd4 30. Bxe4 Rb8 31. Bd3 Rxb2 32. Rd1 Rxa2 33. g5 Kh8 34. Bc2 Qxd5+ 35. Rxd5 Ra1+ 36. Kg2 h6 37. Rxa5 Rxa5 38. Bd3 Ra2+ 39. Kg1 Ra1+ 40. Kg2 Ra2+ 41. Kf3 Rb2 42. Ke4 Rd2 43. f5 hxg5 44. fxg6 fxg6 45. Bb1 g4 46. Kf4 Rd1 47. Bxg6 Rd2 48. Kxg4 Rb2 49. Be8 Re2 50. Bb5 Re3 51. Kh4 Rb3 52. Be2 Kg7 53. Bd3 Rxd3 54. Kh5 Rxg3 55. Kh4 Rg6 56. Kh5 Kf6 57. Kh4 Kf5 58. Kh5 Re6 59. Kh4 Rf6 60. Kh5 Kf4 61. Kh4 Rh6# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "34.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "English: Three Knights"]
+[ECO "A34"]
+[Termination "checkmate"]
+[PlyCount "127"]
+
+1. c4 c5 2. Nc3 Nf6 3. Nf3 d5 4. cxd5 Nxd5 5. g3 Nc6 6. Bg2 Nc7 7. O-O e5 8. d3 Be7 9. Bh3 Bg4 10. Be3 Ne6 11. Nb5 Qd4 12. Nc7+ Kf8 13. Nxe6+ Bxe6 14. Bh6 gxh6 15. Bxe6 Bg5 16. Bh3 f5 17. e4 fxe4 18. dxe4 Qxd1 19. Raxd1 Nd4 20. Rd3 Nxf3+ 21. Rxf3+ Ke7 22. a4 Rad8 23. Rf5 Rdf8 24. f4 Rfg8 25. fxe5 Be3+ 26. Kg2 Bg5 27. R5f3 Rf8 28. a5 Rxf3 29. Rxf3 Rd8 30. Kf1 Rd2 31. a6 b6 32. b3 Ke8 33. e6 h5 34. Rc3 Rd1+ 35. Kf2 Rd2+ 36. Kf1 Rd1+ 37. Kf2 Rd2+ 38. Ke1 Rb2 39. Rd3 Rxb3 40. Rxb3 b5 41. Rxb5 Bf6 42. Rxc5 h6 43. Rc8+ Ke7 44. Rc7+ Ke8 45. Rc8+ Ke7 46. Bf1 Bc3+ 47. Rxc3 h4 48. Bb5 h3 49. Rd3 h5 50. Kd2 Kxe6 51. Kc2 h4 52. gxh4 Ke7 53. Kc1 Kf6 54. Rxh3 Kg7 55. Rd3 Kg6 56. h5+ Kh6 57. e5 Kg7 58. Bd7 Kh6 59. Bf5 Kxh5 60. Bd7 Kh6 61. Bf5 Kh5 62. e6 Kh6 63. e7 Kg7 64. e8=Q Kf6 65. Bg4 Kg7 66. Qe5+ Kg6 67. Rc3 Kh6 68. Rf3 Kg6 69. Rh3 Kf7 70. Rf3+ Kg6 71. Qh8 Kg5 72. Qh5# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "34.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "English: Three Knights"]
+[ECO "A34"]
+[Termination "checkmate"]
+[PlyCount "83"]
+
+1. c4 c5 2. Nc3 Nf6 3. Nf3 d5 4. cxd5 Nxd5 5. g3 Nc6 6. Bg2 Nc7 7. O-O e5 8. d3 Be7 9. Bh6 Ne6 10. Bxg7 Qd4 11. g4 Bg5 12. e3 Rg8 13. Nd5 Nf4 14. Nf6+ Bxf6 15. g5 Nh3+ 16. Bxh3 e4 17. Nxd4 Kd8 18. Nxc6+ bxc6 19. gxf6 Bxh3 20. dxe4+ Bd7 21. Qc1 Bh3 22. Rd1+ Bd7 23. Kh1 Rxg7 24. fxg7 Kc7 25. Rd3 Rg8 26. f4 h6 27. Qe1 Kb6 28. Rb1 Kb5 29. a4+ Ka6 30. a5 Be6 31. f5 Bxf5 32. exf5 c4 33. Rd7 Rxg7 34. Rxa7+ Kxa7 35. f6 Rg6 36. Qd2 Ka6 37. Qd8 Rg1+ 38. Rxg1 c5 39. Qb8 Kxa5 40. Rf1 Ka6 41. b3 c3 42. Kg1 c2 43. Rc1 c4 44. bxc4 h5 45. Rxc2 Ka5 46. Qb7 Ka4 47. Rc1 Ka3 48. Rb1 Ka2 49. Kf2 Ka3 50. Qa6# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "35.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Trompowsky: Raptor"]
+[ECO "A45"]
+[Termination "checkmate"]
+[PlyCount "151"]
+
+1. d4 Nf6 2. Bg5 Ne4 3. h4 c5 4. dxc5 Qa5+ 5. Nd2 Nxg5 6. hxg5 Qxc5 7. Ngf3 g6 8. Nb3 Nc6 9. Nxc5 e5 10. Qd2 Bxc5 11. Nxe5 Bb4 12. c3 Nxe5 13. cxb4 d5 14. e4 Nc6 15. Bb5 dxe4 16. Bxc6+ bxc6 17. O-O Ba6 18. f3 Bxf1 19. fxe4 Bd3 20. Qxd3 Kf8 21. Qd6+ Kg8 22. Qe5 Rc8 23. Qa5 Re8 24. Qxa7 Re7 25. Qxe7 h6 26. Rf1 f5 27. g3 hxg5 28. Qb7 Rh7 29. exf5 Rxb7 30. b5 Ra7 31. b6 Rxa2 32. f6 Rxb2 33. b7 Rxb7 34. Ra1 Kf7 35. Rd1 Rb2 36. Ra1 Kxf6 37. Rd1 Rg2+ 38. Kxg2 Ke5 39. Ra1 Kd4 40. Ra3 Ke4 41. Ra4+ Ke5 42. Ra5+ Kd4 43. Kf1 Kd3 44. Ra3+ Kd2 45. Kg1 Ke2 46. Ra2+ Ke3 47. Ra5 g4 48. Ra3+ Kd2 49. Ra2+ Kc1 50. Ra4 Kd2 51. Rxg4 Kd3 52. Ra4 g5 53. Ra3+ Kd2 54. Kg2 c5 55. Kf1 c4 56. Ra2+ Kd3 57. Ra8 c3 58. Ra3 Kd2 59. Ra2+ c2 60. Kg1 Kd3 61. Ra3+ Kd4 62. Ra1 g4 63. Rc1 Kd3 64. Kf1 Kd2 65. Ra1 c1=Q+ 66. Rxc1 Kxc1 67. Ke2 Kc2 68. Ke3 Kc3 69. Kf4 Kd4 70. Kxg4 Ke5 71. Kh5 Kf6 72. g4 Kg7 73. Kg5 Kh8 74. Kh6 Kg8 75. g5 Kh8 76. g6 Kg8 77. g7 Kf7 78. Kh7 Ke8 79. g8=Q+ Ke7 80. Qd5 Kf8 81. Kg6 Ke8 82. Kf6 Kf8 83. Qd8# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "35.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Trompowsky: Raptor"]
+[ECO "A45"]
+[Termination "checkmate"]
+[PlyCount "100"]
+
+1. d4 Nf6 2. Bg5 Ne4 3. h4 c5 4. dxc5 Qa5+ 5. Nd2 Nxg5 6. hxg5 Qxc5 7. Ngf3 g6 8. Nb3 Nc6 9. Nxc5 e5 10. Qd2 Bg7 11. Nb3 d5 12. e3 Rf8 13. Be2 d4 14. Rxh7 Bd7 15. exd4 e4 16. d5 exf3 17. dxc6 bxc6 18. c4 fxe2 19. Qe3+ Kd8 20. Qxe2 Bxb2 21. Rxf7 Rxf7 22. Qxb2 Re7+ 23. Qe2 Rxe2+ 24. Kxe2 Bg4+ 25. f3 Bh5 26. g4 Bxg4 27. fxg4 Rb8 28. c5 Ke8 29. Kd3 Rb4 30. Re1+ Kd7 31. Rf1 Ke8 32. Na5 Rb2 33. Nxc6 Rxa2 34. Kc3 Re2 35. Nxa7 Re3+ 36. Kd2 Re5 37. Nb5 Rxc5 38. Re1+ Kd7 39. Nd4 Rxg5 40. Re7+ Kxe7 41. Kc1 Rxg4 42. Nb5 Rg5 43. Nc3 Kd7 44. Nd5 Rxd5 45. Kc2 Ke8 46. Kc3 Kf7 47. Kc4 Kg8 48. Kxd5 Kh7 49. Ke6 Kh6 50. Kf7 g5 51. Kg8 g4 52. Kh8 g3 53. Kg8 g2 54. Kh8 Kg6 55. Kg8 g1=Q 56. Kh8 Kf7 57. Kh7 Qg7# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "36.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Jobava London"]
+[ECO "D00"]
+[Termination "checkmate"]
+[PlyCount "73"]
+
+1. d4 d5 2. Nc3 Nf6 3. Bf4 c5 4. e3 cxd4 5. exd4 a6 6. Nf3 Bg4 7. h3 Bxf3 8. Qxf3 e6 9. Be2 Bb4 10. Bxb8 Rxb8 11. Rf1 Qc7 12. Bd3 h6 13. h4 Ra8 14. Rb1 Qd7 15. Ra1 Ra7 16. Kd2 g6 17. Be2 Qc7 18. Kc1 Nd7 19. Nxd5 exd5 20. Kb1 a5 21. c4 dxc4 22. d5 c3 23. bxc3 Ne5 24. Qf6 a4 25. Bb5+ Kf8 26. Qxh8+ Ke7 27. Qe8+ Kd6 28. Qf8+ Kxd5 29. Rd1+ Ke6 30. Qxf7+ Kxf7 31. Be2 Bxc3 32. Rc1 Qb6+ 33. Kc2 Qc7 34. Rh1 Qc6 35. f3 Qc7 36. a3 Bd4+ 37. Kd1 Bc3 38. Rb1 Qd7+ 39. Bd3 Qd5 40. Rxb7+ Rxb7 41. Ke2 Rb2+ 42. Kf1 Qd4 43. Bxg6+ Nxg6 44. Rg1 Qf2# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "36.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Jobava London"]
+[ECO "D00"]
+[Termination "checkmate"]
+[PlyCount "95"]
+
+1. d4 d5 2. Nc3 Nf6 3. Bf4 c5 4. e3 cxd4 5. exd4 a6 6. Nf3 Bg4 7. h3 Bxf3 8. Qxf3 Nc6 9. Be2 Nxd4 10. Bh6 Ne4 11. b3 Nxf3+ 12. gxf3 Qa5 13. Rb1 gxh6 14. fxe4 Bg7 15. O-O d4 16. Nd5 e6 17. Nf6+ Bxf6 18. e5 Bxe5 19. Bd3 Qc7 20. a4 Rg8+ 21. Kh1 f5 22. Rb2 a5 23. h4 Qd7 24. Re1 Qd5+ 25. Re4 Rg1+ 26. Kxg1 fxe4 27. f3 Bh2+ 28. Kf1 Bg3 29. fxe4 Qd7 30. Bb5 Qxb5+ 31. axb5 e5 32. c3 Kf7 33. cxd4 exd4 34. Rh2 Bxh2 35. Kf2 Rg8 36. b6 Bg3+ 37. Kf3 Bxh4 38. Ke2 Bg3 39. Kd3 Bh4 40. Kc2 Be1 41. Kc1 Bc3 42. Kc2 Rg1 43. b4 a4 44. b5 Ra1 45. Kd3 h5 46. e5 Ke6 47. Ke4 h4 48. Kf4 d3 49. Ke3 d2 50. Kf3 Kf5 51. e6 h6 52. e7 Ra3 53. e8=B d1=Q+ 54. Kg2 Qe2+ 55. Kg1 Ra1# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "37.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Chigorin Defense"]
+[ECO "D07"]
+[Termination "checkmate"]
+[PlyCount "81"]
+
+1. d4 d5 2. c4 Nc6 3. Nf3 Bg4 4. cxd5 Bxf3 5. gxf3 Qxd5 6. e3 e5 7. Nc3 Bb4 8. Bd2 Bxc3 9. bxc3 Qd7 10. Bd3 Nf6 11. dxe5 Nxe5 12. Be2 Nxf3+ 13. Bxf3 c6 14. Be2 Rd8 15. O-O Ne4 16. Qc1 Nxd2 17. Qxd2 Qxd2 18. Bd3 Qxd3 19. Rfe1 Qc4 20. f3 Rd1 21. Raxd1 h5 22. Rb1 b6 23. Rxb6 axb6 24. h4 c5 25. a4 Rh7 26. Ra1 Qxh4 27. f4 Qg4+ 28. Kf2 Qd7 29. e4 c4 30. Kg1 Qg4+ 31. Kf1 Qh3+ 32. Kg1 Qg4+ 33. Kf1 Qh3+ 34. Kg1 Qxc3 35. Kf1 Qxa1+ 36. Kg2 Qd4 37. Kf3 b5 38. a5 b4 39. a6 h4 40. a7 Qxa7 41. f5 Qd4 42. Kg4 g6 43. f6 Qd3 44. Kf4 Rh5 45. e5 Rf5+ 46. Kg4 Qf3+ 47. Kxh4 Kd8 48. e6 fxe6 49. f7 Rh5# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "37.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Chigorin Defense"]
+[ECO "D07"]
+[Termination "checkmate"]
+[PlyCount "158"]
+
+1. d4 d5 2. c4 Nc6 3. Nf3 Bg4 4. cxd5 Bxf3 5. gxf3 Qxd5 6. e3 e5 7. Nc3 Bb4 8. Bd2 Bxc3 9. bxc3 Qd7 10. Bd3 Nge7 11. dxe5 Rd8 12. O-O Nxe5 13. Be2 b6 14. c4 Qxd2 15. Qa4+ c6 16. Qxa7 Qxe2 17. f4 Qxc4 18. fxe5 Nc8 19. Qa4 Qxf1+ 20. Kxf1 h6 21. Qg4 b5 22. Qf3 b4 23. Qxc6+ Ke7 24. Qf3 Ke6 25. Qg4+ Ke7 26. Qxb4+ Ke6 27. Qa5 Rd5 28. Qa7 Nxa7 29. e4 Rd2 30. f4 Rb2 31. a4 Nb5 32. f5+ Kxe5 33. axb5 Kxe4 34. b6 Ra2 35. Rxa2 Ra8 36. Rxa8 Kxf5 37. b7 g5 38. Ra4 Ke6 39. b8=Q g4 40. Qe8+ Kf5 41. Qc8+ Kg5 42. Ke1 h5 43. Qc1+ Kg6 44. Qd2 h4 45. h3 gxh3 46. Qa5 Kf6 47. Qd2 h2 48. Qxh2 h3 49. Qxh3 Kg7 50. Qe6 fxe6 51. Ra5 Kh8 52. Ra6 Kg8 53. Rxe6 Kh8 54. Rg6 Kh7 55. Rg4 Kh8 56. Kf2 Kh7 57. Rg5 Kh8 58. Rg6 Kh7 59. Rg4 Kh8 60. Kg3 Kh7 61. Rg5 Kh8 62. Rg6 Kh7 63. Rf6 Kh8 64. Re6 Kg8 65. Rf6 Kh8 66. Rf5 Kg8 67. Rf4 Kh8 68. Rf6 Kg8 69. Rf5 Kh8 70. Rg5 Kh7 71. Rf5 Kh8 72. Rf8+ Kh7 73. Rf7+ Kh8 74. Rd7 Kg8 75. Re7 Kh8 76. Rc7 Kg8 77. Rd7 Kh8 78. Rb7 Kg8 79. Rc7 Kh8 80. Ra7 Kg8 81. Rb7 Kh8 82. Rf7 Kg8 83. Rf3 Kh8 84. Kh4 Kg8 85. Kh5 Kh8 86. Kh6 Kg8 87. Kg6 Kh8 88. Rf8# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "39.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Budapest: Adler"]
+[ECO "A52"]
+[Termination "checkmate"]
+[PlyCount "142"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Nf3 Bc5 5. e3 Nc6 6. Be2 Ngxe5 7. O-O O-O 8. Nxe5 Bb4 9. Nd2 Nxe5 10. f4 Nc6 11. Nb3 Qe7 12. Bd2 d5 13. Bxb4 Qxe3+ 14. Rf2 Bg4 15. Bxg4 Qb6 16. Bc5 f5 17. Qxd5+ Kh8 18. Re1 Na5 19. Re7 Qc6 20. Qd4 Qxg2+ 21. Kxg2 Rg8 22. Bxf5 b6 23. Qf6 gxf6+ 24. Kf3 Rg3+ 25. Kxg3 Rg8+ 26. Rg7 Rxg7+ 27. Bg4 Rxg4+ 28. Kxg4 h5+ 29. Kxh5 Nxb3 30. axb3 bxc5 31. Rf1 Kg7 32. Ra1 a6 33. Rxa6 Kh7 34. Ra4 c6 35. f5 Kg7 36. Kg4 Kh6 37. h4 Kh7 38. h5 Kh6 39. Kf3 Kxh5 40. Kg2 Kg5 41. Kg1 Kxf5 42. Kg2 Kf4 43. Kg1 Kg3 44. b4 f5 45. Ra3+ Kh4 46. bxc5 f4 47. Rf3 Kg4 48. Rd3 f3 49. Kf1 Kf4 50. Ke1 Ke4 51. Kd2 f2 52. Re3+ Kf4 53. Rd3 f1=Q 54. Kc3 Qh1 55. b3 Qe4 56. Kc2 Qg2+ 57. Kb1 Qg5 58. Kc1 Ke4+ 59. Kc2 Kf4 60. Kc3 Ke4 61. Kc2 Kf4 62. b4 Kf5 63. Rg3 Qxg3 64. b5 Qg7 65. bxc6 Qg2+ 66. Kc1 Qg1+ 67. Kc2 Qf2+ 68. Kd1 Qxc5 69. c7 Qxc7 70. Ke2 Qd8 71. Kf3 Qg8 72. Ke3 Qd8 73. Kf3 Qc8 74. Kg3 Qg8+ 75. Kh4 Qc8 76. Kh5 Qxc4 77. Kh6 Qg8 78. Kh5 Qh8# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "39.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Budapest: Adler"]
+[ECO "A52"]
+[Termination "checkmate"]
+[PlyCount "41"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Nf3 Bc5 5. e3 Nc6 6. Be2 Ngxe5 7. O-O O-O 8. Nxe5 g5 9. Nd2 Bb4 10. Nb3 Qe7 11. Bd2 d5 12. Bxb4 Qxe5 13. Bxf8 dxc4 14. Bh6 Qf6 15. Qc1 Ne5 16. Nd4 c5 17. f4 Nd3 18. Qxc4 Be6 19. b4 b5 20. g4 Qxf4 21. Qxd3 Qxf1+ 22. Rxf1 cxd4 23. Qd1 Rf8 24. Rf5 dxe3 25. Rxg5+ Kh8 26. Qa1+ f6 27. Bxf8 Bf5 28. Qxf6# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "38.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Albin Counter-Gambit"]
+[ECO "D08"]
+[Termination "checkmate"]
+[PlyCount "109"]
+
+1. d4 d5 2. c4 e5 3. dxe5 d4 4. Nf3 Nc6 5. g3 Bg4 6. Bg2 Qd7 7. O-O O-O-O 8. Bh3 Bb4 9. Bxg4 Qxg4 10. a3 Qe4 11. Ng5 Nge7 12. e3 Qg2+ 13. Kxg2 Rdf8 14. Ne6 Rhg8 15. Qg4 Kd7 16. Nxf8+ Ke8 17. Bd2 h6 18. Qd1 Kxf8 19. exd4 Ng6 20. d5 Nf4+ 21. Kh1 Ne6 22. axb4 a5 23. f4 Ncd4 24. Be1 b6 25. bxa5 b5 26. cxb5 c5 27. Bb4 g5 28. Ba3 gxf4 29. Qg4 Rxg4 30. Ra2 h5 31. b6 Ke8 32. b7 Rg8 33. gxf4 Rg1+ 34. Kxg1 Ng7 35. b4 Nge6 36. bxc5 h4 37. f5 Ng5 38. Bc1 Nh3+ 39. Kg2 Nf4+ 40. Kg1 Nh3+ 41. Kg2 Nf4+ 42. Kh1 Nxd5 43. Nc3 Ne3 44. b8=Q+ Ke7 45. Qb7+ Ke8 46. Bxe3 Nc6 47. Ra4 Nd8 48. Rc1 Nxb7 49. e6 Nd6 50. Bh6 Nxf5 51. exf7+ Kxf7 52. a6 Kg6 53. a7 Kxh6 54. Nb5 Kh7 55. c6 Nh6 56. Rxh4 Kg7 57. Ra4 Nf5 58. Rca1 Kh6 59. a8=Q Ng3+ 60. hxg3 Kh7 61. Rg4 Kh6 62. Qh8# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "38.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Albin Counter-Gambit"]
+[ECO "D08"]
+[Termination "checkmate"]
+[PlyCount "59"]
+
+1. d4 d5 2. c4 e5 3. dxe5 d4 4. Nf3 Nc6 5. g3 Bg4 6. Bg2 Qd7 7. O-O O-O-O 8. Bh6 Bc5 9. e6 fxe6 10. Ne5 Nxe5 11. Bxb7+ Kxb7 12. Bxg7 Nd3 13. Qb3+ Ka8 14. f4 c6 15. a4 Bf3 16. exf3 Be7 17. Qd1 Nxb2 18. Bxh8 Nxd1 19. Be5 Bb4 20. Nd2 Nf6 21. Nb3 Rf8 22. Nxd4 Ne3 23. f5 Bc3 24. a5 Nfg4 25. Ra4 Qd5 26. cxd5 Nxe5 27. f4 N5g4 28. fxe6 Nc2 29. Nxc2 Nxh2 30. e7 Nxf1 31. exf8=Q+ Kb7 32. dxc6+ Kxc6 33. Rc4+ Kb5 34. Qc5+ Ka6 35. Ra4 Bd4+ 36. Nxd4 Nxg3 37. Qb5# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "41.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Pirc: Austrian Attack"]
+[ECO "B09"]
+[Termination "checkmate"]
+[PlyCount "85"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 Bg7 5. Nf3 O-O 6. Bd3 Na6 7. O-O c5 8. d5 Nc7 9. Be2 Bg4 10. Be3 Bxf3 11. Rxf3 Nd7 12. h4 b6 13. Nb5 Nxb5 14. c3 Nxc3 15. Qd2 Nxe2+ 16. Kf2 Bxb2 17. Kxe2 Rb8 18. Rb1 Bc3 19. Qc1 Qc7 20. a4 Kg7 21. Kd3 Ba5 22. f5 gxf5 23. Bd4+ Ne5+ 24. Bxe5+ dxe5 25. Rg3+ Kh8 26. Kc2 Qd7 27. Rd3 fxe4 28. d6 exd3+ 29. Kxd3 e4+ 30. Kc2 Bc3 31. dxe7 Qd4 32. Qa3 Bb4 33. Rxb4 cxb4 34. exf8=Q+ Rxf8 35. Qxb4 Qxb4 36. a5 bxa5 37. g4 Qd4 38. Kb3 a4+ 39. Kc2 f5 40. g5 a5 41. Kb1 h6 42. Ka2 Rg8 43. g6 Rxg6 44. Kb1 Rg4 45. Kc1 Qf2 46. h5 Kh7 47. Kd1 Kg8 48. Kc1 Qh2 49. Kb1 Kh8 50. Kc1 Rg1# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "41.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Pirc: Austrian Attack"]
+[ECO "B09"]
+[Termination "checkmate"]
+[PlyCount "51"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 Bg7 5. Nf3 O-O 6. Bd3 Na6 7. O-O c5 8. d5 Nc7 9. Be2 e5 10. Be3 Bg4 11. Nh4 Bxe2 12. fxe5 g5 13. Ng6 Bxd1 14. Ne7+ Qxe7 15. Nb5 Qxe5 16. Nxd6 Ng4 17. g3 Rfd8 18. b3 Qxg3+ 19. hxg3 Nxe3 20. Nxb7 c4 21. Nd6 Bxa1 22. bxc4 Bd4 23. Nxf7 Kf8 24. Nh6+ Nf5+ 25. Kg2 Bc5 26. Rxf5+ Kg7 27. Rf7+ Kxh6 28. Rxh7+ Kxh7 29. a3 Rf8 30. a4 Bf3+ 31. Kh3 Kg7 32. g4 Bf2 33. e5 Rh8# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "42.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Modern: Gurgenidze"]
+[ECO "B06"]
+[Termination "checkmate"]
+[PlyCount "98"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 c6 4. f4 d5 5. e5 h5 6. Nf3 Nh6 7. Be3 Bg4 8. Bd3 Nd7 9. O-O Nf5 10. Nb5 cxb5 11. e6 Bxf3 12. a4 Kf8 13. c4 Bxd1 14. exd7 Qc7 15. d8=Q+ Rxd8 16. Bd2 g5 17. fxg5 h4 18. g6 dxc4 19. a5 h3 20. Rxf5 cxd3 21. Rxf7+ Kg8 22. Rxg7+ Kxg7 23. Bh6+ Kxh6 24. Rxd1 Qc2 25. gxh3 Qxd1+ 26. Kg2 b4 27. h4 Kh5 28. d5 b3 29. a6 d2 30. axb7 Qg4+ 31. Kf2 Rb8 32. Ke3 Qxh4 33. Kxd2 Qg5+ 34. Kc3 Ra8 35. bxa8=Q Rxa8 36. Kxb3 Kg4 37. h4 Kxh4 38. Kc3 Kg3 39. Kd3 a5 40. Kc3 Rg8 41. Kb3 e6 42. Kc4 Kg4 43. dxe6 a4 44. e7 Re8 45. b3 axb3 46. Kc3 Rxe7 47. Kxb3 Qxg6 48. Kc4 Rd7 49. Kc5 Rd4 50. Kb5 Qb6+ 51. Kxb6 Kf5 52. Kc7 Ke6 53. Kc8 Kd6 54. Kd8 Rd5 55. Ke8 Rf5 56. Kd8 Rf8# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "42.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Modern: Gurgenidze"]
+[ECO "B06"]
+[Termination "checkmate"]
+[PlyCount "52"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 c6 4. f4 d5 5. e5 h5 6. Nf3 Nh6 7. Be3 Bg4 8. Bd3 Nf5 9. O-O Nxe3 10. Nb5 O-O 11. Be2 cxb5 12. c4 Bxf3 13. f5 Bxg2 14. fxg6 Qd6 15. exd6 Be5 16. gxf7+ Rxf7 17. Rxf7 Nxd1 18. Rxe7 Bf3 19. Re8+ Kh7 20. Rxb8 Bxd4+ 21. Kf1 Rxb8 22. Bd3+ Be4 23. Rxd1 Rf8+ 24. Ke2 bxc4 25. Bb1 Bxb2 26. Kd2 c3+ 27. Ke2 Bxb1 28. Rxb1 c2 29. Rxb2 c1=Q 30. Rxb7+ Kh6 31. h4 Qc4+ 32. Kd2 Rf2+ 33. Ke1 Qe2# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "45.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Alekhine: Kengis"]
+[ECO "B02"]
+[Termination "checkmate"]
+[PlyCount "53"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. Bc4 Nb6 6. Bb3 Bg7 7. a4 a5 8. O-O O-O 9. Bh6 Bxh6 10. h4 dxe5 11. c4 Bg4 12. Nbd2 Qxd4 13. Qc2 Bxf3 14. Nxf3 f5 15. c5+ Kh8 16. Rae1 Nxa4 17. Rxe5 Nxb2 18. Rxe7 Nd3 19. Rxh7+ Kxh7 20. Bc4 Qxc4 21. Qxc4 b5 22. Qd5 a4 23. Rb1 b4 24. h5 b3 25. hxg6+ Kxg6 26. Nh4+ Kf6 27. Qxf5+ Kg7 28. Qg6+ Kh8 29. Rf1 Be3 30. Qh5+ Kg8 31. Qg4+ Kf7 32. fxe3+ Nf2 33. Rxf2+ Ke7 34. Ng6+ Kd8 35. Rxf8# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "45.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Alekhine: Kengis"]
+[ECO "B02"]
+[Termination "checkmate"]
+[PlyCount "122"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. Bc4 Nb6 6. Bb3 Bg7 7. a4 a5 8. O-O O-O 9. Bh6 Bxh6 10. Bc4 Bg4 11. Bd3 Qd7 12. Nbd2 Qc6 13. Be2 Be3 14. fxe3 g5 15. h4 Ra6 16. Nc4 gxh4 17. e4 Qxc4 18. Bxc4 Bxf3 19. Rxf3 dxe5 20. Be2 N6d7 21. Rd3 Nc6 22. dxe5 Ra7 23. Kf2 h3 24. Rg3+ Kh8 25. Rd3 Re8 26. e6 b5 27. b4 Nb6 28. Rd8 Rxd8 29. Qxd8+ Nxd8 30. exf7 Nxf7 31. bxa5 bxa4 32. axb6 cxb6 33. c4 Ne5 34. c5 hxg2 35. Kxg2 bxc5 36. Rxa4 Rxa4 37. Kf2 Rxe4 38. Bb5 e6 39. Kf1 Rf4+ 40. Ke1 Nc4 41. Bxc4 Rxc4 42. Kd1 Ra4 43. Kc2 h6 44. Kb1 Ra5 45. Kc1 c4 46. Kc2 Kh7 47. Kb2 Kg6 48. Kc3 Ra2 49. Kd4 Kf5 50. Kc3 Ke4 51. Kxc4 Kf5 52. Kc3 Re2 53. Kb3 Rg2 54. Ka3 Rc2 55. Kb3 Rd2 56. Kc3 Rh2 57. Kb4 Rb2+ 58. Kc3 Rh2 59. Kb4 h5 60. Kc3 h4 61. Kb3 Rg2 62. Ka3 h3 63. Ka4 Rb2 64. Ka3 Rb7 65. Ka4 Rb2 66. Ka5 h2 67. Ka4 h1=Q 68. Ka5 Qb7 69. Ka4 Qa8# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "40.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Blackmar-Diemer"]
+[ECO "D00"]
+[Termination "checkmate"]
+[PlyCount "244"]
+
+1. d4 d5 2. e4 dxe4 3. Nc3 Nf6 4. f3 exf3 5. Nxf3 e6 6. Bg5 Be7 7. Bd3 O-O 8. Nb5 Bb4+ 9. c3 e5 10. Bxf6 Bxc3+ 11. bxc3 gxf6 12. Be2 Bg4 13. Kf2 e4 14. Bd3 Bxf3 15. gxf3 exd3 16. Rg1+ Kh8 17. Rf1 Qd5 18. a4 Qxb5 19. axb5 d2 20. Ra4 c6 21. b6 axb6 22. Rxa8 c5 23. Ra4 b5 24. f4 bxa4 25. dxc5 b6 26. Qxd2 bxc5 27. Kf3 Nc6 28. Kg4 Rg8+ 29. Kf3 Ra8 30. c4 Ra7 31. Ke4 Nd4 32. Kd5 a3 33. Qd1 Ne6 34. f5 Rd7+ 35. Kc6 Rxd1 36. fxe6 Rxf1 37. exf7 Kg7 38. Kd6 Ra1 39. f8=Q+ Kxf8 40. h4 a2 41. Kxc5 Ke7 42. Kd5 Ke8 43. c5 Kf7 44. Ke4 Rh1 45. Kf3 a1=R 46. c6 Rh3+ 47. Kg2 Rh2+ 48. Kxh2 Ra2+ 49. Kg1 Ra1+ 50. Kg2 Ra2+ 51. Kf3 Ra3+ 52. Ke4 f5+ 53. Kd4 Ra4+ 54. Kd3 Ra3+ 55. Kc2 f4 56. c7 f3 57. c8=R Ra2+ 58. Kc3 h5 59. Rc7+ Kf6 60. Kb3 Ra5 61. Kb2 Rb5+ 62. Kc1 Ra5 63. Rc3 f2 64. Rf3+ Ke5 65. Kb2 Ke4 66. Rxf2 Rb5+ 67. Kc1 Ke3 68. Rc2 Kd3 69. Rc8 Ra5 70. Rd8+ Kc3 71. Kb1 Kc4 72. Rd2 Kc3 73. Rd6 Kc4 74. Kb2 Ra7 75. Ra6 Rxa6 76. Kc1 Kd3 77. Kb2 Ke3 78. Kb1 Kd2 79. Kb2 Ra5 80. Kb3 Kd3 81. Kb4 Ra2 82. Kb3 Rc2 83. Ka4 Rb2 84. Ka3 Kc2 85. Ka4 Rb1 86. Ka3 Kd3 87. Ka2 Rb4 88. Ka3 Rxh4 89. Kb3 Rg4 90. Ka3 Rg8 91. Kb4 Rh8 92. Kc5 Rg8 93. Kd6 Rh8 94. Ke7 Rg8 95. Kf7 Rh8 96. Kg7 Rg8+ 97. Kxg8 h4 98. Kh8 h3 99. Kg8 h2 100. Kh8 h1=Q+ 101. Kg8 Qb7 102. Kh8 Qe7 103. Kg8 Qd7 104. Kh8 Ke4 105. Kg8 Qe7 106. Kh8 Qc7 107. Kg8 Qd7 108. Kh8 Qe7 109. Kg8 Kf5 110. Kh8 Qd7 111. Kg8 Qc7 112. Kh8 Qe7 113. Kg8 Qd7 114. Kh8 Qc7 115. Kg8 Qb7 116. Kh8 Qa7 117. Kg8 Qb8+ 118. Kh7 Qc7+ 119. Kh8 Qb7 120. Kg8 Qa7 121. Kh8 Qb8+ 122. Kh7 Qb7+ 123. Kh8 Qc8+ 124. Kh7 Qd7+ 125. Kh8 Qe8+ 126. Kh7 Qe7+ 127. Kh8 Qg5 128. Kh7 Kf6 129. Kh8 Qg7# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "40.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Blackmar-Diemer"]
+[ECO "D00"]
+[Termination "checkmate"]
+[PlyCount "192"]
+
+1. d4 d5 2. e4 dxe4 3. Nc3 Nf6 4. f3 exf3 5. Nxf3 e6 6. Bg5 Be7 7. Bd3 O-O 8. Nb5 Bb4+ 9. c3 Nc6 10. Bxf6 Qd5 11. cxb4 Bd7 12. Bxh7+ Kh8 13. Bd3 Rac8 14. Ne5 Qxe5+ 15. Bxe5 Rfe8 16. Qh5+ Kg8 17. Qh7+ Kf8 18. Bg6 Nxe5 19. Qh8+ Ke7 20. Qxe8+ Rxe8 21. dxe5 Bxb5 22. O-O-O fxg6 23. Rhf1 Bxf1 24. Rxf1 Rg8 25. Rf3 b5 26. a3 c6 27. a4 Ke8 28. a5 g5 29. a6 g4 30. Ra3 g3 31. Rxg3 Rh8 32. Rxg7 Rxh2 33. Rg8+ Kf7 34. Rc8 Rh1+ 35. Kc2 Ke7 36. Kd2 Kd7 37. Rxc6 Kxc6 38. Kc3 Kd5 39. Kc2 Rh7 40. Kd2 Rc7 41. g4 Kxe5 42. g5 Rc8 43. Kd1 Kf5 44. g6 Ke5 45. g7 Kf4 46. Ke1 Rg8 47. Kd2 Kf3 48. Kd3 Rxg7 49. Kc3 Ke3 50. Kc2 Rg1 51. Kc3 Rc1+ 52. Kb3 Rc7 53. Ka2 Kd3 54. Ka1 Kc2 55. Ka2 Rc6 56. Ka3 e5 57. b3 e4 58. Ka2 Rh6 59. Ka1 e3 60. Ka2 e2 61. Ka3 e1=Q 62. Ka2 Qxb4 63. Ka1 Qe1+ 64. Ka2 Qb4 65. Ka1 Qe1+ 66. Ka2 Qb1+ 67. Ka3 Qe1 68. b4 Rg6 69. Ka2 Qxb4 70. Ka1 Rf6 71. Ka2 Re6 72. Ka1 Rg6 73. Ka2 Re6 74. Ka1 Rg6 75. Ka2 Rf6 76. Ka1 Rb6 77. Ka2 Qb3+ 78. Ka1 Qe3 79. Ka2 Rc6 80. Ka1 Rb6 81. Ka2 Rc6 82. Ka1 b4 83. Ka2 Qb3+ 84. Ka1 Qa2+ 85. Kxa2 Rg6 86. Ka1 Re6 87. Ka2 Rf6 88. Ka1 Rh6 89. Ka2 Re6 90. Ka1 Rf6 91. Ka2 Rh6 92. Ka1 Rg6 93. Ka2 Rf6 94. Ka1 Rh6 95. Ka2 Rg6 96. Ka1 Rf6 97. Ka2 Rd6 98. Ka1 Kc3 99. Kb1 Rxa6 100. Kc1 b3 101. Kb1 Ra2 102. Kc1 Rg2 103. Kb1 Rg1# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "44.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Scandinavian: Gubinsky"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "103"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd6 4. d4 Nf6 5. Nf3 c6 6. Ne5 Nbd7 7. Bf4 Nd5 8. Nxd5 Qxd5 9. Be2 Qd6 10. Nc4 Qxd4 11. Qxd4 e5 12. Qxd7+ Bxd7 13. Bxe5 Bb4+ 14. c3 Bg4 15. cxb4 Bxe2 16. Nd6+ Kd7 17. Nxf7 Rhg8 18. Kxe2 Ke6 19. Kf3 Kxf7 20. Rhf1 Rae8 21. Bf4 Re7 22. Kg4 Kf8 23. f3 h5+ 24. Kxh5 Re2 25. Rab1 Rxg2 26. Bd6+ Kf7 27. Bg3 Rxh2+ 28. Bxh2 Rh8+ 29. Kg4 Rxh2 30. Kg5 Rg2+ 31. Kh5 Rg3 32. Kh4 Rg1 33. Rxg1 Ke6 34. Rgf1 Kf5 35. Ra1 Kf4 36. Kh3 g5 37. Kg2 Kf5 38. b5 c5 39. b6 a5 40. Kg3 Ke5 41. f4+ Kf5 42. fxg5+ Kxg5 43. Rf3 a4 44. Ra3 Kh5 45. Kf4 Kg6 46. Rxa4 Kh6 47. Rd1 c4 48. Rh1+ Kg6 49. Rh8 c3 50. bxc3 Kf6 51. Rc8 Kg6 52. Ke5 Kh7 53. Kf6 Kh6 54. Rf8 Kh5 55. Rf7 Kh6 56. Rxb7 Kh5 57. Rba7 Kh6 58. a3 Kh5 59. R7a6 Kh6 60. Rh4# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "44.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Scandinavian: Gubinsky"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "132"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd6 4. d4 Nf6 5. Nf3 c6 6. Ne5 Nbd7 7. Bf4 Nd5 8. Nxd5 Qxd5 9. Be2 Qd6 10. Nc4 Qxd4 11. Qxd4 g5 12. Qxd7+ Bxd7 13. Rb1 gxf4 14. Ne5 Bg7 15. c3 Bxe5 16. f3 Be6 17. Kd2 h5 18. Rbf1 f5 19. Bd3 Bc4 20. Bxc4 a5 21. Be2 Rh7 22. a3 Rd8+ 23. Kc2 h4 24. Ra1 Ra8 25. Rhd1 h3 26. Rd3 hxg2 27. h4 Ra7 28. Kc1 Rg7 29. Rd8+ Kxd8 30. Rb1 Ke8 31. a4 Bxc3 32. bxc3 Rh7 33. Kc2 Kf7 34. Rxb7 Rxb7 35. Bc4+ e6 36. Bb3 Kg7 37. h5 Rxh5 38. Bxe6 Rh2 39. Bxf5 g1=Q+ 40. Kd3 Qb1+ 41. Kd4 Rb4+ 42. cxb4 Qg1+ 43. Ke5 Qg5 44. Kd6 Rd2+ 45. Kc7 Qd8+ 46. Kb7 Qd4 47. Bb1 Qxb4+ 48. Kc7 Qd4 49. Kxc6 Rb2 50. Be4 Kf7 51. Kc7 Ra2 52. Bd5+ Qxd5 53. Kb6 Qd4+ 54. Ka6 Ra3 55. Kb7 Ra1 56. Kc7 Ra2 57. Kc6 Ra1 58. Kb7 Ra2 59. Kc6 Rb2 60. Kc7 Ra2 61. Kc6 Rxa4 62. Kb7 Ra2 63. Kb8 a4 64. Kb7 Rf2 65. Kc6 Ra2 66. Kb5 Rf2 67. Kc6 Rb2 68. Kc7 Rb3 69. Kc6 Kf6 70. Kc7 Kf5 71. Kc6 Ke5 72. Kc7 Kf5 73. Kc6 Ke6 74. Kc7 Qd7# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "43.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Scandinavian: Portuguese"]
+[ECO "B01"]
+[Termination "checkmate"]
+[PlyCount "206"]
+
+1. e4 d5 2. exd5 Nf6 3. d4 Bg4 4. f3 Bf5 5. Bb5+ Nbd7 6. c4 e6 7. dxe6 fxe6 8. Bh6 Bb4+ 9. Nc3 gxh6 10. Qc1 Bg4 11. fxg4 c5 12. a3 Bxc3+ 13. Kd1 Ne4 14. Qc2 Qg5 15. Bxd7+ Kxd7 16. Nh3 Nf2+ 17. Ke2 Nxh3 18. bxc3 Rhg8 19. a4 Ke8 20. Qe4 Nf4+ 21. Qxf4 Qxf4 22. Kd3 b5 23. dxc5 Qxc4+ 24. Kc2 b4 25. g5 Qd5 26. h4 Qe4+ 27. Kb2 Qc6 28. cxb4 Rb8 29. a5 hxg5 30. hxg5 Qxc5 31. Rh4 Qf2+ 32. Kc1 Rc8+ 33. Rc4 Qe1+ 34. Kb2 Qxa1+ 35. Kxa1 Rxc4 36. Kb2 Rxb4+ 37. Kc3 h6 38. Kxb4 hxg5 39. Kc3 Ke7 40. Kc2 e5 41. Kc1 e4 42. Kd2 e3+ 43. Kxe3 Rd8 44. a6 g4 45. Kf2 Kf7 46. Ke1 Rb8 47. g3 Rb3 48. Ke2 Rb4 49. Kd2 Rb2+ 50. Kc1 Rb5 51. Kc2 Rc5+ 52. Kb1 Rc8 53. Kb2 Rc5 54. Kb1 Rc8 55. Kb2 Rh8 56. Kc2 Rh1 57. Kb2 Rd1 58. Ka2 Rc1 59. Kb2 Rc6 60. Kb1 Rxa6 61. Kc2 Ra1 62. Kb2 Ra6 63. Kc3 Rc6+ 64. Kb4 Rc1 65. Ka3 Rb1 66. Ka2 Rb6 67. Ka1 a5 68. Ka2 Rb8 69. Ka3 Rb4 70. Ka2 Rb6 71. Ka1 Rb8 72. Ka2 Rb6 73. Ka3 Rb1 74. Ka2 Rb5 75. Ka3 Rb4 76. Ka2 Kf8 77. Ka1 Ke8 78. Ka2 Ke7 79. Ka1 Kf6 80. Ka2 Kg7 81. Ka3 Kh6 82. Ka2 Kg6 83. Ka1 Kf7 84. Ka2 Ke6 85. Ka1 Kf5 86. Ka2 Ke4 87. Ka1 Kf3 88. Ka2 Ke2 89. Ka1 Kf2 90. Ka2 Kf1 91. Ka1 Kg2 92. Ka2 Kf1 93. Ka1 Kf2 94. Ka2 Kxg3 95. Ka3 Kf4 96. Ka2 g3 97. Ka1 Kf5 98. Ka2 a4 99. Ka3 Rd4 100. Kb2 Rd1 101. Kc2 Rd6 102. Kc3 g2 103. Kb2 g1=Q 104. Ka3 Qd4 105. Ka2 Rc6 106. Kb1 Kf4 107. Ka2 Ke3 108. Ka3 Kf4 109. Ka2 Rc1 110. Ka3 Ra1# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "43.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1/2-1/2"]
+[Opening "Scandinavian: Portuguese"]
+[ECO "B01"]
+[Termination "threefold_repetition"]
+[PlyCount "140"]
+
+1. e4 d5 2. exd5 Nf6 3. d4 Bg4 4. f3 Bf5 5. Bb5+ Nbd7 6. c4 e6 7. dxe6 fxe6 8. Bh6 c6 9. d5 Qa5+ 10. Kf1 Ng4 11. fxg4 Ba3 12. dxc6 Ne5 13. Qe2 a6 14. c7+ Qxb5 15. Qxe5 Qxc4+ 16. Ke1 Bb4+ 17. Nd2 gxh6 18. Qxh8+ Kf7 19. Qd8 Qf4 20. gxf5 Qe5+ 21. Kf1 Qxc7 22. fxe6+ Kg6 23. Qxc7 Ra7 24. Qb6 Be7 25. Nc4 Kg7 26. Qd4+ Kg8 27. Qxa7 b5 28. Qa8+ Kg7 29. Qa7 Kf8 30. Qxe7+ Kxe7 31. Ke1 bxc4 32. Nf3 Kxe6 33. Ne5 Kxe5 34. h4 c3 35. bxc3 a5 36. Rh3 Ke4 37. c4 Kf5 38. Ra3 Kf4 39. c5 h5 40. c6 Ke5 41. Rxa5+ Ke6 42. Ra4 Kd6 43. g4 Kxc6 44. gxh5 Kb5 45. Ra5+ Kxa5 46. Rd1 h6 47. Rb1 Ka6 48. Rd1 Kb7 49. Rd4 Kb6 50. Rd5 Kc7 51. Ke2 Kb7 52. Ra5 Kb6 53. Ra3 Kc6 54. Kd3 Kc5 55. Kc2 Kb4 56. Rc3 Kb5 57. Kc1 Ka5 58. Rb3 Ka6 59. Ra3+ Kb5 60. Ra8 Kc5 61. Ra3 Kb4 62. Ra6 Kb5 63. Ra8 Kc4 64. Ra3 Kb4 65. Ra8 Kb5 66. Ra3 Kb4 67. Ra7 Kb5 68. Ra3 Kb4 69. Rd3 Kc4 70. Kc2 Kb5 71. Rc3 Ka6 72. Kd2 Ka7 73. Kc2 Kb7 74. Kc1 Kb6 75. Ra3 Kc5 76. Ra8 Kb5 77. Ra3 Kb4 1/2-1/2
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "46.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Sicilian: Richter-Rauzer"]
+[ECO "B60"]
+[Termination "checkmate"]
+[PlyCount "102"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Bg5 e6 7. Qd2 a6 8. O-O-O Bd7 9. Nxc6 Ra7 10. Bxf6 gxf6 11. Be2 Bxc6 12. f4 Qd7 13. Qe1 Bxe4 14. Nxe4 Qc6 15. Nxf6+ Kd8 16. Rd3 Bh6 17. Qa5+ b6 18. Rxd6+ Qxd6 19. Qe5 Qxe5 20. Rd1+ Ke7 21. Nd5+ Kf8 22. Nxb6 Bxf4+ 23. Kb1 Qg5 24. Rd8+ Qxd8 25. Nd7+ Qxd7 26. Bd3 Bg3 27. hxg3 Rg8 28. a3 a5 29. Kc1 Qxd3 30. cxd3 Re7 31. a4 Rb7 32. g4 f5 33. gxf5 exf5 34. Kc2 Rb4 35. g3 Rxa4 36. d4 Rxd4 37. Kc3 Rd1 38. Kc2 Ra1 39. g4 fxg4 40. Kc3 Rd1 41. Kc2 Rd6 42. Kc1 Kf7 43. Kc2 a4 44. Kc3 Rd1 45. Kc2 Rd6 46. Kc1 g3 47. b3 g2 48. bxa4 Rc6+ 49. Kd2 h5 50. a5 Kg7 51. Kd1 g1=Q+ 52. Ke2 Qd4 53. Ke1 Ra8 54. a6 Kf7 55. Ke2 Ke8 56. a7 h4 57. Ke1 Kd7 58. Ke2 Rf8 59. Ke1 Re6# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "46.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Sicilian: Richter-Rauzer"]
+[ECO "B60"]
+[Termination "checkmate"]
+[PlyCount "164"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Bg5 e6 7. Qd2 a6 8. O-O-O Bd7 9. Nxc6 Qc7 10. Bxa6 Rxa6 11. Nb5 Qxc6 12. Bxf6 Qc4 13. Bg5 Rxa2 14. Qa5 Rxa5 15. Nxd6+ Bxd6 16. Kd2 Qb4+ 17. Ke2 Qc4+ 18. Rd3 Qxd3+ 19. cxd3 Bc6 20. Kd2 Bb4+ 21. Kc2 Ba4+ 22. Kb1 Bc6 23. f3 Bxe4 24. fxe4 Kf8 25. Be7+ Kxe7 26. Rf1 e5 27. h4 Rg8 28. Rd1 g5 29. hxg5 Ra1+ 30. Kxa1 f5 31. gxf6+ Kxf6 32. Kb1 Ke7 33. d4 exd4 34. Rxd4 Kf7 35. Rxb4 b5 36. Rxb5 Rxg2 37. Ra5 Rg1+ 38. Kc2 Kf6 39. Ra4 Rg4 40. Ra5 Kf7 41. Kc1 Rg1+ 42. Kc2 Ke8 43. Ra4 Rg4 44. Ra5 h5 45. Kc1 Rg1+ 46. Kd2 h4 47. Ra8+ Kd7 48. Ra7+ Ke6 49. Ra6+ Kd7 50. Ra7+ Ke6 51. Ra6+ Kd7 52. Ra7+ Kd6 53. Ra4 Ra1 54. Rxa1 h3 55. Ra4 h2 56. Kc3 h1=Q 57. Ra6+ Ke5 58. Ra5+ Kxe4 59. Ra4+ Kf3 60. Ra7 Qc1+ 61. Kb3 Qd1+ 62. Kc3 Qc1+ 63. Kb3 Qe3+ 64. Kc2 Qxa7 65. Kd3 Qa8 66. Kd4 Qh8+ 67. Kd5 Qb8 68. Ke6 Qh8 69. Kf7 Qb8 70. Kg7 Qb7+ 71. Kh8 Qxb2+ 72. Kg8 Qb7 73. Kh8 Qe7 74. Kg8 Qd7 75. Kh8 Qc7 76. Kg8 Qe7 77. Kh8 Qf8+ 78. Kh7 Qe7+ 79. Kh8 Qd7 80. Kg8 Qc7 81. Kh8 Qb7 82. Kg8 Qa7 83. Kh8 Qb8+ 84. Kh7 Qf8 85. Kg6 Qe7 86. Kh6 Qf7 87. Kg5 Qe8 88. Kh6 Qg8 89. Kh5 Qg7 90. Kh4 Qh6# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "48.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Sicilian: Grand Prix"]
+[ECO "B23"]
+[Termination "checkmate"]
+[PlyCount "89"]
+
+1. e4 c5 2. Nc3 Nc6 3. f4 g6 4. Nf3 Bg7 5. Bc4 e6 6. f5 Nge7 7. fxe6 fxe6 8. d3 d5 9. Bb3 b5 10. Nxb5 dxe4 11. dxe4 e5 12. Qxd8+ Kxd8 13. Ba4 Bg4 14. Nxe5 Nd4 15. Nxd4 cxd4 16. Bb5 Rb8 17. Bd3 Rxb2 18. Bxb2 Bxe5 19. Bxd4 Nc6 20. Bxe5 Nxe5 21. Bb5 Bh5 22. g4 Bxg4 23. h3 Bf3 24. c4 Nd3+ 25. Kd2 Bxe4 26. Kc3 Re8 27. c5 Nxc5 28. Rhf1 Ne6 29. Rae1 Nd4 30. Kxd4 g5 31. Rf6 Re5 32. Rd6+ Ke7 33. Ra6 Rxb5 34. Rxe4+ Kf7 35. Rxa7+ Kf8 36. Re2 Rf5 37. Ra4 Rf4+ 38. Re4 Rf1 39. Re2 Rf4+ 40. Re4 Rf1 41. h4 Rd1+ 42. Kc3 Rc1+ 43. Kd3 Rd1+ 44. Ke2 Rd2+ 45. Kxd2 h6 46. Kd3 Kg7 47. Rec4 Kf7 48. Rc8 gxh4 49. Rc7+ Ke6 50. Rc6+ Kf7 51. Ra7+ Kf8 52. Kd4 h3 53. Kd5 h2 54. Rc8# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "48.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Sicilian: Grand Prix"]
+[ECO "B23"]
+[Termination "checkmate"]
+[PlyCount "81"]
+
+1. e4 c5 2. Nc3 Nc6 3. f4 g6 4. Nf3 Bg7 5. Bc4 e6 6. f5 Nge7 7. fxe6 fxe6 8. d3 d5 9. Bb3 b5 10. O-O c4 11. Nxb5 Qb6+ 12. d4 Qxb5 13. Be3 Rf8 14. h4 dxe4 15. Bxc4 Qxc4 16. Qe2 Qxe2 17. c4 Qxe3+ 18. Kh1 Qxd4 19. Nxd4 Rxf1+ 20. Rxf1 Nxd4 21. Kg1 Ba6 22. Rd1 g5 23. hxg5 Ne2+ 24. Kf1 Nc1 25. Rxc1 Nc6 26. Re1 Bxb2 27. Rxe4 Bxc4+ 28. Kg1 Bc3 29. Rxc4 Bd4+ 30. Kh1 Bc5 31. Rxc5 Nd4 32. Rc4 Rb8 33. Rxd4 Rb1+ 34. Kh2 Rb2 35. Rd3 h6 36. gxh6 e5 37. h7 Kf7 38. h8=Q Ke6 39. Qh6+ Kf5 40. Qc1 Rxa2 41. Rf3+ Kg4 42. Kg1 Rc2 43. Qxc2 e4 44. Qxe4+ Kh5 45. Qh7+ Kg5 46. Qxa7 Kh6 47. Rg3 Kh5 48. Qd7 Kh4 49. Qe7+ Kxg3 50. Qg5# 1-0
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "49.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1-0"]
+[Opening "Sicilian: Alapin"]
+[ECO "B22"]
+[Termination "checkmate"]
+[PlyCount "105"]
+
+1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 e6 6. Be2 Nc6 7. O-O cxd4 8. cxd4 Be7 9. Nc3 Qd6 10. Nb5 Nd7 11. Bg5 Bxg5 12. Nxd6+ Kf8 13. d5 exd5 14. Qxd5 Nde5 15. Nxf7 Nxf3+ 16. Qxf3 Nd4 17. Nxg5+ Nxf3+ 18. Nxf3 Bg4 19. h4 Bxf3 20. Bxf3 a5 21. Be2 Ra7 22. Rfd1 Kf7 23. Rd3 Re8 24. Rf3+ Kg6 25. Rd3 Rxe2 26. Rb1 Kf7 27. f4 Re3 28. Rxe3 a4 29. Rd3 Kg6 30. b3 axb3 31. Rbxb3 Rxa2 32. Ra3 Rxa3 33. Rxa3 Kh5 34. Rh3 Kg4 35. Ra3 Kh5 36. Rh3 b5 37. Rh2 b4 38. Rh1 b3 39. f5 b2 40. Kf2 b1=R 41. Rxb1 Kxh4 42. Kg1 h6 43. Ra1 Kg4 44. f6 gxf6 45. Ra3 Kf5 46. Ra6 Ke4 47. Ra4+ Kd3 48. g4 Ke2 49. Kg2 Kd2 50. Kf3 Kc2 51. g5 hxg5 52. Kg4 Kd3 53. Kf5 Kc2 54. Kxf6 Kd3 55. Kxg5 Ke3 56. Kf6 Kf3 57. Ke5 Kg3 58. Kf5 Kh3 59. Kf4 Kh4 60. Ra8 Kh5 61. Ra6 Kh4 62. Rh6# 1-0
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "49.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Sicilian: Alapin"]
+[ECO "B22"]
+[Termination "checkmate"]
+[PlyCount "92"]
+
+1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 e6 6. Be2 Nc6 7. O-O cxd4 8. cxd4 Be7 9. Nc3 Qd6 10. Nb5 Nd7 11. Bd2 Bg5 12. Nxd6+ Kf8 13. Nxf7 Kxf7 14. Nxg5+ Kf8 15. Nf7 Kxf7 16. f4 Nxd4 17. Be3 Nxe2+ 18. Kf2 e5 19. fxe5 Nc3 20. Qb3+ Nd5 21. Rad1 Ke8 22. Qc2 Nxe3 23. Qc1 Kf8 24. Kxe3+ Ke8 25. Rd3 Nxe5 26. h4 Bf5 27. Rc3 Bg4 28. Ke4 Be2 29. Rc8+ Rxc8 30. Qxc8+ Ke7 31. Qc5+ Kd7 32. Qxa7 Bxf1 33. Qxb7+ Kd8 34. Qb8+ Kd7 35. Qa7+ Ke6 36. Qa5 Nd3 37. Qb6+ Ke7 38. Qa7+ Kf6 39. Qb6+ Ke7 40. Qa7+ Ke6 41. Kf3 Bxg2+ 42. Ke3 Ra8 43. Qb6+ Kf5 44. Qe6+ Kxe6 45. a4 Nxb2 46. Kd2 Be4 47. a5 Rxa5 48. Ke3 Kf5 49. Ke2 Nc4 50. Kf1 Ra1+ 51. Ke2 h6 52. Kf2 Kg4 53. Ke2 Kg3 54. h5 Bb1 55. Kf1 Bd3# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "50.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "0-1"]
+[Opening "Sicilian: Smith-Morra"]
+[ECO "B21"]
+[Termination "checkmate"]
+[PlyCount "120"]
+
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 e6 7. O-O Nf6 8. Qe2 Be7 9. Rd1 e5 10. Bd3 Nd7 11. Nb5 h5 12. Be3 b6 13. Qc2 Bb7 14. Rf1 O-O 15. h3 f6 16. Qxc6 Bxc6 17. Bxb6 Rb8 18. Bxd8 Bxb5 19. Nxe5 d5 20. Nf3 Bd6 21. Kh1 h4 22. Nxh4 Bxd3 23. Nf3 Rxb2 24. Rfb1 Rxb1+ 25. Rxb1 dxe4 26. Nd2 Bxb1 27. Be7 Bxe7 28. Kg1 Bb4 29. a3 Bc3 30. Nxb1 Nb8 31. Nxc3 Kf7 32. f3 f5 33. fxe4 g5 34. exf5 Kf6 35. Nb5 Kxf5 36. Nxa7 Kf4 37. Nb5 Kg3 38. a4 Rf5 39. Nd4 Rf2 40. Nf3 Rxg2+ 41. Kf1 Kxf3 42. a5 Rb2 43. Kg1 Ke3 44. Kf1 Ra2 45. Kg1 Rxa5 46. Kg2 Ra1 47. Kg3 Rg1+ 48. Kh2 Rb1 49. Kg3 Rg1+ 50. Kh2 Ra1 51. Kg3 Rb1 52. Kg4 Nc6 53. Kh5 Nd4 54. Kg6 Rh1 55. Kf6 Rxh3 56. Kg7 g4 57. Kg6 g3 58. Kg5 Kf3 59. Kg6 Nc2 60. Kf6 Ke3 61. Kg7 Nd4 62. Kf7 Rh2 63. Kg8 Rf2 64. Kh8 Rd2 65. Kg8 Rf2 66. Kg7 Kd3 67. Kg8 g2 68. Kh8 g1=Q 69. Kh7 Rh2# 0-1
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "50.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "0-1"]
+[Opening "Sicilian: Smith-Morra"]
+[ECO "B21"]
+[Termination "checkmate"]
+[PlyCount "38"]
+
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 e6 7. O-O Nf6 8. Qe2 Be7 9. Rd1 e5 10. Bd3 Nd4 11. Nb5 Bg4 12. Nbxd4 exd4 13. Bh6 Bxf3 14. Qxf3 gxh6 15. e5 dxe5 16. Rf1 e4 17. Qxe4 Nxe4 18. f3 Qc7 19. fxe4 f6 20. a4 a5 21. Rf4 h5 22. Kf2 Qxf4+ 23. Ke1 Qe3+ 24. Be2 d3 25. Kf1 dxe2+ 26. Ke1 Rd8 27. g3 f5 28. exf5 Bb4# 0-1
+
+[Event "Gate C Validation: Mahix-TA-V2 (Native Tactical-Adaptive + V2) vs Mahix-EGS-V2 (Native EGS + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "47.1"]
+[White "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Black "Mahix-EGS-V2 (Native EGS + V2)"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Scheveningen"]
+[ECO "B81"]
+[Termination "adjudicated_draw"]
+[PlyCount "382"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6 6. g4 h6 7. h4 Nc6 8. Rg1 h5 9. gxh5 Nxh5 10. Bb5 Be7 11. Nxc6 bxc6 12. Bxc6+ Bd7 13. Rf1 Bxc6 14. Nb5 Bxb5 15. Qxh5 Rxh5 16. Kd2 Qa5+ 17. b4 Qxb4+ 18. c3 Qxc3+ 19. Kxc3 Bf6+ 20. Kd2 Rxh4 21. Ke1 Rxe4+ 22. Kd1 Ba6 23. f3 Rh4 24. Ke1 Bc3+ 25. Bd2 Bxd2+ 26. Kxd2 Rh2+ 27. Rf2 Rxf2+ 28. Kd1 Rf1+ 29. Kd2 Rxa1 30. Kc2 Rc8+ 31. Kb2 Rc6 32. Kxa1 Rb6 33. a4 f5 34. Ka2 d5 35. Ka3 Kf7 36. a5 Rb8 37. f4 Rc8 38. Kb2 Rc6 39. Ka2 d4 40. Kb2 d3 41. Kb3 Kg6 42. Ka2 Kh6 43. Kb2 Kg6 44. Kb1 Rc2 45. Ka1 d2 46. Kb1 Bd3 47. Ka1 Kh7 48. a6 Bxa6 49. Kb1 Bd3 50. Ka1 Kh8 51. Kb1 e5 52. fxe5 Kg8 53. e6 f4 54. Ka1 Bg6 55. e7 Kh7 56. e8=Q Bxe8 57. Kb1 Bg6 58. Ka1 f3 59. Kb1 Kh8 60. Ka1 f2 61. Kb1 f1=B 62. Ka1 Bf7 63. Kb1 Bd3 64. Ka1 Bfc4 65. Kb1 Bb3 66. Ka1 a6 67. Kb1 Ba4 68. Ka1 Bc6 69. Kb1 Bg2 70. Ka1 Bh1 71. Kb1 Bf3 72. Ka1 Bfe4 73. Kb1 Be2 74. Ka1 Bd5 75. Kb1 Bd3 76. Ka1 B3c4 77. Kb1 Be4 78. Ka1 Bg8 79. Kb1 a5 80. Ka1 Bg2 81. Kb1 Be4 82. Ka1 Bg2 83. Kb1 Be4 84. Ka1 Beh7 85. Kb1 Bc4 86. Ka1 Be6 87. Kb1 Bb3 88. Ka1 Bf5 89. Kb1 Be4 90. Ka1 Ba4 91. Kb1 Bac6 92. Ka1 Bb5 93. Kb1 Bed3 94. Ka1 Bc6 95. Kb1 a4 96. Ka1 Bc4 97. Kb1 Bd3 98. Ka1 Bc4 99. Kb1 Bd3 100. Ka1 Bh1 101. Kb1 Ba8 102. Ka1 Bc4 103. Kb1 Bb3 104. Ka1 Bad5 105. Kb1 Bf7 106. Ka1 Be8 107. Kb1 Bg6 108. Ka1 Bh7 109. Kb1 Bf5 110. Ka1 Bc4 111. Kb1 Ba2+ 112. Ka1 Bb3 113. Kb1 Be4 114. Ka1 Bc4 115. Kb1 Ba2+ 116. Ka1 Bb3 117. Kb1 Bf3 118. Ka1 Bc4 119. Kb1 Be4 120. Ka1 a3 121. Kb1 Bf7 122. Ka1 Bg2 123. Kb1 Bb3 124. Ka1 Rc8 125. Kb1 Be4+ 126. Ka1 Bg2 127. Kb1 Bh3 128. Ka1 g6 129. Kb1 Bg4 130. Ka1 Bh3 131. Kb1 Bg4 132. Ka1 g5 133. Kb1 Bh3 134. Ka1 Bhe6 135. Kb1 Bd7 136. Ka1 Bde6 137. Kb1 Bd7 138. Ka1 Bb5 139. Kb1 B5a4 140. Ka1 Bc4 141. Kb1 Bd5 142. Ka1 Bc4 143. Kb1 Bd5 144. Ka1 Bac6 145. Kb1 Bb7 146. Ka1 Bb3 147. Kb1 Be4+ 148. Ka1 Bb7 149. Kb1 Be4+ 150. Ka1 Bf3 151. Kb1 Be4+ 152. Ka1 Rc2 153. Kb1 Bbd5 154. Ka1 Bf3 155. Kb1 Bde4 156. Ka1 Bc6 157. Kb1 Bfe4 158. Ka1 Bb5 159. Kb1 Bed3 160. Ka1 Bd7 161. Kb1 Be4 162. Ka1 Bd3 163. Kb1 Be4 164. Ka1 Bf3 165. Kb1 Ba4 166. Ka1 Bg2 167. Kb1 Bf3 168. Ka1 Bg2 169. Kb1 Bb3 170. Ka1 Rc3 171. Kb1 Rc2 172. Ka1 Bf3 173. Kb1 Be2 174. Ka1 Rc4 175. Kb1 Rc2 176. Ka1 Rc4 177. Kb1 Bh5 178. Ka1 Rg4 179. Kb1 Bhf7 180. Ka1 Ba4 181. Kb1 Rg3 182. Ka1 g4 183. Kb1 Bd5 184. Ka1 Bb5 185. Kb1 Be2 186. Ka1 Bb5 187. Kb1 Bb3 188. Ka1 Be2 189. Kb1 Bd3+ 190. Ka1 Bf1 191. Kb1 Rg1 192. Ka1 Kg8 193. Kb1 Kf8 194. Ka1 Ke8 195. Kb1 Kd8 196. Ka1 Kc8 197. Kb1 Kb8 198. Ka1 Ka8 199. Kb1 Kb7 200. Ka1 g3 1/2-1/2
+
+[Event "Gate C Validation: Mahix-EGS-V2 (Native EGS + V2) vs Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Site "EvilTwin Lab"]
+[Date "2026.10.11"]
+[Round "47.2"]
+[White "Mahix-EGS-V2 (Native EGS + V2)"]
+[Black "Mahix-TA-V2 (Native Tactical-Adaptive + V2)"]
+[Result "1-0"]
+[Opening "Sicilian: Scheveningen"]
+[ECO "B81"]
+[Termination "checkmate"]
+[PlyCount "95"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6 6. g4 h6 7. h4 Nc6 8. Rg1 h5 9. gxh5 Nxh5 10. Bb5 Rb8 11. Rf1 Be7 12. Be3 e5 13. Nxc6 bxc6 14. Bxc6+ Bd7 15. Qf3 Bxc6 16. Bc1 Qc7 17. Qg4 Bb7 18. Nb5 Qc6 19. a4 Qxb5 20. axb5 Nf6 21. Qxg7 Bxe4 22. Qxh8+ Kd7 23. Qxb8 Ke6 24. Qxa7 Nd7 25. Ra4 d5 26. Qb7 Bb4+ 27. c3 Be7 28. Bh6 Bxh4 29. Qc6+ Ke7 30. Qb7 Ke8 31. b6 Bd8 32. Qxd7+ Kxd7 33. c4 Kc6 34. cxd5+ Kxd5 35. b7 Bc7 36. Rg1 Bg6 37. Rxg6 fxg6 38. f4 exf4 39. Bxf4 Bxf4 40. Rxf4 Kc6 41. Rf7 g5 42. b8=Q Kd5 43. Qb7+ Kd6 44. Rd7+ Ke5 45. Rd5+ Kf6 46. Rd4 Ke5 47. Rg4 Kf6 48. b3 Kg6 49. Ra4 Kh6 50. Qe7 Kg6 51. Qc7 g4 52. Qf4 Kg7 53. Qxg4+ Kh6 54. Ra5 Kh7 55. b4 Kh8 56. Rg5 Kh7 57. Qh4# 1-0
+

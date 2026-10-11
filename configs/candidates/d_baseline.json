@@ -1,0 +1,19 @@
+{
+  "candidate_id": "D",
+  "name": "Mahix 1.1-D",
+  "role": "Frozen Immutable Rollback Baseline",
+  "binary_path": "native/mahix_core.dll",
+  "binary_sha256": "4AA3DA8062149638EF9C2035378E919137E4639255F29F847EA738FD2E5E7F0F",
+  "model_path": "models/fixed_t1_v2.onnx",
+  "model_sha256": "049CB32289DB9A453B6BC735300443EB3B8CABB990D1794A170D7081B7074861",
+  "search_policy": "fixed_t1",
+  "use_see": true,
+  "hash_size_mb": 32,
+  "clock_discipline": {
+    "target_budget_ms": 250,
+    "native_effective_deadline_ms": 175,
+    "safety_cushion_ms": 75,
+    "python_ceiling_multiplier": 0.92,
+    "max_iteration_budget_fraction": 0.30
+  }
+}
