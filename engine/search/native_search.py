@@ -97,6 +97,8 @@ class NativeSearchEngine:
         tablebase: Optional[Any] = None,
         search_policy: str = "fixed_t1",
         use_see: bool = True,
+        dll_path: Optional[str] = None,
+        ablation_config: Optional[dict] = None,
     ):
         self.model_path = model_path or os.path.join(PROJECT_ROOT, "models", "fixed_t1_v1.onnx")
         self.hash_size_mb = hash_size_mb
@@ -105,14 +107,53 @@ class NativeSearchEngine:
         self.search_policy = search_policy.lower()
         self.use_see = use_see
 
+        if dll_path is not None and os.path.exists(dll_path):
+            self._engine_dll = ctypes.CDLL(dll_path)
+            self._engine_dll.mahix_create_engine.argtypes = [ctypes.c_char_p, ctypes.c_int]
+            self._engine_dll.mahix_create_engine.restype = ctypes.c_void_p
+            self._engine_dll.mahix_destroy_engine.argtypes = [ctypes.c_void_p]
+            self._engine_dll.mahix_destroy_engine.restype = None
+            self._engine_dll.mahix_search.argtypes = [
+                ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int, ctypes.c_uint64,
+                ctypes.c_int, ctypes.c_char_p, ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_uint64)
+            ]
+            self._engine_dll.mahix_search.restype = ctypes.c_int
+            self._engine_dll.mahix_request_stop.argtypes = [ctypes.c_void_p]
+            self._engine_dll.mahix_request_stop.restype = None
+            self._engine_dll.mahix_set_search_policy.argtypes = [ctypes.c_void_p, ctypes.c_int]
+            self._engine_dll.mahix_set_search_policy.restype = None
+            self._engine_dll.mahix_get_search_policy.argtypes = [ctypes.c_void_p]
+            self._engine_dll.mahix_get_search_policy.restype = ctypes.c_int
+            self._engine_dll.mahix_set_use_see.argtypes = [ctypes.c_void_p, ctypes.c_int]
+            self._engine_dll.mahix_set_use_see.restype = None
+            self._engine_dll.mahix_get_use_see.argtypes = [ctypes.c_void_p]
+            self._engine_dll.mahix_get_use_see.restype = ctypes.c_int
+        else:
+            self._engine_dll = _dll
+
         # Instantiate native core instance
-        self._handle = _dll.mahix_create_engine(self.model_path.encode(), self.hash_size_mb)
+        self._handle = self._engine_dll.mahix_create_engine(self.model_path.encode(), self.hash_size_mb)
         if not self._handle:
             raise RuntimeError("Failed to initialize native C++ engine core.")
 
         policy_code = self.POLICY_MAP.get(self.search_policy, 0)
-        _dll.mahix_set_search_policy(self._handle, policy_code)
-        _dll.mahix_set_use_see(self._handle, 1 if use_see else 0)
+        self._engine_dll.mahix_set_search_policy(self._handle, policy_code)
+        self._engine_dll.mahix_set_use_see(self._handle, 1 if use_see else 0)
+
+        if ablation_config and hasattr(self._engine_dll, "mahix_configure_ablation"):
+            self._engine_dll.mahix_configure_ablation.argtypes = [
+                ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_float
+            ]
+            self._engine_dll.mahix_configure_ablation.restype = None
+            self._engine_dll.mahix_configure_ablation(
+                self._handle,
+                1 if ablation_config.get("check_ext", False) else 0,
+                1 if ablation_config.get("see_ordering", False) else 0,
+                1 if ablation_config.get("q_checks", False) else 0,
+                1 if ablation_config.get("lmr_guard", False) else 0,
+                float(ablation_config.get("uncertainty", 0.040))
+            )
 
         self.nodes = 0
         self.stop_search = False
@@ -120,22 +161,22 @@ class NativeSearchEngine:
     def set_use_see(self, enable: bool):
         self.use_see = enable
         if self._handle:
-            _dll.mahix_set_use_see(self._handle, 1 if enable else 0)
+            self._engine_dll.mahix_set_use_see(self._handle, 1 if enable else 0)
 
     def get_use_see(self) -> bool:
         if self._handle:
-            return bool(_dll.mahix_get_use_see(self._handle))
+            return bool(self._engine_dll.mahix_get_use_see(self._handle))
         return self.use_see
 
     def __del__(self):
         if hasattr(self, "_handle") and self._handle:
-            _dll.mahix_destroy_engine(self._handle)
+            self._engine_dll.mahix_destroy_engine(self._handle)
             self._handle = None
 
     def stop(self):
         self.stop_search = True
         if self._handle:
-            _dll.mahix_request_stop(self._handle)
+            self._engine_dll.mahix_request_stop(self._handle)
 
     def search(
         self,
@@ -189,7 +230,7 @@ class NativeSearchEngine:
         out_depth = ctypes.c_int(0)
         out_nodes = ctypes.c_uint64(0)
 
-        ok = _dll.mahix_search(
+        ok = self._engine_dll.mahix_search(
             self._handle,
             fen,
             max_depth,

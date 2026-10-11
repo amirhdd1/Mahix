@@ -1,0 +1,82 @@
+{
+  "contingency_counts": {
+    "gains": 3,
+    "regressions": 0,
+    "retained": 11,
+    "persistent_failures": 26
+  },
+  "flipped_50_to_100": [
+    {
+      "id": "DEF-02",
+      "category": "defensive_resources",
+      "move_50ms": "d7d5",
+      "move_100ms": "e4c3",
+      "acceptable": [
+        "d7d5",
+        "e4f6"
+      ]
+    },
+    {
+      "id": "QUI-07",
+      "category": "quiet_tactical_moves",
+      "move_50ms": "e1g1",
+      "move_100ms": "c4e2",
+      "acceptable": [
+        "e1g1"
+      ]
+    },
+    {
+      "id": "MAT-04",
+      "category": "mating_threats",
+      "move_50ms": "f7d6",
+      "move_100ms": "f7e5",
+      "acceptable": [
+        "f7g5",
+        "f7d6"
+      ]
+    },
+    {
+      "id": "HOR-02",
+      "category": "horizon_effect",
+      "move_50ms": "b2b1q",
+      "move_100ms": "b7c7",
+      "acceptable": [
+        "b2b1q"
+      ]
+    },
+    {
+      "id": "HOR-04",
+      "category": "horizon_effect",
+      "move_50ms": "e1g1",
+      "move_100ms": "c4d5",
+      "acceptable": [
+        "e1g1"
+      ]
+    }
+  ],
+  "category_transitions": {
+    "sacrifices": {
+      "failed": 6,
+      "retained": 1,
+      "gains": 1
+    },
+    "defensive_resources": {
+      "retained": 3,
+      "gains": 1,
+      "failed": 4
+    },
+    "quiet_tactical_moves": {
+      "failed": 6,
+      "gains": 1,
+      "retained": 1
+    },
+    "mating_threats": {
+      "retained": 5,
+      "failed": 3
+    },
+    "horizon_effect": {
+      "failed": 7,
+      "retained": 1
+    }
+  }
+}

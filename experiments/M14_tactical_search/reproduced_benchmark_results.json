@@ -1,0 +1,1158 @@
+{
+  "ta_v2": {
+    "name": "Mahix-TA-V2 (Baseline)",
+    "total_solved": 11,
+    "solve_pct": 27.500000000000004,
+    "category_summary": {
+      "sacrifices": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "defensive_resources": {
+        "solved": 3,
+        "total": 8,
+        "pct": 37.5
+      },
+      "quiet_tactical_moves": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "mating_threats": {
+        "solved": 5,
+        "total": 8,
+        "pct": 62.5
+      },
+      "horizon_effect": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      }
+    },
+    "positions": {
+      "SAC-01": {
+        "chosen_move": "c3b5",
+        "acceptable": [
+          "d3h7",
+          "c4d5"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 3,
+        "seldepth": 5,
+        "nodes": 2445,
+        "ms": 105.27919998276047
+      },
+      "SAC-02": {
+        "chosen_move": "c3b5",
+        "acceptable": [
+          "d3h7",
+          "h2h3"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 1817,
+        "ms": 81.97759999893606
+      },
+      "SAC-03": {
+        "chosen_move": "e1f1",
+        "acceptable": [
+          "d3h7",
+          "d1h5"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 2865,
+        "ms": 150.56430001277477
+      },
+      "SAC-04": {
+        "chosen_move": "e5c7",
+        "acceptable": [
+          "e5b2",
+          "e5f6"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 4,
+        "seldepth": 7,
+        "nodes": 4067,
+        "ms": 161.6208000050392
+      },
+      "SAC-05": {
+        "chosen_move": "f6d7",
+        "acceptable": [
+          "b7b5"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 3,
+        "seldepth": 5,
+        "nodes": 1541,
+        "ms": 78.13189999433234
+      },
+      "SAC-06": {
+        "chosen_move": "d3e4",
+        "acceptable": [
+          "c4f7",
+          "d3e4"
+        ],
+        "solved": true,
+        "category": "sacrifices",
+        "depth": 3,
+        "seldepth": 8,
+        "nodes": 3432,
+        "ms": 175.08950000046752
+      },
+      "SAC-07": {
+        "chosen_move": "b1c2",
+        "acceptable": [
+          "b1b7",
+          "b1f5"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 4,
+        "seldepth": 6,
+        "nodes": 2855,
+        "ms": 110.21829998935573
+      },
+      "SAC-08": {
+        "chosen_move": "c4e2",
+        "acceptable": [
+          "c4e6",
+          "f3e1"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 2560,
+        "ms": 111.88250000122935
+      },
+      "DEF-01": {
+        "chosen_move": "b1g1",
+        "acceptable": [
+          "b1h1",
+          "b1g1"
+        ],
+        "solved": true,
+        "category": "defensive_resources",
+        "depth": 5,
+        "seldepth": 6,
+        "nodes": 2989,
+        "ms": 99.41689998959191
+      },
+      "DEF-02": {
+        "chosen_move": "e4c3",
+        "acceptable": [
+          "d7d5",
+          "e4f6"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 1626,
+        "ms": 89.28279997780919
+      },
+      "DEF-03": {
+        "chosen_move": "f1d3",
+        "acceptable": [
+          "c1d2"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 3,
+        "seldepth": 7,
+        "nodes": 3553,
+        "ms": 175.12959998566657
+      },
+      "DEF-04": {
+        "chosen_move": "g3f3",
+        "acceptable": [
+          "b3c2",
+          "g3b8"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 3,
+        "seldepth": 5,
+        "nodes": 2413,
+        "ms": 108.8815999974031
+      },
+      "DEF-05": {
+        "chosen_move": "f3d4",
+        "acceptable": [
+          "d3h7"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 3,
+        "seldepth": 5,
+        "nodes": 1430,
+        "ms": 87.49689999967813
+      },
+      "DEF-06": {
+        "chosen_move": "c1h6",
+        "acceptable": [
+          "d3b5",
+          "c3e2"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 2,
+        "seldepth": 7,
+        "nodes": 3608,
+        "ms": 175.12050000368617
+      },
+      "DEF-07": {
+        "chosen_move": "b6b7",
+        "acceptable": [
+          "b6b7"
+        ],
+        "solved": true,
+        "category": "defensive_resources",
+        "depth": 6,
+        "seldepth": 8,
+        "nodes": 1293,
+        "ms": 84.26370000233874
+      },
+      "DEF-08": {
+        "chosen_move": "e3d4",
+        "acceptable": [
+          "e3d4"
+        ],
+        "solved": true,
+        "category": "defensive_resources",
+        "depth": 6,
+        "seldepth": 6,
+        "nodes": 2321,
+        "ms": 77.8903000173159
+      },
+      "QUI-01": {
+        "chosen_move": "c3b5",
+        "acceptable": [
+          "d1d3",
+          "c3b1"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 3,
+        "seldepth": 7,
+        "nodes": 1798,
+        "ms": 109.10410000360571
+      },
+      "QUI-02": {
+        "chosen_move": "e1g1",
+        "acceptable": [
+          "d3e4"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 2154,
+        "ms": 126.47139999899082
+      },
+      "QUI-03": {
+        "chosen_move": "c4c5",
+        "acceptable": [
+          "f1d3",
+          "c4d5"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 2,
+        "seldepth": 7,
+        "nodes": 2739,
+        "ms": 175.13960000360385
+      },
+      "QUI-04": {
+        "chosen_move": "f2f4",
+        "acceptable": [
+          "d4b5",
+          "f1d1"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 4,
+        "seldepth": 5,
+        "nodes": 2075,
+        "ms": 86.54970000497997
+      },
+      "QUI-05": {
+        "chosen_move": "c1c2",
+        "acceptable": [
+          "c1c2"
+        ],
+        "solved": true,
+        "category": "quiet_tactical_moves",
+        "depth": 7,
+        "seldepth": 9,
+        "nodes": 3513,
+        "ms": 117.32150000170805
+      },
+      "QUI-06": {
+        "chosen_move": "d4c6",
+        "acceptable": [
+          "d1d2",
+          "f1c4"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 2231,
+        "ms": 119.96829998679459
+      },
+      "QUI-07": {
+        "chosen_move": "c4e2",
+        "acceptable": [
+          "e1g1"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 3,
+        "seldepth": 5,
+        "nodes": 1883,
+        "ms": 106.36740000336431
+      },
+      "QUI-08": {
+        "chosen_move": "c4c5",
+        "acceptable": [
+          "b2b3"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 2018,
+        "ms": 115.89190000086091
+      },
+      "MAT-01": {
+        "chosen_move": "a7h7",
+        "acceptable": [
+          "a7h7"
+        ],
+        "solved": true,
+        "category": "mating_threats",
+        "depth": 5,
+        "seldepth": 5,
+        "nodes": 3106,
+        "ms": 161.24389998731203
+      },
+      "MAT-02": {
+        "chosen_move": "f2e3",
+        "acceptable": [
+          "f2e3"
+        ],
+        "solved": true,
+        "category": "mating_threats",
+        "depth": 3,
+        "seldepth": 4,
+        "nodes": 1699,
+        "ms": 112.15039997478016
+      },
+      "MAT-03": {
+        "chosen_move": "c1c8",
+        "acceptable": [
+          "c1c8"
+        ],
+        "solved": true,
+        "category": "mating_threats",
+        "depth": 6,
+        "seldepth": 5,
+        "nodes": 2177,
+        "ms": 92.16590001597069
+      },
+      "MAT-04": {
+        "chosen_move": "f7d6",
+        "acceptable": [
+          "f7g5",
+          "f7d6"
+        ],
+        "solved": true,
+        "category": "mating_threats",
+        "depth": 6,
+        "seldepth": 8,
+        "nodes": 4772,
+        "ms": 168.64720001467504
+      },
+      "MAT-05": {
+        "chosen_move": "f2f4",
+        "acceptable": [
+          "e1g1",
+          "e1d2"
+        ],
+        "solved": false,
+        "category": "mating_threats",
+        "depth": 3,
+        "seldepth": 5,
+        "nodes": 1356,
+        "ms": 101.01460001897067
+      },
+      "MAT-06": {
+        "chosen_move": "g1f3",
+        "acceptable": [
+          "g1f3",
+          "g1e2"
+        ],
+        "solved": true,
+        "category": "mating_threats",
+        "depth": 4,
+        "seldepth": 6,
+        "nodes": 2113,
+        "ms": 128.1656000064686
+      },
+      "MAT-07": {
+        "chosen_move": "d1e2",
+        "acceptable": [
+          "d1d4",
+          "d1d5"
+        ],
+        "solved": false,
+        "category": "mating_threats",
+        "depth": 4,
+        "seldepth": 5,
+        "nodes": 1621,
+        "ms": 92.66310001839884
+      },
+      "MAT-08": {
+        "chosen_move": "a1a2",
+        "acceptable": [
+          "a1a3",
+          "e1f1"
+        ],
+        "solved": false,
+        "category": "mating_threats",
+        "depth": 4,
+        "seldepth": 4,
+        "nodes": 2633,
+        "ms": 106.88549999031238
+      },
+      "HOR-01": {
+        "chosen_move": "a4c6",
+        "acceptable": [
+          "f1e1"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 3,
+        "seldepth": 7,
+        "nodes": 2705,
+        "ms": 175.172899995232
+      },
+      "HOR-02": {
+        "chosen_move": "b7a8",
+        "acceptable": [
+          "b2b1q"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 5,
+        "seldepth": 5,
+        "nodes": 2967,
+        "ms": 161.432099994272
+      },
+      "HOR-03": {
+        "chosen_move": "d6b4",
+        "acceptable": [
+          "e6d5"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 3,
+        "seldepth": 5,
+        "nodes": 2277,
+        "ms": 159.97019998030737
+      },
+      "HOR-04": {
+        "chosen_move": "c4d5",
+        "acceptable": [
+          "e1g1"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 3,
+        "seldepth": 10,
+        "nodes": 1453,
+        "ms": 113.31459999200888
+      },
+      "HOR-05": {
+        "chosen_move": "f3e5",
+        "acceptable": [
+          "f1d3",
+          "d1e2"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 3,
+        "seldepth": 7,
+        "nodes": 2294,
+        "ms": 151.94539999356493
+      },
+      "HOR-06": {
+        "chosen_move": "a1b1",
+        "acceptable": [
+          "a1b1"
+        ],
+        "solved": true,
+        "category": "horizon_effect",
+        "depth": 8,
+        "seldepth": 9,
+        "nodes": 2648,
+        "ms": 102.93839999940246
+      },
+      "HOR-07": {
+        "chosen_move": "e7e6",
+        "acceptable": [
+          "c7c5",
+          "e7e5"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 4,
+        "seldepth": 5,
+        "nodes": 2155,
+        "ms": 123.21620000875555
+      },
+      "HOR-08": {
+        "chosen_move": "f3e5",
+        "acceptable": [
+          "d2d4",
+          "e1g1"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 1995,
+        "ms": 140.90290002059191
+      }
+    }
+  },
+  "m14_synergy": {
+    "name": "Mahix-M14-Tactical-Synergy",
+    "total_solved": 11,
+    "solve_pct": 27.500000000000004,
+    "category_summary": {
+      "sacrifices": {
+        "solved": 2,
+        "total": 8,
+        "pct": 25.0
+      },
+      "defensive_resources": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "quiet_tactical_moves": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "mating_threats": {
+        "solved": 5,
+        "total": 8,
+        "pct": 62.5
+      },
+      "horizon_effect": {
+        "solved": 2,
+        "total": 8,
+        "pct": 25.0
+      }
+    },
+    "positions": {
+      "SAC-01": {
+        "chosen_move": "c3b5",
+        "acceptable": [
+          "d3h7",
+          "c4d5"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 2,
+        "seldepth": 5,
+        "nodes": 2237,
+        "ms": 175.12870000791736
+      },
+      "SAC-02": {
+        "chosen_move": "c3b5",
+        "acceptable": [
+          "d3h7",
+          "h2h3"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 3,
+        "seldepth": 9,
+        "nodes": 2042,
+        "ms": 158.648800017545
+      },
+      "SAC-03": {
+        "chosen_move": "e1f1",
+        "acceptable": [
+          "d3h7",
+          "d1h5"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 2,
+        "seldepth": 6,
+        "nodes": 1963,
+        "ms": 175.1409000135027
+      },
+      "SAC-04": {
+        "chosen_move": "e5h2",
+        "acceptable": [
+          "e5b2",
+          "e5f6"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 2,
+        "seldepth": 8,
+        "nodes": 2839,
+        "ms": 175.15500000445172
+      },
+      "SAC-05": {
+        "chosen_move": "f6d7",
+        "acceptable": [
+          "b7b5"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 1656,
+        "ms": 119.55819997820072
+      },
+      "SAC-06": {
+        "chosen_move": "d3e4",
+        "acceptable": [
+          "c4f7",
+          "d3e4"
+        ],
+        "solved": true,
+        "category": "sacrifices",
+        "depth": 3,
+        "seldepth": 12,
+        "nodes": 1589,
+        "ms": 126.83709998964332
+      },
+      "SAC-07": {
+        "chosen_move": "b1b7",
+        "acceptable": [
+          "b1b7",
+          "b1f5"
+        ],
+        "solved": true,
+        "category": "sacrifices",
+        "depth": 3,
+        "seldepth": 7,
+        "nodes": 1697,
+        "ms": 99.13169997162186
+      },
+      "SAC-08": {
+        "chosen_move": "c3b5",
+        "acceptable": [
+          "c4e6",
+          "f3e1"
+        ],
+        "solved": false,
+        "category": "sacrifices",
+        "depth": 2,
+        "seldepth": 5,
+        "nodes": 2357,
+        "ms": 175.09710000013
+      },
+      "DEF-01": {
+        "chosen_move": "b1b2",
+        "acceptable": [
+          "b1h1",
+          "b1g1"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 4,
+        "seldepth": 8,
+        "nodes": 2080,
+        "ms": 102.02750001917593
+      },
+      "DEF-02": {
+        "chosen_move": "e8e7",
+        "acceptable": [
+          "d7d5",
+          "e4f6"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 2,
+        "seldepth": 8,
+        "nodes": 2407,
+        "ms": 175.17260002205148
+      },
+      "DEF-03": {
+        "chosen_move": "f1d3",
+        "acceptable": [
+          "c1d2"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 2,
+        "seldepth": 10,
+        "nodes": 2296,
+        "ms": 175.19629999878816
+      },
+      "DEF-04": {
+        "chosen_move": "g3g4",
+        "acceptable": [
+          "b3c2",
+          "g3b8"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 3,
+        "seldepth": 8,
+        "nodes": 2644,
+        "ms": 146.86019998043776
+      },
+      "DEF-05": {
+        "chosen_move": "f3d4",
+        "acceptable": [
+          "d3h7"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 3,
+        "seldepth": 7,
+        "nodes": 1683,
+        "ms": 89.33720001368783
+      },
+      "DEF-06": {
+        "chosen_move": "c1h6",
+        "acceptable": [
+          "d3b5",
+          "c3e2"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 2,
+        "seldepth": 7,
+        "nodes": 2227,
+        "ms": 175.2167999802623
+      },
+      "DEF-07": {
+        "chosen_move": "b6b7",
+        "acceptable": [
+          "b6b7"
+        ],
+        "solved": true,
+        "category": "defensive_resources",
+        "depth": 7,
+        "seldepth": 11,
+        "nodes": 3147,
+        "ms": 109.74290000740439
+      },
+      "DEF-08": {
+        "chosen_move": "e3f3",
+        "acceptable": [
+          "e3d4"
+        ],
+        "solved": false,
+        "category": "defensive_resources",
+        "depth": 6,
+        "seldepth": 8,
+        "nodes": 2985,
+        "ms": 119.28980000084266
+      },
+      "QUI-01": {
+        "chosen_move": "c3b5",
+        "acceptable": [
+          "d1d3",
+          "c3b1"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 3,
+        "seldepth": 7,
+        "nodes": 1734,
+        "ms": 137.83210000838153
+      },
+      "QUI-02": {
+        "chosen_move": "e1g1",
+        "acceptable": [
+          "d3e4"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 2,
+        "seldepth": 7,
+        "nodes": 2274,
+        "ms": 175.1778000034392
+      },
+      "QUI-03": {
+        "chosen_move": "c4c5",
+        "acceptable": [
+          "f1d3",
+          "c4d5"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 2,
+        "seldepth": 9,
+        "nodes": 2657,
+        "ms": 175.18739998922683
+      },
+      "QUI-04": {
+        "chosen_move": "f2f4",
+        "acceptable": [
+          "d4b5",
+          "f1d1"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 3,
+        "seldepth": 5,
+        "nodes": 1013,
+        "ms": 79.02420000755228
+      },
+      "QUI-05": {
+        "chosen_move": "c1c2",
+        "acceptable": [
+          "c1c2"
+        ],
+        "solved": true,
+        "category": "quiet_tactical_moves",
+        "depth": 6,
+        "seldepth": 9,
+        "nodes": 3533,
+        "ms": 175.13119999784976
+      },
+      "QUI-06": {
+        "chosen_move": "d4c6",
+        "acceptable": [
+          "d1d2",
+          "f1c4"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 2,
+        "seldepth": 6,
+        "nodes": 2192,
+        "ms": 175.13009998947382
+      },
+      "QUI-07": {
+        "chosen_move": "c4e2",
+        "acceptable": [
+          "e1g1"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 2,
+        "seldepth": 7,
+        "nodes": 2419,
+        "ms": 175.1650999940466
+      },
+      "QUI-08": {
+        "chosen_move": "c4c5",
+        "acceptable": [
+          "b2b3"
+        ],
+        "solved": false,
+        "category": "quiet_tactical_moves",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 2095,
+        "ms": 125.89540000772104
+      },
+      "MAT-01": {
+        "chosen_move": "a7h7",
+        "acceptable": [
+          "a7h7"
+        ],
+        "solved": true,
+        "category": "mating_threats",
+        "depth": 4,
+        "seldepth": 8,
+        "nodes": 2184,
+        "ms": 107.11109999101609
+      },
+      "MAT-02": {
+        "chosen_move": "f2e3",
+        "acceptable": [
+          "f2e3"
+        ],
+        "solved": true,
+        "category": "mating_threats",
+        "depth": 4,
+        "seldepth": 6,
+        "nodes": 3811,
+        "ms": 175.13449999387376
+      },
+      "MAT-03": {
+        "chosen_move": "c1c8",
+        "acceptable": [
+          "c1c8"
+        ],
+        "solved": true,
+        "category": "mating_threats",
+        "depth": 8,
+        "seldepth": 6,
+        "nodes": 2864,
+        "ms": 101.59310000017285
+      },
+      "MAT-04": {
+        "chosen_move": "f7g5",
+        "acceptable": [
+          "f7g5",
+          "f7d6"
+        ],
+        "solved": true,
+        "category": "mating_threats",
+        "depth": 5,
+        "seldepth": 10,
+        "nodes": 4258,
+        "ms": 175.1390999997966
+      },
+      "MAT-05": {
+        "chosen_move": "f2f4",
+        "acceptable": [
+          "e1g1",
+          "e1d2"
+        ],
+        "solved": false,
+        "category": "mating_threats",
+        "depth": 3,
+        "seldepth": 5,
+        "nodes": 1404,
+        "ms": 93.48830001545139
+      },
+      "MAT-06": {
+        "chosen_move": "g1f3",
+        "acceptable": [
+          "g1f3",
+          "g1e2"
+        ],
+        "solved": true,
+        "category": "mating_threats",
+        "depth": 4,
+        "seldepth": 9,
+        "nodes": 2608,
+        "ms": 129.289600008633
+      },
+      "MAT-07": {
+        "chosen_move": "d1e2",
+        "acceptable": [
+          "d1d4",
+          "d1d5"
+        ],
+        "solved": false,
+        "category": "mating_threats",
+        "depth": 3,
+        "seldepth": 9,
+        "nodes": 4174,
+        "ms": 175.14000000664964
+      },
+      "MAT-08": {
+        "chosen_move": "h1h4",
+        "acceptable": [
+          "a1a3",
+          "e1f1"
+        ],
+        "solved": false,
+        "category": "mating_threats",
+        "depth": 3,
+        "seldepth": 6,
+        "nodes": 1448,
+        "ms": 88.15949998097494
+      },
+      "HOR-01": {
+        "chosen_move": "a4c6",
+        "acceptable": [
+          "f1e1"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 3,
+        "seldepth": 7,
+        "nodes": 2430,
+        "ms": 175.2052000083495
+      },
+      "HOR-02": {
+        "chosen_move": "b2b1q",
+        "acceptable": [
+          "b2b1q"
+        ],
+        "solved": true,
+        "category": "horizon_effect",
+        "depth": 3,
+        "seldepth": 10,
+        "nodes": 3834,
+        "ms": 175.15679998905398
+      },
+      "HOR-03": {
+        "chosen_move": "d6b4",
+        "acceptable": [
+          "e6d5"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 2,
+        "seldepth": 6,
+        "nodes": 2305,
+        "ms": 175.15650001587346
+      },
+      "HOR-04": {
+        "chosen_move": "c4d5",
+        "acceptable": [
+          "e1g1"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 3,
+        "seldepth": 12,
+        "nodes": 2688,
+        "ms": 170.202999986941
+      },
+      "HOR-05": {
+        "chosen_move": "f3e5",
+        "acceptable": [
+          "f1d3",
+          "d1e2"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 3,
+        "seldepth": 7,
+        "nodes": 2090,
+        "ms": 139.7133999853395
+      },
+      "HOR-06": {
+        "chosen_move": "a1b1",
+        "acceptable": [
+          "a1b1"
+        ],
+        "solved": true,
+        "category": "horizon_effect",
+        "depth": 8,
+        "seldepth": 12,
+        "nodes": 3225,
+        "ms": 96.1226999934297
+      },
+      "HOR-07": {
+        "chosen_move": "e7e6",
+        "acceptable": [
+          "c7c5",
+          "e7e5"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 4,
+        "seldepth": 6,
+        "nodes": 2293,
+        "ms": 102.00529999565333
+      },
+      "HOR-08": {
+        "chosen_move": "c2c3",
+        "acceptable": [
+          "d2d4",
+          "e1g1"
+        ],
+        "solved": false,
+        "category": "horizon_effect",
+        "depth": 2,
+        "seldepth": 7,
+        "nodes": 2290,
+        "ms": 181.43729999428615
+      }
+    }
+  },
+  "gains": [
+    [
+      "SAC-07",
+      "sacrifices",
+      "b1c2",
+      "b1b7",
+      [
+        "b1b7",
+        "b1f5"
+      ]
+    ],
+    [
+      "HOR-02",
+      "horizon_effect",
+      "b7a8",
+      "b2b1q",
+      [
+        "b2b1q"
+      ]
+    ]
+  ],
+  "regressions": [
+    [
+      "DEF-01",
+      "defensive_resources",
+      "b1g1",
+      "b1b2",
+      [
+        "b1h1",
+        "b1g1"
+      ]
+    ],
+    [
+      "DEF-08",
+      "defensive_resources",
+      "e3d4",
+      "e3f3",
+      [
+        "e3d4"
+      ]
+    ]
+  ],
+  "retained": [
+    "SAC-06",
+    "DEF-07",
+    "QUI-05",
+    "MAT-01",
+    "MAT-02",
+    "MAT-03",
+    "MAT-04",
+    "MAT-06",
+    "HOR-06"
+  ],
+  "persistent_fail": [
+    "SAC-01",
+    "SAC-02",
+    "SAC-03",
+    "SAC-04",
+    "SAC-05",
+    "SAC-08",
+    "DEF-02",
+    "DEF-03",
+    "DEF-04",
+    "DEF-05",
+    "DEF-06",
+    "QUI-01",
+    "QUI-02",
+    "QUI-03",
+    "QUI-04",
+    "QUI-06",
+    "QUI-07",
+    "QUI-08",
+    "MAT-05",
+    "MAT-07",
+    "MAT-08",
+    "HOR-01",
+    "HOR-03",
+    "HOR-04",
+    "HOR-05",
+    "HOR-07",
+    "HOR-08"
+  ]
+}

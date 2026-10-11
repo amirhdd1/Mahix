@@ -1,0 +1,29 @@
+{
+  "candidate": "Mahix-M14-SEE-Ordering",
+  "baseline": "Mahix-TA-V2",
+  "n_pairs": 25,
+  "n_games": 50,
+  "wins": 22,
+  "draws": 10,
+  "losses": 18,
+  "cand_score": 27.0,
+  "score_pct": 54.0,
+  "net_elo": 27.85437125655782,
+  "elo_95_ci": [
+    -40.029761204719804,
+    97.95905486481772
+  ],
+  "t_stat": 0.847998304005088,
+  "df": 24,
+  "p_value": 0.4048171471646768,
+  "mean_delta": 0.16,
+  "timing": {
+    "total_moves": 3264,
+    "overshoots_gt_250ms": 0,
+    "peak_ms": 187.11199998506345,
+    "p50_ms": 136.62634999491274,
+    "p95_ms": 154.88444001675816
+  },
+  "elapsed_seconds": 146.63720999998623,
+  "pgn_path": "experiments\\M14_tactical_search\\pgn\\matchup_m14-see-ord_vs_ta-v2.pgn"
+}

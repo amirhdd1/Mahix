@@ -1,0 +1,24 @@
+{
+  "candidate_id": "M14-SEE-Ord",
+  "name": "Mahix-M14-SEE-Ordering",
+  "role": "M14 Single Component Ablation (SEE-Guided Capture Ordering)",
+  "binary_path": "native/mahix_m14_core.dll",
+  "model_path": "models/fixed_t1_v2.onnx",
+  "search_policy": "tactical_adaptive",
+  "use_see": true,
+  "hash_size_mb": 32,
+  "ablation_config": {
+    "check_ext": false,
+    "see_ordering": true,
+    "q_checks": false,
+    "lmr_guard": false,
+    "uncertainty": 0.040
+  },
+  "clock_discipline": {
+    "target_budget_ms": 250,
+    "native_effective_deadline_ms": 175,
+    "safety_cushion_ms": 75,
+    "python_ceiling_multiplier": 0.92,
+    "max_iteration_budget_fraction": 0.30
+  }
+}

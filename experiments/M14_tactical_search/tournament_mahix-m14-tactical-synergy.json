@@ -1,0 +1,29 @@
+{
+  "candidate": "Mahix-M14-Tactical-Synergy",
+  "baseline": "Mahix-TA-V2",
+  "n_pairs": 50,
+  "n_games": 100,
+  "wins": 49,
+  "draws": 10,
+  "losses": 41,
+  "cand_score": 54.0,
+  "score_pct": 54.0,
+  "net_elo": 27.85437125655782,
+  "elo_95_ci": [
+    -35.696199893276,
+    93.34368909180344
+  ],
+  "t_stat": 0.8814799700287821,
+  "df": 49,
+  "p_value": 0.38236164997259536,
+  "mean_delta": 0.16,
+  "timing": {
+    "total_moves": 5835,
+    "overshoots_gt_250ms": 0,
+    "peak_ms": 178.71399997966364,
+    "p50_ms": 150.48829998704605,
+    "p95_ms": 154.87585000519175
+  },
+  "elapsed_seconds": 259.1824551000027,
+  "pgn_path": "experiments\\M14_tactical_search\\pgn\\matchup_m14-synergy_vs_ta-v2.pgn"
+}

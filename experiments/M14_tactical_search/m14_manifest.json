@@ -1,0 +1,60 @@
+{
+  "milestone": "14.1",
+  "timestamp": "2026-10-11T22:25:00Z",
+  "baseline_verification": {
+    "native/mahix_core.dll": {
+      "expected_sha256": "4AA3DA8062149638EF9C2035378E919137E4639255F29F847EA738FD2E5E7F0F",
+      "actual_sha256": "4AA3DA8062149638EF9C2035378E919137E4639255F29F847EA738FD2E5E7F0F",
+      "intact": true
+    },
+    "models/fixed_t1_v2.onnx": {
+      "expected_sha256": "049CB32289DB9A453B6BC735300443EB3B8CABB990D1794A170D7081B7074861",
+      "actual_sha256": "049CB32289DB9A453B6BC735300443EB3B8CABB990D1794A170D7081B7074861",
+      "intact": true
+    },
+    "configs/candidates/ta_v2.json": {
+      "expected_sha256": "05F81C152169092F0A8FA80BF8B2DF34369D076E8C9186B566882E7D3B92B3AF",
+      "actual_sha256": "05F81C152169092F0A8FA80BF8B2DF34369D076E8C9186B566882E7D3B92B3AF",
+      "intact": true
+    },
+    "configs/candidates/d_baseline.json": {
+      "expected_sha256": "405CCAB4B2F3A478EDF58DE1C34EF07A55AD8E0F53C16E913CF6DFDD314F4D35",
+      "actual_sha256": "405CCAB4B2F3A478EDF58DE1C34EF07A55AD8E0F53C16E913CF6DFDD314F4D35",
+      "intact": true
+    }
+  },
+  "m14_frozen_artifacts": {
+    "native/mahix_m14_core.dll": {
+      "sha256": "B336259EC25D9F4D38BB50C9A56B8C055B005109CF9D3CF5318BE59A1AA63BE1",
+      "size_bytes": 2553207
+    },
+    "configs/candidates/m14_ta_v2_synergy.json": {
+      "sha256": "848C439ABD84F13C204282483BFEAC7CACD3C4BE6D9627547144F6FFAE53A38D",
+      "size_bytes": 657
+    },
+    "configs/candidates/m14_ta_v2_see_ordering.json": {
+      "sha256": "E83B764425CF25A63D3FC1F998F74410ED2129CDF587DA02A600B31EBBC27481",
+      "size_bytes": 674
+    },
+    "experiments/M14_tactical_search/run_tactical_benchmark.py": {
+      "sha256": "54292C7433DA9231922600DA894006CF7B8D465C12FADABB4F42EF9A8205895B",
+      "size_bytes": 7473
+    },
+    "experiments/M14_tactical_search/build_tactical_suite.py": {
+      "sha256": "78833F2B8A12239F0D7CAF32788DA0F8337E3346134D693CBD9E8B7985E363B8",
+      "size_bytes": 18009
+    },
+    "experiments/M14_tactical_search/tactical_benchmark_suite.json": {
+      "sha256": "2FE9FE8699E02D0C17DB0D191D0FB34803029BBC39C694FBAFA39F0A2F2258D9",
+      "size_bytes": 17908
+    },
+    "experiments/M14_tactical_search/search_instrumentation.py": {
+      "sha256": "F8E29B89D8C78C2CDBECB62862DE9A6976D242E8542BDD4A1F87D3EF3894A4EE",
+      "size_bytes": 5766
+    },
+    "experiments/M14_tactical_search/run_tactical_tournament.py": {
+      "sha256": "2B6EF331988D892805487DC9150BD04B2596BC3663352535F906C17EE9EA1037",
+      "size_bytes": 13658
+    }
+  }
+}

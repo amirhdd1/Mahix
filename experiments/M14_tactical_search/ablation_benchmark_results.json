@@ -1,0 +1,386 @@
+[
+  {
+    "variant_id": "TA-V2-Baseline",
+    "name": "Mahix TA-V2 Baseline",
+    "description": "Exact frozen baseline configuration",
+    "config": {
+      "id": "TA-V2-Baseline",
+      "name": "Mahix TA-V2 Baseline",
+      "desc": "Exact frozen baseline configuration",
+      "check_ext": false,
+      "see_ordering": false,
+      "q_checks": false,
+      "lmr_guard": false,
+      "uncertainty": 0.04
+    },
+    "solve_rate_pct": 25.0,
+    "solved": 10,
+    "total_positions": 40,
+    "category_breakdown": {
+      "sacrifices": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "defensive_resources": {
+        "solved": 2,
+        "total": 8,
+        "pct": 25.0
+      },
+      "quiet_tactical_moves": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "mating_threats": {
+        "solved": 5,
+        "total": 8,
+        "pct": 62.5
+      },
+      "horizon_effect": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      }
+    },
+    "instrumentation": {
+      "avg_completed_depth": 4.45,
+      "avg_seldepth": 7.35,
+      "avg_nodes": 4934.85,
+      "avg_main_nodes": 1032.8,
+      "avg_q_nodes": 3902.05,
+      "quiescence_cost_pct": 79.07129902631286,
+      "avg_eval_calls": 3902.05,
+      "avg_verifier_calls": 2584.0,
+      "avg_pvs_researches": 23.125,
+      "avg_lmr_researches": 8.3,
+      "avg_see_evals": 775.625,
+      "avg_see_pruned": 315.175,
+      "see_prune_pct": 40.634971796937954
+    },
+    "timing": {
+      "max_latency_ms": 175.12400000123307,
+      "overshoots_gt_250ms": 0
+    }
+  },
+  {
+    "variant_id": "Ablation-1-CheckExt",
+    "name": "TA-V2 + CheckExt",
+    "description": "1-ply check extension in main search",
+    "config": {
+      "id": "Ablation-1-CheckExt",
+      "name": "TA-V2 + CheckExt",
+      "desc": "1-ply check extension in main search",
+      "check_ext": true,
+      "see_ordering": false,
+      "q_checks": false,
+      "lmr_guard": false,
+      "uncertainty": 0.04
+    },
+    "solve_rate_pct": 27.500000000000004,
+    "solved": 11,
+    "total_positions": 40,
+    "category_breakdown": {
+      "sacrifices": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "defensive_resources": {
+        "solved": 3,
+        "total": 8,
+        "pct": 37.5
+      },
+      "quiet_tactical_moves": {
+        "solved": 2,
+        "total": 8,
+        "pct": 25.0
+      },
+      "mating_threats": {
+        "solved": 4,
+        "total": 8,
+        "pct": 50.0
+      },
+      "horizon_effect": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      }
+    },
+    "instrumentation": {
+      "avg_completed_depth": 4.225,
+      "avg_seldepth": 8.375,
+      "avg_nodes": 4609.025,
+      "avg_main_nodes": 1119.5,
+      "avg_q_nodes": 3489.525,
+      "quiescence_cost_pct": 75.71069803266417,
+      "avg_eval_calls": 3489.5,
+      "avg_verifier_calls": 2303.25,
+      "avg_pvs_researches": 20.275,
+      "avg_lmr_researches": 5.175,
+      "avg_see_evals": 601.075,
+      "avg_see_pruned": 249.5,
+      "see_prune_pct": 41.508963107765254
+    },
+    "timing": {
+      "max_latency_ms": 175.11919999378733,
+      "overshoots_gt_250ms": 0
+    }
+  },
+  {
+    "variant_id": "Ablation-2-SEE-Ord",
+    "name": "TA-V2 + SEE-Ordering",
+    "description": "SEE-guided capture ordering in main search",
+    "config": {
+      "id": "Ablation-2-SEE-Ord",
+      "name": "TA-V2 + SEE-Ordering",
+      "desc": "SEE-guided capture ordering in main search",
+      "check_ext": false,
+      "see_ordering": true,
+      "q_checks": false,
+      "lmr_guard": false,
+      "uncertainty": 0.04
+    },
+    "solve_rate_pct": 30.0,
+    "solved": 12,
+    "total_positions": 40,
+    "category_breakdown": {
+      "sacrifices": {
+        "solved": 2,
+        "total": 8,
+        "pct": 25.0
+      },
+      "defensive_resources": {
+        "solved": 3,
+        "total": 8,
+        "pct": 37.5
+      },
+      "quiet_tactical_moves": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "mating_threats": {
+        "solved": 5,
+        "total": 8,
+        "pct": 62.5
+      },
+      "horizon_effect": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      }
+    },
+    "instrumentation": {
+      "avg_completed_depth": 4.375,
+      "avg_seldepth": 6.925,
+      "avg_nodes": 4076.3,
+      "avg_main_nodes": 866.4,
+      "avg_q_nodes": 3209.9,
+      "quiescence_cost_pct": 78.745430905478,
+      "avg_eval_calls": 3209.9,
+      "avg_verifier_calls": 2075.325,
+      "avg_pvs_researches": 19.025,
+      "avg_lmr_researches": 6.875,
+      "avg_see_evals": 2126.625,
+      "avg_see_pruned": 979.275,
+      "see_prune_pct": 46.04831599365191
+    },
+    "timing": {
+      "max_latency_ms": 175.12050000368617,
+      "overshoots_gt_250ms": 0
+    }
+  },
+  {
+    "variant_id": "Ablation-3-Q-Checks",
+    "name": "TA-V2 + Q-Checks",
+    "description": "Quiescence check evasion & no stand-pat while in check",
+    "config": {
+      "id": "Ablation-3-Q-Checks",
+      "name": "TA-V2 + Q-Checks",
+      "desc": "Quiescence check evasion & no stand-pat while in check",
+      "check_ext": false,
+      "see_ordering": false,
+      "q_checks": true,
+      "lmr_guard": false,
+      "uncertainty": 0.04
+    },
+    "solve_rate_pct": 27.500000000000004,
+    "solved": 11,
+    "total_positions": 40,
+    "category_breakdown": {
+      "sacrifices": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "defensive_resources": {
+        "solved": 3,
+        "total": 8,
+        "pct": 37.5
+      },
+      "quiet_tactical_moves": {
+        "solved": 2,
+        "total": 8,
+        "pct": 25.0
+      },
+      "mating_threats": {
+        "solved": 4,
+        "total": 8,
+        "pct": 50.0
+      },
+      "horizon_effect": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      }
+    },
+    "instrumentation": {
+      "avg_completed_depth": 4.475,
+      "avg_seldepth": 8.35,
+      "avg_nodes": 4726.75,
+      "avg_main_nodes": 950.325,
+      "avg_q_nodes": 3776.425,
+      "quiescence_cost_pct": 79.89474797693975,
+      "avg_eval_calls": 3580.675,
+      "avg_verifier_calls": 2309.9,
+      "avg_pvs_researches": 20.45,
+      "avg_lmr_researches": 7.075,
+      "avg_see_evals": 735.325,
+      "avg_see_pruned": 298.85,
+      "see_prune_pct": 40.6418930404923
+    },
+    "timing": {
+      "max_latency_ms": 175.1209999783896,
+      "overshoots_gt_250ms": 0
+    }
+  },
+  {
+    "variant_id": "Ablation-4-LMR-Guard",
+    "name": "TA-V2 + LMR-Guard",
+    "description": "Tactical exemption of killer moves from LMR",
+    "config": {
+      "id": "Ablation-4-LMR-Guard",
+      "name": "TA-V2 + LMR-Guard",
+      "desc": "Tactical exemption of killer moves from LMR",
+      "check_ext": false,
+      "see_ordering": false,
+      "q_checks": false,
+      "lmr_guard": true,
+      "uncertainty": 0.04
+    },
+    "solve_rate_pct": 25.0,
+    "solved": 10,
+    "total_positions": 40,
+    "category_breakdown": {
+      "sacrifices": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "defensive_resources": {
+        "solved": 2,
+        "total": 8,
+        "pct": 25.0
+      },
+      "quiet_tactical_moves": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      },
+      "mating_threats": {
+        "solved": 5,
+        "total": 8,
+        "pct": 62.5
+      },
+      "horizon_effect": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      }
+    },
+    "instrumentation": {
+      "avg_completed_depth": 4.375,
+      "avg_seldepth": 7.025,
+      "avg_nodes": 4352.5,
+      "avg_main_nodes": 919.9,
+      "avg_q_nodes": 3432.6,
+      "quiescence_cost_pct": 78.86502010338886,
+      "avg_eval_calls": 3432.6,
+      "avg_verifier_calls": 2252.5,
+      "avg_pvs_researches": 20.475,
+      "avg_lmr_researches": 6.825,
+      "avg_see_evals": 646.5,
+      "avg_see_pruned": 266.425,
+      "see_prune_pct": 41.21036349574633
+    },
+    "timing": {
+      "max_latency_ms": 175.14599999412894,
+      "overshoots_gt_250ms": 0
+    }
+  },
+  {
+    "variant_id": "Candidate-Combined",
+    "name": "TA-V2 + Tactical Synergy",
+    "description": "Combined demonstrated tactical search improvements",
+    "config": {
+      "id": "Candidate-Combined",
+      "name": "TA-V2 + Tactical Synergy",
+      "desc": "Combined demonstrated tactical search improvements",
+      "check_ext": true,
+      "see_ordering": true,
+      "q_checks": true,
+      "lmr_guard": true,
+      "uncertainty": 0.04
+    },
+    "solve_rate_pct": 35.0,
+    "solved": 14,
+    "total_positions": 40,
+    "category_breakdown": {
+      "sacrifices": {
+        "solved": 2,
+        "total": 8,
+        "pct": 25.0
+      },
+      "defensive_resources": {
+        "solved": 4,
+        "total": 8,
+        "pct": 50.0
+      },
+      "quiet_tactical_moves": {
+        "solved": 2,
+        "total": 8,
+        "pct": 25.0
+      },
+      "mating_threats": {
+        "solved": 5,
+        "total": 8,
+        "pct": 62.5
+      },
+      "horizon_effect": {
+        "solved": 1,
+        "total": 8,
+        "pct": 12.5
+      }
+    },
+    "instrumentation": {
+      "avg_completed_depth": 4.225,
+      "avg_seldepth": 8.925,
+      "avg_nodes": 4597.6,
+      "avg_main_nodes": 1050.875,
+      "avg_q_nodes": 3546.725,
+      "quiescence_cost_pct": 77.14296589524969,
+      "avg_eval_calls": 3525.425,
+      "avg_verifier_calls": 2273.075,
+      "avg_pvs_researches": 19.725,
+      "avg_lmr_researches": 5.45,
+      "avg_see_evals": 2229.625,
+      "avg_see_pruned": 1007.275,
+      "see_prune_pct": 45.17687952009867
+    },
+    "timing": {
+      "max_latency_ms": 175.11890002060682,
+      "overshoots_gt_250ms": 0
+    }
+  }
+]

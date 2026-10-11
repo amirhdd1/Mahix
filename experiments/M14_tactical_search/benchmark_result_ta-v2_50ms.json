@@ -1,0 +1,671 @@
+{
+  "candidate": "Mahix-TA-V2",
+  "time_budget_ms": 50,
+  "total_positions": 40,
+  "total_solved": 13,
+  "solve_rate_pct": 32.5,
+  "avg_nodes": 342.475,
+  "avg_time_ms": 10.233264999988023,
+  "category_summary": {
+    "sacrifices": {
+      "solved": 2,
+      "total": 8,
+      "pct": 25.0,
+      "avg_nodes": 320.125,
+      "avg_time_ms": 10.262299998430535
+    },
+    "defensive_resources": {
+      "solved": 1,
+      "total": 8,
+      "pct": 12.5,
+      "avg_nodes": 338.5,
+      "avg_time_ms": 10.237475002213614
+    },
+    "quiet_tactical_moves": {
+      "solved": 3,
+      "total": 8,
+      "pct": 37.5,
+      "avg_nodes": 333.375,
+      "avg_time_ms": 10.227237504295772
+    },
+    "mating_threats": {
+      "solved": 3,
+      "total": 8,
+      "pct": 37.5,
+      "avg_nodes": 372.0,
+      "avg_time_ms": 10.20812500064494
+    },
+    "horizon_effect": {
+      "solved": 4,
+      "total": 8,
+      "pct": 50.0,
+      "avg_nodes": 348.375,
+      "avg_time_ms": 10.231187494355254
+    }
+  },
+  "position_results": [
+    {
+      "id": "SAC-01",
+      "category": "sacrifices",
+      "theme": "Greek Gift bishop sacrifice on h7",
+      "fen": "r1bq1rk1/pppn1ppp/4pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 4 7",
+      "chosen_move": "c3b5",
+      "acceptable_moves": [
+        "d3h7",
+        "c4d5"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 312,
+      "score_cp": 500,
+      "wall_clock_ms": 10.381300002336502
+    },
+    {
+      "id": "SAC-02",
+      "category": "sacrifices",
+      "theme": "Classic Queen sacrifice for Philidor smothered mate",
+      "fen": "r1b2rk1/pp3ppp/2n5/2qp4/8/2NB1N2/PPP2PPP/R2Q1RK1 w - - 0 1",
+      "chosen_move": "c3b5",
+      "acceptable_moves": [
+        "d3h7",
+        "h2h3"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 335,
+      "score_cp": 471,
+      "wall_clock_ms": 10.315899999113753
+    },
+    {
+      "id": "SAC-03",
+      "category": "sacrifices",
+      "theme": "Rook sacrifice to deflect king and open h-file",
+      "fen": "2r2rk1/1pqb1ppp/p3p3/3pP3/1b1B4/2NB4/PPP2PPP/R2QR1K1 w - - 0 1",
+      "chosen_move": "e1f1",
+      "acceptable_moves": [
+        "d3h7",
+        "d1h5"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 306,
+      "score_cp": 496,
+      "wall_clock_ms": 10.262499999953434
+    },
+    {
+      "id": "SAC-04",
+      "category": "sacrifices",
+      "theme": "Queen sacrifice for back rank mate",
+      "fen": "3r2k1/p4ppp/1p6/4q3/8/1Q2B3/PP3PPP/3R2K1 b - - 0 1",
+      "chosen_move": "e5h2",
+      "acceptable_moves": [
+        "e5b2",
+        "e5f6"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 334,
+      "score_cp": 745,
+      "wall_clock_ms": 10.182600002735853
+    },
+    {
+      "id": "SAC-05",
+      "category": "sacrifices",
+      "theme": "Exchange sacrifice on c3 to wreck pawn structure and king safety",
+      "fen": "2rq1rk1/1p2bppp/p2p1n2/4p3/2P1P3/1PN1BP2/P5PP/R2Q1RK1 b - - 0 14",
+      "chosen_move": "f6d7",
+      "acceptable_moves": [
+        "b7b5"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 319,
+      "score_cp": 362,
+      "wall_clock_ms": 10.235899972030893
+    },
+    {
+      "id": "SAC-06",
+      "category": "sacrifices",
+      "theme": "Knight sacrifice on f7 tearing open black king",
+      "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/2B1n3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+      "chosen_move": "d3e4",
+      "acceptable_moves": [
+        "c4f7",
+        "d3e4"
+      ],
+      "solved": true,
+      "depth": 1,
+      "nodes": 289,
+      "score_cp": 28,
+      "wall_clock_ms": 10.248399979900569
+    },
+    {
+      "id": "SAC-07",
+      "category": "sacrifices",
+      "theme": "Queen sacrifice deflecting defending rook",
+      "fen": "2r3k1/5ppp/8/8/8/8/5PPP/1Q1R2K1 w - - 0 1",
+      "chosen_move": "b1b7",
+      "acceptable_moves": [
+        "b1b7",
+        "b1f5"
+      ],
+      "solved": true,
+      "depth": 2,
+      "nodes": 383,
+      "score_cp": 421,
+      "wall_clock_ms": 10.18750001094304
+    },
+    {
+      "id": "SAC-08",
+      "category": "sacrifices",
+      "theme": "Double piece sacrifice breaking fianchetto fortress",
+      "fen": "r1b2rk1/pp1p1pbp/2n1p1p1/8/2B1P3/2N2N2/PPP2PPP/R2Q1RK1 w - - 0 1",
+      "chosen_move": "c3b5",
+      "acceptable_moves": [
+        "c4e6",
+        "f3e1"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 283,
+      "score_cp": 646,
+      "wall_clock_ms": 10.284300020430237
+    },
+    {
+      "id": "DEF-01",
+      "category": "defensive_resources",
+      "theme": "Desperado rook perpetual/stalemate swindle",
+      "fen": "7k/7p/7K/8/8/8/8/1r6 b - - 0 1",
+      "chosen_move": "b1b2",
+      "acceptable_moves": [
+        "b1h1",
+        "b1g1"
+      ],
+      "solved": false,
+      "depth": 3,
+      "nodes": 363,
+      "score_cp": 546,
+      "wall_clock_ms": 10.366300004534423
+    },
+    {
+      "id": "DEF-02",
+      "category": "defensive_resources",
+      "theme": "Counter-attack on queen saving piece under pin",
+      "fen": "r1bqk2r/pppp1ppp/2n5/1B2p3/4n3/2P2N2/PPP2PPP/R1BQR1K1 b kq - 1 7",
+      "chosen_move": "d7d5",
+      "acceptable_moves": [
+        "d7d5",
+        "e4f6"
+      ],
+      "solved": true,
+      "depth": 1,
+      "nodes": 261,
+      "score_cp": -45,
+      "wall_clock_ms": 10.353099991334602
+    },
+    {
+      "id": "DEF-03",
+      "category": "defensive_resources",
+      "theme": "Defensive counter-pin neutralizing mate threat",
+      "fen": "r1b1k2r/pppp1ppp/5n2/4q3/1bP5/2N1P3/PP3PPP/R1BQKB1R w KQkq - 0 8",
+      "chosen_move": "f1e2",
+      "acceptable_moves": [
+        "c1d2"
+      ],
+      "solved": false,
+      "depth": 1,
+      "nodes": 298,
+      "score_cp": 80,
+      "wall_clock_ms": 10.22149997879751
+    },
+    {
+      "id": "DEF-04",
+      "category": "defensive_resources",
+      "theme": "Only move King escape breaking mating net",
+      "fen": "6k1/5pp1/7p/8/3q4/1B4QP/P4PPK/4r3 w - - 0 35",
+      "chosen_move": "b3d5",
+      "acceptable_moves": [
+        "b3c2",
+        "g3b8"
+      ],
+      "solved": false,
+      "depth": 1,
+      "nodes": 300,
+      "score_cp": -400,
+      "wall_clock_ms": 10.15340001322329
+    },
+    {
+      "id": "DEF-05",
+      "category": "defensive_resources",
+      "theme": "Backward defensive knight retreat covering mating square",
+      "fen": "r4rk1/pp1b1ppp/1q2p3/3pP3/3n1P2/3B1N2/PP1Q2PP/R4RK1 w - - 0 15",
+      "chosen_move": "f3d4",
+      "acceptable_moves": [
+        "d3h7"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 320,
+      "score_cp": 693,
+      "wall_clock_ms": 10.230300016701221
+    },
+    {
+      "id": "DEF-06",
+      "category": "defensive_resources",
+      "theme": "Intermezzo counter-check defusing opponent initiative",
+      "fen": "r2qkb1r/pp2pppp/2n2n2/3p4/3P2b1/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 3 7",
+      "chosen_move": "e1g1",
+      "acceptable_moves": [
+        "d3b5",
+        "c3e2"
+      ],
+      "solved": false,
+      "depth": 1,
+      "nodes": 275,
+      "score_cp": 31,
+      "wall_clock_ms": 10.240300005534664
+    },
+    {
+      "id": "DEF-07",
+      "category": "defensive_resources",
+      "theme": "Underpromotion preventing stalemate",
+      "fen": "8/8/1P6/8/8/8/r7/k1K5 w - - 0 1",
+      "chosen_move": "c1d1",
+      "acceptable_moves": [
+        "b6b7"
+      ],
+      "solved": false,
+      "depth": 3,
+      "nodes": 417,
+      "score_cp": -361,
+      "wall_clock_ms": 10.152000002563
+    },
+    {
+      "id": "DEF-08",
+      "category": "defensive_resources",
+      "theme": "Defensive sacrifice returning material to survive to draw",
+      "fen": "8/8/8/5k2/8/4K3/4P3/8 w - - 0 1",
+      "chosen_move": "e3d2",
+      "acceptable_moves": [
+        "e3d4"
+      ],
+      "solved": false,
+      "depth": 3,
+      "nodes": 474,
+      "score_cp": 432,
+      "wall_clock_ms": 10.182900005020201
+    },
+    {
+      "id": "QUI-01",
+      "category": "quiet_tactical_moves",
+      "theme": "Quiet King step unpinning and avoiding counter-checks",
+      "fen": "r4rk1/pp3ppp/2n1p3/3pP3/1b1P4/2N1PN2/PP4PP/R2Q1RK1 w - - 0 14",
+      "chosen_move": "c3b5",
+      "acceptable_moves": [
+        "d1d3",
+        "c3b1"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 343,
+      "score_cp": 679,
+      "wall_clock_ms": 10.210400010691956
+    },
+    {
+      "id": "QUI-02",
+      "category": "quiet_tactical_moves",
+      "theme": "Quiet pawn thrust trapping active piece",
+      "fen": "r1bqk2r/ppppbppp/2n5/4p3/2B1n3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+      "chosen_move": "e1g1",
+      "acceptable_moves": [
+        "d3e4"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 311,
+      "score_cp": 27,
+      "wall_clock_ms": 10.268299985909835
+    },
+    {
+      "id": "QUI-03",
+      "category": "quiet_tactical_moves",
+      "theme": "Quiet queen maneuver creating dual mating and fork threats",
+      "fen": "r1b2rk1/pp1n1ppp/2pbpn2/3p4/2PP4/1PN1PN2/P2B1PPP/R2QKB1R w KQ - 1 8",
+      "chosen_move": "c4c5",
+      "acceptable_moves": [
+        "f1d3",
+        "c4d5"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 333,
+      "score_cp": 487,
+      "wall_clock_ms": 10.222900018561631
+    },
+    {
+      "id": "QUI-04",
+      "category": "quiet_tactical_moves",
+      "theme": "Quiet rook cut-off isolating enemy king",
+      "fen": "2r3k1/pp3ppp/4p3/3p4/3N4/1P2P3/P4PPP/5RK1 w - - 0 20",
+      "chosen_move": "d4b5",
+      "acceptable_moves": [
+        "d4b5",
+        "f1d1"
+      ],
+      "solved": true,
+      "depth": 2,
+      "nodes": 360,
+      "score_cp": 615,
+      "wall_clock_ms": 10.156600008485839
+    },
+    {
+      "id": "QUI-05",
+      "category": "quiet_tactical_moves",
+      "theme": "Quiet zugzwang waiting move",
+      "fen": "8/8/p7/1p6/1P6/P7/8/2K1k3 w - - 0 1",
+      "chosen_move": "c1c2",
+      "acceptable_moves": [
+        "c1c2"
+      ],
+      "solved": true,
+      "depth": 3,
+      "nodes": 411,
+      "score_cp": 140,
+      "wall_clock_ms": 10.198899981332943
+    },
+    {
+      "id": "QUI-06",
+      "category": "quiet_tactical_moves",
+      "theme": "Quiet prophylactic pawn move stopping enemy break",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R w KQ - 0 9",
+      "chosen_move": "d4c6",
+      "acceptable_moves": [
+        "d1d2",
+        "f1c4"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 277,
+      "score_cp": 93,
+      "wall_clock_ms": 10.256200010189787
+    },
+    {
+      "id": "QUI-07",
+      "category": "quiet_tactical_moves",
+      "theme": "Quiet clearance move preparing decisive battery",
+      "fen": "r1b1k2r/ppppqppp/2n5/4P3/2B1n3/5N2/PPPP1PPP/R1BQK2R w KQkq - 0 8",
+      "chosen_move": "e1g1",
+      "acceptable_moves": [
+        "e1g1"
+      ],
+      "solved": true,
+      "depth": 1,
+      "nodes": 320,
+      "score_cp": 17,
+      "wall_clock_ms": 10.295400017639622
+    },
+    {
+      "id": "QUI-08",
+      "category": "quiet_tactical_moves",
+      "theme": "Quiet positional bind preventing counterplay",
+      "fen": "r1b2rk1/ppqn1ppp/2pbpn2/3p4/2PP4/2N1PNP1/PP2BP1P/R1BQ1RK1 w - - 3 9",
+      "chosen_move": "c1d2",
+      "acceptable_moves": [
+        "b2b3"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 312,
+      "score_cp": 164,
+      "wall_clock_ms": 10.209200001554564
+    },
+    {
+      "id": "MAT-01",
+      "category": "mating_threats",
+      "theme": "Arabian mate with Rook and Knight",
+      "fen": "7k/R7/5N2/8/8/8/8/7K w - - 0 1",
+      "chosen_move": "a7h7",
+      "acceptable_moves": [
+        "a7h7"
+      ],
+      "solved": true,
+      "depth": 2,
+      "nodes": 401,
+      "score_cp": 29999,
+      "wall_clock_ms": 10.19499998074025
+    },
+    {
+      "id": "MAT-02",
+      "category": "mating_threats",
+      "theme": "Boden's criss-cross bishop mate",
+      "fen": "2kr4/ppp2ppp/8/8/2B5/8/PPP2bPP/2K5 b - - 0 1",
+      "chosen_move": "d8d1",
+      "acceptable_moves": [
+        "f2e3"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 345,
+      "score_cp": 415,
+      "wall_clock_ms": 10.244799981592223
+    },
+    {
+      "id": "MAT-03",
+      "category": "mating_threats",
+      "theme": "Back-rank deflection mate",
+      "fen": "6k1/5ppp/8/8/8/8/1r3PPP/2R3K1 w - - 0 1",
+      "chosen_move": "c1c8",
+      "acceptable_moves": [
+        "c1c8"
+      ],
+      "solved": true,
+      "depth": 2,
+      "nodes": 318,
+      "score_cp": 29999,
+      "wall_clock_ms": 10.189199994783849
+    },
+    {
+      "id": "MAT-04",
+      "category": "mating_threats",
+      "theme": "Smothered mate combination",
+      "fen": "6k1/5Npp/8/8/8/8/6PP/7K w - - 0 1",
+      "chosen_move": "f7d6",
+      "acceptable_moves": [
+        "f7g5",
+        "f7d6"
+      ],
+      "solved": true,
+      "depth": 3,
+      "nodes": 459,
+      "score_cp": 787,
+      "wall_clock_ms": 10.13410001178272
+    },
+    {
+      "id": "MAT-05",
+      "category": "mating_threats",
+      "theme": "Damiano mate threat along h-file",
+      "fen": "r4rk1/pp1b1ppp/4p3/3pP3/8/3B4/PPP2PPP/R3K2R w KQ - 0 14",
+      "chosen_move": "f2f4",
+      "acceptable_moves": [
+        "e1g1",
+        "e1d2"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 364,
+      "score_cp": 642,
+      "wall_clock_ms": 10.23640000494197
+    },
+    {
+      "id": "MAT-06",
+      "category": "mating_threats",
+      "theme": "Opera Game pin and mate sequence",
+      "fen": "4kb1r/p2n1ppp/4p3/8/8/8/PPPP1PPP/R1B1K1NR w KQk - 0 1",
+      "chosen_move": "d2d3",
+      "acceptable_moves": [
+        "g1f3",
+        "g1e2"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 389,
+      "score_cp": 1,
+      "wall_clock_ms": 10.26170002296567
+    },
+    {
+      "id": "MAT-07",
+      "category": "mating_threats",
+      "theme": "Epaulette mate pattern with trapped rooks",
+      "fen": "r3k2r/8/8/8/8/8/8/3QK3 w kq - 0 1",
+      "chosen_move": "d1f3",
+      "acceptable_moves": [
+        "d1d4",
+        "d1d5"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 355,
+      "score_cp": 181,
+      "wall_clock_ms": 10.218300012638792
+    },
+    {
+      "id": "MAT-08",
+      "category": "mating_threats",
+      "theme": "Corridor mate with twin rooks",
+      "fen": "8/8/8/8/8/5k2/8/R3K2R w - - 0 1",
+      "chosen_move": "a1a4",
+      "acceptable_moves": [
+        "a1a3",
+        "e1f1"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 345,
+      "score_cp": 1041,
+      "wall_clock_ms": 10.185499995714054
+    },
+    {
+      "id": "HOR-01",
+      "category": "horizon_effect",
+      "theme": "Poisoned material leading to immediate trap",
+      "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 2 6",
+      "chosen_move": "a4c6",
+      "acceptable_moves": [
+        "f1e1"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 351,
+      "score_cp": 61,
+      "wall_clock_ms": 10.15629997709766
+    },
+    {
+      "id": "HOR-02",
+      "category": "horizon_effect",
+      "theme": "Queening race with decisive tempo check",
+      "fen": "8/1k6/8/8/8/8/1p5P/7K b - - 0 1",
+      "chosen_move": "b2b1q",
+      "acceptable_moves": [
+        "b2b1q"
+      ],
+      "solved": true,
+      "depth": 3,
+      "nodes": 402,
+      "score_cp": 586,
+      "wall_clock_ms": 10.179199976846576
+    },
+    {
+      "id": "HOR-03",
+      "category": "horizon_effect",
+      "theme": "Intermediate recapture avoiding tactical collapse",
+      "fen": "r1b1k2r/ppqn1ppp/2pbpn2/3P4/3P4/1PN1PN2/P2B1PPP/R2QKB1R b KQkq - 0 8",
+      "chosen_move": "d6b4",
+      "acceptable_moves": [
+        "e6d5"
+      ],
+      "solved": false,
+      "depth": 1,
+      "nodes": 306,
+      "score_cp": 60,
+      "wall_clock_ms": 10.295100015355274
+    },
+    {
+      "id": "HOR-04",
+      "category": "horizon_effect",
+      "theme": "Tactical horizon evasion: choosing solid line over false win",
+      "fen": "r1bq1rk1/ppp2ppp/2n2n2/3p4/1bPP4/2N2N2/PP2BPPP/R1BQK2R w KQ - 4 8",
+      "chosen_move": "e1g1",
+      "acceptable_moves": [
+        "e1g1"
+      ],
+      "solved": true,
+      "depth": 1,
+      "nodes": 304,
+      "score_cp": 52,
+      "wall_clock_ms": 10.318399989046156
+    },
+    {
+      "id": "HOR-05",
+      "category": "horizon_effect",
+      "theme": "Delayed tactical blow: refusing shallow check to execute deeper win",
+      "fen": "r1b2rk1/pp1p1ppp/2n1pn2/8/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 1 7",
+      "chosen_move": "c3b5",
+      "acceptable_moves": [
+        "f1d3",
+        "d1e2"
+      ],
+      "solved": false,
+      "depth": 2,
+      "nodes": 359,
+      "score_cp": 666,
+      "wall_clock_ms": 10.228099999949336
+    },
+    {
+      "id": "HOR-06",
+      "category": "horizon_effect",
+      "theme": "Pawn breakthrough race requiring exact move order",
+      "fen": "8/5p2/4p1p1/3pP1P1/2pP1P2/2K5/8/k7 b - - 0 1",
+      "chosen_move": "a1b1",
+      "acceptable_moves": [
+        "a1b1"
+      ],
+      "solved": true,
+      "depth": 4,
+      "nodes": 458,
+      "score_cp": 141,
+      "wall_clock_ms": 10.132099996553734
+    },
+    {
+      "id": "HOR-07",
+      "category": "horizon_effect",
+      "theme": "Trapped piece requiring deep recognition beyond quiescence",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "chosen_move": "e7e5",
+      "acceptable_moves": [
+        "c7c5",
+        "e7e5"
+      ],
+      "solved": true,
+      "depth": 2,
+      "nodes": 374,
+      "score_cp": -25,
+      "wall_clock_ms": 10.216199996648356
+    },
+    {
+      "id": "HOR-08",
+      "category": "horizon_effect",
+      "theme": "Deep king shelter defense avoiding long-range battery",
+      "fen": "r1bqkb1r/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "chosen_move": "f3e5",
+      "acceptable_moves": [
+        "d2d4",
+        "e1g1"
+      ],
+      "solved": false,
+      "depth": 1,
+      "nodes": 233,
+      "score_cp": 88,
+      "wall_clock_ms": 10.324100003344938
+    }
+  ]
+}
