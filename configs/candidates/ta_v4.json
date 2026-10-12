@@ -1,0 +1,19 @@
+{
+  "candidate_id": "TA-V4",
+  "name": "Mahix-TA-V4",
+  "role": "Milestone 21 Scaled Candidate (T=1, 100K)",
+  "binary_path": "native/mahix_m18_core.dll",
+  "binary_sha256": "6E17D4B8B3DE121404EC8785EF69FFCDAA998E7F0C1471F0E141D6665AEE323A",
+  "model_path": "models/fixed_t1_v4.onnx",
+  "model_sha256": "95d551727cb1ad78bb775191a76516c986802cd36a53785d964e0bfc7dff94a2",
+  "search_policy": "tactical_adaptive",
+  "use_see": true,
+  "hash_size_mb": 32,
+  "clock_discipline": {
+    "target_budget_ms": 250,
+    "native_effective_deadline_ms": 175,
+    "safety_cushion_ms": 75,
+    "python_ceiling_multiplier": 0.92,
+    "max_iteration_budget_fraction": 0.30
+  }
+}

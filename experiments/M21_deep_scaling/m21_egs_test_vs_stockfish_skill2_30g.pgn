@@ -1,0 +1,28 @@
+[Event "Mahix M21 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 01 Game 1"]
+[White "Mahix-EGS-V4-T2"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "B75"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Rb8 10. a3 Na5 11. Ba2 a6 12. Nde2 Be6 13. Bxe6 fxe6 14. Qc1 Nc4 15. Bf2 Qc7 16. Qb1 Rbc8 17. Ra2 d5 18. exd5 Bh6 19. dxe6 Qe5 20. Bg3 Qxe6 21. Ra1 Bd2+ 22. Kd1 Rfd8 23. Nd4 Rxd4 24. Nb5 axb5 25. Bf2 Rd5 26. c3 Bxc3+ 27. Kc2 Rd2+ 28. Kc1 Qe5 29. Ra2 Qf4 30. Qxg6+ hxg6 31. Kb1 Qf5+ 32. Ka1 Qc2 33. bxc3 Qxa2# 0-1
+
+[Event "Mahix M21 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 01 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-EGS-V4-T2"]
+[Result "1-0"]
+[ECO "B75"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Nb3 Bd7 10. O-O-O Ne8 11. h4 Be6 12. h5 gxh5 13. Bh6 Bxh6 14. Qxh6 Ng7 15. g4 Bxb3 16. cxb3 Ne5 17. Rh3 Nd7 18. a3 Nc5 19. f4 Nxb3+ 20. Kb1 Na5 21. f5 Qe8 22. Bb5 Qb8 23. f6 exf6 24. gxh5 Kh8 25. Nd5 Ne6 26. Nxf6 Ng5 27. Qxg5 Rg8 28. Qf5 Rg7 29. Ne8 Rg2 30. Qf6+ Kg8 31. Rf3 Qc8 32. Rf2 Qg4 33. Qxf7+ Kh8 34. Qf6+ Qg7 35. Nxg7 Rg6 36. hxg6 Kg8 37. Nf5 hxg6 38. Qe6+ Kh8 39. Rh2# 1-0
+

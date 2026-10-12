@@ -1,0 +1,26 @@
+{
+  "candidate": "Mahix-TA-V4-T2",
+  "model_path": "models/fixed_t2_v4.onnx",
+  "search_policy": "tactical_adaptive",
+  "use_see": true,
+  "opponent": "Stockfish-Skill-7",
+  "opponent_nominal_elo": 1950,
+  "n_games": 50,
+  "wins": 41,
+  "draws": 9,
+  "losses": 0,
+  "score": 45.5,
+  "score_pct": 91.0,
+  "net_elo_delta": 401.91955315270775,
+  "performance_elo": 2351.9195531527075,
+  "timing": {
+    "total_moves": 640,
+    "overshoots_gt_250ms": 0,
+    "peak_ms": 220.32259998377413,
+    "mean_ms": 156.7050262504381,
+    "p50_ms": 155.6012999790255,
+    "p95_ms": 216.55230502947234
+  },
+  "elapsed_seconds": 196.50048970000353,
+  "timestamp": "2026-10-12 16:41:04"
+}

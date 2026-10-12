@@ -1,0 +1,420 @@
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 01 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "B75"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Na5 10. Bf1 Be6 11. Nxe6 fxe6 12. Qd1 Qc8 13. Qb1 Nc4 14. Bc1 Qc5 15. Ke2 Rac8 16. Nd1 d5 17. exd5 b5 18. dxe6 Rfd8 19. Nc3 Rc6 20. f4 a5 21. Kf3 b4 22. Na4 Qd5+ 23. Kf2 Ne4+ 24. Kg1 Qc5+ 25. Nxc5 Bd4+ 26. Be3 Bxe3# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 01 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "B75"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Nb3 Bd7 10. g4 Rb8 11. Be2 Ne8 12. h4 Be6 13. O-O-O Bd7 14. h5 gxh5 15. Rxh5 Bh8 16. Kb1 Nf6 17. Rhh1 Ra8 18. Rhg1 Bg7 19. Qe1 Rb8 20. Qh4 Ra8 21. Qh2 Qb8 22. Rh1 Be6 23. g5 Rc8 24. gxf6 Bxf6 25. Qxh7+ Kf8 26. Bd2 Bg7 27. Bh6 Ke8 28. Bxg7 b6 29. e5 Bxb3 30. cxb3 Rd8 31. Bc4 Qc7 32. e6 fxe6 33. Qg8+ Kd7 34. Qxe6+ Ke8 35. Ne2 Rab8 36. Qf7+ Kd7 37. Qf5+ Ke8 38. Qh5+ Kd7 39. Qg4+ Ke8 40. Qe6 Rb7 41. Qf7+ Kd7 42. Qe6+ Ke8 43. Nc3 Nb8 44. Rde1 a6 45. a3 a5 46. f4 Nc6 47. Qg6+ Kd7 48. Qe6+ Ke8 49. Na2 Ra7 50. Bf1 Qd7 51. Qg6# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 02 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "B90"]
+[Opening "Sicilian: Najdorf English"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Nc6 9. a3 Ne7 10. Rg1 h6 11. Rh1 Rc8 12. Rg1 d5 13. Nc5 d4 14. Nxb7 Qb6 15. Na4 Qxb7 16. Bd2 Nd7 17. Rb1 Qc7 18. Bxa6 Ra8 19. Bb5 Nc6 20. Ra1 Rc8 21. Bf1 Be7 22. c3 Qa7 23. Rh1 dxc3 24. bxc3 h5 25. Bc1 Bh4+ 26. g3 Be7 27. Be2 Na5 28. Qd3 Rc6 29. Rf1 g6 30. Qb5 Rc8 31. Rf2 Bd8 32. Qa6 Qb8 33. Rf1 Bc4 34. Bxc4 Rxc4 35. Nb2 Rc6 36. Qe2 Nb3 37. Rb1 Rxc3 38. Be3 Nd4 39. Bxd4 exd4 40. Qa6 Rh7 41. Qa4 f6 42. Qxd4 Ba5 43. Kd1 Qb3+ 44. Ke1 Rc4+ 45. Kf2 Bb6 46. Nxc4 Qxc4 47. Qxb6 Nxb6 48. Ke1 Qc5 49. Ke2 Qa5 50. Rb4 Nd7 51. Rb3 h4 52. Ke3 Qa7+ 53. Kd2 Qd4+ 54. Rd3 Qb2+ 55. Ke1 Qc1+ 56. Ke2 Qc7 57. Rg1 hxg3 58. hxg3 Qc4 59. Kd2 Ne5 60. Rd6 Rh2+ 61. Rg2 Rxg2+ 62. Ke1 Qe2# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 02 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1/2-1/2"]
+[ECO "B90"]
+[Opening "Sicilian: Najdorf English"]
+[TimeControl "250ms"]
+[Termination "Threefold Repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. h4 a5 11. Na4 d5 12. Bc5 Bxc5 13. Nbxc5 dxe4 14. O-O-O Qxd2+ 15. Rxd2 Bxa2 16. Nb6 Ra7 17. Rd6 exf3 18. gxf3 Kh8 19. b3 Kg8 20. Kb2 Ne8 21. Rd3 Nc6 22. Ncd7 Nb4 23. Rc3 f6 24. Nxf8 Kxf8 25. Rc8 a4 26. Nxa4 b5 27. Nb6 Ra5 28. Rh3 Kf7 29. c3 Na6 30. Rh1 Nac7 31. Rb8 Ra7 32. Bh3 Ra6 33. Rd1 g5 34. Nc8 gxh4 35. Rd7+ Kg6 36. f4 exf4 37. Ne7+ Kh6 38. Nf5+ Kg6 39. Rc8 h6 40. Rb8 b4 41. Rxb4 Kg5 42. Rc4 Na8 43. Rd1 Kg6 44. Rc5 Nac7 45. Nxh4+ Kf7 46. Rd7+ Kf8 47. Rcxc7 Nxc7 48. Rxc7 Ke8 49. Rc8+ Kf7 50. Nf3 Ra7 51. Bg4 Kg6 52. Nd4 h5 53. Bd1 Ra6 54. Rh8 Ra5 55. b4 Ra7 56. Rxh5 Bf7 57. Rh1 Ra2+ 58. Kc1 Kg7 59. Kb1 Rd2 60. Kc1 Ra2 61. Rf1 Ra3 62. Kb2 Ra2+ 63. Kb1 Ra3 64. Kc2 Ra2+ 65. Kb1 Ra3 66. Rf3 Kg6 67. b5 Kg7 68. Kb2 Ra2+ 69. Kb1 Ra3 70. Be2 Kg6 71. Kb2 Ra2+ 72. Kc1 Kg5 73. Rf1 Ra1+ 74. Kc2 Rxf1 75. Bxf1 Bh5 76. b6 Bg6+ 77. Bd3 Bxd3+ 78. Kxd3 f3 79. Ke3 Kg4 80. b7 f2 81. Nc2 f1=Q 82. b8=Q Qc1+ 83. Kd3 Qd1+ 84. Kc4 Qxc2 85. Qc8+ f5 86. Qg8+ Kh5 87. Qf7+ Kg4 88. Qg6+ Kh3 89. Qh6+ Kg2 90. Qg7+ Kf1 91. Qh7 Qe4+ 92. Kb3 Kg2 93. Qg8+ Qg4 94. Qe8 Kf1 95. Qe6 Qf3 96. Kb2 Qf4 97. Kb3 Kg2 98. Qd7 Kh3 99. Qd3+ Kg2 100. Qe2+ Kh3 101. Qh5+ Kg2 102. Qe2+ Kh3 103. Kc2 Qg4 104. Qf1+ Qg2+ 105. Qxg2+ Kxg2 106. c4 Kh3 107. Kb3 Kh4 108. Kc3 Kg5 109. Kd2 Kg6 110. Kc3 Kg7 111. Kd3 Kg8 112. c5 Kf8 113. Kd2 Ke8 114. Kd3 Kf8 115. Kc4 Ke8 116. c6 Kd8 117. Kd5 Ke8 118. Ke6 Kd8 119. Kd5 Ke8 120. Kd6 Kd8 1/2-1/2
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 03 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "C18"]
+[Opening "French: Winawer Poisoned"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Qa5 9. Kd2 f5 10. exf6 Rxf6 11. Nf3 e5 12. Qh5 Bf5 13. dxe5 Rf8 14. Bxf5 Nxf5 15. Rf1 Nc6 16. Rg1 Rad8 17. Ng5 Nh6 18. Qe2 d4 19. Qc4+ Nf7 20. Nxf7 Rxf7 21. f4 b5 22. Qxc5 dxc3+ 23. Ke1 Qa4 24. Qxc6 Qxc2 25. Be3 Rfd7 26. Qe6+ Kh8 27. Qg4 Qb2 28. Rc1 Rd2 29. Rd1 Rxd1+ 30. Qxd1 Rxd1+ 31. Kxd1 Kg8 32. g3 c2+ 33. Ke1 c1=Q+ 34. Bxc1 Qxc1+ 35. Kf2 Qc5+ 36. Kf1 Qxa3 37. Rg2 a5 38. Kf2 Qb2+ 39. Kf1 Qa1+ 40. Kf2 Qd4+ 41. Kf1 Qa1+ 42. Kf2 Qc1 43. h3 a4 44. h4 Kf7 45. h5 a3 46. Kf3 b4 47. Rf2 Qh1+ 48. Kg4 Qe1 49. Rh2 Qd1+ 50. Kh4 Qd5 51. Re2 a2 52. Re1 Qd2 53. e6+ Ke8 54. Ra1 h6 55. Kg4 Ke7 56. Rh1 b3 57. f5 b2 58. Kf3 Qd4 59. Rh4 Qd5+ 60. Ke2 b1=Q 61. f6+ gxf6 62. Ra4 Qdd3+ 63. Kf2 Qd2+ 64. Kf3 Qbd1+ 65. Ke4 Qxa4+ 66. Kf5 Qg5# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 03 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "C18"]
+[Opening "French: Winawer Poisoned"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Bg5 c4 10. Bh6 Ng6 11. Bxg6 fxg6 12. Be3 Rf7 13. Kd2 Qe8 14. a4 Kh8 15. h3 Rf5 16. Qe2 Rb8 17. Ke1 Ra8 18. g4 Rf7 19. Kd2 Kg8 20. Qd1 Kh8 21. Qf1 Kg8 22. f4 g5 23. Qf3 gxf4 24. Bf2 g5 25. h4 gxh4 26. Nh3 Qf8 27. Bxh4 Rb8 28. Bf6 Rc7 29. g5 Rf7 30. g6 hxg6 31. Qxf4 Rd7 32. Ng5 Rg7 33. Qh2 Rc7 34. Qh8# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 04 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "1/2-1/2"]
+[ECO "C02"]
+[Opening "French: Advance"]
+[TimeControl "250ms"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 a6 9. a3 Be7 10. Rf1 Bd7 11. h3 Nf5 12. Na4 Qd8 13. Ra2 b5 14. Nc3 O-O 15. Rg1 Rc8 16. Bf4 Qc7 17. Kf1 Qb6 18. Qa1 f6 19. exf6 Nfxd4 20. fxe7 Rxf4 21. Qc1 Qb8 22. Nxd4 Rxd4 23. Qe3 Qd6 24. a4 Rb4 25. e8=Q+ Bxe8 26. axb5 axb5 27. Nxb5 Qe7 28. Qd2 Bg6 29. Na3 Ne5 30. Ba6 Rc7 31. Ke1 d4 32. Be2 h6 33. Rf1 d3 34. Bf3 Qd6 35. Ba8 Nc4 36. Nxc4 Rbxc4 37. Kd1 Rc2 38. Qe3 Qb4 39. Ra6 Rc1+ 40. Qxc1 Rxc1+ 41. Kxc1 d2+ 42. Kd1 Qxb2 43. Rc6 Kh7 44. Rh1 Qb1+ 45. Kxd2 Qb2+ 46. Kd1 Qb8 47. Re1 Qxa8 48. Rexe6 Bf5 49. Red6 Qa2 50. Ke1 Qb1+ 51. Ke2 Qb2+ 52. Ke1 Qb4+ 53. Kf1 Qb1+ 54. Ke2 Qb5+ 55. Ke1 Qa5+ 56. Kd1 Be4 57. Ra6 Qb5 58. g4 Qc4 59. Kd2 Qc5 60. Ke2 Qc2+ 61. Ke3 Qc4 62. f3 Bb7 63. Rab6 Qc5+ 64. Ke2 Qc2+ 65. Ke3 Ba8 66. Ra6 Qc3+ 67. Rd3 Qc8 68. Rda3 Bd5 69. Ra7 Qc5+ 70. Ke2 Bc6 71. h4 Qc2+ 72. Kf1 Qc4+ 73. Kf2 Qf4 74. R7a6 Bb7 75. R6a4 Qe5 76. Kg2 h5 77. gxh5 Bd5 78. Kh3 Qxh5 79. Kg3 Qh6 80. Kg4 Qg6+ 81. Kh3 Qg1 82. Rg4 Qe1 83. Kg2 Bc6 84. Rd4 Qe7 85. Rb3 Qe2+ 86. Kg3 Qe5+ 87. Rf4 Qa1 88. Rfb4 Qf1 89. Rg4 Bd5 90. Re3 Qg1+ 91. Kf4 Qf1 92. Kg3 Qg1+ 93. Kf4 Qc1 94. Rg2 Bc6 95. Rg5 Kh6 96. Re5 Bd7 97. h5 Bc6 98. Re7 Ba4 99. Re5 Bc6 100. Re7 Bb5 101. Re5 1/2-1/2
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 04 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "C02"]
+[Opening "French: Advance"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Bd3 Nxd4 9. Nxd4 Qb4+ 10. Qd2 Ng4 11. Nf3 f6 12. exf6 Qxd2+ 13. Nbxd2 gxf6 14. O-O Bd7 15. g3 Nh6 16. Nb3 Bc8 17. Re1 Kd8 18. Nbd4 e5 19. Nxe5 fxe5 20. Bg5+ Kd7 21. Rxe5 Kd6 22. Re8 Nf7 23. Be3 Kd7 24. Rxf8 Rxf8 25. Rc1 Rh8 26. Nb5 a5 27. Nc7 Rb8 28. Ba7 Ne5 29. Bb5+ Kd6 30. Ne8+ Ke6 31. Bxb8 Bd7 32. Ng7+ Kf7 33. Bd6 Nf3+ 34. Kg2 Bxb5 35. Rc7+ Kf6 36. Kxf3 Bc6 37. Kf4 Kg6 38. g4 Kf6 39. g5+ Kg6 40. h4 h5 41. Nf5 Rh7 42. Nd4 Rxc7 43. Bxc7 Be8 44. Ke3 a4 45. Kf4 Bf7 46. Ke5 Kh7 47. b3 axb3 48. axb3 Bg8 49. Kf6 b6 50. Be5 Be6 51. Nxe6 Kg8 52. g6 b5 53. Ba1 d4 54. Nc5 d3 55. Ne4 d2 56. Nxd2 Kf8 57. g7+ Kg8 58. Ke6 b4 59. Be5 Kh7 60. Kf7 Kh6 61. Bf4+ Kh7 62. g8=B+ Kh8 63. Be5# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 05 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "1-0"]
+[ECO "B12"]
+[Opening "Caro-Kann: Fantasy"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Mahix Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O c5 8. dxc5 Nbc6 9. exd5 Nxd5 10. Bd6 Nxc3 11. bxc3 Ba3+ 12. Kb1 Re8 13. Qd3 Bd7 14. Ka1 Ne7 15. c6 Bxd6 16. cxd7 Qa5 17. dxe8=Q+ Rxe8 18. Qxd6 b5 19. Qd3 g5 20. Qxb5 Qxb5 21. Bxb5 Rb8 22. Rb1 a6 23. Bxa6 h6 24. Rxb8+ Kg7 25. Rb1 e5 26. Kb2 Nd5 27. Bb5 Nc7 28. Bc4 h5 29. Kb3 h4 30. Kb4 g4 31. fxg4 f5 32. gxf5 Kf6 33. Nf3 h3 34. gxh3 Ke7 35. Rbe1 e4 36. Rxe4+ Kd7 37. Rf4 Kd6 38. f6 Na6+ 39. Bxa6 Kc7 40. f7 Kd8 41. f8=Q+ Kd7 42. Rf6 Kc7 43. Qd6# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 05 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "B12"]
+[Opening "Caro-Kann: Fantasy"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Bd2 dxe4 7. a3 Bxc3 8. Bxc3 exf3 9. Qxf3 Nd5 10. h4 Nxc3 11. bxc3 Rg8 12. Qg3 Qa5 13. Be2 Kf8 14. Rd1 Qxa3 15. Nh3 Rh8 16. O-O Kg8 17. Ng5 h6 18. Ra1 Qe7 19. Nxf7 Qxf7 20. Rxf7 Kxf7 21. Rf1+ Kg8 22. Qf4 e5 23. Qf7+ Kh7 24. Bd3+ e4 25. Bxe4+ Bf5 26. Qxf5+ Kg8 27. Qc8# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 06 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "B11"]
+[Opening "Caro-Kann: Two Knights"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Bd3 Bb4 8. Qg3 dxe4 9. Bf1 Nbd7 10. Qxg7 Rf8 11. Qh6 Qb6 12. Qd2 Bd6 13. Rg1 a6 14. Rb1 h5 15. a3 h4 16. Bc4 O-O-O 17. Ra1 Qc7 18. Qd1 Rg8 19. Qe2 Nb6 20. Bb3 Bh2 21. Rf1 e5 22. dxe5 Nfd5 23. Nxe4 Qxe5 24. c4 Nf4 25. Bxf4 Bxf4 26. c5 Rge8 27. Bxf7 Qxe4 28. Qe3 Bxe3 29. Be6+ Qxe6 30. fxe3 Qxe3# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 06 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "B11"]
+[Opening "Caro-Kann: Two Knights"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Bd3 dxe4 8. Bxe4 Qxd4 9. Be3 Qb4 10. Bd2 Nxe4 11. Nxe4 Qxb2 12. O-O Qxc2 13. Rab1 Be7 14. Rxb7 e5 15. Bb4 Bxb4 16. Qxf7+ Kd8 17. Qxg7 Qxf2+ 18. Nxf2 Bd6 19. Qxh8+ Bf8 20. Qxf8# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 07 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "C80"]
+[Opening "Ruy Lopez: Open"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. c3 Qd7 10. a3 Rd8 11. Ba2 Bc5 12. Ng5 Nxe5 13. b4 Be7 14. Nxe6 fxe6 15. Kh1 O-O 16. Qd4 Nc4 17. Qa7 Bd6 18. f3 Be5 19. Bxc4 dxc4 20. Re1 Bxc3 21. Nxc3 Nxc3 22. Qxa6 Qd6 23. Qxd6 cxd6 24. Rxe6 d5 25. Kg1 d4 26. Kf2 Rfe8 27. Rxe8+ Rxe8 28. Kf1 h5 29. Bb2 Rd8 30. h3 Na4 31. Bc1 d3 32. Bd2 Rd5 33. Kf2 c3 34. Rb1 cxd2 35. Rd1 Rd7 36. Rxd2 Nb6 37. g3 Nc4 38. Rd1 Rd8 39. a4 Nb2 40. Rd2 Nc4 41. Rd1 d2 42. Ke2 bxa4 43. g4 hxg4 44. fxg4 Rc8 45. h4 Re8+ 46. Kf2 a3 47. b5 Rf8+ 48. Ke2 a2 49. h5 Re8+ 50. Kf2 Kh7 51. g5 Nd6 52. b6 Kg8 53. h6 Rd8 54. hxg7 Nc4 55. b7 Kxg7 56. Kg3 Rf8 57. Kh4 Ne3 58. Ra1 d1=Q 59. Rxd1 Rh8+ 60. Kg3 Nxd1 61. b8=Q Rxb8 62. Kh2 Rb1 63. Kg2 Rb3 64. Kg1 Rb2 65. Kf1 Nc3 66. g6 Kxg6 67. Ke1 Na4 68. Kf1 Nc5 69. Kg1 Nd3 70. Kh1 Nb4 71. Kg1 a1=R# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 07 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "C80"]
+[Opening "Ruy Lopez: Open"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. a4 b4 10. c3 bxc3 11. a5 cxb2 12. Bxb2 Rg8 13. Nbd2 Nxd2 14. Qxd2 Rb8 15. Qd3 Rh8 16. Qxa6 Rxb3 17. Qxc6+ Bd7 18. Qc1 Rb8 19. Re1 Ra8 20. Rd1 c6 21. Qc2 Rxa5 22. Nd4 Rxa1 23. Bxa1 Qc8 24. e6 fxe6 25. h4 c5 26. Ne2 Kd8 27. Qd2 Ke7 28. Qg5+ Kf7 29. Rb1 Qa6 30. Qh5+ Kg8 31. Be5 Bc8 32. Rb3 Qa8 33. Qe8 d4 34. Rg3 Qb7 35. Rf3 Qe7 36. Qxc8 h6 37. Qa8 d3 38. Rxd3 Qxh4 39. Rg3 Kh7 40. Rf3 Qe7 41. Qe4+ Kg8 42. Bg3 h5 43. Bh4 Qe8 44. Ra3 g6 45. Ra6 Kf7 46. Ra8 Qxa8 47. Qxa8 Rh6 48. Qc6 e5 49. Bg5 Rh7 50. Qd5+ Kg7 51. Qxe5+ Kg8 52. Qe6+ Rf7 53. Nf4 Bg7 54. Kh2 c4 55. Kg1 c3 56. Nxg6 c2 57. Qc4 c1=Q+ 58. Qxc1 Bd4 59. Be3 Bxe3 60. Qxe3 Rh7 61. Qe6+ Kg7 62. Ne7 Kf8 63. Qg8+ Kxe7 64. f4 Rf7 65. Qg5+ Kd6 66. Kf1 Kc7 67. f5 h4 68. Qf4+ Kd7 69. Qe5 Rh7 70. Qe6+ Kc7 71. Qe5+ Kb6 72. Qe6+ Ka5 73. Kg1 Ka4 74. Kh2 Ka3 75. Qg6 Rh8 76. Qd6+ Ka2 77. Qd5+ Ka3 78. f6 Kb2 79. f7 Rf8 80. Qe5+ Kb1 81. Qb5+ Ka1 82. Qa4+ Kb1 83. Qb4+ Ka1 84. Qxf8 Kb1 85. Qb4+ Kc2 86. Qc5+ Kb1 87. Qc3 Ka2 88. Qc5 Kb1 89. f8=R Ka1 90. Rb8 Ka2 91. Qa7# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 08 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "C78"]
+[Opening "Ruy Lopez: Archangelsk"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3 d6 9. d4 Bb6 10. a4 b4 11. g3 h6 12. cxb4 Nxd4 13. Nxd4 Bxd4 14. Qc2 h5 15. Qd3 h4 16. Kg2 Qd7 17. f4 O-O-O 18. h3 d5 19. Re3 Bxe3 20. Qxe3 Nxe4 21. gxh4 d4 22. Qe1 Nc5+ 23. Kh2 Qc6 24. Bd5 Qxd5 25. Qg1 Nd7 26. f5 Qc4 27. Nd2 Qe2+ 28. Kg3 Nf6 29. Nf3 Bxf3 30. Qf2 Ne4+ 31. Kh2 Qxf2# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 08 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "C78"]
+[Opening "Ruy Lopez: Archangelsk"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Bb7 7. Re1 Bc5 8. c3 d6 9. a4 Ng4 10. d4 Ba7 11. axb5 axb5 12. Bxf7+ Kxf7 13. Ng5+ Ke7 14. Qxg4 exd4 15. Qe6+ Kf8 16. Qf7# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 09 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "C54"]
+[Opening "Italian: Pianissimo"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Re1 Be6 9. Ng5 Bxb3 10. Qxb3 d5 11. Qxb7 Bxf2+ 12. Kxf2 Na5 13. Qb4 Ng4+ 14. Kg3 Qf6 15. Kxg4 h6 16. Qxa5 hxg5 17. Bxg5 Qf2 18. Qxd5 Qxg2+ 19. Kf5 f6 20. Qxa8+ Ke7 21. Bxf6+ gxf6 22. Qf8+ Rxf8 23. h4 Kf7 24. b3 Rh8 25. Nd2 Rh5# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 09 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "C54"]
+[Opening "Italian: Pianissimo"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Nbd2 O-O 9. h3 Be6 10. Re1 a5 11. Nf1 Bxb3 12. Qxb3 Bb6 13. a4 Qc8 14. N3d2 Bc5 15. Nc4 Re8 16. Ng3 Ba7 17. Rb1 Rf8 18. Bg5 Bb8 19. d4 exd4 20. cxd4 Nxd4 21. Qe3 Nc2 22. Qd2 Nxe1 23. Bxf6 gxf6 24. Qh6 d5 25. Nh5 Nf3+ 26. gxf3 Qg4+ 27. hxg4 Ra6 28. f4 dxc4 29. Re1 f5 30. Qg7# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 10 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "1/2-1/2"]
+[ECO "C57"]
+[Opening "Italian: Two Knights"]
+[TimeControl "250ms"]
+[Termination "Threefold Repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. Ne5 Qd4 11. f4 Be6 12. c3 Qd8 13. b4 Nb7 14. Nxc6 Qd5 15. Qa4 Bd7 16. b5 Bc5 17. c4 Qd6 18. Rf1 O-O 19. Bb2 a6 20. Be5 Qe6 21. f5 Qe8 22. Bxf6 gxf6 23. Qb3 Bxc6 24. bxc6 Qxc6 25. Rf4 Bd6 26. Rh4 Rfe8 27. Rxh6 Nc5 28. Qh3 Nd3+ 29. Kf1 Kg7 30. Rh7+ Kf8 31. Bxd3 exd3 32. Qxd3 Be5 33. Rh8+ Kg7 34. Rxe8 Qxe8 35. Nc3 Rd8 36. Qe2 Qd7 37. Qg4+ Kh7 38. Qh3+ Kg8 39. Qg4+ Kh7 40. Qh4+ Kg8 41. Qg4+ 1/2-1/2
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 10 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "C57"]
+[Opening "Italian: Two Knights"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. Ne5 Bd6 11. f4 exf3 12. Nxf3 Rh7 13. O-O Bd7 14. Qe1 Rh8 15. Ba6+ Be7 16. d4 Bg4 17. c3 Qd5 18. Na3 Rg8 19. b4 h5 20. Ne5 Qd6 21. Nc2 Be6 22. bxa5 Rb8 23. Nf3 Ra8 24. Nb4 Rd8 25. a3 Ng4 26. Qe2 c5 27. Nc2 cxd4 28. Ncxd4 Qc5 29. Rb1 Ra8 30. Kh1 Bd7 31. Qe4 Rd8 32. Bb5 Bxb5 33. Qh7 Bxf1 34. Qxg8+ Bf8 35. Bg5 Nf2+ 36. Kg1 Bd3 37. Rc1 f6 38. Kxf2 fxg5 39. h3 Kd7 40. Qf7+ Be7 41. Re1 Rf8 42. Qe6+ Ke8 43. Re5 Qxa3 44. Qc8+ Kf7 45. Qe6+ Ke8 46. Nc6 Qb2+ 47. Kg3 Rxf3+ 48. Kxf3 g4+ 49. hxg4 Be4+ 50. Rxe4 hxg4+ 51. Kg3 Qxc3+ 52. Kf4 Qd2+ 53. Kg3 Qg5 54. Nxe7 Qh6 55. Qg8+ Kd7 56. Qc8+ Kd6 57. Nf5+ Kd5 58. Qc4# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 11 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "C45"]
+[Opening "Scotch: Classical"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8. O-O Ne5 9. Be2 d5 10. exd5 Re8 11. Qb3 Bh3 12. gxh3 Qg6+ 13. Bg4 h5 14. Kh1 Qe4+ 15. f3 Qd3 16. Qd1 Qxe3 17. Bxh5 Nxd5 18. Nb3 Rad8 19. Nxc5 Nf4 20. Bxf7+ Kxf7 21. Qc1 Qxc1 22. Rxc1 Rd5 23. Na4 Rdd8 24. Nc5 Rd5 25. Na4 Nxf3 26. Na3 Rd2 27. Rc2 Ree2 28. Rxd2 Rxd2 29. Re1 g5 30. b3 a6 31. Re7+ Kg6 32. Re6+ Nxe6 33. h4 gxh4 34. h3 b5 35. Nb1 Rf2 36. a3 Kf6 37. c4 Nf4 38. cxb5 Re2 39. bxa6 Re1# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 11 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "C45"]
+[Opening "Scotch: Classical"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 O-O 8. Nc2 Bxe3 9. Nxe3 Qh4 10. Qg4 Qxg4 11. Nxg4 Kh8 12. Ne3 Kg8 13. O-O Kh8 14. Rd1 Na5 15. Bb3 Nxb3 16. axb3 h6 17. c4 g5 18. Nc3 f5 19. e5 Nc6 20. Ned5 Nxe5 21. Nxc7 Rb8 22. N3b5 a6 23. Na7 Kg8 24. Rd6 Kh7 25. Re1 Ng4 26. c5 Nf6 27. f3 Kg8 28. b4 f4 29. h3 Kf7 30. Re5 Kg8 31. Rf5 Nh7 32. Rxf8+ Nxf8 33. Rb6 a5 34. bxa5 Ne6 35. Nxe6 dxe6 36. a6 Bd7 37. c6 Bxc6 38. Nxc6 bxa6 39. Nxb8 Kf7 40. Kh1 a5 41. Ra6 Kf6 42. Ra7 Kg6 43. g3 fxg3 44. Kg2 h5 45. Rxa5 h4 46. Kg1 Kf6 47. b3 Kg6 48. Re5 Kf6 49. Rc5 Kg6 50. Nc6 Kf6 51. b4 Kg6 52. Ne7+ Kf6 53. Nc6 Kg6 54. b5 e5 55. Rxe5 Kh5 56. b6 Kh6 57. b7 g4 58. b8=Q gxf3 59. Re6+ Kg7 60. Qc7+ Kf8 61. Rf6+ Kg8 62. Qf7+ Kh8 63. Rh6# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 12 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "C25"]
+[Opening "Vienna: Steinitz"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 Nf6 8. a3 O-O-O 9. Rb1 d5 10. e5 g5 11. Be3 Nxe5 12. dxe5 d4 13. Nb5 Ne4 14. Nxa7+ Kb8 15. Nb5 Bxf3+ 16. gxf3 g4 17. Bf4 Bh6 18. Bxh6 gxf3+ 19. Kxf3 f5 20. exf6 Qxh6 21. Kxe4 Qe3+ 22. Kf5 Rhg8 23. f7 Qg5+ 24. Ke4 Qe3+ 25. Kf5 Rg5+ 26. Kf6 Rd6+ 27. Nxd6 Rg6+ 28. Kf5 Qe6+ 29. Kf4 Qe3+ 30. Kf5 Rg5+ 31. Kf6 Qe5# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 12 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "0-1"]
+[ECO "C25"]
+[Opening "Vienna: Steinitz"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Mahix Won)"]
+
+1. e4 e5 2. Nc3 Nc6 3. f4 exf4 4. d4 Qh4+ 5. Ke2 d6 6. Nf3 Bg4 7. Bxf4 O-O-O 8. Be3 Kb8 9. Qd3 Qh5 10. d5 Ne5 11. Qd4 Bxf3+ 12. Kf2 Qh4+ 13. g3 c5 14. Qxe5 dxe5 15. Bc1 Qf6 16. d6 Bxh1+ 17. Ke2 Bxd6 18. Ke1 Qg6 19. Be3 Nf6 20. Bb5 Nxe4 21. Be2 Nxc3 22. Bc4 Qxc2 23. h4 Qxb2 24. Rd1 Nxd1 25. Bd2 Bc7 26. Kf1 Qxd2 27. g4 Qf2# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 13 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "C48"]
+[Opening "Four Knights: Spanish"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8. e5 Re8 9. Kf1 c6 10. exf6 d5 11. fxg7 Bf5 12. Nf4 Bc5 13. g4 Bd7 14. Nd3 Qh4 15. g5 Bh3+ 16. Kg1 Re1+ 17. Qxe1 Qg3+ 18. hxg3 Nf3# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 13 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "C48"]
+[Opening "Four Knights: Spanish"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Ba4 Bc5 6. Nxe5 O-O 7. Nd3 Bb6 8. O-O a6 9. Nf4 Nc6 10. Ncd5 Nxe4 11. Bb3 Bd4 12. c3 Bc5 13. Nh5 Ba7 14. Qg4 g6 15. Qxe4 gxh5 16. Qf4 Na5 17. Nf6+ Kg7 18. Qg5+ Kh8 19. Qf5 Qxf6 20. Qxf6+ Kg8 21. Qg5+ Kh8 22. Bc2 f5 23. d3 h4 24. d4 Nc6 25. Qh6 Rf7 26. Re1 Ne7 27. Rxe7 Bxd4 28. Re8+ Rf8 29. Qxf8# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 14 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "0-1"]
+[ECO "C39"]
+[Opening "King's Gambit: Kieseritzky"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Bxf4 Qe7 9. Be2 Nc6 10. c3 Bd7 11. a4 O-O-O 12. d5 Ne5 13. Bxe5 Bh6 14. Bxh8 Ng3 15. Rh2 Kb8 16. Bd4 Re8 17. c4 Nxe2 18. Bxa7+ Kxa7 19. Kf1 g3 20. Rh1 Qf6+ 21. Ke1 Ng1+ 22. Ne5 Rxe5+ 23. Qe2 Rxe2+ 24. Kd1 Qd4+ 25. Nd2 b6 26. Ra2 Qxd2# 0-1
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 14 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "C39"]
+[Opening "King's Gambit: Kieseritzky"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. d4 d6 7. Nd3 Nxe4 8. Bxf4 Bg7 9. Nc3 Nxc3 10. bxc3 Bf6 11. Be2 Bxh4+ 12. Kd2 h5 13. g3 Be7 14. Be3 Bg5 15. Nf4 Qe7 16. Qg1 Bxf4 17. gxf4 Qe6 18. Qg2 Qg6 19. Bd3 Qh6 20. Rab1 c6 21. f5 Qf8 22. Qh2 Ke7 23. Bf4 Kd7 24. Qh4 Rh7 25. c4 Rh8 26. Qf6 Rh7 27. c3 c5 28. Rhe1 cxd4 29. c5 dxc3+ 30. Kc2 d5 31. Qe5 Qxc5 32. Qe8# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 15 Game 1"]
+[White "Mahix-M19-V3"]
+[Black "Stockfish-Skill-2"]
+[Result "1-0"]
+[ECO "D58"]
+[Opening "QGD: Tartakower"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Mahix Won)"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3 Bb7 9. a3 Nbd7 10. cxd5 exd5 11. Rg1 Ne4 12. Bxe7 Nxc3 13. Bxd8 Nxd1 14. Bxc7 Nxe3 15. fxe3 Rfe8 16. Kd2 Rac8 17. Bf4 g5 18. Bd6 a5 19. Bf5 Nf6 20. Bxc8 Bxc8 21. Bc7 Bf5 22. Bxb6 a4 23. Bc7 Rc8 24. Rac1 Ne4+ 25. Ke1 Nd6 26. Rc5 Nc4 27. Rxd5 g4 28. Rxf5 Rxc7 29. Ne5 Nxb2 30. Kf2 Rc1 31. Rxc1 Nd3+ 32. Nxd3 Kf8 33. Ne5 Ke7 34. Nxg4 Ke6 35. Nxh6 f6 36. Rc4 Kd7 37. Rxf6 Ke7 38. Ng8+ Kd8 39. Rxa4 Kc7 40. Ra7+ Kb8 41. Rg7 Kc8 42. Rf8# 1-0
+
+[Event "Mahix M20 Benchmark vs Stockfish-Skill-2"]
+[Site "Mahix-Lab-Local"]
+[Date "????.??.??"]
+[Round "Pair 15 Game 2"]
+[White "Stockfish-Skill-2"]
+[Black "Mahix-M19-V3"]
+[Result "1-0"]
+[ECO "D58"]
+[Opening "QGD: Tartakower"]
+[TimeControl "250ms"]
+[Termination "Checkmate (Stockfish Won)"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 h6 6. Bh4 O-O 7. Nf3 b6 8. Bd3 Bb7 9. Rc1 dxc4 10. Bf1 Ba6 11. Ne5 g5 12. Qf3 gxh4 13. Qxa8 Bb4 14. Be2 Qd5 15. Bf3 Qxa8 16. Bxa8 Kh8 17. a3 Ba5 18. Bf3 Nh7 19. Be2 Bb7 20. O-O Bxc3 21. bxc3 b5 22. a4 bxa4 23. Nxc4 Nd7 24. Na5 Ba8 25. Bb5 Nb6 26. Bc6 Bxc6 27. Nxc6 a6 28. h3 a3 29. Ne5 Ng5 30. Rc2 Kh7 31. Rfc1 f6 32. Nf3 Nxf3+ 33. gxf3 Nc4 34. Kh2 Nd6 35. c4 Rb8 36. d5 exd5 37. c5 Ne8 38. Ra2 Rb3 39. Rd1 c6 40. Rd4 Rb2 41. Rxa3 Rxf2+ 42. Kg1 Rxf3 43. Rb4 Rxh3 44. Ra5 Nc7 45. Rb6 Rxe3 46. Rxc6 Rg3+ 47. Kh1 Rg7 48. Rd6 Kg6 49. c6 Re7 50. Ra1 Rf7 51. Rd7 Kg7 52. Rb1 Ne6 53. Rb8 d4 54. Re8 Ng5 55. c7 Rxd7 56. c8=Q Ra7 57. Qc4 Rf7 58. Qxd4 h3 59. Qb6 f5 60. Qc6 Rf6 61. Re7+ Kg6 62. Qe8+ Rf7 63. Rb7 a5 64. Rb6+ Kh7 65. Qc6 Kg8 66. Qg6+ Kf8 67. Rb8+ Ke7 68. Rb7+ Ke8 69. Ra7 a4 70. Qg8+ Rf8 71. Qc4 Kd8 72. Qd5+ Ke8 73. Qb5+ Kd8 74. Qb4 Ne6 75. Qb6+ Kc8 76. Qb7+ Kd8 77. Ra8# 1-0
+

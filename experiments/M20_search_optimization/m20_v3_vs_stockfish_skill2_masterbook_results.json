@@ -1,0 +1,21 @@
+{
+  "candidate": "Mahix-M19-V3",
+  "opponent": "Stockfish-Skill-2",
+  "opponent_nominal_elo": 1250,
+  "n_games": 30,
+  "wins": 3,
+  "draws": 3,
+  "losses": 24,
+  "score": 4.5,
+  "score_pct": 15.0,
+  "net_elo_delta": -301.33106666344463,
+  "performance_elo": 948.6689333365554,
+  "timing": {
+    "total_moves": 1161,
+    "overshoots_gt_250ms": 0,
+    "peak_ms": 235.06459998316132,
+    "mean_ms": 150.12688432419756
+  },
+  "elapsed_seconds": 114.63869540000451,
+  "timestamp": "2026-10-12 10:21:43"
+}

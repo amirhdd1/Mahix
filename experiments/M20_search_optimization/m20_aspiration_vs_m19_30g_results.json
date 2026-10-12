@@ -1,0 +1,29 @@
+{
+  "candidate": "Mahix-M20-Aspiration",
+  "baseline": "Mahix-M19-Baseline",
+  "n_pairs": 15,
+  "n_games": 30,
+  "wins": 5,
+  "draws": 19,
+  "losses": 6,
+  "cand_score": 14.5,
+  "score_pct": 48.333333333333336,
+  "net_elo": -11.585478374126659,
+  "elo_95_ci": [
+    -99.2072107088207,
+    74.55748838526009
+  ],
+  "t_stat": -0.2921743548953888,
+  "df": 14,
+  "p_value": 0.7744383692935772,
+  "mean_delta": -0.06666666666666667,
+  "timing": {
+    "total_moves": 1444,
+    "overshoots_gt_250ms": 1,
+    "peak_ms": 256.1179999902379,
+    "p50_ms": 153.02574999805074,
+    "p95_ms": 216.8449200122268
+  },
+  "elapsed_seconds": 102.01411519999965,
+  "timestamp": "2026-10-12 10:05:02"
+}

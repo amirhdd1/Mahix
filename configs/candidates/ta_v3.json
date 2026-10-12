@@ -1,0 +1,19 @@
+{
+  "candidate_id": "TA-V3",
+  "name": "Mahix-TA-V3",
+  "role": "Reigning Production Champion",
+  "binary_path": "native/mahix_m18_core.dll",
+  "binary_sha256": "6E17D4B8B3DE121404EC8785EF69FFCDAA998E7F0C1471F0E141D6665AEE323A",
+  "model_path": "models/fixed_t1_v3.onnx",
+  "model_sha256": "7AA0A5B9D93BA625C23B01C93FD60A7AA3FE71B82C37651DC70AC18FA8B3E790",
+  "search_policy": "tactical_adaptive",
+  "use_see": true,
+  "hash_size_mb": 32,
+  "clock_discipline": {
+    "target_budget_ms": 250,
+    "native_effective_deadline_ms": 175,
+    "safety_cushion_ms": 75,
+    "python_ceiling_multiplier": 0.92,
+    "max_iteration_budget_fraction": 0.30
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "tournament": "M22 4-Way Championship Quad",
+  "total_games": 12,
+  "n_pairs_per_matchup": 1,
+  "elapsed_seconds": 144.45147789997282,
+  "champion": {
+    "candidate_id": "EGS-SEE-V4-T2",
+    "name": "Mahix-EGS-SEE-V4-T2",
+    "points": 4.0,
+    "games": 6,
+    "pct": 66.66666666666666,
+    "wins": 3,
+    "draws": 2,
+    "losses": 1,
+    "elo_delta": 120.41199826559247
+  },
+  "standings": [
+    {
+      "candidate_id": "EGS-SEE-V4-T2",
+      "name": "Mahix-EGS-SEE-V4-T2",
+      "points": 4.0,
+      "games": 6,
+      "pct": 66.66666666666666,
+      "wins": 3,
+      "draws": 2,
+      "losses": 1,
+      "elo_delta": 120.41199826559247
+    },
+    {
+      "candidate_id": "EGS-NOSEE-V4-T2",
+      "name": "Mahix-EGS-NOSEE-V4-T2",
+      "points": 3.5,
+      "games": 6,
+      "pct": 58.333333333333336,
+      "wins": 2,
+      "draws": 3,
+      "losses": 1,
+      "elo_delta": 58.451214271295235
+    },
+    {
+      "candidate_id": "TA-V4",
+      "name": "Mahix-TA-V4",
+      "points": 2.5,
+      "games": 6,
+      "pct": 41.66666666666667,
+      "wins": 1,
+      "draws": 3,
+      "losses": 2,
+      "elo_delta": -58.45121427129521
+    },
+    {
+      "candidate_id": "TA-V4-T2",
+      "name": "Mahix-TA-V4-T2",
+      "points": 2.0,
+      "games": 6,
+      "pct": 33.33333333333333,
+      "wins": 1,
+      "draws": 2,
+      "losses": 3,
+      "elo_delta": -120.41199826559247
+    }
+  ],
+  "head_to_head": {
+    "TA-V4": {
+      "TA-V4": 0.0,
+      "TA-V4-T2": 1.5,
+      "EGS-SEE-V4-T2": 0.5,
+      "EGS-NOSEE-V4-T2": 0.5
+    },
+    "TA-V4-T2": {
+      "TA-V4": 0.5,
+      "TA-V4-T2": 0.0,
+      "EGS-SEE-V4-T2": 1.0,
+      "EGS-NOSEE-V4-T2": 0.5
+    },
+    "EGS-SEE-V4-T2": {
+      "TA-V4": 1.5,
+      "TA-V4-T2": 1.0,
+      "EGS-SEE-V4-T2": 0.0,
+      "EGS-NOSEE-V4-T2": 1.5
+    },
+    "EGS-NOSEE-V4-T2": {
+      "TA-V4": 1.5,
+      "TA-V4-T2": 1.5,
+      "EGS-SEE-V4-T2": 0.5,
+      "EGS-NOSEE-V4-T2": 0.0
+    }
+  },
+  "timing": {
+    "total_moves": 1743,
+    "overshoots_gt_250ms": 0,
+    "peak_ms": 220.7858999609016,
+    "mean_ms": 139.08606310906285,
+    "p50_ms": 140.26020001620054,
+    "p95_ms": 216.61553998710588
+  },
+  "timestamp": "2026-10-12 13:47:12"
+}

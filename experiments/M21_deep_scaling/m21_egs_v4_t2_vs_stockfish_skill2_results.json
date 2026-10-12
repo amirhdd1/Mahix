@@ -1,0 +1,24 @@
+{
+  "candidate": "Mahix-EGS-V4-T2",
+  "model_path": "models/fixed_t2_v4.onnx",
+  "search_policy": "egs",
+  "use_see": false,
+  "opponent": "Stockfish-Skill-2",
+  "opponent_nominal_elo": 1250,
+  "n_games": 30,
+  "wins": 5,
+  "draws": 3,
+  "losses": 22,
+  "score": 6.5,
+  "score_pct": 21.666666666666668,
+  "net_elo_delta": -223.26180225155227,
+  "performance_elo": 1026.7381977484476,
+  "timing": {
+    "total_moves": 956,
+    "overshoots_gt_250ms": 0,
+    "peak_ms": 233.1146999495104,
+    "mean_ms": 144.16855083759992
+  },
+  "elapsed_seconds": 87.62629919999745,
+  "timestamp": "2026-10-12 13:30:24"
+}

@@ -1,0 +1,70 @@
+{
+  "candidate_id": "TA-V4-T2",
+  "name": "Mahix-TA-V4-T2",
+  "role": "New Production Champion (T=2 Recurrent Multi-Step Reasoning, 100K)",
+  "binary_path": "native/mahix_m18_core.dll",
+  "binary_sha256": "6E17D4B8B3DE121404EC8785EF69FFCDAA998E7F0C1471F0E141D6665AEE323A",
+  "model_path": "models/fixed_t2_v4.onnx",
+  "model_sha256": "8bb67f088b96a2a6f560bc82ce52ce2914d8cb8655d7216279c052333fcf303b",
+  "search_policy": "tactical_adaptive",
+  "use_see": true,
+  "hash_size_mb": 32,
+  "clock_discipline": {
+    "target_budget_ms": 250,
+    "native_effective_deadline_ms": 175,
+    "safety_cushion_ms": 75,
+    "python_ceiling_multiplier": 0.92,
+    "max_iteration_budget_fraction": 0.30
+  },
+  "certified_benchmarks": {
+    "sf_skill_2_200g": {
+      "nominal_opponent_elo": 1250,
+      "score": "179.5/200 (89.8%)",
+      "record": "+159 =41 -0",
+      "performance_elo": 1626.9,
+      "overshoots": 0
+    },
+    "sf_skill_3_50g": {
+      "nominal_opponent_elo": 1380,
+      "score": "43.0/50 (86.0%)",
+      "record": "+36 =14 -0",
+      "performance_elo": 1695.3,
+      "overshoots": 0
+    },
+    "sf_skill_4_50g": {
+      "nominal_opponent_elo": 1500,
+      "score": "45.0/50 (90.0%)",
+      "record": "+40 =10 -0",
+      "performance_elo": 1881.7,
+      "overshoots": 0
+    },
+    "sf_skill_5_50g": {
+      "nominal_opponent_elo": 1650,
+      "score": "45.5/50 (91.0%)",
+      "record": "+41 =9 -0",
+      "performance_elo": 2051.9,
+      "overshoots": 0
+    },
+    "sf_skill_6_50g": {
+      "nominal_opponent_elo": 1800,
+      "score": "45.0/50 (90.0%)",
+      "record": "+40 =10 -0",
+      "performance_elo": 2181.7,
+      "overshoots": 0
+    },
+    "sf_skill_7_50g": {
+      "nominal_opponent_elo": 1950,
+      "score": "45.5/50 (91.0%)",
+      "record": "+41 =9 -0",
+      "performance_elo": 2351.9,
+      "overshoots": 0
+    },
+    "sf_skill_8_50g": {
+      "nominal_opponent_elo": 2100,
+      "score": "45.0/50 (90.0%)",
+      "record": "+40 =10 -0",
+      "performance_elo": 2481.7,
+      "overshoots": 0
+    }
+  }
+}
