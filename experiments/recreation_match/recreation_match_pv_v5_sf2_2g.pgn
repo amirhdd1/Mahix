@@ -1,0 +1,26 @@
+[Event "Mahix Recreation Benchmark (Skill 2)"]
+[Site "Local / Ethernet Testbed"]
+[Date "2026.10.12"]
+[Round "1"]
+[White "Mahix-PV_V5"]
+[Black "Stockfish-Skill2"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-PV_V5 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Rg8 9. Bb5 Rh8 10. Nxc6 Rg8 11. Nxd8+ Kf8 12. Bd4 Rh8 13. Qg5 Rg8 14. Rg1 Rh8 15. Qd5 Rg8 16. Be8 Rh8 17. a4 Rg8 18. b4 Rh8 19. b5 Rg8 20. Qxf7# 1-0
+
+[Event "Mahix Recreation Benchmark (Skill 2)"]
+[Site "Local / Ethernet Testbed"]
+[Date "2026.10.12"]
+[Round "2"]
+[White "Stockfish-Skill2"]
+[Black "Mahix-PV_V5"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-PV_V5 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Ne6 Bxe6 10. Bxa7 Nxa7 11. Nd5 Bxd5 12. Qh6 Bxh6 13. Rg1 Qb6 14. Rh1 Qxb2 15. Rg1 Qxa1+ 16. Kf2 Qd4+ 17. Kg3 Qxg1 18. Kh4 Qxh2# 0-1
+

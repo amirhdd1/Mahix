@@ -1,0 +1,61 @@
+{
+  "tournament_name": "Mahix Internal Triangular Championship (Improvement 1)",
+  "pairs_per_matchup": 5,
+  "total_pairs": 15,
+  "total_games": 30,
+  "time_control_sec": 5.0,
+  "total_elapsed_seconds": 2538.296428599977,
+  "standings": {
+    "Mahix-TA_V4": {
+      "points": 13.0,
+      "games": 20,
+      "wins": 9,
+      "draws": 8,
+      "losses": 3
+    },
+    "Mahix-HCE": {
+      "points": 12.0,
+      "games": 20,
+      "wins": 7,
+      "draws": 10,
+      "losses": 3
+    },
+    "Mahix-PV_V5": {
+      "points": 5.0,
+      "games": 20,
+      "wins": 2,
+      "draws": 6,
+      "losses": 12
+    }
+  },
+  "matchup_breakdown": {
+    "M1_PV5_vs_TA4": {
+      "name": "Mahix-PV_V5 vs Mahix-TA_V4",
+      "e1": "Mahix-PV_V5",
+      "e2": "Mahix-TA_V4",
+      "e1_score": 2.0,
+      "e2_score": 8.0,
+      "games": 10,
+      "draws": 2
+    },
+    "M2_PV5_vs_HCE": {
+      "name": "Mahix-PV_V5 vs Mahix-HCE",
+      "e1": "Mahix-PV_V5",
+      "e2": "Mahix-HCE",
+      "e1_score": 3.0,
+      "e2_score": 7.0,
+      "games": 10,
+      "draws": 4
+    },
+    "M3_TA4_vs_HCE": {
+      "name": "Mahix-TA_V4 vs Mahix-HCE",
+      "e1": "Mahix-TA_V4",
+      "e2": "Mahix-HCE",
+      "e1_score": 5.0,
+      "e2_score": 5.0,
+      "games": 10,
+      "draws": 6
+    }
+  },
+  "pgn_path": "experiments\\internal_tournament\\triangular_5pair_30g_5s.pgn"
+}

@@ -1,0 +1,78 @@
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "1"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-TA_V4"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Threefold Repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Qe3 Re8 16. Kc1 e6 17. Ndxb5 Rxb5 18. Nxb5 Bxb5 19. Qxa7 Re7 20. Qc5 Nd3+ 21. Rxd3 Bxd3 22. Qd4 Bxc2 23. Bxc2 Rc7 24. e5 Qc8 25. exf6 Rxc2+ 26. Kb1 Bf8 27. Bd2 d5 28. Qd3 Rc6 29. Bg5 Bd6 30. Be3 Qe8 31. Bf2 Be5 32. Bd4 Bf4 33. Rd1 Rc8 34. Rg1 Qa4 35. Rd1 Bg3 36. Rd2 Bxh4 37. Re2 Bg5 38. Re1 Ra8 39. a3 Qe8 40. Re2 Kh7 41. Ka2 Qd8 42. Re5 Bxf6 43. Rxh5+ Kg8 44. Rh1 Rc8 45. Qd2 Qe7 46. Qe3 Rc2 47. Qb3 Bxd4 48. Qxc2 Qd8 49. Rd1 Bf6 50. Rd2 Be5 51. Rd3 Kg7 52. Qf2 Qc8 53. Rd2 Qc4+ 54. Kb1 Kf6 55. Qe1 Qf4 56. Kc2 Qa4+ 57. Kb1 Qc4 58. Qf2 Qf4 59. Rc2 Qa4 60. Kc1 Qf4+ 61. Kb1 Bd4 62. Qd2 Qe5 63. Qd3 Be3 64. Ka2 d4 65. Kb3 Qb8+ 66. Kc4 Qa8 67. Kb3 Qd5+ 68. Kb4 Bf4 69. Ka4 Qd7+ 70. Ka5 Be5 71. Kb4 Qe7+ 72. Ka5 Qa7+ 73. Kb4 Qe7+ 74. Ka5 Qa7+ 75. Kb4 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "2"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-PV_V5"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-PV_V5 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Qf2 Re8 16. Bxf6 exf6 17. Rhe1 Qb6 18. Re2 Bc6 19. Nd5 Bxd5 20. exd5 Qb8 21. Rde1 Rd8 22. f4 Ng4 23. Qg3 Qc7 24. f5 gxf5 25. Nxf5 Bf8 26. Nd4 Qd7 27. Nc6 Rc8 28. Ne7+ Bxe7 29. Rxe7 Qf5 30. Rc1 a5 31. Qf3 Qg6 32. Rce1 Rxc2 33. Re8+ Kg7 34. Rxc8 Re2+ 35. Kc1 Qh6+ 36. Kb1 Rxe1+ 37. Bd1 Qg6+ 38. Kc1 Ne3 39. Rc3 Rxd1+ 40. Qxd1 Nxd1 41. Kxd1 Qxg2 42. Kc1 Qxd5 43. Kb1 Qg2 44. Ra3 b4 45. Rb3 Qf1+ 46. Kc2 Qe2+ 47. Kc1 Kh6 48. Rh3 Qf1+ 49. Kc2 Qxh3 50. Kd2 Qg2+ 51. Kc1 Qe2 52. b3 f5 53. Kb1 Kg6 54. Kc1 d5 55. Kb1 Kf6 56. Kc1 Ke6 57. Kb1 Kd7 58. Kc1 Kc6 59. Kb1 Kb5 60. Kc1 f4 61. Kb1 f3 62. Ka1 f2 63. a4+ Kc6 64. Kb1 f1=Q# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "3"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-HCE"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-HCE Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Qe3 Re8 16. Kc1 e6 17. Ndxb5 Rxb5 18. Nxb5 Bxb5 19. Qxa7 Re7 20. Qc5 Nd3+ 21. Rxd3 Bxd3 22. Qd4 Bxc2 23. Bxc2 Rc7 24. e5 Qc8 25. exf6 Rxc2+ 26. Kb1 Bf8 27. Bd2 d5 28. Qd3 Rc6 29. Bg5 Bd6 30. Be3 Qe8 31. Bf2 Be5 32. Bd4 Bf4 33. Rd1 Rc8 34. Ka1 Bg3 35. Kb1 Qa4 36. Rd2 Be1 37. Re2 Bxh4 38. Rxe6 Ra8 39. a3 Qd7 40. Re2 Qd8 41. Kc2 Bxf6 42. Bxf6 Qxf6 43. Qxd5 Rd8 44. Qe5 Qc6+ 45. Kb3 h4 46. Qe4 Qxe4 47. fxe4 h3 48. gxh3 Rd3+ 49. Kb4 Rxh3 50. e5 Rh8 51. e6 f6 52. e7 Kf7 53. e8=Q+ Rxe8 54. Rxe8 Kxe8 55. a4 Ke7 56. a5 Kd6 57. Kb5 Kc7 58. a6 f5 59. a7 Kb7 60. a8=Q+ Kxa8 61. Kc4 Kb7 62. Kc5 Kc7 63. Kd4 Kd6 64. Ke3 Ke6 65. Kd4 Kf6 66. Kc5 Ke5 67. b4 f4 68. b5 Ke6 69. Kd4 Kd6 70. b6 Kc6 71. Ke4 g5 72. Kd4 Kxb6 73. Ke5 f3 74. Kf6 g4 75. Kg7 g3 76. Kh8 g2 77. Kg8 f2 78. Kh8 g1=Q 79. Kh7 f1=Q 80. Kh8 Qg8+ 81. Kxg8 Qg2+ 82. Kh8 Kc7 83. Kh7 Kd7 84. Kh8 Ke8 85. Kh7 Kf7 86. Kh8 Qg8# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "4"]
+[White "Mahix-HCE"]
+[Black "Mahix-PV_V5"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-PV_V5 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Qf2 Re8 16. Nd5 Nxd5 17. Bxd5 Nc4 18. Bf4 e5 19. Bg5 Qb6 20. Bxf7+ Kxf7 21. Nb3 Rc6 22. Qxb6 Rxb6 23. Nc5 Bc8 24. Nd3 Ke6 25. Nb4 Kf7 26. Nd5 Rb7 27. Rhe1 Be6 28. Kc1 Rd7 29. Re2 Rg8 30. Ree1 Rh8 31. Nc3 Rb8 32. Re2 Kg8 33. Nd5 Rf8 34. Ree1 Rff7 35. Re2 Na5 36. Be3 Nc6 37. Kb1 Na5 38. Bf2 Kh8 39. Nb4 Rd8 40. Nd5 Kg8 41. Nb4 Kh8 42. Re3 Rdd7 43. Red3 Bf8 44. Nd5 Kg7 45. Nc3 Bc4 46. R3d2 Kf6 47. Nd5+ Kg7 48. Ne3 Kf6 49. Bg3 Be6 50. Nd5+ Kg7 51. Bf2 Kh8 52. Nc3 Nc4 53. Rd3 Rb7 54. Nd5 Kg7 55. Re1 Kg8 56. Rdd1 Bg7 57. Nb4 Rbc7 58. b3 a5 59. bxc4 axb4 60. Rxd6 Bxc4 61. Rd8+ Rf8 62. Rxf8+ Bxf8 63. Bg3 Bg7 64. Rd1 Kf7 65. Be1 Bf8 66. Kb2 Bxa2 67. Kxa2 Rxc2+ 68. Kb3 Rxg2 69. Bxb4 Bxb4 70. Kxb4 Ke6 71. Kxb5 Rf2 72. Rd3 Rh2 73. Kc5 Rxh4 74. Rd6+ Kf7 75. Rb6 Kg7 76. Rb3 Kf6 77. Kd5 Rf4 78. Rb6+ Kg5 79. Rb3 h4 80. Kxe5 h3 81. Rb1 Rxf3 82. Rh1 Kg4 83. Rh2 Kg3 84. Ra2 h2 85. Ra1 Kg2 86. Kd4 h1=Q 87. Rxh1 Kxh1 88. e5 Rf2 89. Kd5 Kh2 90. e6 Rf5+ 91. Kd6 Rf1 92. e7 Re1 93. Kd7 Rxe7+ 94. Kd8 g5 95. Kc8 g4 96. Kd8 g3 97. Kc8 g2 98. Kd8 g1=Q 99. Kc8 Qg8# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "5"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-HCE"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-HCE Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Bxf6 Bxf6 16. Qf2 Re8 17. Nd5 Bg7 18. Ne3 Nc4 19. Bxc4 bxc4 20. Nd5 Qb8 21. Qe1 Bc6 22. Nc3 Qb4 23. Rd2 Rb8 24. Nd1 c3 25. Nxc6 cxd2 26. Nxe7+ Kh7 27. Qe3 Qxb2+ 28. Nxb2 Rxb2+ 29. Ka1 Rcxc2 30. Qh6+ Bxh6 31. a3 Ra2+ 32. Kb1 Rcb2# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "6"]
+[White "Mahix-HCE"]
+[Black "Mahix-TA_V4"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Bxf6 Bxf6 16. Qe1 Nc4 17. Nd5 Be5 18. Bxc4 Rxc4 19. Nb3 Re8 20. Nc1 Qc8 21. Rd2 Be6 22. Nd3 Bg7 23. N3f4 Bh6 24. Re2 Bxf4 25. Nxf4 Rc5 26. Nxe6 Qxe6 27. Qf2 Rc7 28. Rd1 Qf6 29. e5 dxe5 30. Rd5 Rec8 31. Qe1 e4 32. fxe4 Qe6 33. Rdd2 Rc4 34. Rd3 Ra4 35. Rd5 Qa6 36. a3 b4 37. e5 bxa3 38. b3 Qc6 39. e6 Qxd5 40. exf7+ Kf8 41. Rxe7 a2+ 42. Ka1 Qd4+ 43. c3 Qxc3+ 44. Qxc3 Rxc3 45. Re8+ Kxf7 46. Re1 Rxb3 47. Rf1+ Kg7 48. Rc1 Rb1+ 49. Rxb1 axb1=Q+ 50. Kxb1 Rxh4 51. Kc2 Rh2 52. Kd2 h4 53. Ke3 Rxg2 54. Ke4 h3 55. Kf3 Kf6 56. Kf4 h2 57. Kf3 h1=Q 58. Ke4 Rg4+ 59. Kd3 Qf3+ 60. Kd2 Rg2+ 61. Kc1 Qf1# 0-1
+

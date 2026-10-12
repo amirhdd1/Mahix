@@ -405,9 +405,10 @@ class SearchEngine:
         if self.book is not None:
             book_move = self.book.get_book_move(board)
             if book_move is not None and book_move in legal_moves:
+                book_score = self.evaluator.evaluate(board) if self.evaluator else 0
                 if info_callback:
-                    info_callback(depth=1, score=0, nodes=1, nps=1000, time_ms=1, pv=[book_move])
-                return SearchResult(book_move, 0, 1, 1, [book_move], 0.001)
+                    info_callback(depth=1, score=book_score, nodes=1, nps=1000, time_ms=1, pv=[book_move])
+                return SearchResult(book_move, book_score, 1, 1, [book_move], 0.001)
 
         # Syzygy tablebase root move lookup (exact WDL and DTZ guidance)
         if self.tablebase is not None and len(board.piece_map()) <= 5:

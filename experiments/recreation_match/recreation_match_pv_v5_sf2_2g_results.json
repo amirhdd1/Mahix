@@ -1,0 +1,19 @@
+{
+  "engine": "Mahix-PV_V5",
+  "opponent": "Stockfish-Skill2",
+  "opponent_nominal_elo": 1250,
+  "total_games": 2,
+  "opening_pairs": 1,
+  "score": 2.0,
+  "score_pct": 100.0,
+  "record": {
+    "wins": 2,
+    "draws": 0,
+    "losses": 0
+  },
+  "performance_elo": 2449.8261952903927,
+  "net_elo_delta": 1199.8261952903927,
+  "total_overshoots": 0,
+  "total_elapsed_seconds": 2.249304500001017,
+  "pgn_path": "experiments\\recreation_match\\recreation_match_pv_v5_sf2_2g.pgn"
+}

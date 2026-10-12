@@ -1,0 +1,70 @@
+{
+  "engine": "Mahix-PV_V5",
+  "engine_type": "pv_v5",
+  "skill_tiers_tested": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "pairs_per_tier": 5,
+  "total_games": 50,
+  "overall_score": 2.0,
+  "overall_pct": 4.0,
+  "overall_record": {
+    "wins": 0,
+    "draws": 4,
+    "losses": 46
+  },
+  "estimated_engine_level_elo": 948.6689333365554,
+  "tier_breakdown": {
+    "SF2": {
+      "nominal_elo": 1250,
+      "games": 10,
+      "score": 0.0,
+      "score_pct": 0.0,
+      "record": "+0 =0 -10",
+      "perf_elo": 50.17380470960711,
+      "delta": -1199.826195290393
+    },
+    "SF4": {
+      "nominal_elo": 1500,
+      "games": 10,
+      "score": 0.0,
+      "score_pct": 0.0,
+      "record": "+0 =0 -10",
+      "perf_elo": 300.1738047096071,
+      "delta": -1199.826195290393
+    },
+    "SF6": {
+      "nominal_elo": 1800,
+      "games": 10,
+      "score": 0.5,
+      "score_pct": 5.0,
+      "record": "+0 =1 -9",
+      "perf_elo": 1288.4985596188685,
+      "delta": -511.50144038113154
+    },
+    "SF8": {
+      "nominal_elo": 2100,
+      "games": 10,
+      "score": 0.0,
+      "score_pct": 0.0,
+      "record": "+0 =0 -10",
+      "perf_elo": 900.1738047096071,
+      "delta": -1199.826195290393
+    },
+    "SF10": {
+      "nominal_elo": 2400,
+      "games": 10,
+      "score": 1.5,
+      "score_pct": 15.0,
+      "record": "+0 =3 -7",
+      "perf_elo": 2098.6689333365553,
+      "delta": -301.33106666344463
+    }
+  },
+  "total_elapsed_seconds": 407.9281608000165,
+  "pgn_path": "experiments\\recreation_match\\mahix_ladder_sf2_4_6_8_10_50g.pgn"
+}

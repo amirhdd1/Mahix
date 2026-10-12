@@ -1,0 +1,390 @@
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "1"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-TA_V4"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Qe3 Nc4 16. Bxc4 bxc4 17. Bxf6 Bxf6 18. Kc1 Re8 19. Nd5 Be5 20. f4 Bg7 21. f5 Qa5 22. fxg6 Qxa2 23. gxf7+ Kxf7 24. Qc3 Bh6+ 25. Ne3 Rb8 26. Rhf1+ Kg8 27. Kd2 Re5 28. b4 Rxe4 29. Rf3 Bg7 30. Rg3 Bg4 31. Nef5 Rf8 32. Nxg7 Rf2+ 33. Kc1 Bxd1 34. Ngf5+ Bg4 35. Nf3 e5 36. Nxd6 Ree2 37. Qxc4+ Qxc4 38. Nxc4 Rxc2+ 39. Kb1 Rxc4 40. Nxe5 Rd4 41. Nd3 Rxd3 42. Rxd3 Bf5 43. Kc1 Bxd3 44. Kd1 Rxg2 45. Kc1 Rh2 46. Kd1 Bb5 47. Kc1 Kf7 48. Kb1 Rxh4 49. Kc2 Re4 50. Kd2 h4 51. Kc3 h3 52. Kd2 h2 53. Kc3 h1=Q 54. Kb3 Qc1 55. Ka2 Bc4# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "2"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-PV_V5"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Qf2 Qc7 16. Nde2 e6 17. Rd2 Rd8 18. Ng3 Nc4 19. Bxc4 Rxc4 20. e5 dxe5 21. Rhd1 Rxc3 22. bxc3 e4 23. Bxf6 e3 24. Qxe3 Bxf6 25. Ne4 Be7 26. Kb2 Bc6 27. Rxd8+ Bxd8 28. Rxd8+ Qxd8 29. Qxa7 Bxe4 30. fxe4 b4 31. cxb4 Qd2 32. Qa8+ Kg7 33. Qa5 Kh7 34. Qc5 Qxg2 35. Qe3 Kg7 36. b5 Qf1 37. b6 Kh7 38. b7 Qb5+ 39. Qb3 Qe5+ 40. Kb1 Qb8 41. Qb4 e5 42. Qe7 Kg7 43. a3 g5 44. hxg5 Kg8 45. Qd7 Kg7 46. Qc8 Qxb7+ 47. Qxb7 Kg6 48. Qe7 Kg7 49. Qxe5+ Kg8 50. Qe7 Kh7 51. Qxf7+ Kh8 52. g6 h4 53. Qf8# 1-0
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "7"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-TA_V4"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qa5+ 10. Bd2 Bb4 11. Bc3 b5 12. a3 Bxc3+ 13. Nxc3 b4 14. axb4 Qxb4 15. Bb5 Bd7 16. Bxc6 Bxc6 17. Qd2 O-O 18. Rd1 Rfb8 19. Rb1 Qe7 20. O-O Nh4 21. Ng5 Rb4 22. Ne2 Bb5 23. Nh3 Rb3 24. Rfc1 Rxh3 25. Ng3 Rxg3 26. hxg3 Nf5 27. Ra1 Bc4 28. Ra4 Qd8 29. Rca1 Qb6 30. Qb4 Bb5 31. R4a2 Nxd4 32. Ra3 Nc6 33. Qc3 d4 34. Qc1 Rd8 35. Kh1 Qb8 36. Qc2 Qxe5 37. Kg1 Qe2 38. Rc1 d3 39. Qxe2 dxe2 40. Re1 Rd1 41. Ra1 Rxa1 42. Rxa1 Nd4 43. Kh2 Kf8 44. Rc1 Nc2 45. b3 e1=Q 46. Rxe1 Nxe1 47. g4 Bf1 48. g3 Nf3+ 49. Kh1 Ke7 50. g5 Bh3 51. g4 Kd6 52. g6 fxg6 53. g5 Ke5 54. b4 Bf1 55. b5 Kf4 56. b6 Kg4 57. b7 Kh3 58. b8=Q Bg2# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "8"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-PV_V5"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qa5+ 10. Bd2 Bb4 11. Bc3 b5 12. a3 Bxc3+ 13. Nxc3 b4 14. axb4 Qxb4 15. Bb5 Bd7 16. Bxc6 Bxc6 17. Qd2 O-O 18. O-O Kh8 19. Rfc1 Kg8 20. Rc2 Kh8 21. Qc1 Bb7 22. Ra4 Qb6 23. Qd1 Ba6 24. Ra1 Bc4 25. Rd2 h6 26. g4 Ne7 27. Qe1 Ng6 28. Kg2 Rfc8 29. Kg3 Rab8 30. Nd1 Rb7 31. Ne3 Rbc7 32. h4 Qb5 33. Ra3 Re8 34. h5 Ne7 35. Rc3 Rec8 36. Qc1 Qd7 37. Qh1 Qb5 38. Rdc2 Rc6 39. g5 Bd3 40. Rxc6 Nxc6 41. Rd2 Be4 42. gxh6 gxh6 43. Ng4 Kh7 44. Kf4 Bxf3 45. Qxf3 Rc7 46. Kg3 Nxd4 47. Rxd4 Qxb2 48. Rc4 Qxe5+ 49. Nxe5 dxc4 50. Qf6 c3 51. Ng4 Kg8 52. Qd8+ Kg7 53. Qxc7 e5 54. Nxh6 Kf6 55. Qxf7+ Kg5 56. Qg6# 1-0
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "3"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-TA_V4"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Threefold Repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Ne8 14. f4 a5 15. f5 a4 16. fxe6 axb3 17. cxb3 fxe6 18. Bh3 Nc7 19. Kb1 Qc8 20. Bg2 Qb8 21. Rhf1 Rxf1 22. Rxf1 Nc5 23. Re1 Qb7 24. Rd1 Nxe4 25. Qc2 d5 26. Bxe4 dxe4 27. Rd7 Bd8 28. Qd1 Bxg5 29. Bxg5 Qc6 30. Bf6 Ne8 31. Bxe5 Qb5 32. Bg3 Qf5 33. Bh4 e3+ 34. Qd3 Qe5 35. Bg3 Qa5 36. Nc1 Nf6 37. Rd6 Qf5 38. Qxf5 exf5 39. Rd4 Re8 40. Rxb4 e2 41. Nd3 f4 42. Be1 Ng4 43. Kc1 Nxh2 44. Rxf4 Nf1 45. Kc2 Ne3+ 46. Kd2 Nf1+ 47. Kc3 Ne3 48. Ra4 Kf7 49. Ra5 Ng2 50. Kd2 Rd8 51. Kxe2 Rxd3 52. Kxd3 Nxe1+ 53. Kd2 Ng2 54. Ra4 g5 55. Kd3 Kg6 56. Kc4 Ne3+ 57. Kd3 Nd5 58. Ke4 Nf6+ 59. Ke5 Nd7+ 60. Kd6 Nf6 61. Ke6 Nh5 62. Ke5 Ng3 63. Ra5 Kh6 64. Kf6 Nh5+ 65. Ke5 Ng3 66. Kf6 Nh5+ 67. Ke5 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "4"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-PV_V5"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Ne8 14. f4 a5 15. f5 a4 16. fxe6 axb3 17. cxb3 fxe6 18. Bh3 Kh8 19. Bxe6 Rxa2 20. Kb1 Qa5 21. Bc4 Ra1+ 22. Kc2 Rxd1 23. Rxd1 Nb6 24. Bd3 Rf7 25. Ng3 d5 26. exd5 Nxd5 27. g6 Rf3 28. Bg1 Qc7+ 29. Kb1 Nf4 30. Be4 Rxb3 31. Rc1 Qd8 32. Qxd8 Bxd8 33. Rc8 Ne6 34. Bc5 hxg6 35. Bxg6 Kg8 36. Bxe8 Nxc5 37. Rxd8 Kh7 38. Rd6 Kg8 39. Bg6 Rf3 40. Nf5 Rf1+ 41. Ka2 b3+ 42. Ka3 Nb7 43. Rd7 Ra1+ 44. Kb4 Rg1 45. Rxg7+ Kh8 46. Rh7+ Kg8 47. Rxb7 Rxg6 48. Ne7+ Kf7 49. Nxg6+ Kxg6 50. Kc4 Kh5 51. Kd5 Kg4 52. Kxe5 Kf3 53. Rxb3+ Ke2 54. Kf4 Kd2 55. Rc3 Ke1 56. Kf3 Kf1 57. Rc1# 1-0
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.12"]
+[Round "5"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-TA_V4"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Checkmate (Mahix-PV_V5 Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Nf3 f5 10. exf6 Rxf6 11. Bg5 Rf7 12. Qh5 g6 13. Qh4 Qa5 14. Bd2 c4 15. Ng5 cxd3 16. Nxf7 Kxf7 17. Qxh7+ Kf6 18. cxd3 Bd7 19. h4 Be8 20. Bg5+ Kf5 21. Kd2 e5 22. Bxe7 exd4 23. Bb4 Qb6 24. Ke2 dxc3 25. Bxc3 d4 26. Bd2 Qa6 27. Qh6 Ke6 28. Qf4 Bf7 29. Rhe1 Ke7 30. Kf1+ Kf8 31. Qg3 Kg7 32. Re2 Qb5 33. Rc1 Qb3 34. Kg1 Qxa3 35. Rb1 Qa6 36. Bg5 Kg8 37. h5 Na5 38. h6 Nc6 39. Qf4 Ne7 40. Rxe7 Qa2 41. Rd1 Qb3 42. Rf1 Qd5 43. Rfe1 Rf8 44. Qf6 Qxg2+ 45. Kxg2 Bd5+ 46. Kh3 Be6+ 47. R1xe6 Rxf6 48. Bxf6 Kf8 49. h7 a6 50. h8=Q# 1-0
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "6"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-PV_V5"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Nf3 f5 10. exf6 Rxf6 11. Bg5 Rf7 12. Qh5 g6 13. Qh4 Qa5 14. Bd2 c4 15. Be2 Nf5 16. Qg5 Nce7 17. Ne5 Rg7 18. Nf3 Nd6 19. Qf4 Ne4 20. Ng5 Nxg5 21. Qxg5 Nf5 22. O-O Bd7 23. Bg4 Rf7 24. Rfe1 Re8 25. Bxf5 Rxf5 26. Qg3 Qd8 27. Bf4 Bc6 28. Re2 Qf6 29. Bd6 Rg5 30. Qh3 Rh5 31. Qe3 Qd8 32. Bb4 Rh4 33. Rae1 Qd7 34. Bc5 Re4 35. Qg3 Rxe2 36. Rxe2 Ba4 37. Qf4 Qc6 38. Bb4 Qb6 39. Qd6 Qxd6 40. Bxd6 Kf7 41. Rd2 Kf6 42. Kf1 Kf5 43. Ke2 Bc6 44. Kf3 Kf6 45. Kf4 Rd8 46. Bc5 Ra8 47. Rd1 Ba4 48. Rc1 a6 49. Rb1 Bc6 50. Bd6 Rd8 51. Be5+ Ke7 52. Kg3 Rf8 53. Rg1 Rf7 54. Bf4 Kf8 55. Re1 Ke7 56. Bg5+ Kd6 57. Re2 Rf5 58. Kg4 e5 59. dxe5+ Kd7 60. e6+ Ke8 61. f3 d4 62. cxd4 Kf8 63. Bd2 Kg8 64. e7 Kf7 65. Bb4 a5 66. Bc5 Ke8 67. Re1 Ba4 68. Re2 Rf6 69. Re5 Rc6 70. Rd5 Rc8 71. c3 h6 72. Kf4 Bd7 73. Rd6 Rc6 74. Ke5 Ra6 75. Rxa6 bxa6 76. Kf6 Bf5 77. d5 h5 78. Bf2 h4 79. Bxh4 Bd3 80. Bg3 a4 81. d6 Bf5 82. Bf4 Bd7 83. h4 Bc6 84. Kxg6 Bd5 85. h5 Bf7+ 86. Kf6 Bg8 87. h6 Kd7 88. Kg7 Kc8 89. e8=Q+ Kb7 90. Qd7+ Kb6 91. Be3+ Ka5 92. Qf5+ Bd5 93. Qxd5# 1-0
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "11"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-HCE"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-HCE Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Qe3 Nc4 16. Bxc4 bxc4 17. Bxf6 Bxf6 18. Kc1 Re8 19. Nd5 Be5 20. f4 Bg7 21. f5 Qa5 22. fxg6 Qxa2 23. gxf7+ Kxf7 24. Nc3 Qa6 25. Kd2 Qb6 26. Rhe1 Kg6 27. Nde2 Kh7 28. Qg3 Rg8 29. Nf4 Bh6 30. Qf2 Rf8 31. g3 e5 32. Kc1 exf4 33. g4 Rb8 34. Rxd6 Qxd6 35. Rd1 f3+ 36. g5 Qf4+ 37. Kb1 Rc7 38. gxh6 Rcb7 39. Qd4 Bh3 40. Rd2 Rxb2+ 41. Kc1 R2b7 42. Qc5 Rd8 43. Nd5 c3 44. Qxc3 f2 45. Qxh3 Rdb8 46. Nc3 f1=Q+ 47. Nd1 Rb1# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "12"]
+[White "Mahix-HCE"]
+[Black "Mahix-PV_V5"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-PV_V5 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Qf2 Qc7 16. Nde2 e6 17. Rd2 Rb8 18. Bf4 Rc6 19. Rhd1 b4 20. Na4 Ne8 21. Ng3 Qa5 22. Bxe5 Bxe5 23. f4 Bg7 24. f5 Rc7 25. fxe6 fxe6 26. Rd5 Qa6 27. Nc5 Qb6 28. Rg5 Rxc5 29. Rxc5 Rb7 30. Rf5 gxf5 31. Qxb6 Rxb6 32. exf5 Kh8 33. Bxe6 Bc6 34. Bd5 Bxd5 35. Rxd5 Kh7 36. Nxh5 b3 37. cxb3 Be5 38. f6 Kg8 39. Ra5 Rb7 40. Ra4 Kf7 41. Rg4 Ke6 42. Ng7+ Nxg7 43. Rxg7 Rxg7 44. fxg7 Bxg7 45. Kc2 Kd5 46. h5 Ke5 47. Kc3 Kd5+ 48. Kb4 Ke6 49. Kb5 Bxb2 50. Kc6 Bc1 51. Kb7 d5 52. Kxa7 d4 53. Kb6 d3 54. Kc5 Bh6 55. g4 Kf6 56. Kc4 d2 57. Kb4 d1=Q 58. Kc3 Kg5 59. a4 Bg7+ 60. Kb4 Qd2+ 61. Kb5 Qd5+ 62. Kb6 Qxb3+ 63. Kc5 Qxa4 64. Kd5 Qa3 65. Kc4 Kf6 66. h6 Bxh6 67. g5+ Kxg5 68. Kd5 Bf8 69. Ke6 Qd6+ 70. Kf7 Qg6+ 71. Kxf8 Qh7 72. Ke8 Qc7 73. Kf8 Qd7 74. Kg8 Qe7 75. Kh8 Qd7 76. Kg8 Qc7 77. Kh8 Qe7 78. Kg8 Qd7 79. Kh8 Qc7 80. Kg8 Qb7 81. Kh8 Qa7 82. Kg8 Qd4 83. Kf8 Kf6 84. Kg8 Kg6 85. Kf8 Qd8# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "13"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-HCE"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Mahix-HCE Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Ne8 14. f4 a5 15. f5 a4 16. fxe6 axb3 17. cxb3 fxe6 18. Bh3 Nc7 19. Kb1 Qc8 20. Bg4 Rxa2 21. Bxe6+ Nxe6 22. Qd5 Qa8 23. Qxe6+ Kh8 24. Qxd7 Rc8 25. Qxc8+ Qxc8 26. Kxa2 Qa8+ 27. Kb1 Qxe4+ 28. Ka2 Qxe3 29. Ng3 Qa7+ 30. Kb1 Qe3 31. Ka2 g6 32. Rhe1 Qxg5 33. Re2 Qg4 34. Rde1 Bh4 35. Re4 Qh3 36. Rd1 Qxh2 37. Rh1 Qxg3 38. Rexh4 h5 39. Rxb4 Qd3 40. Ka3 Kg7 41. Ka2 Qf3 42. Rg1 Kf6 43. Ka3 Qd5 44. Ka2 Qa5+ 45. Ra4 Qb6 46. Rd1 Ke6 47. Ka3 Qc5+ 48. Rb4 Kf6 49. Rf1+ Ke7 50. Rf3 Ke6 51. Rc3 Qd5 52. Ra4 Qb7 53. Ra5 Qb6 54. Ka4 Qg1 55. Kb4 h4 56. Ra8 h3 57. Rh8 h2 58. Rch3 Qe1+ 59. Ka4 Qa1+ 60. Kb5 Qxb2 61. Kc4 Qd4+ 62. Kb5 e4 63. Rxh2 e3 64. Re8+ Kf7 65. Rhh8 e2 66. Rhf8+ Kg7 67. Kc6 Qc3+ 68. Kxd6 Qxb3 69. Kc6 Qc4+ 70. Kd6 e1=Q 71. Rxe1 Kxf8 72. Re5 Kf7 73. Rc5 Qxc5+ 74. Kd7 Qc7+ 75. Kxc7 g5 76. Kd8 g4 77. Kc8 g3 78. Kd8 g2 79. Kc8 g1=Q 80. Kd8 Qa7 81. Kc8 Ke6 82. Kd8 Qb8# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "14"]
+[White "Mahix-HCE"]
+[Black "Mahix-PV_V5"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Threefold Repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Ne8 14. f4 a5 15. f5 a4 16. fxe6 axb3 17. cxb3 fxe6 18. Bh3 Kh8 19. Bxe6 Rxa2 20. Ng3 Ra1+ 21. Kc2 Qc8+ 22. Bc4 Rxd1 23. Rxd1 Nc5 24. Qxb4 Qg4 25. Re1 Bxg5 26. Bxc5 dxc5 27. Qxc5 Qf4 28. Qb4 Qf2+ 29. Re2 Qf6 30. Nf5 g6 31. Ne3 Kg7 32. Kb1 Rh8 33. Qb7+ Qe7 34. Qxe7+ Bxe7 35. Ng4 Bd6 36. Rd2 Rf8 37. Kc2 Rf4 38. Bb5 Kf8 39. Nf2 Ke7 40. Bxe8 Kxe8 41. Re2 Ke7 42. Nd3 Rf8 43. Re3 Re8 44. Rh3 Rh8 45. Kd2 Kf6 46. Ke2 Kf7 47. Rf3+ Ke6 48. Kf2 Ke7 49. Kg3 Ke8 50. Ne1 Ke7 51. Rc3 Rd8 52. Nf3 Rd7 53. Rd3 Kf6 54. Kg4 Ke7 55. Ng5 Ra7 56. Nxh7 Ra2 57. Rd2 Ba3 58. Ng5 Rxb2 59. Rxb2 Bxb2 60. Nf3 Ke6 61. Ne1 Bd4 62. Nd3 Kf7 63. Nb4 Kf6 64. Nd5+ Kf7 65. Nb4 Kf6 66. Nd5+ Kf7 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "9"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-TA_V4"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O Nd7 8. a3 Ba5 9. Nge2 c5 10. dxc5 Nxc5 11. Qe3 Bb6 12. Kb1 Bd7 13. Qd2 Bc6 14. Qe1 Nd7 15. Rd2 Re8 16. g4 Ng6 17. exd5 exd5 18. Qg3 Nf6 19. Bg2 Nxf4 20. Nxf4 Bc7 21. h4 Qb8 22. Rd4 Re3 23. Nd1 Re2 24. Bh3 Be5 25. a4 Qc7 26. c3 Re8 27. h5 Qa5 28. Nxe2 Bxg3 29. Nxg3 Qc7 30. Nf5 Bd7 31. Nde3 Qe5 32. Ka2 Bxf5 33. Nxf5 Qe2 34. Rf4 Nd7 35. h6 g5 36. Rb4 Qxf3 37. Rh2 Nc5 38. Nd4 Qd1 39. Nc2 Qd3 40. Ka3 Re6 41. Ka2 Ra6 42. Ne1 Qg6 43. Bf1 Rxa4+ 44. Rxa4 Nxa4 45. Bb5 Nxc3+ 46. bxc3 Qb6 47. Bd3 Qa5+ 48. Kb2 d4 49. Re2 Qxc3+ 50. Ka2 Qa5+ 51. Kb3 Qb6+ 52. Kc4 Kf8 53. Nc2 Qa6+ 54. Kxd4 Qxh6 55. Bf5 Kg7 56. Ke4 Qc6+ 57. Kd4 Qf3 58. Re3 Qf4+ 59. Kd5 Qf2 60. Kd6 h5 61. Kd5 hxg4 62. Be4 g3 63. Kd6 g2 64. Bxg2 Qxg2 65. Nd4 Qa2 66. Ke5 Kg6 67. Rd3 Qh2+ 68. Kd5 g4 69. Rc3 g3 70. Nf3 Qh1 71. Kd6 g2 72. Kc5 g1=Q+ 73. Nxg1 Qxg1+ 74. Kb4 Qd1 75. Kb5 Qd4 76. Rg3+ Kf5 77. Rh3 Kg4 78. Rb3 a6+ 79. Ka5 Qc5+ 80. Ka4 b5+ 81. Ka5 b4+ 82. Kxa6 Qc4+ 83. Ka7 Qxb3 84. Ka6 Qd5 85. Kb6 b3 86. Kc7 b2 87. Kb6 b1=Q+ 88. Kc7 Qbb7# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "10"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-PV_V5"]
+[Result "1/2-1/2"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Threefold Repetition"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O Nd7 8. a3 Ba5 9. Nge2 c5 10. dxc5 Nxc5 11. Qe3 Bb6 12. Kb1 Bd7 13. Qd2 Bc6 14. exd5 Nxd5 15. Nxd5 exd5 16. Nd4 Ba4 17. Bb5 Qe7 18. Rhe1 Qf6 19. Bxa4 Nxa4 20. Be5 Qg6 21. Qf4 Bxd4 22. Bxd4 Rfc8 23. Re2 Nc5 24. Qe3 Qd6 25. Qe7 Qc6 26. Qg5 f6 27. Qf5 Kh8 28. Bxc5 Qxc5 29. Qd7 Rab8 30. Qxd5 Qc7 31. Rde1 Qb6 32. Qc4 Rg8 33. Kc1 Qa5 34. Qg4 Qd8 35. Qg3 Qd5 36. Re7 Rbc8 37. Kb1 Rc5 38. Qf2 Ra5 39. Kc1 Rb5 40. Kb1 Rb6 41. Qg1 Qh5 42. R7e4 Ra6 43. Qe3 Qf7 44. Rb4 Rf8 45. Qe7 Qxe7 46. Rxe7 b6 47. Rd4 Ra5 48. Rdd7 Rg5 49. g4 a5 50. Rb7 a4 51. Rxb6 Rd8 52. Ra6 Rb5 53. Raa7 Rg8 54. Kc1 Rd5 55. Rxa4 Rc8 56. Rae4 Kg8 57. Rb7 Kh8 58. Re2 Rd4 59. Kb1 Rf4 60. Rc7 Rf8 61. Rc3 Rb8 62. Rb3 Rf8 63. Ka2 Rc8 64. Rc3 Rd8 65. Rd2 Re8 66. Rd5 Rf8 67. Rd1 Rb8 68. Rd5 Kg8 69. Rd7 Kh8 70. Rcd3 Kg8 71. Rc7 Kh8 72. Rc5 Rf8 73. Rcc3 Rb8 74. Rd2 Ra4 75. Rc5 Raa8 76. g5 Rb6 77. Rcd5 Kg8 78. gxf6 Rxf6 79. Rd8+ Rxd8 80. Rxd8+ Kf7 81. Rd3 Ke6 82. Re3+ Kd5 83. Re7 Rh6 84. Rxg7 Rxh2 85. Kb3 Kd4 86. Re7 Kc5 87. Kc3 Kd6 88. Re1 Kd5 89. Re4 Kc6 90. Rd4 Kb6 91. Rd6+ Ka7 92. Kd3 Kb7 93. Re6 Rh5 94. Kc4 Rh4+ 95. Kc3 Rh5 96. Kb4 Rh4+ 97. Kc3 Rh5 98. Kc4 Rh4+ 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "15"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-HCE"]
+[Result "1/2-1/2"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Nf3 f5 10. exf6 Rxf6 11. Bg5 Rf7 12. Qh5 g6 13. Qh4 Qa5 14. Bd2 c4 15. Be2 Nf5 16. Qg5 Bd7 17. O-O Nd6 18. Rfc1 Ne4 19. Qe3 Ne7 20. Ng5 Nxg5 21. Qxg5 Nf5 22. Rab1 Bc6 23. Ra1 Nd6 24. Bf3 Re8 25. a4 Qc7 26. Qe3 Qe7 27. Ra2 Nf5 28. Qg5 Qf8 29. Be3 Ree7 30. a5 Bb5 31. Rb2 Ba6 32. Bf4 Rd7 33. Re1 Qa3 34. Rbb1 Qxc3 35. Rxe6 Rf8 36. Be5 Qxa5 37. Bg4 Qa2 38. Re1 Qa5 39. Rc1 Qa3 40. Bxf5 Rxf5 41. Rxg6+ hxg6 42. Qxg6+ Kf8 43. Qxf5+ Ke8 44. Qg6+ Rf7 45. Re1 Qe7 46. Re3 Kd7 47. Bb8 Qf6 48. Qxf6 Rxf6 49. Bxa7 Bb5 50. Bc5 Ra6 51. Ra3 Rxa3 52. Bxa3 c3 53. Kh1 Ba4 54. Kg1 Ke6 55. Kh1 Bxc2 56. Bb4 Kf5 57. Kg1 Ke4 58. Bxc3 Kd3 59. Bb2 Bd1 60. Kf1 Ba4 61. Ke1 Bb5 62. Ba3 Kxd4 63. Bf8 Kc4 64. Ke2 d4 65. Kd1 Kc3 66. Ke1 Kc2 67. Bc5 Bc6 68. g4 d3 69. Bb4 Bd7 70. g5 Bf5 71. h4 Bg6 72. h5 Bxh5 73. Bd2 Bg6 74. Be3 Kc3 75. Kd1 Be4 76. Kc1 Bh7 77. Kd1 Bf5 78. Ke1 Kc4 79. Kd2 Kd5 80. Kc3 Ke5 81. Kb4 Bh3 82. Ka5 Bf1 83. Kb4 Bg2 84. Kc3 Be4 85. Kb4 Kd5 86. Bf4 Bh7 87. Kc3 Bf5 88. Kd2 Ke4 89. Be3 Kd5 90. Kc3 Be4 91. Kb4 Ke5 92. Kc3 Bg6 93. Kb4 Bh5 94. Kc3 Ke4 95. Kd2 Bg6 96. Kc3 Bf5 97. Kd2 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "16"]
+[White "Mahix-HCE"]
+[Black "Mahix-PV_V5"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Checkmate (Mahix-HCE Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Nf3 f5 10. exf6 Rxf6 11. Bg5 Rf7 12. Qh5 g6 13. Qh4 Qa5 14. Bd2 c4 15. Be2 Nf5 16. Qg5 Bd7 17. O-O Nd6 18. Rfb1 Ne4 19. Qh6 Qc7 20. Ng5 Nxg5 21. Bxg5 Re8 22. Qh3 Ne7 23. Bg4 Nf5 24. Re1 Qd6 25. Be3 Rd8 26. Bc1 Bc6 27. Re2 Re8 28. Bb2 Rd8 29. Rae1 Re8 30. Re5 Kg7 31. Bxf5 gxf5 32. Qg3+ Kh8 33. R5e2 f4 34. Qg5 Rf5 35. Qh6 Bd7 36. Re5 Rf7 37. Qh5 Rf6 38. Qf3 Bc6 39. Qh3 Kg8 40. Rh5 Re7 41. Rh6 Rg6 42. Rxg6+ hxg6 43. Qg4 Kf7 44. Bc1 f3 45. Qxf3+ Kg7 46. Bh6+ Kxh6 47. Qf8+ Kh5 48. Re3 Rf7 49. Qxd6 b5 50. Rg3 Rf6 51. Qe5+ Rf5 52. Qh8# 1-0
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "17"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-HCE"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Checkmate (Mahix-HCE Won)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qa5+ 10. Bd2 Bb4 11. Bc3 b5 12. a3 Bxc3+ 13. Nxc3 b4 14. axb4 Qxb4 15. Bb5 Bd7 16. Bxc6 Bxc6 17. Qd2 O-O 18. Rd1 Rab8 19. Rb1 Qe7 20. Ng5 Nxd4 21. Nxh7 Nb3 22. Qg5 Qxg5 23. Nxg5 Nc5 24. O-O Nd3 25. Rbd1 Nxb2 26. Ra1 Rb7 27. Rfb1 Rfb8 28. Nf3 Nc4 29. Rxb7 Rxb7 30. Rb1 Rxb1+ 31. Nxb1 Kh7 32. Ng5+ Kg6 33. Nf3 Na5 34. Nd4 Bd7 35. Nd2 Ba4 36. N2f3 Nc4 37. Nh4+ Kh5 38. Nhf3 Nb2 39. Nd2 Nd3 40. N4f3 Bd1 41. Nd4 Nxe5 42. Nb1 Ba4 43. Ne2 Kg6 44. Nbc3 Be8 45. Nd4 Nc6 46. Nxc6 Bxc6 47. Ne2 Kf6 48. Kh1 Ke5 49. Kg1 d4 50. Ng3 d3 51. Nf1 Kd4 52. f3 Kc3 53. Kf2 d2 54. Ne3 Kd3 55. Nd1 Ba4 56. Nb2+ Kc3 57. Ke2 Kc2 58. f4 Bb5+ 59. Ke3 Bf1 60. g3 Bh3 61. Ke2 Bf5 62. Ke3 Bg4 63. f5 exf5 64. h3 Bxh3 65. Ke2 Bg4+ 66. Ke3 Bh5 67. Kf4 Kxb2 68. g4 Bxg4 69. Kg3 d1=Q 70. Kf4 Qe1 71. Kg5 Qe3+ 72. Kh4 g5# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "18"]
+[White "Mahix-HCE"]
+[Black "Mahix-PV_V5"]
+[Result "1/2-1/2"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qa5+ 10. Bd2 Bb4 11. Bc3 b5 12. a3 Bxc3+ 13. Nxc3 b4 14. axb4 Qxb4 15. Bb5 Bb7 16. Qd2 O-O 17. O-O-O Rab8 18. Be2 Ba8 19. Na2 Qxd2+ 20. Rxd2 Na5 21. Kc2 Nc4 22. Bxc4 dxc4 23. Nc3 Bxf3 24. gxf3 Rfd8 25. d5 Nh4 26. f4 Rd7 27. Rdd1 Rdb7 28. Na4 c3 29. bxc3 Rc8 30. dxe6 fxe6 31. Rd4 Rf7 32. Rhd1 Nf3 33. Rd8+ Rxd8 34. Rxd8+ Rf8 35. Rd7 Rxf4 36. Nc5 Rf7 37. Rd8+ Rf8 38. Rxf8+ Kxf8 39. Nxe6+ Kg8 40. h3 Nxe5 41. Ng5 Nf7 42. Ne6 Ne5 43. Ng5 Nf7 44. Ne6 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "19"]
+[White "Mahix-PV_V5"]
+[Black "Mahix-HCE"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Checkmate (Mahix-HCE Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O Nd7 8. a3 Ba5 9. Nge2 c5 10. dxc5 Nxc5 11. Qe3 Bb6 12. Kb1 Bd7 13. Qd2 Bc6 14. Qe1 Nd7 15. exd5 exd5 16. Nd4 Bxd4 17. Rxd4 Re8 18. Qf2 Nf5 19. Rd1 Qb6 20. Qxb6 Nxb6 21. Nb5 Ne3 22. Bxe3 Rxe3 23. Nd4 Bd7 24. Ka2 Rae8 25. Rg1 R3e5 26. Bb5 Rh5 27. Rh1 Bxb5 28. Nxb5 Re2 29. Nd6 Rhe5 30. Rhg1 Rxc2 31. Rc1 Rce2 32. Rc7 Re7 33. Rgc1 g6 34. Rxe7 Rxe7 35. Rc2 a6 36. Kb3 Kf8 37. Kb4 Rd7 38. Nc8 Nc4 39. b3 Ne3 40. Rb2 Nf1 41. Rc2 Nxh2 42. Nb6 Rd6 43. Ka5 d4 44. Rc7 d3 45. Rc1 d2 46. Rd1 Rd3 47. Kb4 Nf1 48. Nc4 b5 49. Ne5 Ne3 50. Nxd3 Nxd1 51. Kc5 Ne3 52. Nb2 Nxg2 53. Kb6 Ne3 54. Kxa6 d1=Q 55. Nxd1 Nxd1 56. Kxb5 Ne3 57. a4 Ke7 58. a5 Kd7 59. Kb6 Kc8 60. a6 Nd5+ 61. Kc5 Ne7 62. f4 Kc7 63. a7 Kb7 64. Kd6 h5 65. a8=Q+ Kxa8 66. Ke5 Nf5 67. Ke4 Kb7 68. Ke5 Ng3 69. f5 g5 70. Kf6 h4 71. Kxf7 Nxf5 72. Ke6 Ng3 73. b4 h3 74. Ke5 h2 75. Kd4 h1=Q 76. Ke3 Nh5 77. Kd4 g4 78. Ke3 g3 79. b5 g2 80. b6 g1=Q+ 81. Kd2 Qd4+ 82. Kc2 Qhd1# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "20"]
+[White "Mahix-HCE"]
+[Black "Mahix-PV_V5"]
+[Result "1/2-1/2"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Threefold Repetition"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O Nd7 8. a3 Ba5 9. Nge2 c5 10. dxc5 Nxc5 11. Qe3 Bb6 12. Kb1 Bd7 13. Qd2 Bc6 14. exd5 Nxd5 15. Nxd5 exd5 16. Nd4 Ba4 17. Bb5 Qe7 18. Rhe1 Qf6 19. Bg5 Qg6 20. Be7 Bxb5 21. Bxf8 Nd3 22. cxd3 Bxd4 23. Bb4 Kh8 24. Bc3 Bb6 25. Re5 h6 26. Rxd5 Ba4 27. Re1 Bc6 28. Rde5 Rd8 29. R5e2 Kg8 30. Kc1 Rxd3 31. Qf4 Rd7 32. Qh4 Kh8 33. Qh3 Kg8 34. Rd2 Rxd2 35. Bxd2 Qf6 36. Bc3 Qg5+ 37. Kb1 Kh8 38. Re5 Qg6+ 39. Qf5 Kh7 40. Qxg6+ Kxg6 41. Re1 Bd7 42. Kc2 Bc6 43. Kd3 Bf2 44. Ra1 Bb5+ 45. Ke4 Bc6+ 46. Kf4 Kh7 47. Rd1 Bc5 48. Bd4 Bd6+ 49. Be5 Be7 50. Kf5 Kh8 51. Bd4 Bd7+ 52. Ke4 Bc6+ 53. Kf5 Bd7+ 54. Ke4 Bc6+ 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "23"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-HCE"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Ne8 14. f4 a5 15. f5 a4 16. fxe6 axb3 17. cxb3 fxe6 18. Kb1 Qa5 19. Nc1 Rf7 20. Bc4 Nc7 21. Rhf1 Rxf1 22. Bxf1 Nc5 23. Bg2 Qb5 24. Qe1 Rf8 25. Qg1 Qc6 26. Qe1 Rb8 27. Ne2 Qa6 28. Rd2 Ra8 29. Nc1 Nxb3 30. axb3 Qa1+ 31. Kc2 Ra2 32. Kd3 Rxb2 33. Ke2 Kf7 34. Bf3 Rxd2+ 35. Bxd2 Qb2 36. Qf2 Kg8 37. Qb6 Qc2 38. Qxb4 Kf7 39. Ke1 Na6 40. Qb5 Nc5 41. Qf1 Kg8 42. Qh3 Bf8 43. Qg4 Kh8 44. g6 Nxb3 45. Nxb3 Qc8 46. gxh7 Be7 47. Qh3 Qc4 48. Nc1 Bd8 49. Ne2 Bb6 50. Kf1 Qd3 51. Bc3 Bc5 52. Qh5 Qe3 53. Be1 Qh6 54. Qxh6 gxh6 55. Bg4 Kxh7 56. Bxe6 Kg6 57. Bf5+ Kf6 58. Bd2 h5 59. Ng3 h4 60. Ne2 Kf7 61. Bg5 Bb4 62. Bxh4 Ke8 63. Be6 Ba5 64. Ng3 Bd8 65. Bxd8 Kxd8 66. Kf2 Ke7 67. Bb3 Kd7 68. Ba4+ Ke6 69. Nf5 d5 70. Bb3 Kd7 71. exd5 Kc7 72. Ba4 Kb6 73. d6 e4 74. Ke3 Ka5 75. d7 Kxa4 76. d8=Q Kb5 77. Nd4+ Kc5 78. Qf6 Kc4 79. Qc6+ Kb4 80. Qb5+ Kc3 81. Qb3# 1-0
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "24"]
+[White "Mahix-HCE"]
+[Black "Mahix-TA_V4"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Mahix-HCE Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Ne8 14. f4 a5 15. f5 a4 16. fxe6 axb3 17. cxb3 fxe6 18. Kb1 Qa5 19. Nc1 Rf7 20. Bc4 Nc7 21. Rhf1 Rxf1 22. Rxf1 Nb6 23. Qf2 Nxc4 24. Qf7+ Kh8 25. Qxe7 Rg8 26. Rf8 Qa8 27. Rxa8 Nxa8 28. bxc4 Rc8 29. Qxe6 Rd8 30. Qe7 Rc8 31. Qxd6 b3 32. Nxb3 Re8 33. Qd7 Rb8 34. Qe7 Kg8 35. Nc5 Kh8 36. Ne6 Rg8 37. Nd8 g6 38. Qf6+ Rg7 39. Ne6 Kg8 40. Qxg7# 1-0
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "21"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-HCE"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-HCE Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Nd5 Nxd5 16. Bxd5 Nc4 17. Qf2 Re8 18. Rhe1 Qc8 19. Bxc4 bxc4 20. Bd2 Rc7 21. Bc3 Rb7 22. Rd2 Bh6 23. f4 Qb8 24. Kc1 e5 25. fxe5 Bxd2+ 26. Qxd2 dxe5 27. Nf3 Bg4 28. Nh2 Qc8 29. Qg5 Rbe7 30. Nxg4 Qxg4 31. Qxg4 hxg4 32. h5 gxh5 33. Rh1 Kh7 34. Rxh5+ Kg6 35. Rh1 Rd7 36. Rd1 Rxd1+ 37. Kxd1 Re6 38. Ke2 Kf6 39. Bb4 Kg5 40. Ke3 Ra6 41. a3 Rc6 42. Bc3 Re6 43. Ba5 Rh6 44. Ke2 Rh2 45. Kf2 Rh1 46. Bd2+ Kf6 47. Kg3 Rd1 48. Bc3 Rc1 49. Kxg4 Rxc2 50. Kg3 Rc1 51. Kf2 Rd1 52. Ke2 Rd8 53. Kf3 Rg8 54. Bb4 Re8 55. Kf2 Rd8 56. Bc3 Rd3 57. Ke2 Rd8 58. Kf2 Rd7 59. Kg3 Rd4 60. Bxd4 exd4 61. Kf4 Ke6 62. a4 Kd6 63. a5 Kc5 64. e5 Kb4 65. e6 fxe6 66. Ke4 c3 67. bxc3+ dxc3 68. Kd3 Kb3 69. Ke2 c2 70. Kd2 Kb2 71. Ke3 c1=Q+ 72. Kf3 Kc3 73. Kg3 Kd2 74. Kf2 Qc3 75. g3 Qf6+ 76. Kg2 Ke2 77. Kh3 Kf3 78. Kh2 Qb2+ 79. Kh3 Qh8# 0-1
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "22"]
+[White "Mahix-HCE"]
+[Black "Mahix-TA_V4"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Threefold Repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 12. h4 h5 13. Bg5 Rc5 14. Kb1 b5 15. Qf2 Nc4 16. Bxc4 bxc4 17. Kc1 Qb6 18. Bxf6 Bxf6 19. Nd5 Rxd5 20. exd5 Rb8 21. c3 Qa5 22. a3 Qxd5 23. Rd2 Qc5 24. Qg1 Qb6 25. Kb1 Bc8 26. Kc1 Bg7 27. f4 Bf6 28. Qf2 Bg4 29. Re1 Qc5 30. Rh1 Rb7 31. Qe3 Qc8 32. Qf2 Qe8 33. Qf1 Qc8 34. Qf2 Qe8 35. Nf3 Rd7 36. Qg3 Qf8 37. Qf2 Qa8 38. Ng5 Qf8 39. Ne4 Bg7 40. Ng5 Rb7 41. Re1 Rc7 42. Ne4 Bd7 43. Ng5 Bg4 44. Qg3 Bh8 45. Qf2 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "25"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-HCE"]
+[Result "1/2-1/2"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Nf3 f5 10. exf6 Rxf6 11. Bg5 Rf7 12. Qh5 g6 13. Qh4 Qa5 14. Bd2 c4 15. Be2 Nf5 16. Qg5 Bd7 17. O-O Re8 18. Rfe1 Nd6 19. Qh6 Ne4 20. Rab1 Bc8 21. Ra1 Bd7 22. Reb1 Qc7 23. Rd1 Ne7 24. Rab1 Ba4 25. Rbc1 Qd6 26. Qh3 Nf5 27. Re1 Qf8 28. Red1 Ree7 29. Rf1 Qe8 30. Rfe1 Bc6 31. Bd1 Rf8 32. Be2 Nfd6 33. Be3 Nxc3 34. Bg5 Rc7 35. Bh6 Rf6 36. Bg5 Rf5 37. Bd2 Rh5 38. Qg4 Nce4 39. Be3 Re7 40. Ne5 Rf5 41. Qh3 Bb5 42. Bf3 c3 43. Ng4 Kh8 44. Ne5 Rf8 45. Rb1 Ba4 46. Re2 Bb5 47. Ree1 Ba4 48. Re2 Bb5 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "26"]
+[White "Mahix-HCE"]
+[Black "Mahix-TA_V4"]
+[Result "1/2-1/2"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Nf3 f5 10. exf6 Rxf6 11. Bg5 Rf7 12. Qh5 g6 13. Qh4 Qa5 14. Bd2 c4 15. Be2 Bd7 16. O-O Nf5 17. Qh3 Re8 18. Rfe1 Nd6 19. Qh6 Ree7 20. Reb1 Be8 21. Qe3 Qa4 22. Ra2 Rf5 23. Bd1 Bf7 24. Qe1 e5 25. Bg5 Rxg5 26. Nxg5 exd4 27. Qf1 Nb5 28. Rab2 Nxc3 29. Rxb7 Nxb1 30. Rxb1 Qxa3 31. Nxf7 Rxf7 32. Bf3 Rxf3 33. Ra1 Qf8 34. gxf3 Qxf3 35. Qe1 Qg4+ 36. Kf1 Qd7 37. Rc1 d3 38. cxd3 cxd3 39. Qe3 d2 40. Qxd2 Ne5 41. Qf4 Nc4 42. Kg2 Nd6 43. Rc5 Ne8 44. Qd4 Nc7 45. Qe5 Ne6 46. Ra5 Kf7 47. Kg1 Nd8 48. Qxd5+ Qxd5 49. Rxd5 Ke7 50. Rd3 Nc6 51. Rh3 h5 52. Rg3 Ne5 53. f4 Ng4 54. Ra3 Kf6 55. Rxa7 Ne3 56. Kf2 Nf5 57. Ra1 Nd4 58. Rd1 Nf5 59. Kf3 Kf7 60. Kf2 Kg7 61. Rc1 Kf6 62. Kf3 Kf7 63. Ke4 Nh4 64. Rc7+ Kf6 65. Rc4 Kf7 66. Rc8 Kf6 67. Rc1 Kf7 68. Rd1 Ke7 69. Rb1 Kf6 70. Ke3 Kf7 71. Rb7+ Kf6 72. Ke4 Ke6 73. Rc7 Kf6 74. Rc8 Ke6 75. Rc1 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "27"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-HCE"]
+[Result "1/2-1/2"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qa5+ 10. Bd2 Bb4 11. Bc3 b5 12. a3 Bxc3+ 13. Nxc3 b4 14. axb4 Qxb4 15. Bb5 Bd7 16. Bxc6 Bxc6 17. Qd2 Qe7 18. O-O O-O 19. Rfc1 Rfc8 20. Qf4 Rc7 21. Rc2 Rac8 22. Rac1 Ba4 23. Rd2 Qf8 24. Re2 Qe8 25. Qg4 Bb5 26. Rd2 Ne7 27. Qf4 Bc6 28. Qe3 Ng6 29. Rdc2 Ba4 30. Re2 Bb3 31. Rd2 Qd8 32. Re1 Rb8 33. Ng5 Nh4 34. Qf4 Nf5 35. Nf3 Qe8 36. Qg4 Rbc8 37. Rc1 Ba4 38. Qh3 Bc6 39. Rdc2 Ba4 40. Rd2 Bc6 41. Rcc2 Ba4 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "28"]
+[White "Mahix-HCE"]
+[Black "Mahix-TA_V4"]
+[Result "1/2-1/2"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qa5+ 10. Bd2 Bb4 11. Bc3 b5 12. a3 Bxc3+ 13. Nxc3 b4 14. axb4 Qxb4 15. Bb5 Bd7 16. Bxc6 Bxc6 17. Qd2 O-O 18. O-O Rfb8 19. Ra2 Qe7 20. Rfa1 Rc8 21. Ne2 Rc7 22. Qa5 Rb8 23. Qd2 Rbb7 24. Rc1 Nh4 25. Nxh4 Qxh4 26. Nf4 Qe7 27. Raa1 Qe8 28. Rc2 Ba4 29. Rxc7 Rxc7 30. Nd3 Bb3 31. Ne1 Qc8 32. Qa5 Bc4 33. Rc1 Rb7 34. Qd2 Qb8 35. Rc2 Bb3 36. Rc3 Rc7 37. Rxc7 Qxc7 38. Nf3 Ba4 39. Ne1 Bb5 40. Nf3 Qc4 41. Qd1 Ba4 42. Qd2 Qc2 43. Qb4 Qc8 44. Ne1 Bd1 45. Qa5 Qb8 46. Nd3 Be2 47. Nf4 Bg4 48. Qc3 Qb7 49. Qc1 Bf5 50. Nh5 Bg6 51. Nf4 Bf5 52. Nh5 Bg6 53. Nf4 1/2-1/2
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "29"]
+[White "Mahix-TA_V4"]
+[Black "Mahix-HCE"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O Nd7 8. a3 Ba5 9. Nge2 c5 10. dxc5 Nxc5 11. Qe3 Bb6 12. Kb1 Bd7 13. Qd2 Bc6 14. exd5 Nxd5 15. Nxd5 Bxd5 16. Nc3 Bc6 17. Qxd8 Rfxd8 18. Bb5 Bxb5 19. Nxb5 Rd7 20. Kc1 Rdd8 21. Rxd8+ Rxd8 22. Rd1 Rxd1+ 23. Kxd1 Na4 24. Kc1 Bg1 25. Bg3 Be3+ 26. Kb1 a6 27. Nd6 Bd4 28. c3 Bxc3 29. bxc3 Nxc3+ 30. Kc2 Nb5 31. Nxb5 axb5 32. Bd6 b4 33. Bxb4 f6 34. Kc3 Kf7 35. Kd4 Ke8 36. Kc5 Kd7 37. Kb6 Kc8 38. Bf8 g6 39. Be7 f5 40. Bf6 g5 41. Bxg5 e5 42. a4 Kb8 43. Bd8 e4 44. fxe4 fxe4 45. Bg5 Kc8 46. Bf4 h5 47. a5 h4 48. Ka7 h3 49. gxh3 e3 50. Bxe3 Kc7 51. h4 Kc6 52. Bb6 Kd5 53. Kxb7 Ke5 54. a6 Kf6 55. a7 Kf5 56. a8=Q Ke4 57. h5 Kf5 58. Kc7 Kg4 59. h6 Kf5 60. h7 Kg6 61. h8=Q Kg5 62. Qf3 Kg6 63. Qfh5# 1-0
+
+[Event "Mahix Triangular Championship (Improvement 1)"]
+[Site "Local Parallel Cluster"]
+[Date "2026.10.13"]
+[Round "30"]
+[White "Mahix-HCE"]
+[Black "Mahix-TA_V4"]
+[Result "1/2-1/2"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Threefold Repetition"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O Nd7 8. a3 Ba5 9. Nge2 c5 10. dxc5 Nxc5 11. Qe3 Bb6 12. Kb1 Bd7 13. Qd2 Bc6 14. Nd4 dxe4 15. Qe1 Bd7 16. fxe4 Qc8 17. Ncb5 Bxb5 18. Bxb5 Ng6 19. Bd6 Rd8 20. Nf3 Nd7 21. Rd3 Nc5 22. Rd1 Nd7 23. Rd3 Nc5 1/2-1/2
+
