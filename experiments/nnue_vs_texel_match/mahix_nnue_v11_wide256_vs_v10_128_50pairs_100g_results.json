@@ -1,0 +1,21 @@
+{
+  "candidate": "Mahix NNUE v11 Wide-256 (k=256, Val MSE = 0.027056)",
+  "baseline": "Mahix NNUE v10 Standard-128 (k=128, Val MSE = 0.027150)",
+  "total_pairs": 50,
+  "total_games": 100,
+  "v11_points": 49.5,
+  "v10_points": 50.5,
+  "v11_win_percentage": 49.5,
+  "record": {
+    "wins": 35,
+    "draws": 29,
+    "losses": 36
+  },
+  "elo_delta": -3.4744716740370856,
+  "elo_ci_95": [
+    -61.78231110950582,
+    54.63648830862985
+  ],
+  "total_time_seconds": 389.4563742999999,
+  "total_overshoots": 0
+}

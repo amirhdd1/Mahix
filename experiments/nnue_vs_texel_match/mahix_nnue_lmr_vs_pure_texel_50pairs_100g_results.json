@@ -1,0 +1,18 @@
+{
+  "total_pairs": 50,
+  "total_games": 100,
+  "nnue_points": 67.5,
+  "win_percentage": 67.5,
+  "record": {
+    "wins": 59,
+    "draws": 17,
+    "losses": 24
+  },
+  "elo_delta": 126.96816474086026,
+  "elo_ci_95": [
+    64.77536260275694,
+    198.1957543275987
+  ],
+  "total_time_seconds": 441.80586670001503,
+  "total_overshoots": 0
+}
