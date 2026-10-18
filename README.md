@@ -77,23 +77,13 @@ python experiments/E001_baseline_vs_adversarial/run_experiment.py
 
 ## 4. Playing Against the Engine (GUI)
 
-You can play test games against Mahix using either the native Desktop GUI or the modern Web Browser GUI:
-
-### Option A: Native Desktop GUI (Tkinter)
-Launch the standalone desktop window with interactive chessboard, real-time evaluation bar, engine telemetry, and move history:
+Launch the modern browser-based arena featuring vector SVG pieces, tactile audio effects, live evaluation bar, telemetry HUD, and interactive analysis:
 ```powershell
 python play.py
 # Or run:
-.\play.bat
-```
-
-### Option B: Modern Web Browser GUI
-Launch the browser-based arena featuring vector SVG pieces, tactile audio effects, live evaluation bar, and telemetry HUD:
-```powershell
-python play.py --web
-# Or run:
 .\play_web.bat
 ```
+
 
 ### GUI Features:
 * **Interactive Play**: Full click-to-move, drag-and-drop, legal move highlights, and pawn promotion dialog.

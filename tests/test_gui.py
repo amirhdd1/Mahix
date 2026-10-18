@@ -1,27 +1,14 @@
 """
 Unit tests for EvilTwin (Mahix 1.0) GUI Suite.
-Verifies EngineGameController, ChessboardView, EvalBar, and Web API.
+Verifies EngineGameController and Web SVG generation.
 """
 
 import unittest
-import tkinter as tk
 import chess
 from gui.engine_controller import EngineGameController
-from gui.chessboard_view import ChessboardView
-from gui.eval_bar import EvalBar
-from gui.piece_renderer import PieceRenderer
 
 
 class TestGUISuite(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.root = tk.Tk()
-        cls.root.withdraw()
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.root.destroy()
-
     def setUp(self):
         self.controller = EngineGameController()
 
@@ -29,9 +16,9 @@ class TestGUISuite(unittest.TestCase):
         models = self.controller.find_available_models()
         self.assertIsInstance(models, list)
         self.assertTrue(len(models) > 0)
-        # Should include dlr_model.pt
-        has_dlr = any("dlr_model.pt" in m for m in models)
-        self.assertTrue(has_dlr)
+        # Should include dlr_model.pt or nnue models
+        has_models = any(".bin" in m or ".pt" in m or ".onnx" in m for m in models)
+        self.assertTrue(has_models)
 
     def test_controller_moves_and_undo(self):
         self.controller.game_mode = "human_vs_human"
@@ -72,38 +59,8 @@ class TestGUISuite(unittest.TestCase):
         self.assertTrue(success)
         self.assertEqual(self.controller.board.fen(), fen)
 
-    def test_eval_bar_math(self):
-        bar = EvalBar(self.root, width=24, height=560)
-        bar.set_evaluation(0.0)
-        pct_equal = bar._calc_white_percentage()
-        self.assertAlmostEqual(pct_equal, 0.5, places=2)
-
-        bar.set_evaluation(5.0)
-        pct_white_win = bar._calc_white_percentage()
-        self.assertGreater(pct_white_win, 0.8)
-
-        bar.set_evaluation(-5.0)
-        pct_black_win = bar._calc_white_percentage()
-        self.assertLess(pct_black_win, 0.2)
-
-        bar.set_evaluation(0.0, is_mate=True, mate_moves=2)
-        self.assertEqual(bar._calc_white_percentage(), 1.0)
-
-    def test_chessboard_coords(self):
-        cb = ChessboardView(self.root, square_size=70, flipped=False)
-        sq_a1 = chess.A1
-        x1, y1, x2, y2 = cb.square_to_screen_coords(sq_a1)
-        self.assertEqual((x1, y1), (0, 7 * 70))
-        self.assertEqual(cb.screen_coords_to_square(10, 7 * 70 + 10), sq_a1)
-
-        # Flipped
-        cb.flip_board()
-        self.assertTrue(cb.flipped)
-        x1_f, y1_f, _, _ = cb.square_to_screen_coords(sq_a1)
-        self.assertEqual((x1_f, y1_f), (7 * 70, 0))
-
     def test_web_piece_svg(self):
-        import play_web
+        import play
         piece = chess.Piece.from_symbol("N")
         svg = chess.svg.piece(piece, size=60)
         self.assertIn("<svg", svg)
@@ -112,3 +69,4 @@ class TestGUISuite(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

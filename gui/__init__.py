@@ -1,3 +1,4 @@
 """
-GUI Package for EvilTwin (Mahix) Chess Engine.
+GUI / Engine Controller Package for EvilTwin (Mahix) Chess Engine.
 """
+
