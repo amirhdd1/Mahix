@@ -1,0 +1,28 @@
+{
+  "engine_under_test": "Mahix-TA_V4 (Pure Texel)",
+  "eval_mode": "pure_texel",
+  "use_nnue": false,
+  "opponent": "Stockfish 19 UCI",
+  "time_control_sec": 0.1,
+  "total_games": 2,
+  "total_elapsed_seconds": 13.371132800006308,
+  "total_score": 2.0,
+  "total_wins": 2,
+  "total_draws": 0,
+  "total_losses": 0,
+  "win_percentage": 100.0,
+  "weighted_opp_elo": 925.0,
+  "estimated_performance_rating": 1723.254077839019,
+  "tier_breakdown": {
+    "0": {
+      "skill": 0,
+      "nominal_elo": 925,
+      "games": 2,
+      "wins": 2,
+      "draws": 0,
+      "losses": 0,
+      "score": 2.0
+    }
+  },
+  "pgn_path": "experiments\\stockfish_benchmark\\mahix_ta_v4_sf_ladder_0_2g_100ms_smoke_test_fixed.pgn"
+}

@@ -1,0 +1,650 @@
+[Event "Mahix Distributed Ladder (Skill 0)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "1"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill0"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Bd7 9. g4 O-O 10. O-O-O Nxd4 11. Bxd4 b5 12. Bxb5 Bxb5 13. Nxb5 Qd7 14. Nc3 Rfc8 15. g5 Ne8 16. Bxg7 Kxg7 17. h4 Rab8 18. Qd4+ Nf6 19. gxf6+ Kg8 20. fxe7 Rc6 21. Nd5 Re8 22. Nf6+ Kh8 23. Nxe8+ Kg8 24. Qg7# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 0)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "2"]
+[White "Stockfish-Skill0"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. g4 Bxg4 10. fxg4 Nxg4 11. Nf3 Rc8 12. Bg5 Qb6 13. Nd5 Qxb2 14. Qd1 Qxa1 15. Nxe7+ Nxe7 16. Qxa1 Bxa1 17. Bh3 Ne5 18. Bxe7 Nxf3+ 19. Kd1 Rc7 20. Bf6 Bxf6 21. Bg2 Nd4 22. Rf1 Rxc2 23. e5 Bg5 24. h3 Rc1# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 0)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "3"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill0"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 h6 9. Nd5 Bxd5 10. exd5 Qd7 11. Qd2 Qa4 12. Be2 Be7 13. Na5 O-O 14. b3 Qa3 15. Nc4 Nxd5 16. Nxa3 Bh4+ 17. Bf2 Bd8 18. Qxd5 Nd7 19. Nc4 Bf6 20. Qxb7 d5 21. O-O-O Rfd8 22. Rxd5 Nf8 23. Nd6 Rab8 24. Qxf7+ Kh8 25. Qh5 e4 26. Nf7+ Kg8 27. Rxd8 Rxd8 28. Nxd8 Bg5+ 29. Kb1 g6 30. Qg4 Be7 31. Qf4 Ne6 32. Qf7+ Kh8 33. Nxe6 e3 34. Qg7# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 0)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "4"]
+[White "Stockfish-Skill0"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qe2 Nbd7 10. Qd2 Rc8 11. g4 Nc5 12. Nxc5 dxc5 13. Qxd8+ Rxd8 14. Rg1 O-O 15. a4 c4 16. g5 Nd7 17. h4 Bc5 18. Nd1 Bd4 19. a5 Nc5 20. h5 f5 21. exf5 Rxf5 22. Rc1 Rxf3 23. Bf2 Rxf2 24. Rg2 Rff8 25. c3 Nb3 26. Rb1 Bc5 27. Rh2 Bf5 28. Bxc4+ Kh8 29. Rg2 Nxa5 30. b4 Nxc4 31. Ra1 Bh3 32. Nb2 Bxg2 33. h6 Rf1+ 34. Ke2 Rd2# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 0)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "5"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill0"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 f5 9. exf6 Rxf6 10. Bg5 Nd7 11. Qh3 Nf5 12. g4 Qa5 13. Ne2 Rh6 14. Bxh6 Nxh6 15. g5 e5 16. Qe6+ Nf7 17. g6 Qd8 18. Qxf7+ Kh8 19. gxh7 exd4 20. Rg1 Qf6 21. Qg8# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 0)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "6"]
+[White "Stockfish-Skill0"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Bg5 Qa5 10. Bf6 Qxc3+ 11. Ke2 Nxd4+ 12. Kd1 Qxa1+ 13. Kd2 Ng6 14. Ne2 Qxh1 15. h4 Nxe2 16. Bxe2 gxf6 17. c3 Qxh4 18. Qxh4 Nxh4 19. g3 Ng6 20. g4 Nxe5 21. f3 d4 22. f4 Ng6 23. Kd1 dxc3 24. Kc2 Nxf4 25. Bd1 Rd8 26. g5 fxg5 27. Be2 Nxe2 28. a4 Rd2+ 29. Kb1 c2+ 30. Kb2 c1=Q+ 31. Kb3 Qc3# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 0)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "7"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill0"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 a6 9. Bxh6 gxh6 10. Qd2 Bg7 11. O-O O-O 12. Na4 Qa7 13. Bd3 Kh8 14. Bb1 a5 15. Qd3 f5 16. exf6 Kg8 17. Qxh7+ Kf7 18. Qg6+ Kg8 19. Qxg7# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 0)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "8"]
+[White "Stockfish-Skill0"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. O-O Nf5 9. Nc3 Nfxd4 10. Re1 Bc5 11. Bd3 Nb4 12. Bb1 Bd7 13. a3 Nbc6 14. b4 Nxf3+ 15. Qxf3 Bd4 16. Bf4 Ne7 17. Ra2 Ng6 18. Rc2 O-O 19. Be3 Bxe3 20. Rxe3 d4 21. Re1 dxc3 22. g3 Rac8 23. Rxc3 Bc6 24. Qh5 Bd5 25. Bxg6 fxg6 26. Qe2 Rxc3 27. Qb2 Rxa3 28. Rb1 Rb3 29. Ra1 Rxb2 30. Rf1 Rb1 31. b5 Qxf2# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 0)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "9"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill0"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 Ng6 7. Bg5 Qb6 8. h4 Ne7 9. O-O-O Bd7 10. Nh3 h6 11. Be3 Qa5 12. Nf4 Na6 13. e5 Rc8 14. g4 b5 15. Kb1 c5 16. Nh5 Kd8 17. Nxg7 c4 18. h5 Rb8 19. g5 Bxc3 20. Qxc3 b4 21. Qe1 Rb6 22. gxh6 Nb8 23. Qh4 Bb5 24. Qf6 Nd7 25. Qxf7 Nf8 26. Bg5 Ra6 27. Bxe7+ Kc8 28. a3 bxa3 29. Bxa3 Kb8 30. Bh3 Nd7 31. Nxe6 c3 32. Rhg1 cxb2 33. Rg8+ Kb7 34. Nc5+ Kc7 35. Bxd7 Be2 36. Bc6+ Kxc6 37. Qb7# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 0)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "10"]
+[White "Stockfish-Skill0"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. a3 Bxc3+ 7. bxc3 Nd7 8. Bd2 Ng6 9. Nh3 e5 10. exd5 Nb6 11. Nf2 Qxd5 12. dxe5 Qxe5+ 13. Be2 Nd5 14. Kf1 Nxc3 15. Nd3 Qf6 16. Qe1 Nxe2 17. Rd1 O-O 18. Qxe2 Bf5 19. Re1 Rfd8 20. Nf4 Rxd2 21. Nh5 Qc3 22. Qe3 Qc4+ 23. Re2 Rd1+ 24. Kf2 Rxh1 25. Ng3 Qh4 26. Qc5 Nf4 27. Qe5 Nxe2 28. f4 Rxh2 29. Qxe2 Qxf4+ 30. Qf3 Qd4+ 31. Ke2 Re8+ 32. Kf1 Qa1+ 33. Qd1 Qxd1+ 34. Kf2 Qe1+ 35. Kf3 Qe3# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 2)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "11"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill2"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Bd7 9. O-O-O Nxd4 10. Bxd4 h5 11. Kb1 Be6 12. Bb5+ Kf8 13. Rhe1 Kg8 14. e5 Bh6 15. Be3 a6 16. Bxh6 Bxa2+ 17. Nxa2 Ne4 18. Rxe4 dxe5 19. Qxd8+ Rxd8 20. Rxd8+ Kh7 21. Rxh8+ Kxh8 22. Bd7 Kh7 23. Bd2 e6 24. Bc8 a5 25. Bxb7 Kg8 26. Bxa5 Kg7 27. Bc3 Kg8 28. Bxe5 g5 29. Rd4 Kf8 30. Bf6 h4 31. Rd8# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 2)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "12"]
+[White "Stockfish-Skill2"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. g4 Bxg4 10. fxg4 Nxg4 11. Bg1 Nxd4 12. Bxd4 Bh6 13. Qd3 Bf4 14. h4 Ne5 15. Qh3 Rc8 16. h5 g5 17. h6 Ng6 18. Qf5 Bg3+ 19. Kd1 Be5 20. Bxe5 dxe5+ 21. Kc1 e6 22. Qf3 f6 23. a4 Qd4 24. Ra3 Nf4 25. Kb1 Kh8 26. Be2 Rf7 27. Rd1 Qc5 28. a5 a6 29. Bf1 Rfc7 30. Na4 Qxa5 31. c4 Rc6 32. Rd7 R6c7 33. Rd1 Rc6 34. Rd7 R6c7 35. Nc3 Qc5 36. Rd2 Rg8 37. Qd1 g4 38. Rd8 Rc8 39. Rxc8 Qxc8 40. Qd6 Qd8 41. c5 Qxd6 42. cxd6 Rd8 43. Nd1 Rxd6 44. Ne3 g3 45. Kc2 Rd8 46. Ng2 Rg8 47. b4 f5 48. exf5 exf5 49. Rc3 Nd5 50. Rc5 Rd8 51. Bc4 Nxb4+ 52. Kb2 Nc6 53. Bd5 Nb4 54. Bc4 Nc6 55. Nh4 Rd4 56. Nxf5 Rd2+ 57. Kc3 g2 58. Kxd2 g1=Q 59. Ne3 Qf2+ 60. Kd3 a5 61. Be6 Nb4+ 62. Kc3 Qxe3+ 63. Kb2 Nd3+ 64. Kc2 Qe2+ 65. Kc3 Nxc5 66. Bd5 b5 67. Bb3 b4# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 2)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "13"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill2"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Nbd7 9. Qd2 Be7 10. g4 b5 11. g5 Nh5 12. O-O-O Nb6 13. Qg2 Rc8 14. Nc5 b4 15. Nxe6 Qd7 16. Bxa6 bxc3 17. Bxc8 Nxc8 18. Nc5 Qc6 19. Qh3 Nb6 20. Qxh5 g6 21. Qh6 cxb2+ 22. Kb1 Nc4 23. Qg7 Bf8 24. Qxh8 Nxe3 25. Rhe1 Nxd1 26. Rxd1 h5 27. Nb3 Qa4 28. Rxd6 Qa3 29. Rd5 f6 30. Qxf6 Qa8 31. Rxe5+ Kd7 32. Qf7+ Be7 33. Rxe7+ Kc8 34. Re8# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 2)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "14"]
+[White "Stockfish-Skill2"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Bf2 b5 10. Nd5 Bxd5 11. exd5 Nbd7 12. c4 Qb8 13. a4 bxc4 14. Nd2 Qxb2 15. Bxc4 O-O 16. Rb1 Qc3 17. Rc1 Qa5 18. O-O Rfb8 19. Be2 Rb4 20. Nc4 Qxa4 21. Ra1 Qb3 22. Qc1 Rc8 23. Rb1 Rbxc4 24. Bxc4 Qxc4 25. Bh4 Qd4+ 26. Bf2 Rxc1 27. Rfxc1 Qxd5 28. Bh4 Nf8 29. f4 Ne4 30. Rd1 Qc5+ 31. Bf2 Nxf2 32. Rf1 Nh3+ 33. Kh1 Qg1+ 34. Rxg1 Nf2# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 2)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "15"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill2"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Nf3 f6 10. exf6 Rxf6 11. Bg5 e5 12. Bxh7+ Kf7 13. Qh4 Qh8 14. Nxe5+ Kf8 15. O-O Nxe5 16. dxe5 Rh6 17. Bxh6 Be6 18. Qf6+ Ke8 19. Qxe6 Qxh7 20. Bg5 g6 21. Rfb1 b5 22. Bxe7 Qxe7 23. Qc6+ Kf7 24. Qxa8 g5 25. Qxd5+ Qe6 26. Qxe6+ Kxe6 27. Rxb5 g4 28. Rxc5 Kf5 29. Re1 Kg6 30. e6 a6 31. e7 Kg7 32. e8=Q Kh7 33. Re7+ Kh6 34. Qh5# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 2)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "16"]
+[White "Stockfish-Skill2"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Bg5 Qa5 10. Ne2 cxd4 11. f4 Nf5 12. Qh3 h6 13. Bxf5 exf5 14. Bh4 Be6 15. O-O dxc3 16. Rf3 Qb5 17. Bf6 Kh7 18. Ng3 Nd4 19. Kh1 gxf6 20. Raf1 Nxf3 21. Ra1 Qb2 22. Nf1 Qxa1 23. Qxf3 fxe5 24. fxe5 Qxa3 25. g4 fxg4 26. Qe3 Bf5 27. Ng3 Bxc2 28. Qf2 Qa1+ 29. Nf1 Bd3 30. Kg2 c2 31. Ne3 Be4+ 32. Kg3 Qxe5+ 33. Kxg4 Rg8+ 34. Kh3 Qh5+ 35. Qh4 Bg2+ 36. Nxg2 Qf5+ 37. Qg4 Qxg4# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 2)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "17"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill2"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qd8 10. O-O Be7 11. Bd3 Bd7 12. Bxf5 exf5 13. h3 O-O 14. Re1 h6 15. Bd2 Be6 16. Rc1 Qd7 17. Nc5 Qc7 18. Rc3 Rfc8 19. Ree3 Bxc5 20. Rxc5 Qd8 21. Qc1 Qe8 22. Rb3 Qe7 23. Rc2 Nd8 24. Rbc3 Rc6 25. Bxh6 gxh6 26. Qxh6 Rxc3 27. Rxc3 f4 28. Qxf4 Kf8 29. Ng5 Nc6 30. Nh7+ Kg7 31. Nf6 Qc7 32. Rg3+ Kf8 33. Rg8+ Ke7 34. Rxa8 Qd8 35. Ng8+ Qxg8 36. Rxg8 f6 37. Qxf6+ Kd7 38. Rg7+ Kc8 39. Qxe6+ Kd8 40. Qg8# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 2)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "18"]
+[White "Stockfish-Skill2"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. g4 Nxg4 9. Kf1 Bc5 10. Rg1 Nxh2+ 11. Nxh2 Bxd4 12. Nc3 Bxe5 13. Nf3 Bf6 14. Rg3 Qd8 15. Bb5 a6 16. Bxc6+ bxc6 17. Bf4 h5 18. Na4 h4 19. Rg2 e5 20. Nxe5 Bxe5 21. Qe1 f6 22. Bxe5 O-O 23. Bh2 Bh3 24. f3 Bxg2+ 25. Kxg2 h3+ 26. Kxh3 Re8 27. Qd1 Qe7 28. Bg3 Rad8 29. Qc2 Qe6+ 30. Kg2 Qe2+ 31. Qxe2 Rxe2+ 32. Kf1 Rc2 33. Rd1 Kf7 34. Rd3 d4 35. b4 Rxa2 36. Nc5 Rb2 37. Rb3 Rxb3 38. Nxb3 Kg6 39. Be1 Kf5 40. Bf2 d3 41. Nd4+ Kf4 42. Ne6+ Kxf3 43. Be1 d2 44. Nd4+ Rxd4 45. Bxd2 Rxd2 46. Ke1 Rd4 47. Kf1 Rd1# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 2)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "19"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill2"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 Ng6 7. Bg5 f6 8. Be3 Ne7 9. O-O-O O-O 10. Nge2 Nd7 11. Nf4 Qa5 12. Nxe6 Re8 13. Bd3 Nb6 14. Nc5 Nc4 15. Bxc4 dxc4 16. Kb1 b6 17. N5a4 Qxa4 18. Nxa4 Nd5 19. Qe2 b5 20. exd5 f5 21. f4 c5 22. Nxc5 Ba5 23. d6 Rb8 24. d7 Rd8 25. Bd2 Bxd2 26. Qe8+ Rxe8 27. dxe8=Q# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 2)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "20"]
+[White "Stockfish-Skill2"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Ne2 Ng6 7. Bg3 dxe4 8. h4 exf3 9. gxf3 Ne7 10. Qd2 Nd7 11. O-O-O Nf5 12. a3 Be7 13. Bf2 Bxh4 14. Nf4 Bxf2 15. Qxf2 Nf6 16. Bh3 Qc7 17. Qd2 Ne7 18. Rde1 Bd7 19. Nd3 O-O-O 20. Ne4 Ng6 21. Nxf6 gxf6 22. Bg4 e5 23. dxe5 Bxg4 24. fxg4 Nxe5 25. Qe3 Nxd3+ 26. cxd3 Kb8 27. Qf3 Qd6 28. Ref1 Qxd3 29. Qxf6 Rhg8 30. Rf3 Qe4 31. Qf5 Qxf5 32. gxf5 Rh8 33. Re3 Rd5 34. Rd1 Rxf5 35. Re7 h5 36. Kc2 Rc5+ 37. Kb1 Rd5 38. Rg1 Rf5 39. Rg7 h4 40. a4 Rf1+ 41. Kc2 h3 42. Rg3 h2 43. Rd7 h1=Q 44. Rgd3 Rf3 45. a5 Rh2+ 46. Kb3 Qd1+ 47. Ka2 Qa4+ 48. Kb1 Qc2+ 49. Ka2 Qxb2# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 4)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "21"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill4"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Nxd4 9. Bxd4 O-O 10. Bb5 e5 11. Bf2 Qc7 12. O-O-O Rd8 13. h4 Be6 14. h5 d5 15. exd5 Bxd5 16. hxg6 Bxf3 17. gxh7+ Kh8 18. Qxd8+ Rxd8 19. Rxd8+ Qxd8 20. gxf3 Nd5 21. Ne4 f5 22. Nd2 Nf4 23. Ba4 Qf6 24. Bb5 a6 25. Bc4 Qg5 26. Rh2 b5 27. Bf1 Qf6 28. c3 Nd5 29. Rh5 Bh6 30. c4 bxc4 31. Bxc4 Nb6 32. Bb3 Qc6+ 33. Kd1 Bxd2 34. Rxf5 Bh6 35. Ke2 Qd6 36. Rf7 Bg7 37. Ra7 Qb8 38. Rxa6 Nc4 39. Rc6 Nd6 40. Rb6 Qc7 41. Bd5 e4 42. fxe4 Nc8 43. Rc6 Qd7 44. b3 Ne7 45. Rc4 Kxh7 46. Bf7 Qg4+ 47. Ke1 Bh6 48. Bc5 Qg5 49. Be6 Qd2+ 50. Kf1 Be3 51. Bxe3 Qxe3 52. Ra4 Kg7 53. Rc4 Ng6 54. Bf5 Ne5 55. Rc7+ Kf6 56. Rc2 Nd3 57. Bg4 Kg5 58. Bh3 Qf3+ 59. Kg1 Qd1+ 60. Bf1 Qxc2 61. Bxd3 Qxd3 62. Kf2 Qd2+ 63. Kf3 Qd3+ 64. Kg2 Kg4 65. e5 Kf4 66. e6 Qd2+ 67. Kg1 Kf3 68. e7 Qf2+ 69. Kh1 Qf1+ 70. Kh2 Qg2# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 4)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "22"]
+[White "Stockfish-Skill4"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. O-O-O Nxd4 10. Qxd4 Ng4 11. Qd3 Nxe3 12. Qxe3 Be6 13. Kb1 Rc8 14. Rd3 Rc5 15. Qd2 Qb6 16. f4 Bxa2+ 17. Kxa2 Ra5+ 18. Kb1 Qa6 19. Na4 Rxa4 20. Ra3 Qc6 21. Rxa4 Qxa4 22. c3 Qxe4+ 23. Bd3 Qc6 24. Rf1 e6 25. g3 Qb6 26. g4 Rc8 27. f5 Bxc3 28. Qe2 Qb3 29. fxg6 hxg6 30. Qf2 Bg7 31. Qd2 Bxb2 32. Bc4 Rxc4 33. Qe3 Qc2+ 34. Ka2 Ra4+ 35. Qa3 Rxa3# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 4)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "23"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill4"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Nbd7 9. g4 Be7 10. Qd2 Qc7 11. g5 Nh5 12. O-O-O Rc8 13. Kb1 Nb6 14. Qf2 Na8 15. Nd5 Bxd5 16. exd5 b5 17. Bh3 Rb8 18. Bg4 Nf4 19. Bxf4 exf4 20. h4 O-O 21. Nd4 Nb6 22. Nc6 f5 23. Nxb8 Nxd5 24. Rxd5 fxg4 25. Nxa6 Qb7 26. Nb4 g3 27. Qe2 Bd8 28. Rhd1 Qf7 29. Rxd6 Qc4 30. Qxc4+ bxc4 31. Rxd8 Rxd8 32. Rxd8+ Kf7 33. Rd7+ Ke6 34. Rd2 h6 35. gxh6 gxh6 36. Nd5 Kf5 37. Re2 Kg6 38. Nxf4+ Kf7 39. c3 Kg8 40. Re6 g2 41. Nxg2 Kg7 42. Nf4 Kh7 43. Rg6 Kh8 44. Nh5 Kh7 45. Rg1 Kh8 46. Nf6 h5 47. Rg8# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 4)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "24"]
+[White "Stockfish-Skill4"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Be2 Nbd7 10. a4 O-O 11. a5 Qb8 12. Qd3 Rc8 13. g3 Kh8 14. Nd5 Bf8 15. O-O g6 16. c4 Bg7 17. Rfd1 Bxd5 18. cxd5 Kg8 19. Rac1 Rxc1 20. Bxc1 Qf8 21. g4 Rc8 22. Be3 Rc7 23. Nd2 Nc5 24. Qb1 Qb8 25. Kg2 Qc8 26. h3 Qd8 27. Qa2 Ne8 28. Rb1 Bf6 29. Bg1 Bg5 30. Nf1 Qf6 31. Ne3 Qf4 32. b4 Nxe4 33. fxe4 Nf6 34. Bf3 Nxe4 35. Nf1 Nc3 36. Qc2 e4 37. Bd1 e3 38. Rb2 Nxd5 39. Qd3 Qe5 40. Qb3 Rc3 41. Bc2 e2 42. Qxc3 Nf4+ 43. Kf2 exf1=Q+ 44. Kxf1 Qe2# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 4)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "25"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill4"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Ng6 9. Nf3 Nc6 10. Bd2 f5 11. Qh5 Qe8 12. g4 Nce7 13. h4 Bd7 14. Rh3 Qc8 15. gxf5 Nxf5 16. Ng5 Nh6 17. Bxg6 cxd4 18. Nxh7 Rf5 19. Nf6+ gxf6 20. Qxh6 Rxe5+ 21. Kd1 Re1+ 22. Kxe1 d3 23. Qh7+ Kf8 24. Qf7# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 4)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "26"]
+[White "Stockfish-Skill4"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Qh5 Nf5 10. Bg5 Qa5 11. Ne2 Ncxd4 12. Bf6 gxf6 13. exf6 Nxe2 14. Qg5+ Kh8 15. Bxf5 Rg8 16. Qe3 Nxc3 17. Bxh7 Ne4+ 18. Kf1 Qb5+ 19. Kg1 Qb2 20. Rf1 Kxh7 21. Qh3+ Kg6 22. Rd1 Qxc2 23. Rf1 e5 24. Qe3 d4 25. Qf3 Bf5 26. h3 Nd2 27. Qe2 Nxf1 28. Qf3 Qb1 29. Qxf5+ Kxf5 30. g4+ Kxf6 31. a4 Ne3+ 32. Kh2 Nxg4+ 33. Kg2 Ne3+ 34. Kh2 Rg2# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 4)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "27"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill4"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Bd7 9. Bxh6 gxh6 10. O-O Ne7 11. Qd2 h5 12. Nd1 Nf5 13. Ne3 Nxe3 14. Qxe3 Rc8 15. Rfc1 Rxc1+ 16. Qxc1 h4 17. h3 h5 18. Bd3 Be7 19. Kh2 a5 20. Qd2 Qb4 21. Qc1 Qb6 22. Qc2 Bc6 23. Rc1 Kd7 24. Rg1 Kc7 25. Rb1 f5 26. Rc1 Rg8 27. Kg1 Re8 28. Qe2 Rh8 29. Bb5 Rc8 30. Bxc6 Kb8 31. Rc2 Rxc6 32. Qd2 a4 33. Kh2 Qb5 34. Qc1 Rc4 35. Kh1 Qc6 36. Rxc4 Qxc4 37. Qxc4 dxc4 38. Nd2 b5 39. Nb1 Kc7 40. Nc3 Kc6 41. Kg1 a3 42. bxa3 Bxa3 43. d5+ exd5 44. Ne2 Bb2 45. e6 Kd6 46. Nf4 d4 47. Kf1 d3 48. Ke1 Ba3 49. Kd1 Ke5 50. e7 Bxe7 51. Ng6+ Kd6 52. Nxe7 Kxe7 53. Kd2 Kd6 54. a3 Kd5 55. Kc3 Ke4 56. Kd2 Ke5 57. Kc3 Ke4 58. Kd2 Kd4 59. Kc1 Kc3 60. Kd1 d2 61. Ke2 Kc2 62. Ke3 d1=Q 63. Kf4 Kb2 64. a4 b4 65. a5 c3 66. Ke5 c2 67. a6 Qe2+ 68. Kf6 c1=Q 69. Kxf5 Qh6 70. f3 Qd3+ 71. Ke5 Qg5+ 72. Ke6 Qdd8 73. g3 Qgd5# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 4)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "28"]
+[White "Stockfish-Skill4"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Be3 Nxe3 10. fxe3 Qxb2 11. Rc1 Bb4 12. Qc2 Qxc2 13. Rxc2 Bd7 14. Bd3 Rc8 15. Ke2 Bxc3 16. Rxc3 Nxd4+ 17. Kd2 Nxf3+ 18. gxf3 Rxc3 19. Kxc3 b6 20. h4 h5 21. f4 Ke7 22. Ba6 Bc8 23. Bd3 Bd7 24. Rg1 Rc8+ 25. Kb2 Kf8 26. Ba6 Rc7 27. Be2 g6 28. Bf3 Ba4 29. Re1 Rc2+ 30. Kb1 Rf2 31. Rc1 Rxf3 32. Rc8+ Kg7 33. Rc3 d4 34. Ra3 b5 35. Rb3 Bxb3 36. Kb2 dxe3 37. axb3 e2 38. Ka2 Rf2 39. b4 e1=Q+ 40. Ka3 Qe3# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 4)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "29"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill4"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 c5 7. O-O-O Bxc3 8. Qxc3 c4 9. h4 Nbc6 10. h5 b5 11. h6 g6 12. Nh3 O-O 13. g4 a5 14. Rh2 b4 15. Qe3 a4 16. a3 Ra6 17. axb4 Ra8 18. g5 a3 19. bxa3 Na7 20. a4 Bd7 21. a5 Nb5 22. c3 Nc6 23. Bg3 Nxa5 24. bxa5 f5 25. gxf6 Rxf6 26. Ng5 Rxa5 27. e5 Rf5 28. f4 Qa8 29. Bh3 Rxg5 30. fxg5 Nxc3 31. Qxc3 Ra3 32. Qb2 Rxg3 33. Bf1 Ra3 34. Rh3 Ra1+ 35. Kd2 Ra2 36. Rb1 Qa7 37. Kc3 Ra3+ 38. Kc2 Ra2 39. Qxa2 Qxa2+ 40. Rb2 Ba4+ 41. Kc1 Qa1+ 42. Rb1 Qxd4 43. Rb8+ Kf7 44. Rf3+ Ke7 45. Rbf8 Qd1+ 46. Kb2 Be8 47. R8f4 Kd8 48. Ka2 Qd2+ 49. Ka3 c3 50. Rb4 c2 51. Rb8+ Kc7 52. Rc8+ Kxc8 53. Ba6+ Kc7 54. Rf1 Qc3+ 55. Ka2 Qd2 56. Kb3 c1=Q 57. Rxc1+ Qxc1 58. Bd3 Qd1+ 59. Kc3 Qc1+ 60. Kb3 Qe3 61. Kc2 Ba4+ 62. Kc3 Be8 63. Kc2 Ba4+ 64. Kc3 Qc1+ 65. Kb4 Bd1 66. Ka5 Qc5+ 67. Bb5 Bb3 68. Ka6 Qb6# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 4)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "30"]
+[White "Stockfish-Skill4"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. h4 c5 7. Ne2 Nbc6 8. exd5 Nxd5 9. dxc5 Bxc3+ 10. bxc3 Qf6 11. Bd6 b6 12. Qd3 Bb7 13. Rb1 Rd8 14. Ng3 Qxc3+ 15. Kf2 Qxd3 16. Bxd3 Nc3 17. Rb3 Nxa2 18. Nf5 g6 19. Ne3 Nab4 20. Ng4 Nxd3+ 21. Rxd3 f5 22. Nh2 bxc5 23. Re1 Kf7 24. Bxc5 Rxd3 25. cxd3 Rd8 26. f4 Rxd3 27. Rc1 Rd2+ 28. Ke3 Rxg2 29. Nf3 Kg8 30. Bd6 Rb2 31. Ng5 Rb3+ 32. Kd2 Rb2+ 33. Ke1 Rg2 34. Rc3 Rg1+ 35. Kf2 Rd1 36. Ba3 Rd2+ 37. Ke1 Rd8 38. Rh3 h6 39. Nf3 Rd3 40. Bc1 Nd4 41. Ng1 Nc2+ 42. Kf2 Rd1 43. Rb3 Ba6 44. Rb8+ Kf7 45. Nf3 Rxc1 46. Rh8 Kg7 47. Re8 Kf7 48. Ra8 Rf1+ 49. Kg2 Ne3+ 50. Kh2 Rf2+ 51. Kg3 Rxf3+ 52. Kh2 Ng4+ 53. Kh1 Bb7 54. Rf8+ Kxf8 55. Kg2 Rd3+ 56. Kf1 Bf3 57. Kg1 Rd1# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 6)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "31"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill6"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Ne5 10. Bb3 a6 11. h4 a5 12. O-O-O b5 13. Ndxb5 h5 14. Kb1 Kh7 15. Bf4 Ne8 16. Bxe5 Bxe5 17. f4 Bg7 18. f5 Be5 19. Bxf7 Rxf7 20. fxg6+ Kg7 21. gxf7 Nf6 22. Qg5+ Kxf7 23. Qxe5 dxe5 24. Rxd8 a4 25. Rf1 a3 26. Nxa3 Bg4 27. Rxa8 e6 28. Nc4 Kg7 29. Ra7+ Kg8 30. Rxf6 Bf5 31. exf5 Kh8 32. Rf8# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 6)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "32"]
+[White "Stockfish-Skill6"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. O-O-O Nxd4 10. Bxd4 Be6 11. g4 Qa5 12. g5 Nh5 13. Bxg7 Kxg7 14. Kb1 Rac8 15. h4 Ng3 16. Rh2 Nxf1 17. Rxf1 f6 18. gxf6+ Rxf6 19. a3 Rxc3 20. Qxc3 Qxc3 21. bxc3 Kh6 22. a4 Bg4 23. Kc1 Rxf3 24. Rhh1 Re3 25. Kd2 Rxe4 26. Rf7 Re2+ 27. Kd3 Re6 28. Rb1 b6 29. Ra1 Bf5+ 30. Kd4 Bxc2 31. c4 Bf5 32. Ra2 Re4+ 33. Kc3 Rxc4+ 34. Kxc4 Be6+ 35. Kb5 Bxf7 36. Re2 e5 37. Kc6 Bb3 38. Re3 Bc2 39. Kxd6 e4 40. Ke5 Kh5 41. Re1 Kg4 42. Rh1 e3 43. a5 e2 44. h5 bxa5 45. hxg6 Bxg6 46. Kd6 Kg3 47. Ra1 Kf2 48. Rc1 e1=Q 49. Rc6 Bf5 50. Rc3 Qxc3 51. Ke7 Qe5+ 52. Kf7 Bg6+ 53. Kg8 Qe7 54. Kh8 Qf8# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 6)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "33"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill6"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Max moves adjudication"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 d5 9. exd5 Bxd5 10. Qd3 Nc6 11. O-O-O Nb4 12. Qd2 Be6 13. Qxd8+ Rxd8 14. Rxd8+ Kxd8 15. Be2 Nfd5 16. Nxd5 Bxd5 17. a3 Bxb3 18. Rd1+ Kc7 19. cxb3 Nc6 20. Bc4 f5 21. Be6 Nd4 22. Bxd4 exd4 23. Rxd4 Bd6 24. Bxf5 g6 25. Rc4+ Kb8 26. Bd3 Rd8 27. Kc2 Rc8 28. g3 Be5 29. Rxc8+ Kxc8 30. f4 Bg7 31. f5 gxf5 32. Bxf5+ Kc7 33. Bxh7 a5 34. Bg8 Kd6 35. Bc4 Bd4 36. Bd3 Bg1 37. h4 Bf2 38. h5 Bxg3 39. Be4 Kc7 40. h6 Bf4 41. h7 Be5 42. Bd5 Bh8 43. Be6 b6 44. Bf5 Be5 45. Bd3 Kd7 46. Bc4 Kd6 47. Kc1 Kd7 48. Bf7 Kd6 49. Kc2 Bd4 50. Bc4 Kc5 51. Bg8 Bf6 52. Bf7 Kd6 53. Bc4 Kc5 54. Bg8 b5 55. Bf7 Bd4 56. Kc1 Bf6 57. Kc2 Bh8 58. Bg6 Bg7 59. Bd3 b4 60. Bf5 Be5 61. Bg6 Bh8 62. Bf5 Kd4 63. axb4 axb4 64. Bh3 Bf6 65. Bg2 Bh8 66. Kd2 Bg7 67. Kc1 Be5 68. Kd2 Bg7 69. Kc1 Kd3 70. Bd5 Bf6 71. Bg2 Kd4 72. Kd2 Bg5+ 73. Ke2 Bf6 74. Kd2 Bh8 75. Kc2 Bf6 76. Ba8 Bg7 77. Bc6 Kc5 78. Bg2 Kd4 79. Ba8 Be5 80. Kd2 Bh8 81. Kc2 Bg7 82. Bc6 Bh8 83. Bg2 Ke3 84. Kb1 Kd4 85. Kc2 Bg7 86. Kb1 Bf6 87. Bh1 Bg7 88. Kc1 Bf6 89. Kd2 Kc5 90. Kc2 Kd4 91. Bf3 Be5 92. Bh5 Ke4 93. Bf7 Bg7 94. Bg8 Bf6 95. Bf7 Bg7 96. Bc4 Kd4 97. Bf7 Kc5 98. Bg6 Bd4 99. Bf7 Be5 100. Bc4 Bg7 101. Bd3 Kd5 102. Bb5 Kc5 103. Bf1 Bh8 104. Bg2 Bg7 105. Bh1 Bh8 106. Bf3 Bf6 107. Bh5 Kd5 108. Bg6 Bd4 109. Bf5 Bh8 110. Kd3 Be5 111. Ke2 Kd6 112. Kd3 Kd5 113. h8=Q Bxh8 114. Kc2 Kd4 115. Bd7 Ke3 116. Bc6 Be5 117. Kc1 Bf4 118. Be8 Bg5 119. Bd7 Kd3+ 120. Kd1 Ke4 121. Kc2 Bf4 122. Ba4 Ke3 123. Bc6 Bg5 124. Bb5 Bf6 125. Bd7 Bd4 126. Bc6 Be5 127. Bd7 Kd4 128. Bc6 Bg7 129. Bd7 Kc5 130. Bf5 Be5 131. Be4 Bh8 132. Bg2 Bg7 133. Bf1 Be5 134. Bg2 Bf4 135. Kd1 Bh6 136. Be4 Kd4 137. Bh1 Kc5 138. Be4 Bg7 139. Kc2 Bh8 140. Bd3 Kd5 141. Bf1 Ke4 142. Bg2+ Kd4 143. Bc6 Be5 144. Bd7 Bf6 145. Kd2 Bh8 146. Ba4 Bf6 147. Bd7 Be7 148. Bb5 Ke4 149. Bd3+ Kf4 150. Kc2 Ke3 1/2-1/2
+
+[Event "Mahix Distributed Ladder (Skill 6)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "34"]
+[White "Stockfish-Skill6"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Nd5 Nbd7 10. Nxe7 Qxe7 11. c4 O-O 12. Na5 Rfc8 13. Nxb7 Rcb8 14. Qxd6 Qe8 15. Na5 Rxb2 16. Qa3 Rab8 17. Bc1 Rc2 18. Qd3 Rxc1+ 19. Rxc1 Qf8 20. c5 Nxc5 21. Qa3 Nfd7 22. Nc4 Rb4 23. Be2 Ra4 24. Qb2 h6 25. Rc2 Qe7 26. O-O Nxe4 27. fxe4 Bxc4 28. Bxc4 Qc5+ 29. Kh1 Rxc4 30. Rxc4 Qxc4 31. Rc1 Qxe4 32. Rc8+ Nf8 33. h3 Qf4 34. Qc1 Qxc1+ 35. Rxc1 e4 36. Kg1 Ne6 37. Rc8+ Kh7 38. Rc6 e3 39. a4 Kg6 40. a5 Kf5 41. Kf1 e2+ 42. Kf2 Nf4 43. g4+ Kg5 44. Rxa6 Nxh3+ 45. Kxe2 Kh4 46. Kd2 Ng5 47. Ke2 Kxg4 48. Rb6 Ne6 49. Rxe6 Kg5 50. Rc6 h5 51. a6 g6 52. a7 Kh4 53. Kf3 Kg5 54. a8=Q f6 55. Rb6 h4 56. Qd8 Kh6 57. Qd6 h3 58. Qf8+ Kh5 59. Qg7 h2 60. Qh8+ Kg5 61. Qxf6+ Kh5 62. Rb5+ Kh6 63. Qh8# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 6)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "35"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill6"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Ng6 9. Nf3 f5 10. exf6 e5 11. Qh5 Rxf6 12. dxe5 Qe8 13. Be3 Rxf3 14. Qxf3 d4 15. cxd4 Qd8 16. O-O-O Be6 17. Bxg6 cxd4 18. Rxd4 Qc7 19. Qxb7 Nd7 20. Qxc7 a5 21. Qc6 Re8 22. Bxe8 Kh8 23. Qxe6 Nc5 24. Qf7 h6 25. Bxh6 gxh6 26. Qf6+ Kg8 27. Rg4+ Kh7 28. Qg7# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 6)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "36"]
+[White "Stockfish-Skill6"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Qh5 g6 10. Qh3 cxd4 11. Qg3 Nf5 12. Bxf5 exf5 13. Ne2 Qa5 14. Bg5 dxc3 15. Bf6 Qa4 16. Qg5 Qxc2 17. Rd1 Nd8 18. h4 Ne6 19. Qe3 Bd7 20. Rxd5 Bc6 21. Rd1 Bxg2 22. Rh2 Qe4 23. Nxc3 Qxe3+ 24. fxe3 Rac8 25. Nb5 Bf3 26. Rb1 f4 27. Be7 Be4 28. Rbb2 Rc1+ 29. Kd2 Rfc8 30. Re2 Bf3 31. Nd6 R8c7 32. exf4 Bxe2 33. Kxe2 Rxe7 34. h5 Nxf4+ 35. Ke3 Nxh5 36. Kd4 Rd1+ 37. Kc4 Rxe5 38. Nxf7 Kxf7 39. Rb4 Re4+ 40. Kb5 Rxb4+ 41. Kxb4 Nf4 42. Kb3 Rc1 43. Ka2 Nd3 44. a4 Kf6 45. Kb3 Rc5 46. Ka2 Rc3 47. Ka1 Ra3+ 48. Kb1 Nf4 49. Kb2 Rxa4 50. Kb3 Re4 51. Ka3 Rc4 52. Kb3 Rc7 53. Kb4 Nd3+ 54. Ka5 Rc4 55. Kb5 Ne5 56. Ka5 Nf7 57. Kb5 Nd6+ 58. Ka5 b6+ 59. Ka6 Ra4# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 6)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "37"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill6"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Ng8 9. Rb1 a6 10. Bf4 Bd7 11. h4 h5 12. Rh3 Nge7 13. Na4 Qa7 14. Kf1 Nf5 15. Bg5 Be7 16. Bxe7 Nfxe7 17. Rc1 Nf5 18. Nc5 Nce7 19. Qb3 b6 20. Nxd7 Kxd7 21. Qa4+ b5 22. Qa3 Qb6 23. Ng5 f6 24. Nf7 Rhc8 25. Rhc3 Rxc3 26. Rxc3 Rf8 27. exf6 gxf6 28. Bxh5 Ng7 29. Bf3 Rxf7 30. g4 b4 31. Qa4+ Nc6 32. Rc1 Qb5+ 33. Qxb5 axb5 34. Rd1 Ne8 35. Kg2 Rh7 36. h5 Ke7 37. Re1 Kd6 38. Rd1 Ke7 39. Rc1 Nxd4 40. Rc8 Nxf3 41. Kxf3 f5 42. gxf5 Rxh5 43. fxe6 Rf5+ 44. Ke2 Nd6 45. Rh8 Kxe6 46. Rh4 Re5+ 47. Kf1 Re4 48. Rh6+ Ke5 49. Kg2 Nf5 50. Rh8 Rf4 51. Rh7 d4 52. Kf1 d3 53. Ke1 Rd4 54. Kd2 Ke4 55. Rh3 Rd6 56. Rh7 Rh6 57. Rb7 Rh2 58. Ke1 Rh1+ 59. Kd2 Rh2 60. Ke1 Rh1+ 61. Kd2 Rf1 62. f3+ Rxf3 63. Ke1 Re3+ 64. Kf1 d2 65. Rd7 Rd3 66. Rxd3 Kxd3 67. Kf2 d1=Q 68. Kg2 Qh5 69. b3 Qd1 70. a3 Ne3+ 71. Kf2 Qe2+ 72. Kg3 Qg4+ 73. Kf2 Qh3 74. axb4 Qg4 75. Ke1 Qh4# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 6)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "38"]
+[White "Stockfish-Skill6"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "1/2-1/2"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "FIVEFOLD_REPETITION"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Bxh6 Qxb2 9. Na3 Qxa3 10. Bf4 Bb4+ 11. Bd2 Bd7 12. O-O Rc8 13. Bc1 Qa5 14. Be3 Ne7 15. Bd3 Rc3 16. Ne1 Bb5 17. Rb1 Bc4 18. Bxc4 Rxc4 19. h3 O-O 20. Nd3 Nf5 21. Rxb4 Nxe3 22. fxe3 Rxb4 23. Nxb4 Qxb4 24. Qc2 Qc4 25. Qb2 Qd3 26. Qc1 Rd8 27. Rf2 Rf8 28. Rc2 h6 29. Rc3 Qb5 30. Kh2 Rb8 31. Rc8+ Rxc8 32. Qxc8+ Kh7 33. Qc2+ g6 34. Qc7 Kg7 35. Qe7 Qa5 36. a4 Qb6 37. Kg3 Qb3 38. Kf2 Qc2+ 39. Kg3 Qe2 40. Kh2 Qf2 41. Qxb7 Qxe3 42. Qxa7 Qf4+ 43. Kh1 g5 44. Qc5 g4 45. Qc3 gxh3 46. Kg1 hxg2 47. Qd3 Qg5 48. Qc2 Qh5 49. Qxg2+ Kf8 50. a5 Qd1+ 51. Kh2 Qxd4 52. Qa2 Qxe5+ 53. Kh1 Qe4+ 54. Kh2 Qf4+ 55. Kg2 Qg4+ 56. Kh1 Qh3+ 57. Kg1 Qg3+ 58. Kh1 Qh3+ 59. Kg1 Qg3+ 60. Kh1 Qh4+ 61. Kg2 Qg5+ 62. Kf1 Qh4 63. Qa3+ Kg8 64. Kg1 Qe1+ 65. Kh2 Qe2+ 66. Kh1 Qe4+ 67. Kg1 Qe1+ 68. Kh2 Qf2+ 69. Kh3 Qf1+ 70. Kh4 Qf6+ 71. Kg3 Qe5+ 72. Kh3 Qh5+ 73. Kg2 Qe2+ 74. Kg1 Qe1+ 75. Kg2 Qe4+ 76. Kf1 d4 77. a6 d3 78. a7 Qh1+ 79. Kf2 Qa8 80. Qa4 h5 81. Qa5 d2 82. Qg5+ Kf8 83. Ke2 d1=Q+ 84. Kxd1 Qf3+ 85. Ke1 Qe4+ 86. Kf2 Qc2+ 87. Kf1 Qb1+ 88. Kg2 Qb2+ 89. Kh3 Qa3+ 90. Kh4 Qxa7 91. Qd8+ Kg7 92. Qg5+ Kh7 93. Qxh5+ Kg8 94. Qg5+ Kh7 95. Qh5+ Kg8 96. Qg5+ Kh7 97. Qh5+ Kg8 98. Qg5+ Kh7 99. Qh5+ Kg8 100. Qg5+ Kh7 101. Qh5+ 1/2-1/2
+
+[Event "Mahix Distributed Ladder (Skill 6)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "39"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill6"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 c5 7. O-O-O Bxc3 8. Qxc3 c4 9. h4 b5 10. Nh3 O-O 11. g4 a5 12. h5 b4 13. Qe3 a4 14. Rh2 Qb6 15. h6 f6 16. hxg7 Rf7 17. g5 b3 18. gxf6 bxa2 19. Qa3 Rxf6 20. Qxa2 a3 21. Be5 axb2+ 22. Qxb2 Qa5 23. Bxc4 dxc4 24. Rg1 Rg6 25. Rhh1 Rxg1+ 26. Rxg1 c3 27. Qb1 Nd7 28. Bd6 Nc6 29. d5 Nd4 30. Nf4 Qa7 31. Re1 Ne2+ 32. Kd1 Nxf4 33. Bxf4 Qd4+ 34. Kc1 Qf2 35. Rd1 Qxf3 36. Bh6 Ne5 37. d6 Qf6 38. Rh1 Qf3 39. Rg1 Qf2 40. Rh1 Nf7 41. Qb8 Rxb8 42. d7 Bxd7 43. Rd1 Ra8 44. Kb1 Qb6+ 45. Kc1 Nxh6 46. Rxd7 Qb5 47. Rd8+ Rxd8 48. e5 Qf1# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 6)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "40"]
+[White "Stockfish-Skill6"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O Nd7 8. Kb1 Ng6 9. Be3 Qa5 10. Qe1 Bxc3 11. Qxc3 Qxc3 12. bxc3 dxe4 13. Kb2 e5 14. h4 exd4 15. Bxd4 c5 16. h5 cxd4 17. hxg6 dxc3+ 18. Kxc3 hxg6 19. Bc4 Nf6 20. Nh3 exf3 21. Rh2 Ng4 22. Rdh1 Nxh2 23. Rxh2 fxg2 24. Ng1 Bf5 25. Bb3 Be4 26. Kc4 Rfe8 27. Ba4 Red8 28. Rh4 Rac8+ 29. Kb4 Bxc2 30. Bxc2 Rxc2 31. Ka3 Rd3+ 32. Kb4 Rc1 33. Ne2 Rb1+ 34. Kc4 Re3 35. a4 Rxe2 36. Rg4 g1=Q 37. Rxg1 Rxg1 38. Kb3 Re3+ 39. Kb4 Rg4+ 40. Kc5 Rc3+ 41. Kd5 Rc8 42. Ke5 Rd8 43. a5 f6+ 44. Ke6 Re4# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 8)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "41"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill8"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Na5 12. Kb1 h5 13. h4 Re8 14. Bh6 Nxb3 15. Nxb3 Bxh6 16. Qxh6 a5 17. g4 Rxc3 18. bxc3 Qc7 19. gxh5 a4 20. hxg6 axb3 21. axb3 Ra8 22. g7 Nh7 23. Kb2 b5 24. Rhg1 b4 25. cxb4 Qa7 26. c4 Ba4 27. bxa4 Qxa4 28. Qd2 Qa2+ 29. Kc3 Ra3+ 30. Kd4 e5+ 31. Kd5 Nf6+ 32. Kxd6 Qxc4 33. Kxe5 Qe6+ 34. Kd4 Qd6+ 35. Kc4 Qe6+ 36. Kb5 Qe5+ 37. Kb6 Rb3 38. Qd6 Nd7+ 39. Qxd7 Qb8+ 40. Kc6 Qa8+ 41. Kc5 Rc3+ 42. Kb6 Qb8+ 43. Qb7 Qe8 44. Rd6 Rb3 45. Ka7 Rb2 46. b5 Rb3 47. Qa8 Ra3+ 48. Ra6 Qxa8+ 49. Kxa8 f5 50. Rxa3 f4 51. Ra6 Kf7 52. g8=Q+ Ke7 53. Rg7# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 8)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "42"]
+[White "Stockfish-Skill8"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. h4 Qc7 11. Bd5 Na5 12. h5 e6 13. hxg6 Nxd5 14. gxh7+ Kh8 15. Bh6 Be5 16. Bxf8 Nxc3 17. Be7 Nxe4 18. fxe4 Qb6 19. c3 Bg7 20. Qg5 Qxb2 21. Rc1 Nc6 22. Bf6 Qxc1+ 23. Qxc1 Bxf6 24. Qf4 Bg7 25. Qxf7 Rd8 26. Rh3 Ne5 27. Qf4 Rc8 28. Rg3 Rc5 29. Qh4 Nf7 30. Rxg7 Kxg7 31. Qe7 Bc8 32. h8=B+ Kxh8 33. Qxf7 Rc4 34. Qf8+ Kh7 35. Qf7+ Kh8 36. Qf6+ Kg8 37. Qf3 Ra4 38. Qg3+ Kf7 39. Qf4+ Ke8 40. Qg3 Bd7 41. a3 Ke7 42. Qh4+ Ke8 43. Qf6 e5 44. Nf5 Rxe4+ 45. Kd2 Bxf5 46. Qxf5 Rf4 47. Qe6+ Kf8 48. g4 Rf2+ 49. Kc1 Kg7 50. Qe7+ Rf7 51. Qd8 Rf6 52. g5 Rf5 53. Kd2 b6 54. c4 Kf7 55. Kd3 Kg7 56. Kd2 Kg6 57. Qg8+ Kh5 58. g6 Rf2+ 59. Ke3 Ra2 60. Qh7+ Kg5 61. g7 Rxa3+ 62. Ke4 d5+ 63. Kxd5 Rd3+ 64. Qxd3 Kf6 65. Qh7 b5 66. g8=R e4 67. Kxe4 bxc4 68. Rg6# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 8)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "43"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill8"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 h5 9. Nd2 Qc7 10. Bd3 b5 11. a4 b4 12. Nd5 Bxd5 13. exd5 Nbd7 14. Be4 Be7 15. O-O Rc8 16. Qe2 Nxe4 17. Nxe4 Nb6 18. Qxa6 Nxd5 19. Qb5+ Qc6 20. Bf2 O-O 21. Rfd1 Nf4 22. Be3 f5 23. Ng3 Qxb5 24. axb5 d5 25. Bxf4 exf4 26. Nxh5 Bc5+ 27. Kh1 Be3 28. b6 Rxc2 29. b7 Rc7 30. Ra8 Rxb7 31. Rxf8+ Kxf8 32. g3 Rd7 33. Nxf4 Bxf4 34. gxf4 d4 35. Kg2 Kf7 36. Kf2 Ke6 37. b3 Rd6 38. Rg1 Kf6 39. Ra1 g5 40. Ke2 gxf4 41. Kd3 Re6 42. Kxd4 Re2 43. Ra6+ Kg7 44. Rb6 Re3 45. Rxb4 Kg6 46. Rb8 Kg5 47. b4 Rxf3 48. b5 Rb3 49. Kc4 f3 50. Rg8+ Kf4 51. Rg1 Rb2 52. Rf1 f2 53. Kc3 Rxb5 54. Rxf2+ Ke3 55. Ra2 Rd5 56. Kc4 Rd7 57. Ra3+ Ke4 58. Ra2 Rc7+ 59. Kb5 Rc8 60. Ra4+ Kf3 61. Ra3+ Kf2 62. Kb4 f4 63. Ra2+ Ke3 64. Ra6 Rf8 65. Ra3+ Kf2 66. Ra2+ Ke3 67. Ra3+ Ke4 68. Ra4 Kd4 69. Kb3+ Ke5 70. Ra5+ Ke4 71. Ra4+ Kd3 72. Rc4 Rb8+ 73. Rb4 Rxb4+ 74. Kxb4 Kd4 75. Kb5 Kd5 76. Kb6 f3 77. Kc7 Ke5 78. Kd8 f2 79. Ke8 Ke6 80. Kf8 Kd6 81. Kg8 f1=Q 82. Kh8 Kd5 83. Kg8 Kd6 84. Kh8 Ke6 85. Kg8 Qf7+ 86. Kh8 Qd7 87. Kg8 Qf7+ 88. Kh8 Ke5 89. h3 Ke6 90. h4 Qa7 91. Kg8 Kf6 92. Kh8 Qb7 93. Kg8 Qf7+ 94. Kh8 Qa7 95. Kg8 Qf7+ 96. Kh8 Qb7 97. Kg8 Qc7 98. Kh8 Qf7 99. h5 Qc7 100. Kg8 Qb8+ 101. Kh7 Qc7+ 102. Kh8 Qa7 103. Kg8 Qb8+ 104. Kh7 Qb7+ 105. Kh8 Qc7 106. Kg8 Qb7 107. Kh8 Qg2 108. Kh7 Qg7# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 8)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "44"]
+[White "Stockfish-Skill8"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. h4 Qc7 11. O-O-O Rc8 12. h5 Nc6 13. h6 g6 14. a3 Na5 15. Nxa5 Qxa5 16. Kb1 Rxc3 17. Qxc3 Qxc3 18. bxc3 d5 19. Bg5 dxe4 20. c4 exf3 21. Rd3 f2 22. Rf3 e4 23. Rxf6 Bxf6 24. Bxf6 Rc8 25. Kb2 e3 26. Bg5 e2 27. Bxe2 Bxc4 28. Bxc4 Rxc4 29. Rd1 f5 30. Be3 Rg4 31. Bxf2 Rxg2 32. Be3 Re2 33. Bg5 Rg2 34. Bc1 f4 35. Bxf4 g5 36. Bc1 Kf7 37. Rd6 a5 38. Bd2 Ke7 39. Rd5 Ke6 40. Rd3 a4 41. Bc1 Rg1 42. Rd8 Kf7 43. Rd6 Rg3 44. Rb6 Rg1 45. Be3 Rg3 46. Bc1 Rg1 47. c4 Rg2+ 48. Kb1 Rg1 49. Kc2 Rg2+ 50. Bd2 Rg4 51. Kd3 Rg1 52. Rxb7+ Kg6 53. c5 Ra1 54. Rb6+ Kh5 55. c6 Rf1 56. Bc3 Rf7 57. Ke4 g4 58. Rb8 g3 59. Bd4 Rc7 60. Rb5+ Kg4 61. Rb6 Rc8 62. Kd5 Rd8+ 63. Kc5 Rg8 64. Rb4 Kh3 65. Rb5 Rg5+ 66. Kb6 Rg6 67. Kb7 Kg4 68. c7 Rg8 69. Re5 Kh3 70. Re4 g2 71. Bf2 g1=Q 72. Bxg1 Kg2 73. Bc5 Kf3 74. Rd4 Kg2 75. Rd8 Rxd8 76. cxd8=Q Kf3 77. Qe7 Kf4 78. Qg7 Kf3 79. Qxh7 Kf4 80. Qe7 Kg3 81. Qf6 Kg4 82. Qe5 Kh3 83. Qe4 Kh2 84. Qg4 Kh1 85. Qg1# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 8)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "45"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill8"]
+[Result "0-1"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 f6 9. Bh6 Rf7 10. exf6 Nf5 11. Bxg7 Nxg7 12. fxg7 e5 13. Qh5 e4 14. Bb5 Qa5 15. Rb1 Nc6 16. Kd1 Ne7 17. Ne2 cxd4 18. cxd4 Qxa3 19. Rf1 Be6 20. Qe5 a6 21. Be8 Rxe8 22. Qxe6 Qa5 23. Re1 b5 24. Ng3 Rd8 25. Re2 Qa4 26. Ke1 Qc4 27. Qxa6 Nc6 28. Rd2 Re8 29. Qa3 e3 30. fxe3 h5 31. Qd3 Qa4 32. Nxh5 Qa2 33. Rxb5 Qa4 34. c3 Qa1+ 35. Rd1 Qa2 36. Qe2 Qa3 37. Qd2 Qe7 38. g3 Qg5 39. Nf4 Rxf4 40. Rxd5 Qg4 41. gxf4 Qg1+ 42. Ke2 Qg2+ 43. Kd3 Qxd5 44. Qf2 Na5 45. Ke2 Rb8 46. f5 Nc4 47. Ke1 Rb2 48. f6 Rxf2 49. Kxf2 Qf5+ 50. Ke1 Qc2 51. e4 Qxe4+ 52. Kf2 Qe3+ 53. Kf1 Qh3+ 54. Ke2 Qe3+ 55. Kf1 Qh3+ 56. Ke1 Qxc3+ 57. Kf2 Qe3+ 58. Kf1 Qf4+ 59. Ke1 Qh4+ 60. Ke2 Qg4+ 61. Ke1 Qg2 62. d5 Qg1+ 63. Ke2 Qe3+ 64. Kf1 Qa3 65. d6 Qf3+ 66. Ke1 Qe4+ 67. Kf2 Qe3+ 68. Kf1 Qf3+ 69. Ke1 Qh1+ 70. Ke2 Qg2+ 71. Kd3 Nb2+ 72. Kd4 Nxd1 73. Ke5 Qe2+ 74. Kd5 Qg4 75. Ke5 Nc3 76. d7 Qxd7 77. h4 Qd5+ 78. Kf4 Qe4+ 79. Kg5 Qd5+ 80. Kf4 Qe4+ 81. Kg5 Ne2 82. f7+ Kxg7 83. f8=Q+ Kxf8 84. h5 Qe5+ 85. Kg4 Qf4+ 86. Kh3 Qg3# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 8)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "46"]
+[White "Stockfish-Skill8"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "1/2-1/2"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "FIVEFOLD_REPETITION"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Qh5 Ng6 10. Be3 Qa5 11. Bd2 cxd4 12. cxd4 Qa4 13. Ne2 Nxd4 14. Nxd4 Qxd4 15. Rb1 Qxe5+ 16. Qe2 Qxe2+ 17. Bxe2 e5 18. h4 Bf5 19. Bd1 Rfc8 20. Rb5 Bxc2 21. Bxc2 Rxc2 22. Rxd5 Rac8 23. Be3 Ra2 24. O-O Rxa3 25. Rb1 b6 26. h5 Nf4 27. Bxf4 exf4 28. Rb4 Ra5 29. Rxa5 bxa5 30. Rxf4 Rc1+ 31. Kh2 Rc5 32. g4 Kf8 33. Kg3 Ke7 34. h6 gxh6 35. Kh4 Rd5 36. Re4+ Kd6 37. f4 f5 38. Rc4 fxg4 39. Kxg4 Rc5 40. Rd4+ Rd5 41. Rc4 Rc5 42. Re4 Rb5 43. Rd4+ Kc6 44. Kf3 Rd5 45. Re4 Kd7 46. Ra4 Kd6 47. Ra2 h5 48. Kg3 Kd7 49. Kg2 Kc6 50. Kg3 Rc5 51. Ra4 Kb5 52. Ra1 a4 53. Kf3 Rc3+ 54. Ke4 a3 55. f5 Rc4+ 56. Ke5 Rc5+ 57. Ke4 Rc4+ 58. Ke5 Rc3 59. f6 Rf3 60. Ke6 Ka4 61. Rg1 a2 62. f7 Kb3 63. Ke7 Kb2 64. Rg2+ Kb3 65. Rg1 Kb2 66. Rg2+ Ka3 67. Rg1 Kb2 68. Rg2+ Kb3 69. Rg1 h4 70. f8=R Rxf8 71. Kxf8 Kb2 72. Rg2+ Ka3 73. Rg1 h3 74. Rh1 h2 75. Kg8 h5 76. Kf7 a5 77. Kg6 h4 78. Kf5 a4 79. Kg5 h3 80. Kf6 Kb4 81. Ra1 Kb3 82. Rh1 a3 83. Kg5 Kb2 84. Rxh2+ Kb1 85. Rh1+ Kc2 86. Rh2+ Kb1 87. Rh1+ Kc2 88. Kg6 Kb2 89. Rh2+ Kb1 90. Rh1+ Kc2 91. Rh2+ Kb1 92. Rh1+ Kc2 93. Rh2+ Kb1 94. Rh1+ Kc2 95. Kg5 Kb2 96. Rh2+ Kb1 97. Rh1+ Kc2 98. Kf5 Kb2 99. Rh2+ Kb1 100. Rh1+ Kc2 101. Kg5 Kb2 102. Rh2+ Kb1 103. Rh1+ Kc2 104. Kf6 Kb2 105. Rh2+ Kb1 106. Rh1+ Kb2 107. Rh2+ Kb1 108. Rh1+ Kb2 109. Rh2+ Kb1 110. Rh1+ Kb2 111. Rh2+ Kb1 112. Rh1+ Kb2 1/2-1/2
+
+[Event "Mahix Distributed Ladder (Skill 8)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "47"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill8"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qc7 10. O-O a6 11. Bf4 b5 12. Nc3 Bd7 13. g4 Nh6 14. h3 Ng8 15. Bg3 Qb7 16. Rc1 Na5 17. Bd3 Nc4 18. Rc2 h6 19. Ne2 Ne7 20. Qa1 Qb6 21. Qc1 Nc6 22. a3 g6 23. Re1 Be7 24. Kg2 Rb8 25. Rf1 a5 26. Bf4 Bf8 27. Rg1 a4 28. Kh2 N6a5 29. h4 Nb3 30. Qe1 Be7 31. h5 Bc6 32. hxg6 fxg6 33. Bxg6+ Kd7 34. Qc3 Rbf8 35. Qd3 b4 36. axb4 Qxb4 37. Rc3 Qa5 38. Rxb3 axb3 39. Qxb3 Qa4 40. Qd3 Bb5 41. b3 Qa6 42. Qc3 Na3 43. Rc1 Rc8 44. Qe3 Bxe2 45. Re1 Rcf8 46. Rxe2 Rxf4 47. Bd3 Rxf3 48. Qxf3 Qb6 49. Qf4 Rb8 50. Bg6 Nb5 51. Rd2 Bg5 52. Qf7+ Be7 53. Qg7 Rc8 54. b4 Nxd4 55. Ra2 Nb5 56. Qxh6 Qd4 57. f4 Rc1 58. Rg2 Nc7 59. Bc2 Qa1 60. Ba4+ Qxa4 61. g5 Qd1 62. Qg6 Qh1+ 63. Kg3 Rc3+ 64. Kf2 Qc1 65. Qb1 Qxb1 66. f5 Qc2+ 67. Kg1 Qc1+ 68. Kh2 Qf4+ 69. Kh1 Qh4+ 70. Rh2 Rc1+ 71. Kg2 Rc2+ 72. Kf3 Qxh2 73. fxe6+ Kd8 74. b5 Rc3+ 75. Kg4 Qg3+ 76. Kh5 Ke8 77. Kg6 Qxg5+ 78. Kh7 Nxe6 79. Kh8 Nf4 80. b6 Qh4+ 81. Kg7 Bb4 82. e6 Rg3# 0-1
+
+[Event "Mahix Distributed Ladder (Skill 8)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "48"]
+[White "Stockfish-Skill8"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Be3 Nxe3 10. fxe3 Qxb2 11. Nb5 Qb4+ 12. Kf2 Qa5 13. Qc1 Qd8 14. Rb1 Be7 15. Rf1 O-O 16. Nc3 Rb8 17. Kg1 Bd7 18. Kh1 Na5 19. Bd3 Nc4 20. a4 Ba3 21. Qe1 Bc6 22. Qg3 h6 23. Ne2 Qa5 24. Nfg1 Nd2 25. Rf6 Nxb1 26. Nf4 Qb4 27. Nh5 g5 28. Rxh6 f6 29. exf6 Rxf6 30. Rxf6 Qf8 31. Qxg5+ Kh8 32. Nf3 Re8 33. Bxb1 Bxa4 34. Nh4 Bc2 35. Rh6+ Qxh6 36. Qxh6+ Bh7 37. Qf6+ Kg8 38. Qg7# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 8)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "49"]
+[White "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Black "Stockfish-Skill8"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O Nd7 8. a3 Ba5 9. Nge2 b5 10. Ng3 b4 11. axb4 e5 12. bxa5 exf4 13. Qxf4 dxe4 14. fxe4 Ng6 15. Qd6 Qxa5 16. Be2 c5 17. Rhf1 Kh8 18. Bb5 Qa1+ 19. Kd2 Qa5 20. dxc5 Rb8 21. Ra1 Qd8 22. Ke1 Qg5 23. c6 Rxb5 24. Nxb5 Nde5 25. Qd2 Qh4 26. Qf2 Nxc6 27. Nxa7 Nce5 28. Nxc8 Rxc8 29. Ra3 Qh6 30. Ra1 Ng4 31. Qe2 N6e5 32. h3 Qb6 33. c3 Ne3 34. Nf5 Nxg2+ 35. Qxg2 Nd3+ 36. Kd1 g6 37. Qd2 gxf5 38. Rxf5 Nxb2+ 39. Ke2 Kg7 40. Rxf7+ Kxf7 41. Qd7+ Kf6 42. Rf1+ Kg6 43. Qf7+ Kg5 44. h4+ Kxh4 45. Rh1+ Kg4 46. Qf5+ Kg3 47. Qg5# 1-0
+
+[Event "Mahix Distributed Ladder (Skill 8)"]
+[Site "Dual-Laptop Ethernet (Worker-1 (Laptop-1))"]
+[Date "2026.10.15"]
+[Round "50"]
+[White "Stockfish-Skill8"]
+[Black "Mahix-NNUE-v12-SelfPlay-QAT"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. a3 Bxc3+ 7. bxc3 Nd7 8. e5 Ng6 9. Bd2 f6 10. h4 fxe5 11. h5 Nh4 12. g4 exd4 13. cxd4 e5 14. Qe2 Qe7 15. f4 e4 16. Qe3 c5 17. f5 O-O 18. Rh3 Nb6 19. dxc5 Nc4 20. Qg5 Qxc5 21. Bc3 d4 22. h6 g6 23. Bb4 Ng2+ 24. Bxg2 Qe5 25. Bxf8 Kxf8 26. Qd8+ Kf7 27. fxg6+ hxg6 28. h7 Bxg4 29. Qxa8 Bxh3 30. Qxb7+ Kf8 31. h8=Q+ Qxh8 32. Qa8+ Kg7 33. Qxh8+ Kxh8 34. Bxh3 Ne3 35. Kd2 Kg7 36. Be6 Kf6 37. Ba2 Nf5 38. a4 Nh4 39. Rf1+ Nf5 40. Ne2 Ke5 41. Rf4 Ng3 42. Rf8 e3+ 43. Ke1 Nxe2 44. Re8+ Kf4 45. Rf8+ Ke5 46. Re8+ Kf4 47. Kxe2 g5 48. Rf8+ Ke4 49. Bc4 g4 50. Ke1 Ke5 51. Be2 Kd6 52. Rd8+ Kc5 53. Rb8 g3 54. Rb5+ Kd6 55. Bf3 Ke6 56. Rg5 Kd6 57. Ke2 Ke7 58. Ke1 g2 59. Rxg2 Kd6 60. Rg5 Ke7 61. Rd5 Ke6 62. Rxd4 Ke5 63. Rd7 Kf4 64. Ke2 Ke5 65. Rh7 Kd4 66. Rb7 Kc3 67. Rxa7 Kxc2 68. Kxe3 Kb3 69. Kd4 Kb4 70. Rb7+ Ka5 71. Bd5 Kxa4 72. Kc4 Ka5 73. Bc6 Ka6 74. Kc5 Ka5 75. Rb1 Ka6 76. Kc4 Ka7 77. Kc5 Ka6 78. Rb8 Ka7 79. Rb2 Ka6 80. Rb7 Ka5 81. Rb8 Ka6 82. Rd8 Ka7 83. Rc8 Ka6 84. Rb8 Ka7 85. Ra8# 1-0
+

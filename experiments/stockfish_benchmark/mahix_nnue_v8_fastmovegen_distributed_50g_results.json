@@ -1,0 +1,53 @@
+{
+  "engine": "Mahix-NNUE-v8-Scratch-SCReLU-MSE",
+  "total_games": 50,
+  "score": 34.5,
+  "win_pct": 69.0,
+  "record": {
+    "wins": 32,
+    "draws": 5,
+    "losses": 13
+  },
+  "estimated_elo": 1653.994958761193,
+  "worker_games": {
+    "Worker-1 (Laptop-1)": 50
+  },
+  "tier_results": {
+    "0": {
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score": 10.0,
+      "games": 10
+    },
+    "2": {
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score": 10.0,
+      "games": 10
+    },
+    "4": {
+      "wins": 6,
+      "draws": 2,
+      "losses": 2,
+      "score": 7.0,
+      "games": 10
+    },
+    "6": {
+      "wins": 5,
+      "draws": 1,
+      "losses": 4,
+      "score": 5.5,
+      "games": 10
+    },
+    "8": {
+      "wins": 1,
+      "draws": 2,
+      "losses": 7,
+      "score": 2.0,
+      "games": 10
+    }
+  },
+  "elapsed_seconds": 1032.0184274000057
+}

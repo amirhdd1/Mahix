@@ -1,0 +1,58 @@
+{
+  "engine": "Mahix-NNUE-v5-2M-Master",
+  "total_games": 50,
+  "score": 33.0,
+  "win_pct": 66.0,
+  "record": {
+    "wins": 33,
+    "draws": 0,
+    "losses": 17
+  },
+  "estimated_elo": 1630.2260073998455,
+  "worker_games": {
+    "Worker-1 (Laptop-1)": 24,
+    "Worker-2 (Laptop-2)": 26
+  },
+  "worker_labeled_positions": {
+    "Worker-1 (Laptop-1)": 164000,
+    "Worker-2 (Laptop-2)": 96000
+  },
+  "tier_results": {
+    "0": {
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score": 10.0,
+      "games": 10
+    },
+    "2": {
+      "wins": 8,
+      "draws": 0,
+      "losses": 2,
+      "score": 8.0,
+      "games": 10
+    },
+    "4": {
+      "wins": 7,
+      "draws": 0,
+      "losses": 3,
+      "score": 7.0,
+      "games": 10
+    },
+    "6": {
+      "wins": 6,
+      "draws": 0,
+      "losses": 4,
+      "score": 6.0,
+      "games": 10
+    },
+    "8": {
+      "wins": 2,
+      "draws": 0,
+      "losses": 8,
+      "score": 2.0,
+      "games": 10
+    }
+  },
+  "elapsed_seconds": 487.4689878000063
+}

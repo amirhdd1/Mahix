@@ -1,0 +1,53 @@
+{
+  "engine": "Mahix-NNUE-v6-KingBucket-2M",
+  "total_games": 50,
+  "score": 30.5,
+  "win_pct": 61.0,
+  "record": {
+    "wins": 30,
+    "draws": 1,
+    "losses": 19
+  },
+  "estimated_elo": 1592.7060911937072,
+  "worker_games": {
+    "Worker-1 (Laptop-1)": 50
+  },
+  "tier_results": {
+    "0": {
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score": 10.0,
+      "games": 10
+    },
+    "2": {
+      "wins": 9,
+      "draws": 0,
+      "losses": 1,
+      "score": 9.0,
+      "games": 10
+    },
+    "4": {
+      "wins": 7,
+      "draws": 0,
+      "losses": 3,
+      "score": 7.0,
+      "games": 10
+    },
+    "6": {
+      "wins": 4,
+      "draws": 0,
+      "losses": 6,
+      "score": 4.0,
+      "games": 10
+    },
+    "8": {
+      "wins": 0,
+      "draws": 1,
+      "losses": 9,
+      "score": 0.5,
+      "games": 10
+    }
+  },
+  "elapsed_seconds": 869.3828901000088
+}

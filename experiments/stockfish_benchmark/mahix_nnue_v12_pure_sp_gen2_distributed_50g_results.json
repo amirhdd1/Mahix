@@ -1,0 +1,68 @@
+{
+  "engine": "Mahix-NNUE-v12-PureNNUE-SelfPlay-Gen2",
+  "selfplay_games_generated": 560,
+  "selfplay_positions_harvested": 28595,
+  "selfplay_worker_games": {
+    "Worker-1 (Laptop-1)": 560
+  },
+  "head_to_head_vs_pre_sp": {
+    "games": 20,
+    "sp_score": 12.0,
+    "sp_wins": 8,
+    "draws": 8,
+    "pre_sp_wins": 4,
+    "win_pct": 60.0,
+    "elo_diff": 70.43650362227247,
+    "elapsed_s": 16.38091749999876
+  },
+  "total_games": 50,
+  "score": 32.0,
+  "win_pct": 64.0,
+  "record": {
+    "wins": 29,
+    "draws": 6,
+    "losses": 15
+  },
+  "estimated_elo": 1614.95098928664,
+  "worker_games": {
+    "Worker-1 (Laptop-1)": 50
+  },
+  "tier_results": {
+    "0": {
+      "wins": 9,
+      "draws": 1,
+      "losses": 0,
+      "score": 9.5,
+      "games": 10
+    },
+    "2": {
+      "wins": 9,
+      "draws": 0,
+      "losses": 1,
+      "score": 9.0,
+      "games": 10
+    },
+    "4": {
+      "wins": 7,
+      "draws": 2,
+      "losses": 1,
+      "score": 8.0,
+      "games": 10
+    },
+    "6": {
+      "wins": 4,
+      "draws": 2,
+      "losses": 4,
+      "score": 5.0,
+      "games": 10
+    },
+    "8": {
+      "wins": 0,
+      "draws": 1,
+      "losses": 9,
+      "score": 0.5,
+      "games": 10
+    }
+  },
+  "elapsed_seconds": 882.5833173999999
+}

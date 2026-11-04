@@ -1,0 +1,54 @@
+{
+  "engine": "Mahix-NNUE-v10-Factorized-4KingBucket-SCReLU",
+  "total_games": 50,
+  "score": 36.0,
+  "win_pct": 72.0,
+  "record": {
+    "wins": 35,
+    "draws": 2,
+    "losses": 13
+  },
+  "estimated_elo": 1679.0697860356197,
+  "worker_games": {
+    "Worker-1 (Laptop-1)": 24,
+    "Worker-2 (Laptop-2)": 26
+  },
+  "tier_results": {
+    "0": {
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score": 10.0,
+      "games": 10
+    },
+    "2": {
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score": 10.0,
+      "games": 10
+    },
+    "4": {
+      "wins": 7,
+      "draws": 0,
+      "losses": 3,
+      "score": 7.0,
+      "games": 10
+    },
+    "6": {
+      "wins": 8,
+      "draws": 0,
+      "losses": 2,
+      "score": 8.0,
+      "games": 10
+    },
+    "8": {
+      "wins": 0,
+      "draws": 2,
+      "losses": 8,
+      "score": 1.0,
+      "games": 10
+    }
+  },
+  "elapsed_seconds": 489.1196501000013
+}

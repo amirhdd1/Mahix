@@ -1,0 +1,26 @@
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 0)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.10.13"]
+[Round "1"]
+[White "Mahix-TA_V4 (Pure Texel)"]
+[Black "Stockfish-Skill0"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Qc7 10. Ncb5 Qa5 11. Nxc6 Qxd2+ 12. Kxd2 bxc6 13. Nxa7 Bd7 14. e5 dxe5 15. Rad1 Rfb8 16. Kc1 Be8 17. Rhe1 e4 18. Bd4 Rb4 19. Be2 Nd5 20. Bxg7 Kxg7 21. a3 Rb7 22. Nc8 exf3 23. Bxf3 Bd7 24. Nxe7 Bg4 25. Bxd5 Bxd1 26. Bxc6 Rba7 27. Bxa8 Bxc2 28. Kxc2 Rc7+ 29. Kb3 Kf8 30. Nd5 Re7 31. Rxe7 Kg7 32. Bc6 Kh6 33. Rxf7 g5 34. Ne7 g4 35. Be4 g3 36. Nd5 Kg5 37. Rxh7 gxh2 38. Rg7+ Kh4 39. Nf6 h1=N 40. Rg4# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 0)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.10.13"]
+[Round "2"]
+[White "Stockfish-Skill0"]
+[Black "Mahix-TA_V4 (Pure Texel)"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. h4 Nxd4 10. Bxd4 e5 11. Bg1 Be6 12. Be3 Qe7 13. g4 Rfc8 14. a3 Qf8 15. g5 Nh5 16. O-O-O Ng3 17. Be2 Rxc3 18. bxc3 Nxh1 19. Qe1 d5 20. Kb2 d4 21. cxd4 exd4 22. Bf4 d3+ 23. c3 dxe2 24. Rd2 Bxc3+ 25. Kxc3 Qxa3+ 26. Kd4 Rd8+ 27. Ke5 Qc3+ 28. Rd4 Qxd4# 0-1
+
