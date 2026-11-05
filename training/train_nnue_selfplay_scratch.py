@@ -137,12 +137,18 @@ def load_jsonl_records(
     for path in paths:
         last_raw_game = None
         last_ply = 10**9
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8", errors="replace") as f:
             for line in f:
                 line = line.strip()
                 if not line:
                     continue
-                rec = json.loads(line)
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    # F2: Skip partially written trailing line if reading while datagen is appending
+                    continue
+                if not isinstance(rec, dict) or "fen" not in rec:
+                    continue
                 fen = rec["fen"]
                 cp_white = float(rec.get("cp", 0))
                 wdl_white = float(rec.get("wdl", 0.5))
@@ -432,6 +438,7 @@ def main():
         help="Output .bin model path",
     )
     parser.add_argument("--epochs", type=int, default=20, help="Number of training epochs (default: 20)")
+    parser.add_argument("--patience", type=int, default=2, help="Early-stopping patience on validation MSE (default: 2)")
     parser.add_argument("--batch-size", type=int, default=1024, help="Base positions per mini-batch (x2 with on-the-fly mirroring, default: 1024)")
     parser.add_argument("--lr", type=float, default=1e-3, help="Initial learning rate (default: 1e-3)")
     parser.add_argument("--lambda-eval", type=float, default=0.75, help="Weight on search eval vs WDL outcome (default: 0.75)")
@@ -517,6 +524,7 @@ def main():
     scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(1, args.epochs), eta_min=args.lr * 0.05)
 
     best_val_mse = float("inf")
+    epochs_no_improve = 0
     for epoch in range(1, args.epochs + 1):
         t0 = time.perf_counter()
         model.train()
@@ -563,7 +571,35 @@ def main():
         )
         if val_mse <= best_val_mse:
             best_val_mse = val_mse
+            epochs_no_improve = 0
             model.export_binary(args.out, output_scale=args.output_scale)
+        else:
+            epochs_no_improve += 1
+            if args.patience > 0 and epochs_no_improve >= args.patience:
+                print(
+                    f"Early stopping triggered after {epoch} epochs (no Val MSE improvement for {args.patience} epochs; best Val MSE: {best_val_mse:.6f}).",
+                    flush=True,
+                )
+                break
+
+    # §4 Material-Symmetry Sanity Check Probe on exported best model
+    probe_fens = [
+        ("Startpos", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"),
+        ("STM missing Queen (White to move, no WQ)", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w KQkq - 0 1"),
+        ("Opp missing Queen (Black to move, no WQ)", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR b KQkq - 0 1"),
+        ("STM missing Queen (Black to move, no BQ)", "rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1"),
+        ("Opp missing Queen (White to move, no BQ)", "rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"),
+    ]
+    wp, bp, tp, _ = encode_fens_compact_int16([f for _, f in probe_fens], np.full(len(probe_fens), 0.5, dtype=np.float32))
+    model.eval()
+    with torch.no_grad():
+        probs = model(wp.to(device), bp.to(device), tp.to(device), use_qat=True).cpu().numpy()
+    print("\n=== Material-Symmetry Sanity Probe (side-to-move cp) ===", flush=True)
+    for (label, _), p in zip(probe_fens, probs):
+        p_clamped = float(max(1e-6, min(1.0 - 1e-6, p)))
+        logit = math.log(p_clamped / (1.0 - p_clamped))
+        cp = round(logit * args.output_scale * CPP_LOGIT_TO_CP)
+        print(f"  {label:42s}: {cp:+5d} cp (win_prob={p_clamped:.4f})", flush=True)
 
 
 if __name__ == "__main__":

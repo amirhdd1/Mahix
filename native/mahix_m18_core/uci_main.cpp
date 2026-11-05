@@ -95,6 +95,7 @@ uint64_t run_perft(Position& pos, int depth) {
 
 std::string find_default_nnue(const char* argv0) {
     std::vector<std::string> rel_candidates = {
+        "models/mahix_nnue_scratch_gen1.bin",
         "models/mahix_nnue_v18_mnn7_frozen_backbone.bin",
         "models/mahix_nnue_v19_mnn7_step3_candidate.bin"
     };
@@ -122,7 +123,7 @@ std::string find_default_nnue(const char* argv0) {
             }
         }
     }
-    return "models/mahix_nnue_v18_mnn7_frozen_backbone.bin";
+    return "models/mahix_nnue_scratch_gen1.bin";
 }
 
 int run_perft_suite() {
@@ -283,6 +284,11 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
     std::atomic<uint64_t> total_nodes{0};
     std::mutex out_mutex;
     auto t_start = std::chrono::high_resolution_clock::now();
+    uint64_t run_id = static_cast<uint64_t>(
+        std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::system_clock::now().time_since_epoch()
+        ).count()
+    );
 
     struct PendingSample {
         std::string fen;
@@ -418,7 +424,7 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                 for (const auto& s : game_samples) {
                     batch_ss << "{\"fen\":\"" << s.fen << "\",\"cp\":" << s.cp_white
                              << ",\"wdl\":" << game_result_white << ",\"ply\":" << s.ply
-                             << ",\"game\":" << g_idx << "}\n";
+                             << ",\"game\":\"" << run_id << "-" << g_idx << "\"}\n";
                 }
                 {
                     std::lock_guard<std::mutex> lock(out_mutex);
@@ -727,8 +733,10 @@ int main(int argc, char* argv[]) {
                         } else {
                             int mtg = (movestogo > 0) ? std::min(movestogo, 40) : 26;
                             int soft_alloc = (usable / mtg) + (my_inc * 3) / 4;
-                            soft_limit_ms = std::max(2, std::min(soft_alloc, usable / 3));
-                            time_limit_ms = std::max(soft_limit_ms, std::min((usable * 3) / 5, soft_limit_ms * 4));
+                            int max_soft = (usable < 1000) ? (usable / 4) : (usable / 3);
+                            int hard_cap = (usable < 1000) ? (usable * 2) / 5 : (usable * 3) / 5;
+                            soft_limit_ms = std::max(2, std::min(soft_alloc, max_soft));
+                            time_limit_ms = std::max(soft_limit_ms, std::min(hard_cap, soft_limit_ms * 4));
                         }
                     }
                 }

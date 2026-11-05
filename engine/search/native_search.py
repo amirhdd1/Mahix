@@ -149,8 +149,9 @@ class NativeSearchEngine:
         if nnue_path is not None:
             self.nnue_path = nnue_path
         else:
-            self.nnue_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v18_mnn7_frozen_backbone.bin")
+            self.nnue_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen1.bin")
             for cand_name in [
+                "mahix_nnue_scratch_gen1.bin",
                 "mahix_nnue_v18_mnn7_frozen_backbone.bin",
                 "mahix_nnue_v19_mnn7_step3_candidate.bin",
                 "mahix_nnue_v17_mnn6_gen11_100pct_sf.bin",

@@ -9,7 +9,7 @@ Usage examples:
        --base-eval models/mahix_nnue_v18_mnn7_frozen_backbone.bin
 
   2. Test dev binary (with search changes) vs base binary:
-     python scripts/run_sprt.py --dev mahix_uci.exe --base tools/fastchess/base_pre_v2_review.exe
+     python scripts/run_sprt.py --dev mahix_uci.exe --base tools/fastchess/base_v4_certified.exe
 """
 
 import argparse
@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--base-eval", default="", help="Optional EvalFile UCI option for base engine")
     parser.add_argument("--tc", default="8+0.08", help="Time control (default: 8+0.08)")
     parser.add_argument("--hash", type=int, default=16, help="Hash size in MB per engine (default: 16)")
+    parser.add_argument("--move-overhead", type=int, default=40, help="MoveOverhead in ms per engine for SPRT stability (default: 40)")
     parser.add_argument("--book", default=DEFAULT_BOOK, help="Path to EPD opening book")
     parser.add_argument("--rounds", type=int, default=20000, help="Number of 2-game rounds (default: 20000)")
     parser.add_argument("--concurrency", type=int, default=3, help="Number of concurrent games (default: 3)")
@@ -66,6 +67,7 @@ def main():
             f"tc={args.tc}",
             f"option.Hash={args.hash}",
             "option.Threads=1",
+            f"option.MoveOverhead={args.move_overhead}",
             "-openings",
             f"file={os.path.abspath(args.book)}",
             "format=epd",
