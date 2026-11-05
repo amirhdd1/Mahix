@@ -18,60 +18,100 @@ if PROJECT_ROOT not in sys.path:
 from engine.search.alpha_beta import SearchResult
 
 # Ensure ONNX Runtime library directory is discoverable by Windows DLL loader
-ort_dir = r"site-packages\onnxruntime\capi"
-if os.path.exists(ort_dir):
+try:
+    import onnxruntime
+    ort_dir = os.path.join(os.path.dirname(onnxruntime.__file__), "capi")
+    if os.path.exists(ort_dir):
+        if hasattr(os, "add_dll_directory"):
+            try:
+                os.add_dll_directory(ort_dir)
+            except Exception:
+                pass
+        os.environ["PATH"] = ort_dir + os.pathsep + os.environ.get("PATH", "")
+except Exception:
+    pass
+
+DLL_PATH = None
+for cand in ["mahix_m18_core.dll", "mahix_core.dll"]:
+    cand_path = os.path.join(PROJECT_ROOT, "native", cand)
+    if os.path.exists(cand_path):
+        DLL_PATH = cand_path
+        break
+
+if DLL_PATH is None:
+    DLL_PATH = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
+
+_dll = None
+if os.path.exists(DLL_PATH):
     try:
-        os.add_dll_directory(ort_dir)
+        _dll = ctypes.CDLL(DLL_PATH)
     except Exception:
-        pass
-    os.environ["PATH"] = ort_dir + os.pathsep + os.environ.get("PATH", "")
-
-DLL_PATH = os.path.join(PROJECT_ROOT, "native", "mahix_core.dll")
-if not os.path.exists(DLL_PATH):
-    raise FileNotFoundError(f"Native core library not found at: {DLL_PATH}. Run python native/build_native.py first.")
-
-_dll = ctypes.CDLL(DLL_PATH)
+        _dll = None
 
 # Function signatures
-_dll.mahix_create_engine.argtypes = [ctypes.c_char_p, ctypes.c_int]
-_dll.mahix_create_engine.restype = ctypes.c_void_p
+if _dll is not None:
+    _dll.mahix_create_engine.argtypes = [ctypes.c_char_p, ctypes.c_int]
+    _dll.mahix_create_engine.restype = ctypes.c_void_p
 
-_dll.mahix_destroy_engine.argtypes = [ctypes.c_void_p]
-_dll.mahix_destroy_engine.restype = None
+    _dll.mahix_destroy_engine.argtypes = [ctypes.c_void_p]
+    _dll.mahix_destroy_engine.restype = None
 
-_dll.mahix_search.argtypes = [
-    ctypes.c_void_p,
-    ctypes.c_char_p,
-    ctypes.c_int,
-    ctypes.c_uint64,
-    ctypes.c_int,
-    ctypes.c_char_p,
-    ctypes.POINTER(ctypes.c_int),
-    ctypes.POINTER(ctypes.c_int),
-    ctypes.POINTER(ctypes.c_uint64),
-]
-_dll.mahix_search.restype = ctypes.c_int
+    _dll.mahix_search.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_char_p,
+        ctypes.c_int,
+        ctypes.c_uint64,
+        ctypes.c_int,
+        ctypes.c_char_p,
+        ctypes.POINTER(ctypes.c_int),
+        ctypes.POINTER(ctypes.c_int),
+        ctypes.POINTER(ctypes.c_uint64),
+    ]
+    _dll.mahix_search.restype = ctypes.c_int
 
-_dll.mahix_request_stop.argtypes = [ctypes.c_void_p]
-_dll.mahix_request_stop.restype = None
+    if hasattr(_dll, "mahix_search_with_moves"):
+        _dll.mahix_search_with_moves.argtypes = [
+            ctypes.c_void_p,
+            ctypes.c_char_p,
+            ctypes.c_char_p,
+            ctypes.c_int,
+            ctypes.c_uint64,
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_uint64),
+        ]
+        _dll.mahix_search_with_moves.restype = ctypes.c_int
 
-_dll.mahix_set_search_policy.argtypes = [ctypes.c_void_p, ctypes.c_int]
-_dll.mahix_set_search_policy.restype = None
+    if hasattr(_dll, "mahix_is_repetition"):
+        _dll.mahix_is_repetition.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
+        _dll.mahix_is_repetition.restype = ctypes.c_int
 
-_dll.mahix_get_search_policy.argtypes = [ctypes.c_void_p]
-_dll.mahix_get_search_policy.restype = ctypes.c_int
+    _dll.mahix_request_stop.argtypes = [ctypes.c_void_p]
+    _dll.mahix_request_stop.restype = None
 
-_dll.mahix_set_use_see.argtypes = [ctypes.c_void_p, ctypes.c_int]
-_dll.mahix_set_use_see.restype = None
+    _dll.mahix_set_search_policy.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    _dll.mahix_set_search_policy.restype = None
 
-_dll.mahix_get_use_see.argtypes = [ctypes.c_void_p]
-_dll.mahix_get_use_see.restype = ctypes.c_int
+    _dll.mahix_get_search_policy.argtypes = [ctypes.c_void_p]
+    _dll.mahix_get_search_policy.restype = ctypes.c_int
 
-_dll.mahix_evaluate_fen.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
-_dll.mahix_evaluate_fen.restype = ctypes.c_int
+    _dll.mahix_set_use_see.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    _dll.mahix_set_use_see.restype = None
 
-_dll.mahix_evaluate_raw_fen.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
-_dll.mahix_evaluate_raw_fen.restype = ctypes.c_float
+    _dll.mahix_get_use_see.argtypes = [ctypes.c_void_p]
+    _dll.mahix_get_use_see.restype = ctypes.c_int
+
+    _dll.mahix_evaluate_fen.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    _dll.mahix_evaluate_fen.restype = ctypes.c_int
+
+    _dll.mahix_evaluate_raw_fen.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    _dll.mahix_evaluate_raw_fen.restype = ctypes.c_float
+
+    if hasattr(_dll, "mahix_set_root_scores"):
+        _dll.mahix_set_root_scores.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)]
+        _dll.mahix_set_root_scores.restype = None
 
 
 class NativeSearchEngine:
@@ -87,6 +127,8 @@ class NativeSearchEngine:
         "fixed_t1": 0,
         "egs": 1,
         "tactical_adaptive": 2,
+        "hybrid": 3,
+        "hce": 4,
     }
 
     def __init__(
@@ -95,20 +137,75 @@ class NativeSearchEngine:
         hash_size_mb: int = 64,
         book: Optional[Any] = None,
         tablebase: Optional[Any] = None,
-        search_policy: str = "fixed_t1",
+        search_policy: str = "tactical_adaptive",
         use_see: bool = True,
+        use_nnue: bool = True,
+        nnue_path: Optional[str] = None,
         dll_path: Optional[str] = None,
         ablation_config: Optional[dict] = None,
     ):
-        self.model_path = model_path or os.path.join(PROJECT_ROOT, "models", "fixed_t1_v1.onnx")
+        self.model_path = model_path if model_path is not None else os.path.join(PROJECT_ROOT, "models", "fixed_t1_v3.onnx")
+        self.use_nnue = use_nnue
+        if nnue_path is not None:
+            self.nnue_path = nnue_path
+        else:
+            self.nnue_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v18_mnn7_frozen_backbone.bin")
+            for cand_name in [
+                "mahix_nnue_v18_mnn7_frozen_backbone.bin",
+                "mahix_nnue_v19_mnn7_step3_candidate.bin",
+                "mahix_nnue_v17_mnn6_gen11_100pct_sf.bin",
+                "mahix_nnue_v16_mnn6_gen10_clean.bin",
+            ]:
+                cand = os.path.join(PROJECT_ROOT, "models", cand_name)
+                if os.path.exists(cand):
+                    try:
+                        with open(cand, "rb") as mf:
+                            if mf.read(4) in (b"MNN1", b"MNN3", b"MNN4", b"MNN5", b"MNN6", b"MNN7"):
+                                self.nnue_path = cand
+                                break
+                    except Exception:
+                        pass
         self.hash_size_mb = hash_size_mb
-        self.book = book
-        self.tablebase = tablebase
+        
+        # Automatic book initialization
+        if book is not False:
+            if book is not None:
+                self.book = book
+            else:
+                try:
+                    from engine.book.opening_book import OpeningBookManager
+                    self.book = OpeningBookManager()
+                except Exception:
+                    self.book = None
+        else:
+            self.book = None
+
+        # Automatic tablebase initialization
+        if tablebase is not False:
+            if tablebase is not None:
+                self.tablebase = tablebase
+            else:
+                try:
+                    from engine.endgame.tablebase import TablebaseManager
+                    self.tablebase = TablebaseManager()
+                except Exception:
+                    self.tablebase = None
+        else:
+            self.tablebase = None
+
         self.search_policy = search_policy.lower()
         self.use_see = use_see
 
-        if dll_path is not None and os.path.exists(dll_path):
-            self._engine_dll = ctypes.CDLL(dll_path)
+        target_dll_path = dll_path if (dll_path and os.path.exists(dll_path)) else None
+        if target_dll_path is None:
+            for cand in ["mahix_m18_core.dll", "mahix_core.dll"]:
+                p = os.path.join(PROJECT_ROOT, "native", cand)
+                if os.path.exists(p):
+                    target_dll_path = p
+                    break
+
+        if target_dll_path is not None and os.path.exists(target_dll_path):
+            self._engine_dll = ctypes.CDLL(target_dll_path)
             self._engine_dll.mahix_create_engine.argtypes = [ctypes.c_char_p, ctypes.c_int]
             self._engine_dll.mahix_create_engine.restype = ctypes.c_void_p
             self._engine_dll.mahix_destroy_engine.argtypes = [ctypes.c_void_p]
@@ -119,6 +216,20 @@ class NativeSearchEngine:
                 ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_uint64)
             ]
             self._engine_dll.mahix_search.restype = ctypes.c_int
+            if hasattr(self._engine_dll, "mahix_search_with_moves"):
+                self._engine_dll.mahix_search_with_moves.argtypes = [
+                    ctypes.c_void_p,
+                    ctypes.c_char_p,
+                    ctypes.c_char_p,
+                    ctypes.c_int,
+                    ctypes.c_uint64,
+                    ctypes.c_int,
+                    ctypes.c_char_p,
+                    ctypes.POINTER(ctypes.c_int),
+                    ctypes.POINTER(ctypes.c_int),
+                    ctypes.POINTER(ctypes.c_uint64),
+                ]
+                self._engine_dll.mahix_search_with_moves.restype = ctypes.c_int
             self._engine_dll.mahix_request_stop.argtypes = [ctypes.c_void_p]
             self._engine_dll.mahix_request_stop.restype = None
             self._engine_dll.mahix_set_search_policy.argtypes = [ctypes.c_void_p, ctypes.c_int]
@@ -129,8 +240,17 @@ class NativeSearchEngine:
             self._engine_dll.mahix_set_use_see.restype = None
             self._engine_dll.mahix_get_use_see.argtypes = [ctypes.c_void_p]
             self._engine_dll.mahix_get_use_see.restype = ctypes.c_int
-        else:
+            self._engine_dll.mahix_evaluate_fen.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+            self._engine_dll.mahix_evaluate_fen.restype = ctypes.c_int
+            self._engine_dll.mahix_evaluate_raw_fen.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+            self._engine_dll.mahix_evaluate_raw_fen.restype = ctypes.c_float
+            if hasattr(self._engine_dll, "mahix_set_root_scores"):
+                self._engine_dll.mahix_set_root_scores.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)]
+                self._engine_dll.mahix_set_root_scores.restype = None
+        elif _dll is not None:
             self._engine_dll = _dll
+        else:
+            raise FileNotFoundError(f"Native core library not found in: {os.path.join(PROJECT_ROOT, 'native')}")
 
         # Instantiate native core instance
         self._handle = self._engine_dll.mahix_create_engine(self.model_path.encode(), self.hash_size_mb)
@@ -140,6 +260,23 @@ class NativeSearchEngine:
         policy_code = self.POLICY_MAP.get(self.search_policy, 0)
         self._engine_dll.mahix_set_search_policy(self._handle, policy_code)
         self._engine_dll.mahix_set_use_see(self._handle, 1 if use_see else 0)
+
+        # Native NNUE Setup
+        if hasattr(self._engine_dll, "mahix_load_nnue"):
+            self._engine_dll.mahix_load_nnue.argtypes = [ctypes.c_char_p]
+            self._engine_dll.mahix_load_nnue.restype = ctypes.c_int
+            self._engine_dll.mahix_evaluate_nnue.argtypes = [ctypes.c_char_p]
+            self._engine_dll.mahix_evaluate_nnue.restype = ctypes.c_int
+            self._engine_dll.mahix_set_use_nnue.argtypes = [ctypes.c_void_p, ctypes.c_int]
+            self._engine_dll.mahix_set_use_nnue.restype = None
+            self._engine_dll.mahix_get_use_nnue.argtypes = [ctypes.c_void_p]
+            self._engine_dll.mahix_get_use_nnue.restype = ctypes.c_int
+
+            if self.use_nnue and os.path.exists(self.nnue_path):
+                self._engine_dll.mahix_load_nnue(self.nnue_path.encode("utf-8"))
+                self._engine_dll.mahix_set_use_nnue(self._handle, 1)
+            else:
+                self._engine_dll.mahix_set_use_nnue(self._handle, 0)
 
         if ablation_config and hasattr(self._engine_dll, "mahix_configure_ablation"):
             self._engine_dll.mahix_configure_ablation.argtypes = [
@@ -154,9 +291,62 @@ class NativeSearchEngine:
                 1 if ablation_config.get("lmr_guard", False) else 0,
                 float(ablation_config.get("uncertainty", 0.040))
             )
+        elif ablation_config and hasattr(self._engine_dll, "mahix_configure_m15"):
+            self._engine_dll.mahix_configure_m15.argtypes = [
+                ctypes.c_void_p, ctypes.c_int, ctypes.c_int
+            ]
+            self._engine_dll.mahix_configure_m15.restype = None
+            self._engine_dll.mahix_configure_m15(
+                self._handle,
+                1 if ablation_config.get("counter_moves", True) else 0,
+                int(ablation_config.get("see_stage_mode", 1))
+            )
 
-        self.nodes = 0
-        self.stop_search = False
+        if hasattr(self._engine_dll, "mahix_load_root_model"):
+            self._engine_dll.mahix_load_root_model.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+            self._engine_dll.mahix_load_root_model.restype = ctypes.c_int
+            self._engine_dll.mahix_set_root_ordering.argtypes = [ctypes.c_void_p, ctypes.c_int]
+            self._engine_dll.mahix_set_root_ordering.restype = None
+
+            if ablation_config and ablation_config.get("root_ordering", False):
+                self._engine_dll.mahix_set_root_ordering(self._handle, 1)
+
+            root_model = ablation_config.get("root_model_path") if ablation_config else None
+            if root_model:
+                if not os.path.isabs(root_model):
+                    root_model = os.path.join(PROJECT_ROOT, root_model)
+                if os.path.exists(root_model):
+                    self._engine_dll.mahix_load_root_model(self._handle, root_model.encode())
+
+        if hasattr(self._engine_dll, "mahix_set_root_scores"):
+            self._engine_dll.mahix_set_root_scores.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)]
+            self._engine_dll.mahix_set_root_scores.restype = None
+
+        if hasattr(self._engine_dll, "mahix_clear_engine"):
+            self._engine_dll.mahix_clear_engine.argtypes = [ctypes.c_void_p]
+            self._engine_dll.mahix_clear_engine.restype = None
+
+        if hasattr(self._engine_dll, "mahix_set_threads"):
+            self._engine_dll.mahix_set_threads.argtypes = [ctypes.c_void_p, ctypes.c_int]
+            self._engine_dll.mahix_set_threads.restype = None
+
+        if hasattr(self._engine_dll, "mahix_get_last_pv"):
+            self._engine_dll.mahix_get_last_pv.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+            self._engine_dll.mahix_get_last_pv.restype = None
+
+    def clear(self):
+        if hasattr(self._engine_dll, "mahix_clear_engine") and self._handle:
+            self._engine_dll.mahix_clear_engine(self._handle)
+
+    def set_threads(self, threads: int):
+        if hasattr(self._engine_dll, "mahix_set_threads") and self._handle:
+            self._engine_dll.mahix_set_threads(self._handle, int(threads))
+
+    def set_root_scores(self, scores_flat: List[int]):
+        if hasattr(self._engine_dll, "mahix_set_root_scores") and self._handle:
+            arr_type = ctypes.c_int * len(scores_flat)
+            c_arr = arr_type(*scores_flat)
+            self._engine_dll.mahix_set_root_scores(self._handle, c_arr)
 
     def set_use_see(self, enable: bool):
         self.use_see = enable
@@ -178,26 +368,50 @@ class NativeSearchEngine:
         if self._handle:
             self._engine_dll.mahix_request_stop(self._handle)
 
+    def evaluate(self, board: chess.Board) -> int:
+        if self._handle:
+            fen = board.fen().encode()
+            if self.use_nnue and hasattr(self._engine_dll, "mahix_evaluate_nnue") and (not self.model_path or self.search_policy in ("frontier", "frontier_nnue")):
+                return int(self._engine_dll.mahix_evaluate_nnue(fen))
+            return int(self._engine_dll.mahix_evaluate_fen(self._handle, fen))
+        return 0
+
     def search(
         self,
         board: chess.Board,
-        max_depth: int = 10,
+        max_depth: int = 32,
         max_nodes: Optional[int] = None,
         time_limit: Optional[float] = None,
         info_callback = None,
+        skip_book: bool = False,
     ) -> SearchResult:
         start_time = time.perf_counter()
         legal_moves = list(board.legal_moves)
         if not legal_moves:
             return SearchResult(None, 0, 0, 0, [], 0.0)
 
-        # 1. Opening book lookup at root
-        if self.book is not None:
+        # 1. Opening book lookup at root (Opening phase moves 1-12)
+        if not skip_book and self.book is not None and board.fullmove_number <= 12:
             book_move = self.book.get_book_move(board)
             if book_move is not None and book_move in legal_moves:
+                book_score = self.evaluate(board)
                 if info_callback:
-                    info_callback(depth=1, score=0, nodes=1, nps=1000, time_ms=1, pv=[book_move])
-                return SearchResult(book_move, 0, 1, 1, [book_move], 0.001)
+                    info_callback(
+                        depth=1,
+                        score=book_score,
+                        nodes=1,
+                        nps=1000,
+                        time_ms=1,
+                        pv=[book_move],
+                    )
+                return SearchResult(
+                    best_move=book_move,
+                    score=book_score,
+                    depth=1,
+                    nodes=1,
+                    pv=[book_move],
+                    time_taken=time.perf_counter() - start_time,
+                )
 
         # 2. Syzygy tablebase root move lookup
         if self.tablebase is not None and len(board.piece_map()) <= 5:
@@ -216,8 +430,8 @@ class NativeSearchEngine:
         # 3. Native search execution
         fen = board.fen().encode()
         if time_limit is not None:
-            # External deadline clamp (230ms for 250ms budget) guarantees zero overshoots under OS jitter
-            ceiling_limit = time_limit * 0.92
+            # Pass nearly the full budget to C++ (leaving 4ms for ctypes return; C++ enforces hard_limit_ms)
+            ceiling_limit = max(time_limit * 0.97, time_limit - 0.004)
             elapsed_so_far = time.perf_counter() - start_time
             remaining_s = max(0.010, ceiling_limit - elapsed_so_far)
             time_ms = int(remaining_s * 1000)
@@ -230,17 +444,37 @@ class NativeSearchEngine:
         out_depth = ctypes.c_int(0)
         out_nodes = ctypes.c_uint64(0)
 
-        ok = self._engine_dll.mahix_search(
-            self._handle,
-            fen,
-            max_depth,
-            nodes_limit,
-            time_ms,
-            out_move_buf,
-            ctypes.byref(out_score),
-            ctypes.byref(out_depth),
-            ctypes.byref(out_nodes),
-        )
+        initial_fen = board.__dict__.get("starting_fen") or board.root().fen()
+        moves_list = [m.uci() for m in board.move_stack]
+        moves_uci_str = " ".join(moves_list) if moves_list else ""
+
+        ok = 0
+        if hasattr(self._engine_dll, "mahix_search_with_moves") and moves_uci_str:
+            ok = self._engine_dll.mahix_search_with_moves(
+                self._handle,
+                initial_fen.encode(),
+                moves_uci_str.encode(),
+                max_depth,
+                nodes_limit,
+                time_ms,
+                out_move_buf,
+                ctypes.byref(out_score),
+                ctypes.byref(out_depth),
+                ctypes.byref(out_nodes),
+            )
+
+        if not ok:
+            ok = self._engine_dll.mahix_search(
+                self._handle,
+                fen,
+                max_depth,
+                nodes_limit,
+                time_ms,
+                out_move_buf,
+                ctypes.byref(out_score),
+                ctypes.byref(out_depth),
+                ctypes.byref(out_nodes),
+            )
 
         elapsed = time.perf_counter() - start_time
         self.nodes = out_nodes.value
@@ -259,6 +493,27 @@ class NativeSearchEngine:
         depth = out_depth.value
         nps = int(self.nodes / max(1e-4, elapsed))
 
+        pv_moves = [best_move]
+        if hasattr(self._engine_dll, "mahix_get_last_pv") and self._handle:
+            try:
+                pv_buf = ctypes.create_string_buffer(256)
+                self._engine_dll.mahix_get_last_pv(self._handle, pv_buf, 256)
+                pv_raw = pv_buf.value.decode("utf-8").strip()
+                if pv_raw:
+                    parsed_pv = []
+                    sim_b = board.copy()
+                    for tok in pv_raw.split():
+                        mv = chess.Move.from_uci(tok)
+                        if mv in sim_b.legal_moves:
+                            parsed_pv.append(mv)
+                            sim_b.push(mv)
+                        else:
+                            break
+                    if parsed_pv:
+                        pv_moves = parsed_pv
+            except Exception:
+                pass
+
         if info_callback:
             info_callback(
                 depth=depth,
@@ -266,7 +521,7 @@ class NativeSearchEngine:
                 nodes=self.nodes,
                 nps=nps,
                 time_ms=int(elapsed * 1000),
-                pv=[best_move],
+                pv=pv_moves,
             )
 
         return SearchResult(
@@ -274,7 +529,7 @@ class NativeSearchEngine:
             score=best_score,
             depth=depth,
             nodes=self.nodes,
-            pv=[best_move],
+            pv=pv_moves,
             time_taken=elapsed,
             start_time=start_time,
             stop_time=start_time + elapsed,

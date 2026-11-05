@@ -1,0 +1,1826 @@
+#include "search.h"
+#include "classical_eval.h"
+#include "nnue.h"
+#include "tactical_detector.h"
+#include "tactical_verifier.h"
+#include "pyrrhic/tbprobe.h"
+#include <algorithm>
+#include <iostream>
+#include <cstring>
+
+namespace mahix {
+
+// MVV-LVA Victim/Attacker scores matching Python
+static const int VICTIM_SCORES[] = {
+    0,     // NO_PIECE_TYPE
+    100,   // PAWN
+    300,   // KNIGHT
+    320,   // BISHOP
+    500,   // ROOK
+    900,   // QUEEN
+    10000  // KING
+};
+
+// Static Exchange Evaluation piece values (Knight = Bishop = 300 to avoid pruning minor trades)
+static const int SEE_PIECE_VALUES[] = {
+    0,     // NO_PIECE_TYPE
+    100,   // PAWN
+    300,   // KNIGHT
+    300,   // BISHOP
+    500,   // ROOK
+    900,   // QUEEN
+    10000  // KING
+};
+
+static int s_lmr_table[64][64];
+static bool s_lmr_initialized = false;
+
+static void init_lmr_table() {
+    if (s_lmr_initialized) return;
+    for (int d = 1; d < 64; ++d) {
+        for (int m = 1; m < 64; ++m) {
+            s_lmr_table[d][m] = static_cast<int>(0.75 + std::log(d) * std::log(m) / 2.25);
+        }
+    }
+    s_lmr_initialized = true;
+}
+
+static inline void apply_history_gravity(int& stat, int bonus) {
+    int clamped = std::max(-16000, std::min(16000, bonus));
+    stat += clamped - stat * std::abs(clamped) / 16384;
+}
+
+static inline uint32_t compute_pawn_corr_index(const Position& pos) {
+    uint64_t k = pos.pawn_key();
+    return static_cast<uint32_t>((k ^ (k >> 32)) & 16383ULL);
+}
+
+static inline uint32_t compute_nonpawn_corr_index(const Position& pos, Color c) {
+    uint64_t k = pos.nonpawn_key(c);
+    return static_cast<uint32_t>((k ^ (k >> 32)) & 16383ULL);
+}
+
+SearchEngine::SearchEngine(Evaluator* evaluator, TranspositionTable* tt)
+    : m_evaluator(evaluator), m_tt(tt), m_cont_history(16 * 64 * 16 * 64, 0) {
+    init_lmr_table();
+    clear_histories();
+    reset_search_stats();
+}
+
+void SearchEngine::stop() {
+    m_stop_search.store(true, std::memory_order_relaxed);
+    for (auto& h : m_helpers) {
+        if (h) h->stop();
+    }
+}
+
+void SearchEngine::clear_histories() {
+    for (int c = 0; c < 2; ++c) {
+        for (int from = 0; from < 64; ++from) {
+            for (int to = 0; to < 64; ++to) {
+                m_history[c][from][to] = 0;
+            }
+        }
+    }
+    for (auto& row : m_countermoves) {
+        row.fill(Move());
+    }
+    std::fill(m_cont_history.begin(), m_cont_history.end(), 0);
+    std::memset(m_cap_history, 0, sizeof(m_cap_history));
+    std::memset(m_pawn_corrhist, 0, sizeof(m_pawn_corrhist));
+    std::memset(m_nonpawn_corrhist, 0, sizeof(m_nonpawn_corrhist));
+    for (auto& h : m_helpers) {
+        if (h) h->clear_histories();
+    }
+}
+
+void SearchEngine::reset_search_stats() {
+    m_nodes = 0;
+    m_completed_best_move = Move();
+    m_completed_best_score = 0;
+    m_completed_depth = 0;
+    for (auto& k : m_killers) {
+        k[0] = Move();
+        k[1] = Move();
+    }
+    // Age history tables by / 2 across moves instead of wiping learned move ordering
+    for (int c = 0; c < 2; ++c) {
+        for (int from = 0; from < 64; ++from) {
+            for (int to = 0; to < 64; ++to) {
+                m_history[c][from][to] /= 2;
+            }
+        }
+    }
+    for (int p = 0; p < 16; ++p) {
+        for (int sq = 0; sq < 64; ++sq) {
+            for (int v = 0; v < 8; ++v) {
+                m_cap_history[p][sq][v] /= 2;
+            }
+        }
+    }
+    m_move_stack.fill(Move());
+    m_piece_stack.fill(NO_PIECE);
+    m_static_eval_stack.fill(VALUE_NONE);
+    m_double_ext_stack.fill(0);
+    if (m_tt && m_thread_id == 0) m_tt->new_search();
+}
+
+int SearchEngine::get_cont_history(int ply, Piece mover, Square to) const {
+    if (mover == NO_PIECE) return 0;
+    int total = 0;
+    int cur_idx = ((static_cast<int>(mover) & 15) << 6) | (to & 63);
+    if (ply >= 1 && ply < 128) {
+        Move pm1 = m_move_stack[ply - 1];
+        Piece pp1 = m_piece_stack[ply - 1];
+        if (!pm1.is_null() && pp1 != NO_PIECE) {
+            int idx1 = (((static_cast<int>(pp1) & 15) << 16) | ((pm1.to() & 63) << 10)) | cur_idx;
+            total += m_cont_history[idx1];
+        }
+    }
+    if (ply >= 2 && ply < 128) {
+        Move pm2 = m_move_stack[ply - 2];
+        Piece pp2 = m_piece_stack[ply - 2];
+        if (!pm2.is_null() && pp2 != NO_PIECE) {
+            int idx2 = (((static_cast<int>(pp2) & 15) << 16) | ((pm2.to() & 63) << 10)) | cur_idx;
+            total += m_cont_history[idx2] / 2;
+        }
+    }
+    if (ply >= 4 && ply < 128) {
+        Move pm4 = m_move_stack[ply - 4];
+        Piece pp4 = m_piece_stack[ply - 4];
+        if (!pm4.is_null() && pp4 != NO_PIECE) {
+            int idx4 = (((static_cast<int>(pp4) & 15) << 16) | ((pm4.to() & 63) << 10)) | cur_idx;
+            total += m_cont_history[idx4] / 4;
+        }
+    }
+    if (ply >= 6 && ply < 128) {
+        Move pm6 = m_move_stack[ply - 6];
+        Piece pp6 = m_piece_stack[ply - 6];
+        if (!pm6.is_null() && pp6 != NO_PIECE) {
+            int idx6 = (((static_cast<int>(pp6) & 15) << 16) | ((pm6.to() & 63) << 10)) | cur_idx;
+            total += m_cont_history[idx6] / 4;
+        }
+    }
+    return total;
+}
+
+void SearchEngine::update_cont_history(int ply, Piece mover, Square to, int bonus) {
+    if (mover == NO_PIECE) return;
+    int cur_idx = ((static_cast<int>(mover) & 15) << 6) | (to & 63);
+    if (ply >= 1 && ply < 128) {
+        Move pm1 = m_move_stack[ply - 1];
+        Piece pp1 = m_piece_stack[ply - 1];
+        if (!pm1.is_null() && pp1 != NO_PIECE) {
+            int idx1 = (((static_cast<int>(pp1) & 15) << 16) | ((pm1.to() & 63) << 10)) | cur_idx;
+            apply_history_gravity(m_cont_history[idx1], bonus);
+        }
+    }
+    if (ply >= 2 && ply < 128) {
+        Move pm2 = m_move_stack[ply - 2];
+        Piece pp2 = m_piece_stack[ply - 2];
+        if (!pm2.is_null() && pp2 != NO_PIECE) {
+            int idx2 = (((static_cast<int>(pp2) & 15) << 16) | ((pm2.to() & 63) << 10)) | cur_idx;
+            apply_history_gravity(m_cont_history[idx2], bonus / 2);
+        }
+    }
+    if (ply >= 4 && ply < 128) {
+        Move pm4 = m_move_stack[ply - 4];
+        Piece pp4 = m_piece_stack[ply - 4];
+        if (!pm4.is_null() && pp4 != NO_PIECE) {
+            int idx4 = (((static_cast<int>(pp4) & 15) << 16) | ((pm4.to() & 63) << 10)) | cur_idx;
+            apply_history_gravity(m_cont_history[idx4], bonus / 4);
+        }
+    }
+    if (ply >= 6 && ply < 128) {
+        Move pm6 = m_move_stack[ply - 6];
+        Piece pp6 = m_piece_stack[ply - 6];
+        if (!pm6.is_null() && pp6 != NO_PIECE) {
+            int idx6 = (((static_cast<int>(pp6) & 15) << 16) | ((pm6.to() & 63) << 10)) | cur_idx;
+            apply_history_gravity(m_cont_history[idx6], bonus / 4);
+        }
+    }
+}
+
+bool SearchEngine::check_limits() {
+    if (is_stopped()) {
+        m_stop_search.store(true, std::memory_order_relaxed);
+        return true;
+    }
+    if (m_max_nodes > 0 && m_nodes >= m_max_nodes) {
+        m_stop_search.store(true, std::memory_order_relaxed);
+        return true;
+    }
+    // Check clock periodically (every 512 nodes) to eliminate QueryPerformanceCounter overhead
+    if (m_has_time_limit && (m_nodes & 511) == 0) {
+        if (std::chrono::high_resolution_clock::now() >= m_deadline) {
+            m_stop_search.store(true, std::memory_order_relaxed);
+            return true;
+        }
+    }
+    return false;
+}
+
+int SearchEngine::score_quiet_base(const Position& pos, Move m, int ply) const {
+    if (ply < MAX_PLY) {
+        if (m == m_killers[ply][0]) return 900000;
+        if (m == m_killers[ply][1]) return 800000;
+    }
+    if (ply > 0 && ply < MAX_PLY) {
+        Move prev = m_move_stack[ply - 1];
+        Piece prev_pc = m_piece_stack[ply - 1];
+        if (!prev.is_null() && prev_pc != NO_PIECE && m == m_countermoves[static_cast<int>(prev_pc) & 15][prev.to()]) {
+            return 750000;
+        }
+    }
+    Square from_sq = m.from();
+    Square to_sq = m.to();
+    Piece mover = pos.piece_at(from_sq);
+    Color c = pos.turn();
+    int hist = m_history[c][from_sq][to_sq] + get_cont_history(ply, mover, to_sq);
+    if (m_thread_id > 0) {
+        uint32_t h_noise = ((m.data * 2654435761U) ^ (static_cast<uint32_t>(m_thread_id) * 2246822519U) ^ (static_cast<uint32_t>(ply) * 3266489917U)) >> 26;
+        hist += static_cast<int>(h_noise) - 32;
+    }
+    if (ply == 0 && m_use_root_ordering) {
+        hist += m_root_scores[from_sq][to_sq];
+    }
+    return hist;
+}
+
+int SearchEngine::score_move_fast(const Position& pos, Move m, int ply, const Bitboard* check_sq, uint8_t& out_needs_see) const {
+    out_needs_see = 0;
+
+    if (m.type() == PROMOTION && m.promotion() == QUEEN) {
+        Piece target_piece = pos.piece_at(m.to());
+        if (target_piece != NO_PIECE) {
+            return 9000000 + VICTIM_SCORES[piece_type(target_piece)];
+        }
+        return 8000000;
+    }
+
+    Square from_sq = m.from();
+    Square to_sq = m.to();
+    Piece mover = pos.piece_at(from_sq);
+    Piece target_piece = pos.piece_at(to_sq);
+
+    if (target_piece != NO_PIECE || m.type() == EN_PASSANT) {
+        PieceType victim = (m.type() == EN_PASSANT) ? PAWN : piece_type(target_piece);
+        PieceType attacker = piece_type(mover);
+        int mvv_lva = VICTIM_SCORES[victim] * 10 - VICTIM_SCORES[attacker];
+        int cap_h = m_cap_history[static_cast<int>(mover) & 15][to_sq][static_cast<int>(victim) & 7] / 16;
+        if (m_use_see && SEE_PIECE_VALUES[victim] < SEE_PIECE_VALUES[attacker]) {
+            out_needs_see = 1;
+        }
+        int base = 2000000 + mvv_lva + cap_h;
+        if (ply == 0 && m_use_root_ordering) {
+            base += m_root_scores[from_sq][to_sq];
+        }
+        return base;
+    }
+
+    PieceType pt = piece_type(mover);
+    if ((check_sq[pt] & square_bb(to_sq)) != 0) {
+        if (m_use_see) {
+            out_needs_see = 2;
+        }
+        return 950000;
+    }
+
+    return score_quiet_base(pos, m, ply);
+}
+
+Move SearchEngine::pick_next_move(const Position& pos, Move* moves, int* scores, uint8_t* needs_see, int idx, int count, int ply) const {
+    while (true) {
+        int best_j = idx;
+        int best_sc = scores[idx];
+        for (int j = idx + 1; j < count; ++j) {
+            if (scores[j] > best_sc) {
+                best_sc = scores[j];
+                best_j = j;
+            }
+        }
+        uint8_t ns = needs_see[best_j];
+        if (ns != 0) {
+            needs_see[best_j] = 0;
+            if (!see_ge(pos, moves[best_j], 0)) {
+                if (ns == 1) {
+                    scores[best_j] -= 2500000;
+                } else {
+                    scores[best_j] = score_quiet_base(pos, moves[best_j], ply);
+                }
+                continue;
+            }
+        }
+        if (best_j != idx) {
+            std::swap(moves[idx], moves[best_j]);
+            std::swap(scores[idx], scores[best_j]);
+            std::swap(needs_see[idx], needs_see[best_j]);
+        }
+        return moves[idx];
+    }
+}
+
+int SearchEngine::score_move(const Position& pos, Move m, Move tt_move, int ply) {
+    if (m == tt_move) return 10000000;
+
+    // Queen promotions: Prioritize at top of tactical tree
+    if (m.type() == PROMOTION && m.promotion() == QUEEN) {
+        Piece target_piece = pos.piece_at(m.to());
+        if (target_piece != NO_PIECE) {
+            return 9000000 + VICTIM_SCORES[piece_type(target_piece)];
+        }
+        return 8000000;
+    }
+
+    Square from_sq = m.from();
+    Square to_sq = m.to();
+    Piece mover = pos.piece_at(from_sq);
+
+    Piece target_piece = pos.piece_at(to_sq);
+    if (target_piece != NO_PIECE || m.type() == EN_PASSANT) {
+        PieceType victim = (m.type() == EN_PASSANT) ? PAWN : piece_type(target_piece);
+        PieceType attacker = piece_type(mover);
+        int mvv_lva = VICTIM_SCORES[victim] * 10 - VICTIM_SCORES[attacker];
+        int cap_h = m_cap_history[static_cast<int>(mover) & 15][to_sq][static_cast<int>(victim) & 7] / 16;
+        bool good_cap = !m_use_see || see_ge(pos, m, 0);
+        int base = (good_cap ? 2000000 : -500000) + mvv_lva + cap_h;
+        if (ply == 0 && m_use_root_ordering) {
+            base += m_root_scores[from_sq][to_sq];
+        }
+        return base;
+    }
+
+    // Safe direct checks: Prioritize ahead of quiet killers ONLY if the checking piece is not hung (SEE >= 0)
+    Square opp_k = pos.king_square(~pos.turn());
+    PieceType pt = piece_type(mover);
+    Bitboard occ = (pos.all_pieces() ^ square_bb(from_sq)) | square_bb(to_sq);
+    bool gives_direct_chk = false;
+    if (pt == KNIGHT) gives_direct_chk = (Bitboards::knight_attacks(to_sq) & square_bb(opp_k)) != 0;
+    else if (pt == BISHOP) gives_direct_chk = (Bitboards::bishop_attacks(to_sq, occ) & square_bb(opp_k)) != 0;
+    else if (pt == ROOK) gives_direct_chk = (Bitboards::rook_attacks(to_sq, occ) & square_bb(opp_k)) != 0;
+    else if (pt == QUEEN) gives_direct_chk = (Bitboards::queen_attacks(to_sq, occ) & square_bb(opp_k)) != 0;
+    else if (pt == PAWN) gives_direct_chk = (Bitboards::pawn_attacks(pos.turn(), to_sq) & square_bb(opp_k)) != 0;
+
+    if (gives_direct_chk && (!m_use_see || see_ge(pos, m, 0))) {
+        return 950000;
+    }
+
+    if (ply < 128) {
+        if (m == m_killers[ply][0]) return 900000;
+        if (m == m_killers[ply][1]) return 800000;
+    }
+
+    if (ply > 0 && ply < 128) {
+        Move prev = m_move_stack[ply - 1];
+        Piece prev_pc = m_piece_stack[ply - 1];
+        if (!prev.is_null() && prev_pc != NO_PIECE && m == m_countermoves[static_cast<int>(prev_pc) & 15][prev.to()]) {
+            return 750000;
+        }
+    }
+
+    Color c = pos.turn();
+    int hist = m_history[c][from_sq][to_sq] + get_cont_history(ply, mover, to_sq);
+    if (m_thread_id > 0) {
+        uint32_t h_noise = ((m.data * 2654435761U) ^ (static_cast<uint32_t>(m_thread_id) * 2246822519U) ^ (static_cast<uint32_t>(ply) * 3266489917U)) >> 26;
+        hist += static_cast<int>(h_noise) - 32;
+    }
+    if (ply == 0 && m_use_root_ordering) {
+        hist += m_root_scores[from_sq][to_sq];
+    }
+    return hist;
+}
+
+void SearchEngine::order_moves_buf(Position& pos, Move* moves, int count, Move tt_move, int ply) {
+    if (count <= 1) return;
+    const int n = (count < 256) ? count : 256;
+    std::pair<int, Move> scored_buf[256];
+    for (int i = 0; i < n; ++i) {
+        scored_buf[i] = {score_move(pos, moves[i], tt_move, ply), moves[i]};
+    }
+    std::sort(scored_buf, scored_buf + n, [](const auto& a, const auto& b) {
+        return a.first > b.first;
+    });
+    for (int i = 0; i < n; ++i) {
+        moves[i] = scored_buf[i].second;
+    }
+}
+
+void SearchEngine::order_moves(Position& pos, std::vector<Move>& moves, Move tt_move, int ply) {
+    if (moves.size() <= 1) return;
+    order_moves_buf(pos, moves.data(), static_cast<int>(moves.size()), tt_move, ply);
+}
+
+bool SearchEngine::see_ge(const Position& pos, Move m, int threshold) const {
+    if (m.is_null()) return 0 >= threshold;
+    if (m.type() == CASTLING) return 0 >= threshold;
+    if (m.type() == PROMOTION) return true; // Queen promotions are highly valuable
+
+    Square from_sq = m.from();
+    Square to_sq = m.to();
+    Color us = pos.turn();
+
+    Piece mover = pos.piece_at(from_sq);
+    Piece target = pos.piece_at(to_sq);
+
+    PieceType captured_type = NO_PIECE_TYPE;
+    if (m.type() == EN_PASSANT) {
+        captured_type = PAWN;
+    } else if (target != NO_PIECE) {
+        captured_type = piece_type(target);
+    }
+
+    int P[32];
+    P[0] = SEE_PIECE_VALUES[captured_type];
+
+    // If initial capture alone does not meet threshold, we can never reach threshold
+    if (P[0] < threshold) {
+        return false;
+    }
+
+    int current_target_val = SEE_PIECE_VALUES[piece_type(mover)];
+
+    // If initial capture minus our attacker's value still meets threshold,
+    // we are guaranteed to meet threshold even in the worst-case recapture.
+    if (P[0] - current_target_val >= threshold) {
+        return true;
+    }
+
+    Bitboard occ = pos.all_pieces() ^ square_bb(from_sq);
+    if (m.type() == EN_PASSANT) {
+        Square ep_sq = make_square(file_of(to_sq), rank_of(from_sq));
+        occ ^= square_bb(ep_sq);
+    }
+
+    Color side = ~us;
+    int k = 0;
+
+    while (true) {
+        Square next_from = -1;
+        PieceType next_attacker_type = NO_PIECE_TYPE;
+
+        // 1. Pawn
+        Bitboard pawns = Bitboards::pawn_attacks(~side, to_sq) & pos.pieces(PAWN, side) & occ;
+        if (pawns) {
+            next_from = lsb(pawns);
+            next_attacker_type = PAWN;
+        } else {
+            // 2. Knight
+            Bitboard knights = Bitboards::knight_attacks(to_sq) & pos.pieces(KNIGHT, side) & occ;
+            if (knights) {
+                next_from = lsb(knights);
+                next_attacker_type = KNIGHT;
+            } else {
+                // 3. Bishop
+                Bitboard bishops = Bitboards::bishop_attacks(to_sq, occ) & pos.pieces(BISHOP, side) & occ;
+                if (bishops) {
+                    next_from = lsb(bishops);
+                    next_attacker_type = BISHOP;
+                } else {
+                    // 4. Rook
+                    Bitboard rooks = Bitboards::rook_attacks(to_sq, occ) & pos.pieces(ROOK, side) & occ;
+                    if (rooks) {
+                        next_from = lsb(rooks);
+                        next_attacker_type = ROOK;
+                    } else {
+                        // 5. Queen
+                        Bitboard queens = Bitboards::queen_attacks(to_sq, occ) & pos.pieces(QUEEN, side) & occ;
+                        if (queens) {
+                            next_from = lsb(queens);
+                            next_attacker_type = QUEEN;
+                        } else {
+                            // 6. King
+                            Bitboard kings = Bitboards::king_attacks(to_sq) & pos.pieces(KING, side) & occ;
+                            if (kings) {
+                                Color opp = ~side;
+                                Bitboard opp_attackers =
+                                    (Bitboards::pawn_attacks(~opp, to_sq) & pos.pieces(PAWN, opp) & occ) |
+                                    (Bitboards::knight_attacks(to_sq) & pos.pieces(KNIGHT, opp) & occ) |
+                                    (Bitboards::bishop_attacks(to_sq, occ) & (pos.pieces(BISHOP, opp) | pos.pieces(QUEEN, opp)) & occ) |
+                                    (Bitboards::rook_attacks(to_sq, occ) & (pos.pieces(ROOK, opp) | pos.pieces(QUEEN, opp)) & occ) |
+                                    (Bitboards::king_attacks(to_sq) & pos.pieces(KING, opp) & occ);
+
+                                if (!opp_attackers) {
+                                    next_from = lsb(kings);
+                                    next_attacker_type = KING;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if (next_attacker_type == NO_PIECE_TYPE) {
+            break;
+        }
+
+        k++;
+        P[k] = current_target_val;
+        current_target_val = SEE_PIECE_VALUES[next_attacker_type];
+        occ ^= square_bb(next_from);
+        side = ~side;
+    }
+
+    int current_val = 0;
+    for (int i = k; i >= 1; --i) {
+        current_val = std::max(0, P[i] - current_val);
+    }
+    int see_score = P[0] - current_val;
+    return see_score >= threshold;
+}
+
+inline void SearchEngine::ensure_accumulator(int ply) {
+    if (m_acc_stack[ply].computed) return;
+    int k = ply - 1;
+    while (k > 0 && !m_acc_stack[k].computed) {
+        --k;
+    }
+    for (int p = k + 1; p <= ply; ++p) {
+        Accumulator& dst = m_acc_stack[p];
+        const Accumulator& src = m_acc_stack[p - 1];
+        if (dst.dirty_moving == NO_PIECE) {
+            NNUE::copy_active(dst, src);
+        } else {
+            NNUE::apply_lazy_move(dst, src, dst.dirty_move, dst.dirty_moving, dst.dirty_captured);
+        }
+    }
+}
+
+inline void SearchEngine::push_lazy_acc(const Position& pos, int ply, Move m, Piece mover, Piece captured) {
+    if (!m_use_nnue || !NNUE::is_loaded() || ply + 1 >= MAX_PLY) return;
+    if (NNUE::needs_king_bucket_refresh(mover, m)) {
+        ensure_accumulator(ply);
+        NNUE::update_move(m_acc_stack[ply + 1], m_acc_stack[ply], pos, m);
+    } else {
+        Accumulator& next_acc = m_acc_stack[ply + 1];
+        next_acc.computed = false;
+        next_acc.dirty_move = m;
+        next_acc.dirty_moving = mover;
+        next_acc.dirty_captured = captured;
+    }
+}
+
+int SearchEngine::evaluate_nnue_node(const Position& pos, int ply) {
+    Bitboard w_all = pos.pieces(WHITE);
+    Bitboard b_all = pos.pieces(BLACK);
+    if ((b_all & (b_all - 1)) == 0 && (w_all & (w_all - 1)) != 0) {
+        int w_mat = 100 * popcount(pos.pieces(PAWN, WHITE))
+                  + 320 * popcount(pos.pieces(KNIGHT, WHITE))
+                  + 340 * popcount(pos.pieces(BISHOP, WHITE))
+                  + 500 * popcount(pos.pieces(ROOK, WHITE))
+                  + 950 * popcount(pos.pieces(QUEEN, WHITE));
+        if (w_mat >= 100 && (w_mat >= 500 || popcount(pos.pieces(PAWN, WHITE)) >= 1 || popcount(pos.pieces(BISHOP, WHITE)) >= 2 || (pos.pieces(BISHOP, WHITE) && pos.pieces(KNIGHT, WHITE)))) {
+            int bk = static_cast<int>(pos.king_square(BLACK));
+            int wk = static_cast<int>(pos.king_square(WHITE));
+            int bk_f = bk & 7, bk_r = bk >> 3;
+            int wk_f = wk & 7, wk_r = wk >> 3;
+            int center_dist = std::max(std::abs(2 * bk_f - 7), std::abs(2 * bk_r - 7));
+            int king_dist = std::max(std::abs(wk_f - bk_f), std::abs(wk_r - bk_r));
+            int sc = 1500 + w_mat + center_dist * 45 + (7 - king_dist) * 35;
+            return (pos.turn() == WHITE) ? sc : -sc;
+        }
+    } else if ((w_all & (w_all - 1)) == 0 && (b_all & (b_all - 1)) != 0) {
+        int b_mat = 100 * popcount(pos.pieces(PAWN, BLACK))
+                  + 320 * popcount(pos.pieces(KNIGHT, BLACK))
+                  + 340 * popcount(pos.pieces(BISHOP, BLACK))
+                  + 500 * popcount(pos.pieces(ROOK, BLACK))
+                  + 950 * popcount(pos.pieces(QUEEN, BLACK));
+        if (b_mat >= 100 && (b_mat >= 500 || popcount(pos.pieces(PAWN, BLACK)) >= 1 || popcount(pos.pieces(BISHOP, BLACK)) >= 2 || (pos.pieces(BISHOP, BLACK) && pos.pieces(KNIGHT, BLACK)))) {
+            int wk = static_cast<int>(pos.king_square(WHITE));
+            int bk = static_cast<int>(pos.king_square(BLACK));
+            int wk_f = wk & 7, wk_r = wk >> 3;
+            int bk_f = bk & 7, bk_r = bk >> 3;
+            int center_dist = std::max(std::abs(2 * wk_f - 7), std::abs(2 * wk_r - 7));
+            int king_dist = std::max(std::abs(wk_f - bk_f), std::abs(wk_r - bk_r));
+            int sc = 1500 + b_mat + center_dist * 45 + (7 - king_dist) * 35;
+            return (pos.turn() == BLACK) ? sc : -sc;
+        }
+    }
+
+    ensure_accumulator(ply);
+    Bitboard occ = w_all | b_all;
+    return NNUE::evaluate(m_acc_stack[ply], pos.turn(), popcount(occ));
+}
+
+int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qply) {
+    m_nodes++;
+    if (check_limits()) return 0;
+
+    if (ply > 0 && (pos.is_repetition_draw(ply) || pos.is_insufficient_material())) {
+        return 0;
+    }
+
+    if (ply >= MAX_PLY - 1 || ply >= 64) {
+        int safe_ply = std::min(ply, MAX_PLY - 1);
+        if (m_use_nnue && NNUE::is_loaded()) {
+            return evaluate_nnue_node(pos, safe_ply);
+        }
+        return ClassicalEval::evaluate(pos);
+    }
+
+    bool in_check = pos.is_check();
+    if (!in_check && pos.halfmove_clock() >= 100) {
+        return 0;
+    }
+
+    uint64_t key = pos.hash();
+    int orig_alpha = alpha;
+    TTEntry q_tt_entry;
+    int q_tt_val = 0;
+    Move q_tt_move;
+    bool q_tt_hit = false;
+    if (m_tt) {
+        q_tt_hit = m_tt->probe_entry(key, q_tt_entry, q_tt_val, ply);
+        if (q_tt_hit) {
+            q_tt_move = q_tt_entry.best_move;
+            if (q_tt_entry.flag == FLAG_EXACT ||
+                (q_tt_entry.flag == FLAG_LOWERBOUND && q_tt_val >= beta) ||
+                (q_tt_entry.flag == FLAG_UPPERBOUND && q_tt_val <= alpha)) {
+                return q_tt_val;
+            }
+        }
+    }
+
+    Color us = pos.turn();
+
+    if (in_check) {
+        Move evasions[256];
+        int num_evasions = pos.generate_legal_moves_buf(evasions, false);
+        if (num_evasions == 0) {
+            return -MATE_SCORE + ply;
+        }
+        if (pos.halfmove_clock() >= 100) {
+            return 0;
+        }
+
+        Square opp_k = pos.king_square(~us);
+        Bitboard occ_all = pos.all_pieces();
+        Bitboard b_chk = Bitboards::bishop_attacks(opp_k, occ_all);
+        Bitboard r_chk = Bitboards::rook_attacks(opp_k, occ_all);
+        const Bitboard check_sq[7] = {
+            0ULL,
+            Bitboards::pawn_attacks(~us, opp_k),
+            Bitboards::knight_attacks(opp_k),
+            b_chk,
+            r_chk,
+            b_chk | r_chk,
+            0ULL
+        };
+
+        bool has_tt_first = false;
+        if (!q_tt_move.is_null()) {
+            for (int i = 0; i < num_evasions; ++i) {
+                if (evasions[i] == q_tt_move) {
+                    std::swap(evasions[0], evasions[i]);
+                    has_tt_first = true;
+                    break;
+                }
+            }
+        }
+        int ev_scores[256];
+        uint8_t ev_needs_see[256];
+        bool ev_scored = false;
+
+        int best_score = -INF;
+        Move best_move;
+        UndoInfo undo;
+        for (int i = 0; i < num_evasions; ++i) {
+            Move m;
+            if (i == 0 && has_tt_first) {
+                m = evasions[0];
+            } else {
+                if (!ev_scored) {
+                    for (int k = i; k < num_evasions; ++k) {
+                        ev_scores[k] = score_move_fast(pos, evasions[k], ply, check_sq, ev_needs_see[k]);
+                    }
+                    ev_scored = true;
+                }
+                m = pick_next_move(pos, evasions, ev_scores, ev_needs_see, i, num_evasions, ply);
+            }
+
+            if (is_stopped()) return 0;
+            if (m_has_time_limit && (m_nodes & 511) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline) {
+                m_stop_search = true;
+                return 0;
+            }
+
+            Piece mover = pos.piece_at(m.from());
+            Piece cap = pos.piece_at(m.to());
+            m_move_stack[ply] = m;
+            m_piece_stack[ply] = mover;
+            push_lazy_acc(pos, ply, m, mover, cap);
+
+            pos.make_move(m, undo);
+            if (m_tt) m_tt->prefetch(pos.hash());
+            int score = -quiescence(pos, -beta, -alpha, ply + 1, qply + 1);
+            pos.unmake_move(m, undo);
+
+            if (is_stopped()) return 0;
+            if (score > best_score) {
+                best_score = score;
+                best_move = m;
+                if (score > alpha) {
+                    alpha = score;
+                    if (score >= beta) {
+                        if (m_tt) m_tt->store(key, 0, FLAG_LOWERBOUND, best_score, best_move, ply);
+                        return best_score;
+                    }
+                }
+            }
+        }
+        if (m_tt && !is_stopped()) {
+            uint8_t flag = (best_score <= orig_alpha) ? FLAG_UPPERBOUND : FLAG_EXACT;
+            m_tt->store(key, 0, flag, best_score, best_move, ply);
+        }
+        return best_score;
+    }
+
+    int raw_stand_pat = VALUE_NONE;
+    int stand_pat = 0;
+    if (m_use_nnue && NNUE::is_loaded()) {
+        if (q_tt_hit && q_tt_entry.static_eval != VALUE_NONE) {
+            raw_stand_pat = q_tt_entry.static_eval;
+        } else {
+            raw_stand_pat = evaluate_nnue_node(pos, ply);
+            if (pos.halfmove_clock() >= 40) {
+                raw_stand_pat = (raw_stand_pat * (200 - std::min(100, static_cast<int>(pos.halfmove_clock())))) / 200;
+            }
+        }
+        stand_pat = raw_stand_pat;
+        if (std::abs(raw_stand_pat) < 1200) {
+            int corr_q = (m_pawn_corrhist[us][compute_pawn_corr_index(pos)]
+                        + m_nonpawn_corrhist[us][WHITE][compute_nonpawn_corr_index(pos, WHITE)]
+                        + m_nonpawn_corrhist[us][BLACK][compute_nonpawn_corr_index(pos, BLACK)]) / 384;
+            stand_pat += std::max(-160, std::min(160, corr_q));
+        }
+    } else if (m_evaluator && m_evaluator->is_loaded() && (m_policy == POLICY_FIXED_T1 || m_policy == POLICY_EGS)) {
+        stand_pat = m_evaluator->evaluate(pos);
+        if (m_policy == POLICY_EGS) {
+            auto tv = TacticalDetector::detect(pos);
+            if (tv.is_volatile_egs && (!m_has_time_limit || std::chrono::high_resolution_clock::now() < m_deadline)) {
+                stand_pat = TacticalVerifier::verify(pos, stand_pat, m_tt, 4, 40, m_has_time_limit ? &m_deadline : nullptr);
+            }
+        }
+        raw_stand_pat = stand_pat;
+    } else {
+        stand_pat = ClassicalEval::evaluate(pos);
+        raw_stand_pat = stand_pat;
+    }
+
+    int best_score = stand_pat;
+    if (q_tt_hit && std::abs(q_tt_val) < MATE_IN_MAX_PLY) {
+        if (q_tt_entry.flag == FLAG_EXACT ||
+            (q_tt_entry.flag == FLAG_LOWERBOUND && q_tt_val > best_score) ||
+            (q_tt_entry.flag == FLAG_UPPERBOUND && q_tt_val < best_score)) {
+            best_score = q_tt_val;
+        }
+    }
+
+    if (best_score >= beta) return best_score;
+    if (best_score > alpha) alpha = best_score;
+
+    // Delta pruning margin: 900 cp (Queen value)
+    constexpr int BIG_DELTA = 900;
+    if (stand_pat < alpha - BIG_DELTA) {
+        return alpha;
+    }
+
+    Move q_moves[256];
+    int num_q_moves = pos.generate_legal_moves_buf(q_moves, true);
+    if (qply == 0) {
+        num_q_moves += pos.generate_quiet_checks_buf(q_moves + num_q_moves);
+    }
+
+    Square opp_k = pos.king_square(~us);
+    Bitboard occ_all = pos.all_pieces();
+    Bitboard b_chk = Bitboards::bishop_attacks(opp_k, occ_all);
+    Bitboard r_chk = Bitboards::rook_attacks(opp_k, occ_all);
+    const Bitboard check_sq[7] = {
+        0ULL,
+        Bitboards::pawn_attacks(~us, opp_k),
+        Bitboards::knight_attacks(opp_k),
+        b_chk,
+        r_chk,
+        b_chk | r_chk,
+        0ULL
+    };
+
+    bool has_tt_first = false;
+    if (!q_tt_move.is_null()) {
+        for (int i = 0; i < num_q_moves; ++i) {
+            if (q_moves[i] == q_tt_move) {
+                std::swap(q_moves[0], q_moves[i]);
+                has_tt_first = true;
+                break;
+            }
+        }
+    }
+    int q_scores[256];
+    uint8_t q_needs_see[256];
+    bool q_scored = false;
+
+    Move best_move;
+    UndoInfo undo;
+    for (int i = 0; i < num_q_moves; ++i) {
+        Move m;
+        if (i == 0 && has_tt_first) {
+            m = q_moves[0];
+            if (m_use_see && !see_ge(pos, m, 0)) {
+                continue;
+            }
+        } else {
+            if (!q_scored) {
+                for (int k = i; k < num_q_moves; ++k) {
+                    q_scores[k] = score_move_fast(pos, q_moves[k], ply, check_sq, q_needs_see[k]);
+                }
+                q_scored = true;
+            }
+            m = pick_next_move(pos, q_moves, q_scores, q_needs_see, i, num_q_moves, ply);
+            // If pick_next_move demoted this capture or quiet check due to failing SEE >= 0, skip it
+            if (q_scores[i] < 940000) {
+                continue;
+            }
+        }
+
+        if (is_stopped()) return 0;
+        if (m_has_time_limit && (m_nodes & 511) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline) {
+            m_stop_search = true;
+            return 0;
+        }
+
+        Piece mover = pos.piece_at(m.from());
+        Piece cap = pos.piece_at(m.to());
+
+        // QSearch per-move futility pruning (never prune promotions, checks, or the first move)
+        if (i > 0 && m.type() != PROMOTION && std::abs(orig_alpha) < MATE_IN_MAX_PLY) {
+            PieceType victim = (m.type() == EN_PASSANT) ? PAWN : piece_type(cap);
+            if (victim != NO_PIECE_TYPE && (check_sq[piece_type(mover)] & square_bb(m.to())) == 0) {
+                if (stand_pat + SEE_PIECE_VALUES[victim] + 220 <= orig_alpha) {
+                    continue;
+                }
+            }
+        }
+
+        m_move_stack[ply] = m;
+        m_piece_stack[ply] = mover;
+        push_lazy_acc(pos, ply, m, mover, cap);
+
+        pos.make_move(m, undo);
+        if (m_tt) m_tt->prefetch(pos.hash());
+        int score = -quiescence(pos, -beta, -alpha, ply + 1, qply + 1);
+        pos.unmake_move(m, undo);
+
+        if (is_stopped()) return 0;
+        if (score > best_score) {
+            best_score = score;
+            best_move = m;
+            if (score > alpha) {
+                alpha = score;
+                if (score >= beta) {
+                    if (m_tt) m_tt->store(key, 0, FLAG_LOWERBOUND, best_score, best_move, ply, false, raw_stand_pat);
+                    return best_score;
+                }
+            }
+        }
+    }
+
+    if (m_tt && !is_stopped()) {
+        uint8_t flag = (best_score <= orig_alpha) ? FLAG_UPPERBOUND : FLAG_EXACT;
+        m_tt->store(key, 0, flag, best_score, best_move, ply, false, raw_stand_pat);
+    }
+
+    return best_score;
+}
+
+int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply, bool is_pv_node, bool allow_null, Move excluded_move, bool cut_node) {
+    if (check_limits()) return 0;
+
+    if (ply > 0 && (pos.is_repetition_draw(ply) || pos.is_insufficient_material())) {
+        return 0;
+    }
+
+    if (ply >= MAX_PLY - 1) {
+        if (m_use_nnue && NNUE::is_loaded()) {
+            return evaluate_nnue_node(pos, MAX_PLY - 1);
+        }
+        return ClassicalEval::evaluate(pos);
+    }
+
+    bool in_check = pos.is_check();
+    if (!in_check && pos.halfmove_clock() >= 100) {
+        return 0;
+    }
+
+    // Check Extension: extend search depth by 1 ply when in check
+    if (in_check && ply < 64) {
+        depth++;
+    }
+
+    if (depth <= 0) {
+        return quiescence(pos, alpha, beta, ply, 0);
+    }
+
+    m_nodes++;
+
+    // TT Probe
+    uint64_t key = pos.hash();
+    TTEntry tt_entry;
+    int tt_val = 0;
+    Move tt_move;
+    bool tt_hit = false;
+    if (m_tt && excluded_move.is_null()) {
+        tt_hit = m_tt->probe_entry(key, tt_entry, tt_val, ply);
+        if (tt_hit) {
+            tt_move = tt_entry.best_move;
+            if (!is_pv_node && tt_entry.depth >= depth) {
+                if (tt_entry.flag == FLAG_EXACT ||
+                    (tt_entry.flag == FLAG_LOWERBOUND && tt_val >= beta) ||
+                    (tt_entry.flag == FLAG_UPPERBOUND && tt_val <= alpha)) {
+                    return tt_val;
+                }
+            }
+        }
+    }
+    bool tt_pv = is_pv_node || (tt_hit && tt_entry.tt_pv);
+    bool tt_capture = !tt_move.is_null() && (pos.piece_at(tt_move.to()) != NO_PIECE || tt_move.type() == EN_PASSANT || tt_move.type() == PROMOTION);
+
+    // In-search Syzygy WDL Probing (active when SyzygyPath is loaded and TB_LARGEST > 0)
+    if (ply > 0 && excluded_move.is_null() && TB_LARGEST > 0 &&
+        pos.halfmove_clock() == 0 && pos.castling_rights() == 0 &&
+        popcount(pos.all_pieces()) <= TB_LARGEST) {
+        unsigned ep_sq = (pos.ep_square() < 0) ? 0U : static_cast<unsigned>(pos.ep_square());
+        unsigned wdl = tb_probe_wdl(
+            pos.pieces(WHITE), pos.pieces(BLACK),
+            pos.pieces(KING, WHITE) | pos.pieces(KING, BLACK),
+            pos.pieces(QUEEN, WHITE) | pos.pieces(QUEEN, BLACK),
+            pos.pieces(ROOK, WHITE) | pos.pieces(ROOK, BLACK),
+            pos.pieces(BISHOP, WHITE) | pos.pieces(BISHOP, BLACK),
+            pos.pieces(KNIGHT, WHITE) | pos.pieces(KNIGHT, BLACK),
+            pos.pieces(PAWN, WHITE) | pos.pieces(PAWN, BLACK),
+            ep_sq, pos.turn() == WHITE
+        );
+        if (wdl != TB_RESULT_FAILED) {
+            int tb_score = 0;
+            if (wdl == TB_WIN) {
+                tb_score = 20000 - ply;
+            } else if (wdl == TB_LOSS) {
+                tb_score = -20000 + ply;
+            }
+            if (m_tt) {
+                m_tt->store(key, std::min(126, depth + 6), FLAG_EXACT, tb_score, Move(), ply, tt_pv);
+            }
+            return tb_score;
+        }
+    }
+
+    // Internal Iterative Reductions (IIR): reduce depth when searching a node with no TT move
+    if (depth >= 4 && tt_move.is_null() && !in_check && excluded_move.is_null()) {
+        depth--;
+    }
+
+    // Static evaluation + Pawn & Non-Pawn Correction History + TT score refinement
+    Color us = pos.turn();
+    uint32_t pawn_corr_idx = compute_pawn_corr_index(pos);
+    uint32_t w_np_idx = compute_nonpawn_corr_index(pos, WHITE);
+    uint32_t b_np_idx = compute_nonpawn_corr_index(pos, BLACK);
+    int raw_static_eval = 0;
+    int static_eval = VALUE_NONE;
+    int eval = 0;
+    bool has_static_eval = false;
+    if (!in_check) {
+        if (tt_hit && tt_entry.static_eval != VALUE_NONE) {
+            raw_static_eval = tt_entry.static_eval;
+        } else {
+            if (m_use_nnue && NNUE::is_loaded()) {
+                raw_static_eval = evaluate_nnue_node(pos, ply);
+            } else {
+                raw_static_eval = ClassicalEval::evaluate(pos);
+            }
+            if (pos.halfmove_clock() >= 40) {
+                raw_static_eval = (raw_static_eval * (200 - std::min(100, static_cast<int>(pos.halfmove_clock())))) / 200;
+            }
+        }
+        static_eval = raw_static_eval;
+        if (std::abs(raw_static_eval) < 1200) {
+            int corr_val = (m_pawn_corrhist[us][pawn_corr_idx]
+                          + m_nonpawn_corrhist[us][WHITE][w_np_idx]
+                          + m_nonpawn_corrhist[us][BLACK][b_np_idx]) / 384;
+            static_eval += std::max(-160, std::min(160, corr_val));
+        }
+        eval = static_eval;
+        if (tt_hit && std::abs(tt_val) < MATE_IN_MAX_PLY) {
+            if (tt_entry.flag == FLAG_EXACT ||
+                (tt_entry.flag == FLAG_LOWERBOUND && tt_val > eval) ||
+                (tt_entry.flag == FLAG_UPPERBOUND && tt_val < eval)) {
+                eval = tt_val;
+            }
+        }
+        has_static_eval = true;
+    }
+    m_static_eval_stack[ply] = static_eval;
+
+    bool improving = false;
+    if (has_static_eval) {
+        if (ply >= 2 && m_static_eval_stack[ply - 2] != VALUE_NONE) {
+            improving = (static_eval > m_static_eval_stack[ply - 2]);
+        } else if (ply >= 4 && m_static_eval_stack[ply - 4] != VALUE_NONE) {
+            improving = (static_eval > m_static_eval_stack[ply - 4]);
+        }
+    }
+
+    // Razoring at shallow depth
+    if (!is_pv_node && !in_check && excluded_move.is_null() && depth <= 2 && has_static_eval && std::abs(alpha) < MATE_IN_MAX_PLY) {
+        if (eval + 300 * depth <= alpha) {
+            int r_score = quiescence(pos, alpha, beta, ply, 0);
+            if (r_score <= alpha) return r_score;
+        }
+    }
+
+    // Reverse Futility Pruning (Static Null-Move Pruning)
+    if (allow_null && !is_pv_node && !in_check && excluded_move.is_null() && depth <= 6 && has_static_eval && std::abs(beta) < MATE_IN_MAX_PLY) {
+        int rfp_margin = (improving ? 70 : 95) * depth;
+        if (eval - rfp_margin >= beta) {
+            return eval;
+        }
+    }
+
+    // Null-Move Pruning (NMP)
+    if (allow_null && !is_pv_node && !in_check && excluded_move.is_null() && depth >= 3 && has_static_eval && eval >= beta && pos.has_non_pawn_material(us)) {
+        int R = 3 + depth / 4 + std::min(3, (eval - beta) / 200) + (improving ? 0 : 1);
+        int nmp_depth = std::max(0, depth - 1 - R);
+        UndoInfo undo;
+        if (m_use_nnue && NNUE::is_loaded() && ply + 1 < MAX_PLY) {
+            Accumulator& next_acc = m_acc_stack[ply + 1];
+            next_acc.computed = false;
+            next_acc.dirty_move = Move();
+            next_acc.dirty_moving = NO_PIECE;
+            next_acc.dirty_captured = NO_PIECE;
+        }
+        m_move_stack[ply] = Move();
+        m_piece_stack[ply] = NO_PIECE;
+        if (ply + 1 < 128) m_double_ext_stack[ply + 1] = m_double_ext_stack[ply];
+        pos.make_null_move(undo);
+        if (m_tt) m_tt->prefetch(pos.hash());
+        int null_score = -negamax(pos, nmp_depth, -beta, -beta + 1, ply + 1, false, false, Move(), !cut_node);
+        pos.unmake_null_move(undo);
+
+        if (is_stopped()) return 0;
+        if (null_score >= beta) {
+            return (null_score >= MATE_IN_MAX_PLY) ? beta : null_score;
+        }
+    }
+
+    Move moves[256];
+    int num_moves = pos.generate_legal_moves_buf(moves, false);
+    if (num_moves == 0) {
+        if (in_check) return -MATE_SCORE + ply;
+        return 0; // Stalemate
+    }
+    if (pos.halfmove_clock() >= 100) {
+        return 0;
+    }
+
+    Square opp_k = pos.king_square(~us);
+    Bitboard occ_all = pos.all_pieces();
+    Bitboard b_chk = Bitboards::bishop_attacks(opp_k, occ_all);
+    Bitboard r_chk = Bitboards::rook_attacks(opp_k, occ_all);
+    const Bitboard check_sq[7] = {
+        0ULL,
+        Bitboards::pawn_attacks(~us, opp_k),
+        Bitboards::knight_attacks(opp_k),
+        b_chk,
+        r_chk,
+        b_chk | r_chk,
+        0ULL
+    };
+
+    Bitboard rq_us = pos.pieces(ROOK, us) | pos.pieces(QUEEN, us);
+    Bitboard bq_us = pos.pieces(BISHOP, us) | pos.pieces(QUEEN, us);
+    Bitboard dc_candidates = 0ULL;
+    Bitboard r_blockers = r_chk & pos.pieces(us);
+    while (r_blockers) {
+        Square bsq = pop_lsb(r_blockers);
+        if (Bitboards::rook_attacks(opp_k, occ_all ^ square_bb(bsq)) & rq_us) {
+            dc_candidates |= square_bb(bsq);
+        }
+    }
+    Bitboard b_blockers = b_chk & pos.pieces(us);
+    while (b_blockers) {
+        Square bsq = pop_lsb(b_blockers);
+        if (Bitboards::bishop_attacks(opp_k, occ_all ^ square_bb(bsq)) & bq_us) {
+            dc_candidates |= square_bb(bsq);
+        }
+    }
+
+    bool has_tt_first = false;
+    if (!tt_move.is_null()) {
+        for (int i = 0; i < num_moves; ++i) {
+            if (moves[i] == tt_move) {
+                std::swap(moves[0], moves[i]);
+                has_tt_first = true;
+                break;
+            }
+        }
+    }
+    int move_scores[256];
+    uint8_t move_needs_see[256];
+    bool rest_scored = false;
+
+    int best_score = -INF;
+    Move best_move;
+    int orig_alpha = alpha;
+    int moves_searched = 0;
+    UndoInfo undo;
+
+    Move quiets_tried[64];
+    Piece quiet_pieces[64];
+    int num_quiets = 0;
+
+    Move caps_tried[64];
+    Piece cap_movers[64];
+    PieceType cap_victims[64];
+    int num_caps = 0;
+
+    for (int m_idx = 0; m_idx < num_moves; ++m_idx) {
+        Move m;
+        int cur_move_score = 10000000;
+        if (m_idx == 0 && has_tt_first) {
+            m = moves[0];
+        } else {
+            if (!rest_scored) {
+                for (int k = m_idx; k < num_moves; ++k) {
+                    move_scores[k] = score_move_fast(pos, moves[k], ply, check_sq, move_needs_see[k]);
+                }
+                rest_scored = true;
+            }
+            m = pick_next_move(pos, moves, move_scores, move_needs_see, m_idx, num_moves, ply);
+            cur_move_score = move_scores[m_idx];
+        }
+        if (m == excluded_move) continue;
+
+        if (is_stopped()) return 0;
+        if (m_has_time_limit && (m_nodes & 511) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline) {
+            m_stop_search = true;
+            return 0;
+        }
+
+        Piece target_piece = pos.piece_at(m.to());
+        bool is_capture = (target_piece != NO_PIECE || m.type() == EN_PASSANT);
+        bool is_promotion = (m.type() == PROMOTION);
+
+        Piece mover = pos.piece_at(m.from());
+        PieceType pt = piece_type(mover);
+        bool gives_chk = (check_sq[pt] & square_bb(m.to())) != 0;
+        if (!gives_chk && (dc_candidates & square_bb(m.from())) != 0) {
+            Bitboard occ_after = (occ_all ^ square_bb(m.from())) | square_bb(m.to());
+            gives_chk = ((Bitboards::rook_attacks(opp_k, occ_after) & rq_us) |
+                         (Bitboards::bishop_attacks(opp_k, occ_after) & bq_us)) != 0;
+        }
+
+        bool is_quiet = !is_capture && !is_promotion && !gives_chk;
+        int combined_hist = 0;
+        if (is_quiet) {
+            combined_hist = m_history[us][m.from()][m.to()] + get_cont_history(ply, mover, m.to());
+        }
+
+        if (moves_searched > 0 && !is_pv_node && !in_check && best_score > -MATE_IN_MAX_PLY) {
+            bool is_killer = (m == m_killers[ply][0] || m == m_killers[ply][1]);
+
+            // Late Move Pruning (LMP) at shallow depths
+            if (depth <= 4 && is_quiet && !is_killer) {
+                int lmp_threshold = (improving ? 5 : 3) + 2 * depth * depth;
+                if (moves_searched >= lmp_threshold) {
+                    continue;
+                }
+            }
+
+            // Quiet History Pruning at shallow depths
+            if (depth <= 2 && is_quiet && !is_killer && combined_hist < -6000 * depth) {
+                continue;
+            }
+
+            // Futility Pruning (FP) at depth <= 4
+            if (depth <= 4 && is_quiet && has_static_eval && !is_killer) {
+                int futility_margin = 80 + (improving ? 105 : 80) * depth;
+                if (eval + futility_margin <= alpha) {
+                    continue;
+                }
+            }
+
+            // Main-Search SEE Pruning for quiet moves and captures
+            if (m_use_see && depth <= (is_quiet ? 5 : 4) && !is_killer) {
+                int see_thresh = is_quiet ? (-65 * depth) : (-35 * depth * depth);
+                if (!see_ge(pos, m, see_thresh)) {
+                    continue;
+                }
+            }
+        }
+
+        // Singular Extensions (SE), Negative Extensions & Multi-Cut Pruning
+        int extension = 0;
+        if (ply > 0 && ply < 64 && depth >= 7 && m == tt_move && excluded_move.is_null() &&
+            tt_hit && tt_entry.depth >= depth - 3 &&
+            (tt_entry.flag == FLAG_LOWERBOUND || tt_entry.flag == FLAG_EXACT) &&
+            std::abs(tt_val) < MATE_IN_MAX_PLY) {
+            int s_beta = tt_val - 2 * depth;
+            int s_depth = (depth - 1) / 2;
+            int s_score = negamax(pos, s_depth, s_beta - 1, s_beta, ply, false, false, m, cut_node);
+            m_static_eval_stack[ply] = static_eval;
+            if (is_stopped()) return 0;
+            if (s_score < s_beta) {
+                if (!is_pv_node && s_score < s_beta - 80 && m_double_ext_stack[ply] <= 5) {
+                    extension = 2;
+                } else {
+                    extension = 1;
+                }
+            } else if (s_beta >= beta) {
+                return s_beta;
+            } else if (tt_val >= beta) {
+                extension = -1;
+            }
+        }
+
+        push_lazy_acc(pos, ply, m, mover, target_piece);
+
+        if (ply < 128) {
+            m_move_stack[ply] = m;
+            m_piece_stack[ply] = mover;
+        }
+        if (ply + 1 < 128) {
+            m_double_ext_stack[ply + 1] = m_double_ext_stack[ply] + (extension == 2 ? 1 : 0);
+        }
+
+        pos.make_move(m, undo);
+        if (m_tt) m_tt->prefetch(pos.hash());
+        moves_searched++;
+
+        int new_depth = std::max(0, depth - 1 + extension);
+        int score = 0;
+        if (moves_searched == 1) {
+            // PV move with full window
+            score = -negamax(pos, new_depth, -beta, -alpha, ply + 1, is_pv_node, true, Move(), is_pv_node ? false : !cut_node);
+        } else {
+            // Late Move Reductions (LMR)
+            int r = 0;
+            if (moves_searched >= 3 && depth >= 3 && !in_check && !pos.is_check()) {
+                if (is_quiet) {
+                    r = s_lmr_table[std::min(depth, 63)][std::min(moves_searched, 63)];
+
+                    // Adjust based on TT-PV vs non-PV
+                    if (!tt_pv) r++;
+
+                    // Adjust based on improving
+                    if (!improving) r++;
+
+                    // Cut node & TT capture adjustments
+                    if (cut_node) r++;
+                    if (tt_capture) r++;
+
+                    // Killer / Countermove: reduce less
+                    bool is_killer_or_cm = (ply < 128) && (m == m_killers[ply][0] || m == m_killers[ply][1]);
+                    if (!is_killer_or_cm && ply > 0 && ply < 128) {
+                        Move prev = m_move_stack[ply - 1];
+                        Piece prev_pc = m_piece_stack[ply - 1];
+                        if (!prev.is_null() && prev_pc != NO_PIECE && m == m_countermoves[static_cast<int>(prev_pc) & 15][prev.to()]) {
+                            is_killer_or_cm = true;
+                        }
+                    }
+                    if (is_killer_or_cm) r -= 1;
+
+                    // History adjustment using moving side's (us) history + continuation history
+                    r -= std::max(-2, std::min(2, combined_hist / 4096));
+
+                    // Clamp: never reduce into qsearch or extend
+                    r = std::max(0, std::min(new_depth - 1, r));
+                } else if (is_capture && !is_promotion && cur_move_score < 0) {
+                    // Bad-capture reduction (SEE < 0)
+                    r = std::max(0, std::min(new_depth - 1, 1 + (cut_node ? 1 : 0)));
+                }
+            }
+
+            if (r > 0) {
+                int reduced_depth = new_depth - r;
+                score = -negamax(pos, reduced_depth, -alpha - 1, -alpha, ply + 1, false, true, Move(), true);
+            } else {
+                score = alpha + 1; // force full-depth zero-window search below
+            }
+
+            // If reduced search exceeded alpha, or if no reduction was applied, search at full depth with null window
+            if (score > alpha) {
+                if (is_stopped()) {
+                    pos.unmake_move(m, undo);
+                    return 0;
+                }
+                score = -negamax(pos, new_depth, -alpha - 1, -alpha, ply + 1, false, true, Move(), !cut_node);
+
+                // If full-depth search also beat alpha in a PV node, do a full-window re-search
+                if (is_pv_node && score > alpha && score < beta) {
+                    if (check_limits()) {
+                        pos.unmake_move(m, undo);
+                        return 0;
+                    }
+                    score = -negamax(pos, new_depth, -beta, -alpha, ply + 1, true, true, Move(), false);
+                }
+            }
+        }
+
+        pos.unmake_move(m, undo);
+
+        if (is_stopped()) return 0;
+
+        if (score > best_score) {
+            best_score = score;
+            best_move = m;
+        }
+
+        if (score > alpha) {
+            alpha = score;
+            if (score >= beta) {
+                // Beta cutoff: reward cutoff move and apply History Malus (Gravity) to failed moves!
+                int bonus = std::min(2200, depth * depth * 16 + depth * 32);
+                if (!is_capture && !is_promotion && ply < 128) {
+                    if (m_killers[ply][0] != m) {
+                        m_killers[ply][1] = m_killers[ply][0];
+                        m_killers[ply][0] = m;
+                    }
+                    apply_history_gravity(m_history[us][m.from()][m.to()], bonus);
+                    update_cont_history(ply, mover, m.to(), bonus);
+                    for (int q_i = 0; q_i < num_quiets; ++q_i) {
+                        Move qm = quiets_tried[q_i];
+                        apply_history_gravity(m_history[us][qm.from()][qm.to()], -bonus);
+                        update_cont_history(ply, quiet_pieces[q_i], qm.to(), -bonus);
+                    }
+                    if (ply > 0) {
+                        Move prev = m_move_stack[ply - 1];
+                        Piece prev_pc = m_piece_stack[ply - 1];
+                        if (!prev.is_null() && prev_pc != NO_PIECE) {
+                            m_countermoves[static_cast<int>(prev_pc) & 15][prev.to()] = m;
+                        }
+                    }
+                } else if (is_capture) {
+                    PieceType victim = (m.type() == EN_PASSANT) ? PAWN : piece_type(target_piece);
+                    apply_history_gravity(m_cap_history[static_cast<int>(mover) & 15][m.to()][static_cast<int>(victim) & 7], bonus);
+                }
+                for (int c_i = 0; c_i < num_caps; ++c_i) {
+                    Move cm = caps_tried[c_i];
+                    apply_history_gravity(m_cap_history[static_cast<int>(cap_movers[c_i]) & 15][cm.to()][static_cast<int>(cap_victims[c_i]) & 7], -bonus);
+                }
+                break;
+            }
+        }
+
+        if (!is_capture && !is_promotion) {
+            if (num_quiets < 64) {
+                quiets_tried[num_quiets] = m;
+                quiet_pieces[num_quiets] = mover;
+                num_quiets++;
+            }
+        } else if (is_capture) {
+            if (num_caps < 64) {
+                caps_tried[num_caps] = m;
+                cap_movers[num_caps] = mover;
+                cap_victims[num_caps] = (m.type() == EN_PASSANT) ? PAWN : piece_type(target_piece);
+                num_caps++;
+            }
+        }
+    }
+
+    if (moves_searched == 0) {
+        return excluded_move.is_null() ? (has_static_eval ? static_eval : alpha) : alpha;
+    }
+
+    // TT Store & Pawn/Non-Pawn Correction History Update (only if search was not aborted and not in singular verification)
+    if (!is_stopped() && excluded_move.is_null()) {
+        uint8_t flag = FLAG_EXACT;
+        if (best_score <= orig_alpha) flag = FLAG_UPPERBOUND;
+        else if (best_score >= beta) flag = FLAG_LOWERBOUND;
+        if (m_tt) {
+            m_tt->store(key, depth, flag, best_score, best_move, ply, tt_pv, has_static_eval ? raw_static_eval : VALUE_NONE);
+        }
+
+        if (!in_check && has_static_eval && std::abs(raw_static_eval) < 1200 && std::abs(best_score) < MATE_SCORE - 200) {
+            bool quiet_best = best_move.is_null() ||
+                              (pos.piece_at(best_move.to()) == NO_PIECE && best_move.type() != EN_PASSANT && best_move.type() != PROMOTION);
+            if (quiet_best &&
+                (flag == FLAG_EXACT ||
+                 (flag == FLAG_LOWERBOUND && best_score > static_eval) ||
+                 (flag == FLAG_UPPERBOUND && best_score < static_eval))) {
+                int diff = std::max(-256, std::min(256, best_score - raw_static_eval)) * 256;
+                int weight = std::min(16, depth + 2);
+                int& p_corr = m_pawn_corrhist[us][pawn_corr_idx];
+                p_corr = ((128 - weight) * p_corr + weight * diff) / 128;
+                int& w_np_corr = m_nonpawn_corrhist[us][WHITE][w_np_idx];
+                w_np_corr = ((128 - weight) * w_np_corr + weight * diff) / 128;
+                int& b_np_corr = m_nonpawn_corrhist[us][BLACK][b_np_idx];
+                b_np_corr = ((128 - weight) * b_np_corr + weight * diff) / 128;
+            }
+        }
+    }
+
+    return best_score;
+}
+
+std::vector<Move> SearchEngine::extract_pv(Position& pos, int max_depth) {
+    std::vector<Move> pv;
+    if (!m_tt) return pv;
+
+    std::vector<uint64_t> visited;
+    Position curr = pos;
+    UndoInfo undo;
+
+    for (int i = 0; i < max_depth; ++i) {
+        uint64_t k = curr.hash();
+        if (std::find(visited.begin(), visited.end(), k) != visited.end()) break;
+        visited.push_back(k);
+
+        Move m;
+        if (!m_tt->get_best_move(k, m)) break;
+        if (!curr.is_legal(m)) break;
+
+        pv.push_back(m);
+        curr.make_move(m, undo);
+        if (curr.is_repetition_draw(i + 1) || curr.halfmove_clock() >= 100 || curr.is_insufficient_material()) break;
+    }
+    return pv;
+}
+
+SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, InfoCallback info_callback) {
+    reset_search_stats();
+    m_max_nodes = limits.max_nodes;
+    m_start_time = std::chrono::high_resolution_clock::now();
+    int hard_limit_ms = limits.time_limit_ms;
+    int base_soft_ms = limits.soft_limit_ms;
+    if (limits.time_limit_ms > 0) {
+        m_has_time_limit = true;
+        int cushion_ms = std::min(8, std::max(2, static_cast<int>(limits.time_limit_ms * 0.02)));
+        hard_limit_ms = std::max(5, limits.time_limit_ms - cushion_ms);
+        m_deadline = m_start_time + std::chrono::milliseconds(hard_limit_ms);
+    } else {
+        m_has_time_limit = false;
+    }
+
+    std::vector<Move> legal_moves;
+    pos.generate_legal_moves(legal_moves, false);
+    if (legal_moves.empty()) {
+        return SearchResult{Move(), 0, 0, 0, 0.0, {}};
+    }
+
+    if (m_use_nnue && NNUE::is_loaded()) {
+        NNUE::compute_accumulator(pos, m_acc_stack[0]);
+    }
+
+    // Initialize root scores if not custom set
+    if (!m_custom_root_scores) {
+        std::memset(m_root_scores, 0, sizeof(m_root_scores));
+    }
+
+    Move verified_best_move = legal_moves[0];
+    int verified_best_score = 0;
+    int last_completed_depth = 0;
+    std::vector<Move> verified_pv;
+
+    UndoInfo undo;
+
+    // Milestone 18 Option B: Recurrent Root Ordering (only if custom scores not supplied)
+    if (!m_custom_root_scores && m_use_root_ordering && legal_moves.size() > 1) {
+        Evaluator* eval_to_use = (m_root_evaluator && m_root_evaluator->is_loaded()) 
+                                 ? m_root_evaluator 
+                                 : m_evaluator;
+        if (eval_to_use && eval_to_use->is_loaded()) {
+            Move best_root_m = legal_moves[0];
+            int best_root_ev = -INF;
+            for (const auto& m : legal_moves) {
+                pos.make_move(m, undo);
+                int ev = -eval_to_use->evaluate(pos);
+                pos.unmake_move(m, undo);
+                ev = std::max(-5000, std::min(5000, ev));
+                m_root_scores[m.from()][m.to()] = ev;
+                if (ev > best_root_ev) {
+                    best_root_ev = ev;
+                    best_root_m = m;
+                }
+            }
+            verified_best_move = best_root_m;
+            verified_best_score = best_root_ev;
+        }
+    }
+
+    // Launch Lazy SMP helper threads for time-limited searches on master thread
+    std::vector<std::thread> helper_threads;
+    bool use_lazy_smp = (m_thread_id == 0 && m_num_threads > 1 && limits.time_limit_ms >= 20 && legal_moves.size() > 1);
+    if (use_lazy_smp) {
+        size_t num_helpers = static_cast<size_t>(m_num_threads - 1);
+        while (m_helpers.size() < num_helpers) {
+            int tid = static_cast<int>(m_helpers.size()) + 1;
+            auto helper = std::make_unique<SearchEngine>(m_evaluator, m_tt);
+            helper->set_thread_id(tid, &m_stop_search);
+            helper->set_num_threads(1);
+            m_helpers.push_back(std::move(helper));
+        }
+        helper_threads.reserve(num_helpers);
+        for (size_t h = 0; h < num_helpers; ++h) {
+            SearchEngine* h_ptr = m_helpers[h].get();
+            h_ptr->prepare_search();
+            h_ptr->set_use_nnue(m_use_nnue);
+            h_ptr->set_use_see(m_use_see);
+            h_ptr->set_search_policy(m_policy);
+            Position h_pos = pos;
+            SearchLimits h_limits = limits;
+            h_limits.time_limit_ms = 0;
+            h_limits.max_nodes = 0;
+            helper_threads.emplace_back([h_ptr, h_pos, h_limits]() mutable {
+                h_ptr->search(h_pos, h_limits, nullptr);
+            });
+        }
+    }
+
+    Move prev_iter_best_move;
+    int prev_iter_score = 0;
+    int bm_stability = 0;
+    uint64_t root_move_nodes[64][64] = {{0}};
+
+    for (int depth = 1; depth <= limits.max_depth; ++depth) {
+        // Stagger depths for helper threads 2+ to leapfrog into shared TT
+        if (m_thread_id >= 2 && depth >= 5 && ((depth + m_thread_id) % 4 == 0)) {
+            continue;
+        }
+
+        uint64_t iter_start_nodes = m_nodes;
+        std::memset(root_move_nodes, 0, sizeof(root_move_nodes));
+
+        int asp_delta = 25 + 6 * m_thread_id;
+        int asp_alpha = -INF;
+        int asp_beta = INF;
+        if (depth >= 5 && std::abs(verified_best_score) < MATE_SCORE - 500) {
+            asp_alpha = std::max(-INF, verified_best_score - asp_delta);
+            asp_beta = std::min(INF, verified_best_score + asp_delta);
+        }
+
+        int depth_best_score = -INF;
+        Move depth_best_move;
+        bool aborted = false;
+        bool has_valid_bound_move = false;
+
+        while (true) {
+            Move tt_move = has_valid_bound_move ? depth_best_move : verified_best_move;
+            if (tt_move.is_null() && m_tt) m_tt->get_best_move(pos.hash(), tt_move);
+
+            order_moves(pos, legal_moves, tt_move, 0);
+
+            int pass_best_score = -INF;
+            Move pass_best_move;
+            int alpha = asp_alpha;
+            int beta = asp_beta;
+
+            for (size_t i = 0; i < legal_moves.size(); ++i) {
+                if (is_stopped()) {
+                    m_stop_search.store(true, std::memory_order_relaxed);
+                    aborted = (depth > 1);
+                    break;
+                }
+                if (m_has_time_limit && (m_nodes & 511) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline) {
+                    m_stop_search.store(true, std::memory_order_relaxed);
+                    aborted = (depth > 1);
+                    break;
+                }
+
+                Move m = legal_moves[i];
+                Piece mover = pos.piece_at(m.from());
+                Piece cap = pos.piece_at(m.to());
+                m_move_stack[0] = m;
+                m_piece_stack[0] = mover;
+                m_double_ext_stack[1] = 0;
+                push_lazy_acc(pos, 0, m, mover, cap);
+
+                uint64_t move_start_nodes = m_nodes;
+                pos.make_move(m, undo);
+                if (m_tt) m_tt->prefetch(pos.hash());
+
+                int score = 0;
+                if (i == 0) {
+                    score = -negamax(pos, depth - 1, -beta, -alpha, 1, true, true, Move(), false);
+                } else {
+                    int r = 0;
+                    bool is_cap = (undo.captured_piece != NO_PIECE || m.type() == EN_PASSANT || m.type() == PROMOTION);
+                    if (i >= 3 && depth >= 4 && !is_cap && !pos.is_check()) {
+                        r = std::max(0, s_lmr_table[std::min(depth, 63)][std::min(static_cast<int>(i + 1), 63)] - 1);
+                    }
+                    score = -negamax(pos, depth - 1 - r, -alpha - 1, -alpha, 1, false, true, Move(), true);
+                    if (is_stopped()) {
+                        m_stop_search.store(true, std::memory_order_relaxed);
+                        pos.unmake_move(m, undo);
+                        aborted = (depth > 1);
+                        break;
+                    }
+                    if (score > alpha && r > 0) {
+                        score = -negamax(pos, depth - 1, -alpha - 1, -alpha, 1, false, true, Move(), true);
+                        if (is_stopped()) {
+                            m_stop_search.store(true, std::memory_order_relaxed);
+                            pos.unmake_move(m, undo);
+                            aborted = (depth > 1);
+                            break;
+                        }
+                    }
+                    if (score > alpha && score < beta) {
+                        if (is_stopped() || (m_has_time_limit && (m_nodes & 511) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline)) {
+                            m_stop_search.store(true, std::memory_order_relaxed);
+                            pos.unmake_move(m, undo);
+                            aborted = (depth > 1);
+                            break;
+                        }
+                        score = -negamax(pos, depth - 1, -beta, -alpha, 1, true, true, Move(), false);
+                    }
+                }
+
+                pos.unmake_move(m, undo);
+                root_move_nodes[m.from()][m.to()] += (m_nodes - move_start_nodes);
+
+                if (is_stopped()) {
+                    m_stop_search.store(true, std::memory_order_relaxed);
+                    aborted = (depth > 1);
+                    break;
+                }
+
+                if (score > pass_best_score || pass_best_move.is_null()) {
+                    pass_best_score = score;
+                    pass_best_move = m;
+                }
+
+                if (score > alpha) {
+                    alpha = score;
+                    depth_best_score = score;
+                    depth_best_move = m;
+                    has_valid_bound_move = true;
+                    if (score >= beta) {
+                        break;
+                    }
+                }
+            }
+
+            if (aborted || is_stopped()) break;
+
+            if (pass_best_score <= asp_alpha) {
+                asp_beta = (asp_alpha + asp_beta) / 2;
+                asp_alpha = std::max(-INF, pass_best_score - asp_delta);
+                asp_delta *= 2;
+                if (asp_delta > 500) asp_alpha = -INF;
+            } else if (pass_best_score >= asp_beta) {
+                asp_beta = std::min(INF, pass_best_score + asp_delta);
+                asp_delta *= 2;
+                if (asp_delta > 500) asp_beta = INF;
+            } else {
+                depth_best_score = pass_best_score;
+                depth_best_move = pass_best_move;
+                has_valid_bound_move = true;
+                break;
+            }
+        }
+
+        // Completed iteration protection: do not allow a failed-low or unverified pass to pollute root choice
+        if (!aborted || depth == 1) {
+            if (!depth_best_move.is_null() && std::abs(depth_best_score) < INF) {
+                verified_best_move = depth_best_move;
+                verified_best_score = depth_best_score;
+                last_completed_depth = depth;
+                m_completed_best_move = verified_best_move;
+                m_completed_best_score = verified_best_score;
+                m_completed_depth = last_completed_depth;
+                if (m_tt) {
+                    m_tt->store(pos.hash(), depth, FLAG_EXACT, verified_best_score, verified_best_move, 0, true);
+                }
+            }
+
+            if (m_thread_id == 0) {
+                verified_pv = extract_pv(pos, depth);
+                if (verified_pv.empty() || verified_pv[0] != verified_best_move) {
+                    verified_pv = {verified_best_move};
+                }
+
+                if (info_callback) {
+                    auto now = std::chrono::high_resolution_clock::now();
+                    double el_ms = std::chrono::duration<double, std::milli>(now - m_start_time).count();
+                    uint64_t nps = static_cast<uint64_t>(m_nodes / std::max(0.0001, el_ms / 1000.0));
+                    info_callback(depth, verified_best_score, m_nodes, nps, static_cast<int>(el_ms), verified_pv);
+                }
+            }
+        } else if (aborted && has_valid_bound_move && !depth_best_move.is_null() &&
+                   std::abs(depth_best_score) < INF && depth_best_score >= verified_best_score) {
+            verified_best_move = depth_best_move;
+            verified_best_score = depth_best_score;
+            last_completed_depth = depth;
+            if (m_tt) {
+                m_tt->store(pos.hash(), depth, FLAG_LOWERBOUND, verified_best_score, verified_best_move, 0, true);
+            }
+            if (m_thread_id == 0) {
+                verified_pv = extract_pv(pos, depth);
+                if (verified_pv.empty() || verified_pv[0] != verified_best_move) {
+                    verified_pv = {verified_best_move};
+                }
+                if (info_callback) {
+                    auto now = std::chrono::high_resolution_clock::now();
+                    double el_ms = std::chrono::duration<double, std::milli>(now - m_start_time).count();
+                    uint64_t nps = static_cast<uint64_t>(m_nodes / std::max(0.0001, el_ms / 1000.0));
+                    info_callback(depth, verified_best_score, m_nodes, nps, static_cast<int>(el_ms), verified_pv);
+                }
+            }
+        }
+
+        if (is_stopped()) break;
+
+        if (depth >= 2) {
+            if (verified_best_move == prev_iter_best_move) {
+                bm_stability = std::min(4, bm_stability + 1);
+            } else {
+                bm_stability = 0;
+            }
+        }
+
+        if (m_has_time_limit) {
+            auto now = std::chrono::high_resolution_clock::now();
+            double el_ms = std::chrono::duration<double, std::milli>(now - m_start_time).count();
+            double remaining_ms = static_cast<double>(hard_limit_ms) - el_ms;
+            if (depth >= 2) {
+                if (remaining_ms < 4.0) {
+                    break;
+                }
+                int score_drop = (depth >= 3) ? std::max(0, prev_iter_score - verified_best_score) : 0;
+                uint64_t tot_iter_nodes = std::max<uint64_t>(1, m_nodes - iter_start_nodes);
+                uint64_t bm_nodes = root_move_nodes[verified_best_move.from()][verified_best_move.to()];
+                double bm_frac = std::min(1.0, static_cast<double>(bm_nodes) / static_cast<double>(tot_iter_nodes));
+
+                if (base_soft_ms > 0) {
+                    static constexpr double stab_scale[5] = {1.35, 1.15, 1.00, 0.90, 0.82};
+                    double stab_factor = stab_scale[std::min(4, bm_stability)];
+                    double drop_factor = (score_drop >= 40) ? 1.35 : ((score_drop >= 18) ? 1.18 : 1.00);
+                    double node_factor = (depth >= 5) ? (0.55 + 1.35 * (1.0 - bm_frac)) : 1.00;
+                    double opt_soft_ms = std::min(static_cast<double>(hard_limit_ms) * 0.90,
+                                                  static_cast<double>(base_soft_ms) * stab_factor * drop_factor * node_factor);
+                    if (el_ms >= opt_soft_ms) {
+                        break;
+                    }
+                } else {
+                    double stop_frac = (bm_stability >= 3 && score_drop < 10 && bm_frac >= 0.70) ? 0.86 : 0.93;
+                    if (el_ms >= static_cast<double>(hard_limit_ms) * stop_frac) {
+                        break;
+                    }
+                }
+            }
+        }
+        prev_iter_best_move = verified_best_move;
+        prev_iter_score = verified_best_score;
+    }
+
+    uint64_t total_nodes = m_nodes;
+    if (use_lazy_smp) {
+        m_stop_search.store(true, std::memory_order_relaxed);
+        for (auto& th : helper_threads) {
+            if (th.joinable()) th.join();
+        }
+        size_t num_helpers = static_cast<size_t>(m_num_threads - 1);
+        for (size_t h = 0; h < num_helpers && h < m_helpers.size(); ++h) {
+            total_nodes += m_helpers[h]->nodes_searched();
+        }
+        // Check if any helper thread completed a strictly deeper full iteration with a strong score
+        for (size_t h = 0; h < num_helpers && h < m_helpers.size(); ++h) {
+            const auto& hp = m_helpers[h];
+            if (hp && hp->m_completed_depth > last_completed_depth &&
+                !hp->m_completed_best_move.is_null() &&
+                hp->m_completed_best_score >= verified_best_score - 15 &&
+                pos.is_legal(hp->m_completed_best_move)) {
+                verified_best_move = hp->m_completed_best_move;
+                verified_best_score = hp->m_completed_best_score;
+                last_completed_depth = hp->m_completed_depth;
+                verified_pv = extract_pv(pos, last_completed_depth);
+                if (verified_pv.empty()) verified_pv = {verified_best_move};
+            }
+        }
+    }
+
+    auto end_time = std::chrono::high_resolution_clock::now();
+    double total_sec = std::chrono::duration<double>(end_time - m_start_time).count();
+
+    SearchResult res;
+    res.best_move = verified_best_move;
+    res.score = verified_best_score;
+    res.depth = last_completed_depth;
+    res.nodes = total_nodes;
+    res.elapsed_seconds = total_sec;
+    res.pv = verified_pv;
+    clear_custom_root_scores();
+    return res;
+}
+
+void SearchEngine::set_custom_root_scores(const int* scores_4096) {
+    if (!scores_4096) return;
+    std::memcpy(m_root_scores, scores_4096, 64 * 64 * sizeof(int));
+    m_use_root_ordering = true;
+    m_custom_root_scores = true;
+}
+
+void SearchEngine::clear_custom_root_scores() {
+    m_custom_root_scores = false;
+    // Preserved m_use_root_ordering so root ordering setting persists across moves
+    std::memset(m_root_scores, 0, sizeof(m_root_scores));
+}
+
+} // namespace mahix

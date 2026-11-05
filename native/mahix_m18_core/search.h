@@ -1,0 +1,136 @@
+#pragma once
+
+#include "position.h"
+#include "evaluator.h"
+#include "nnue.h"
+#include "transposition_table.h"
+#include <chrono>
+#include <atomic>
+#include <functional>
+#include <thread>
+#include <memory>
+
+namespace mahix {
+
+struct SearchLimits {
+    int max_depth = 64;
+    uint64_t max_nodes = 0;
+    int time_limit_ms = 0;
+    int soft_limit_ms = 0;
+};
+
+struct SearchResult {
+    Move best_move;
+    int score = 0;
+    int depth = 0;
+    uint64_t nodes = 0;
+    double elapsed_seconds = 0.0;
+    std::vector<Move> pv;
+};
+
+using InfoCallback = std::function<void(int depth, int score, uint64_t nodes, uint64_t nps, int time_ms, const std::vector<Move>& pv)>;
+
+class SearchEngine {
+public:
+    SearchEngine(Evaluator* evaluator, TranspositionTable* tt);
+
+    SearchResult search(Position& pos, const SearchLimits& limits, InfoCallback info_callback = nullptr);
+    void prepare_search() { m_stop_search.store(false, std::memory_order_relaxed); }
+    void stop();
+
+    void set_search_policy(SearchPolicy policy) { m_policy = policy; }
+    SearchPolicy get_search_policy() const { return m_policy; }
+
+    void set_use_see(bool enable) { m_use_see = enable; }
+    bool get_use_see() const { return m_use_see; }
+
+    void set_use_nnue(bool enable) { m_use_nnue = enable; }
+    bool get_use_nnue() const { return m_use_nnue; }
+
+    void set_num_threads(int threads) { m_num_threads = std::max(1, std::min(16, threads)); }
+    int get_num_threads() const { return m_num_threads; }
+    void set_thread_id(int id, std::atomic<bool>* master_stop) {
+        m_thread_id = id;
+        m_master_stop = master_stop;
+    }
+
+    void set_root_evaluator(Evaluator* root_eval) { m_root_evaluator = root_eval; }
+    void set_use_root_ordering(bool enable) { m_use_root_ordering = enable; }
+    bool get_use_root_ordering() const { return m_use_root_ordering; }
+    void set_custom_root_scores(const int* scores_4096);
+    void clear_custom_root_scores();
+
+    uint64_t nodes_searched() const { return m_nodes; }
+
+    // Diagnostic & testing entrypoints
+    void reset_search_stats();
+    void clear_histories();
+    bool check_limits();
+    inline bool is_stopped() const {
+        return m_stop_search.load(std::memory_order_relaxed) ||
+               (m_master_stop && m_master_stop->load(std::memory_order_relaxed));
+    }
+    bool see_ge(const Position& pos, Move m, int threshold = 0) const;
+    int score_quiet_base(const Position& pos, Move m, int ply) const;
+    int score_move_fast(const Position& pos, Move m, int ply, const Bitboard* check_sq, uint8_t& out_needs_see) const;
+    Move pick_next_move(const Position& pos, Move* moves, int* scores, uint8_t* needs_see, int idx, int count, int ply) const;
+    int score_move(const Position& pos, Move m, Move tt_move, int ply);
+    void order_moves(Position& pos, std::vector<Move>& moves, Move tt_move, int ply);
+    void order_moves_buf(Position& pos, Move* moves, int count, Move tt_move, int ply);
+    int quiescence(Position& pos, int alpha, int beta, int ply, int qply = 0);
+    int negamax(Position& pos, int depth, int alpha, int beta, int ply, bool is_pv_node, bool allow_null, Move excluded_move = Move(), bool cut_node = false);
+    std::vector<Move> extract_pv(Position& pos, int max_depth);
+
+private:
+    inline void ensure_accumulator(int ply);
+    inline void push_lazy_acc(const Position& pos, int ply, Move m, Piece mover, Piece captured);
+    int evaluate_nnue_node(const Position& pos, int ply);
+
+    int get_cont_history(int ply, Piece mover, Square to) const;
+    void update_cont_history(int ply, Piece mover, Square to, int bonus);
+
+    Evaluator* m_evaluator = nullptr;
+    Evaluator* m_root_evaluator = nullptr;
+    TranspositionTable* m_tt = nullptr;
+    SearchPolicy m_policy = POLICY_FIXED_T1;
+    bool m_use_see = true;
+    bool m_use_nnue = false;
+    bool m_use_root_ordering = false;
+    bool m_custom_root_scores = false;
+    int m_root_scores[64][64] = {{0}};
+
+    int m_thread_id = 0;
+    int m_num_threads = 1;
+    std::atomic<bool>* m_master_stop = nullptr;
+    std::vector<std::unique_ptr<SearchEngine>> m_helpers;
+
+    Move m_completed_best_move;
+    int m_completed_best_score = 0;
+    int m_completed_depth = 0;
+
+    std::atomic<bool> m_stop_search{false};
+    uint64_t m_nodes = 0;
+    uint64_t m_max_nodes = 0;
+    std::chrono::high_resolution_clock::time_point m_start_time;
+    std::chrono::high_resolution_clock::time_point m_deadline;
+    bool m_has_time_limit = false;
+
+    // Move ordering & correction heuristics
+    std::array<std::array<Move, 2>, 128> m_killers;
+    std::array<std::array<std::array<int, 64>, 64>, 2> m_history;
+    std::array<std::array<Move, 64>, 16> m_countermoves;
+    std::vector<int> m_cont_history; // [16][64][16][64] flattened (1,048,576 ints)
+    int m_cap_history[16][64][8] = {{{0}}};
+    int m_pawn_corrhist[2][16384] = {{0}};
+    int m_nonpawn_corrhist[2][2][16384] = {{{0}}};
+    std::array<Move, 128> m_move_stack;
+    std::array<Piece, 128> m_piece_stack;
+    std::array<int, 128> m_static_eval_stack;
+    std::array<int, 128> m_double_ext_stack;
+    std::array<std::pair<int, Move>, 256> m_scored_buf;
+
+    // Incremental NNUE accumulator stack
+    alignas(64) std::array<Accumulator, 128> m_acc_stack;
+};
+
+} // namespace mahix
