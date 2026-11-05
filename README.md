@@ -1,94 +1,85 @@
-# EvilTwin (Mahix) — Adversarial Recurrent Chess Engine
+# Mahix (EvilTwin) — Adversarial & Native C++20 NNUE Chess Engine
 
-## 0. Project Overview
-
-**Codename:** `EvilTwin`  
-**Vision:** An adversarial recurrent chess engine driven by three core innovations:
-1. **Dynamic Latent Rollout (DLR)** — Recurrent internal reasoning rather than exclusively deep explicit tree search.
-2. **Evil Twin Position Forger (ETPF)** — An adversarial generator that discovers and manufactures positions exposing model blind spots.
-3. **Robust Future Evaluation (RFE)** — Uncertainty-aware strategic evaluation across alternative reasoning paths.
+**Mahix** (codenamed `EvilTwin`) is a hybrid C++20 / Python chess engine combining an AVX2-accelerated **MNN7 8-King-Bucket SCReLU NNUE** and native alpha-beta search core (`mahix_uci.exe` / `mahix_m18_core.dll`) with **Dynamic Latent Rollout (DLR)**, **Evil Twin Position Forger (ETPF)** adversarial data generation, and a zero-dependency **Web Chess Arena & Analysis Board** (`play.py`).
 
 ---
 
-## 1. Sprint 1 Milestone — Complete & Validated
+## 1. Architecture Overview
 
-The first implementation sprint focused exclusively on the central research question:
+### Native C++20 Engine (`native/mahix_m18_core/`)
+* **MNN7 NNUE Evaluation (`nnue.h`, `nnue.cpp`)**:
+  - 8-King-Bucket horizontally mirrored input features (`8 x 768 -> 2x256`) with virtual factorization.
+  - Dual-perspective accumulator with lazy incremental updates, Finny tables, and AVX2 SIMD inference (`2x256 -> 32 -> 32 -> 1` with SCReLU activations and skip-connection PSQT).
+* **Alpha-Beta Search (`search.h`, `search.cpp`)**:
+  - Principal Variation Search (PVS) with Iterative Deepening, Aspiration Windows, and Lazy SMP multi-threading.
+  - 4-Way Lockless Cluster Transposition Table (`transposition_table.cpp`) with aging and Zobrist hashing.
+  - Null-Move Pruning (NMP), Reverse Futility Pruning (RFP), Razoring, Late Move Pruning (LMP), ProbCut, Singular Extensions, and Logarithmic Late Move Reductions (LMR).
+  - Move ordering via TT move, MVV-LVA + Static Exchange Evaluation (SEE), Killer moves, Countermoves, Continuation History (1-ply & 2-ply), and Capture History.
+  - Native Polyglot opening book (`polyglot.h`) and Pyrrhic Syzygy endgame tablebase probing (`pyrrhic/`).
+* **Standalone UCI Binary & Python C-API (`uci_main.cpp`, `c_api.cpp`)**:
+  - Compiles to both a standalone UCI executable (`mahix_uci.exe`) and a shared library (`native/mahix_m18_core.dll`) bridged into Python via `engine/search/native_search.py`.
 
-> **Can the Evil Twin generate training examples that produce more Elo per training position than ordinary positions?**
-
-### Implemented Architecture Components:
-* **[1] Legal Chess Representation (`engine/board/representation.py`)**: 773-dimension geometric feature encoding (piece-square planes, active turn, castling rights, material balance, phase calculation, calibrated win-probability sigmoid).
-* **[2] Baseline Alpha-Beta Engine (`engine/search/alpha_beta.py`)**:
-  - Negamax search with iterative deepening
-  - Dedicated root move evaluation
-  - Transposition Table (`engine/tt/transposition_table.py`) with 64-bit Zobrist hashing & replacement schemes
-  - Quiescence search with MVV-LVA capture ordering and delta pruning
-  - Null-Move Pruning (NMP), Late Move Reductions (LMR), and Aspiration Windows
-  - Strict Fixed-Node budget mode for scientifically controlled matches.
-* **[3] Position Reservoir (`data/sampler.py`)**: Realistic opening books (ECO lines) and trajectory samplers across openings, middlegames, and endgames.
-* **[4] & [5] Depth-6 and Depth-16 Evaluators (`engine/evaluators.py`)**: High-throughput oracle evaluations and deep ground-truth labeling.
-* **[6] Lie Detector & Gap Calculator (`forger/lie_detector.py`)**: Composite difficulty function measuring evaluation delta, best-move disagreement, and PV instability, normalized by position phase.
-* **[7] Random 8-Ply Forger (`forger/random_walk.py`)**: Candidate generation via plausible random walks.
-* **[8] Plausibility Filter (`forger/plausibility.py`)**: $P(\text{sequence}) = \prod P(\text{move}_i)$, $\text{forge\_score} = \text{difficulty} \times \text{plausibility}^\alpha$.
-* **[9] Adversarial Data Pipeline (`forger/adversarial_dataset.py`)**: Automatic generation of size-matched datasets ($D_A$: Normal only, $D_B$: Adversarially Augmented).
-* **[10] Small NNUE/Value Network (`neural/value/small_value_net.py`)**: Compact PyTorch value network with clipped ReLU activations.
-* **[11] Baseline-vs-Adversarial Training (`training/train.py`)**: Strictly controlled training with validation on both ordinary and adversarial benchmark sets.
-* **[12] Fixed-Node Match Runner (`evaluation/match.py`)**: Tournament runner with color reversal, fixed-node budget per move, and Elo confidence interval calculations.
+### Adversarial Research & Neural Stack (`engine/`, `neural/`, `forger/`, `training/`)
+* **Dynamic Latent Rollout (`neural/recurrent/dlr_net.py`, `dlr_policy_net.py`)**: Recurrent latent reasoning and dual-head policy-value networks.
+* **Evil Twin Position Forger (`forger/`)**: Lie detector, plausibility filter, and evolutionary adversarial position generator.
+* **Continual Self-Play RL & Distillation (`training/train_nnue_v12_selfplay_rl.py`, `scripts/distributed_nnue_v12_selfplay_coordinator.py`)**: Distributed self-play data generation, Stockfish teacher labeling, and quantization-aware training (QAT).
 
 ---
 
-## 2. Sprint 1 Experimental Results (E001)
+## 2. Quick Start
 
-### Configuration:
-* **Controlled Training Set Size:** Exactly 350 positions for both models.
-  - Model A (Baseline): 350 ordinary positions.
-  - Model B (Adversarially Augmented): 298 ordinary positions + 52 top-1% forged positions (15% adversarial ratio).
-* **Validation Sets:** 60 held-out normal positions + 60 held-out forged positions.
-* **Tournament Setup:** 20 games across 10 diverse openings with color reversal, fixed budget of 150 nodes/move.
-
-### Results:
-| Metric | Model A (Normal Baseline) | Model B (Adversarially Augmented) | Improvement |
-| :--- | :---: | :---: | :---: |
-| **Normal Validation MAE** | 0.1450 | **0.1298** | **+10.5% lower error** |
-| **Tournament Wins** | 0 | **5** | **+5 wins** |
-| **Tournament Draws** | 15 | 15 | — |
-| **Tournament Score** | 37.5% (7.5 pts) | **62.5% (12.5 pts)** | **+25.0% score** |
-| **Head-to-Head Elo** | Baseline | **+88.7 ± 70.3 Elo** | **Statistically Significant Gain** |
-
-### Key Conclusion:
-Adversarially forged positions from the Evil Twin did **not** merely prevent catastrophic tactical failures; they forced the neural evaluator to learn generalizable king safety and tactical tension patterns that ordinary game positions rarely present. As a result, **Model B achieved lower error on ordinary positions AND dominated the fixed-node tournament (+88.7 Elo)** at zero extra training or inference cost.
-
----
-
-## 3. How to Run
-
-### Run Unit Tests:
-```powershell
-python -m unittest tests/test_sprint1.py
-python -m unittest tests/test_gui.py
-```
-
-### Run Baseline vs Adversarial Experiment:
-```powershell
-python experiments/E001_baseline_vs_adversarial/run_experiment.py
-```
-
----
-
-## 4. Playing Against the Engine (GUI)
-
-Launch the modern browser-based arena featuring vector SVG pieces, tactile audio effects, live evaluation bar, telemetry HUD, and interactive analysis:
+### Launch the Web Chess Arena & Analysis Board
+Start the browser-based arena with vector SVG pieces, smooth 60 FPS evaluation bar, engine telemetry HUD, arrow overlays, and move history navigation:
 ```powershell
 python play.py
-# Or run:
-.\play_web.bat
+# Or on Windows:
+.\play.bat
 ```
 
+### Build the Native C++20 Engine
+Compile `native/mahix_m18_core.dll` and `mahix_uci.exe` using the bundled MinGW-w64 toolchain:
+```powershell
+python native/build_m18_native.py
+```
 
-### GUI Features:
-* **Interactive Play**: Full click-to-move, drag-and-drop, legal move highlights, and pawn promotion dialog.
-* **Live Engine Telemetry**: Real-time evaluation bar, search depth, nodes searched, NPS speed, and PV (Principal Variation) line.
-* **Match Modes**: Human vs Engine (play White or Black), Human vs Human (analysis mode), or Engine vs Engine (watch self-play).
-* **Engine Customization**: Configurable search time/move, search depth limit, evaluator architecture (`egs_full`, `dlr_t4`, `dlr_t1`, `tactical_adaptive`, `baseline`), and weight models.
-* **Game Utilities**: Takeback (undo move), Flip board, Copy/Load FEN, and Copy PGN.
+### Run as a UCI Engine
+Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastchess, En Croissant) or via the Python wrapper:
+```powershell
+.\mahix_uci.exe
+# Or via Python wrapper:
+python mahix_uci.py
+```
 
+### Run Unit & Integration Tests
+```powershell
+python -m unittest discover -s tests
+```
+
+### Run SPRT & Stockfish Benchmarks
+```powershell
+# Run fastchess SPRT test between dev and base engines:
+python scripts/run_sprt.py --dev mahix_uci.exe --base tools/fastchess/base_pre_v2_review.exe
+
+# Run standardized Stockfish rating ladder benchmark:
+python scripts/run_stockfish_benchmark.py
+```
+
+---
+
+## 3. Repository Structure
+
+* `configs/` — Certified engine and candidate configuration manifests.
+* `data/` — Opening books (`master_book.bin`, `openings/`), Syzygy 3-4 piece tablebases (`syzygy/`), validation suites, and dataset builders.
+* `dist/` — Distributed self-play and Stockfish evaluation worker (`worker.py`).
+* `engine/` — Python board representation, Polyglot book, Syzygy tablebase manager, evaluators, and native C++ search bridge (`native_search.py`).
+* `evaluation/` — Fixed-node, parallel, and distributed tournament match runners.
+* `experiments/` — Milestone benchmark results, PGN archives, and certification reports (`E001`–`E018`, `M11`–`M22`, `stockfish_benchmark`).
+* `forger/` — Evil Twin Position Forger (lie detector, random walk, evolutionary novelty, plausibility scoring).
+* `gui/` — Threaded game and analysis controller (`engine_controller.py`) backing `play.py`.
+* `models/` — Certified MNN7/MNN6/MNN5 NNUE binary weights (`.bin`), ONNX models (`.onnx`), and model manifests.
+* `native/` — C++20 search & MNN7 NNUE engine core (`mahix_m18_core/`), baseline core (`mahix_core/`), ONNX Runtime headers, and native C++ tests (`tests/`).
+* `neural/` — Board encoders, SmallValueNet, and Dynamic Latent Rollout (DLR) value/policy networks.
+* `scripts/` — CLI utilities for SPRT testing (`run_sprt.py`), Stockfish benchmarking (`run_stockfish_benchmark.py`), Texel tuning (`texel_tune.py`), and distributed self-play RL (`distributed_nnue_v12_selfplay_coordinator.py`).
+* `tests/` — Unit and integration test suite for engine search, encoder parity, differential perft, and Web GUI analysis.
+* `tools/` — Analysis utilities, Stockfish reference binary, and fastchess tournament runner.
+* `training/` — PyTorch training pipelines for NNUE QAT/self-play RL (`train_nnue_v12_selfplay_rl.py`) and DLR value/policy networks.

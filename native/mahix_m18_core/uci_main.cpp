@@ -458,7 +458,7 @@ int main(int argc, char* argv[]) {
 
     int hash_mb = 64;
     int num_threads = 1;
-    int move_overhead_ms = 15;
+    int move_overhead_ms = 25;
     bool own_book = false;
     std::string book_path = "data/master_book.bin";
     std::string syzygy_path = "";
@@ -695,14 +695,19 @@ int main(int argc, char* argv[]) {
                 if (has_my_clock) {
                     if (my_time <= 0) {
                         // N4: Fall back to minimal movetime when clock is 0 or negative
-                        time_limit_ms = 5;
-                        soft_limit_ms = 2;
+                        time_limit_ms = 2;
+                        soft_limit_ms = 1;
                     } else {
-                        int usable = std::max(5, my_time - move_overhead_ms);
-                        int mtg = (movestogo > 0) ? std::min(movestogo, 40) : 26;
-                        int soft_alloc = (usable / mtg) + (my_inc * 3) / 4;
-                        soft_limit_ms = std::max(5, std::min(soft_alloc, usable / 3));
-                        time_limit_ms = std::max(soft_limit_ms, std::min((usable * 3) / 5, soft_limit_ms * 4));
+                        int usable = my_time - move_overhead_ms;
+                        if (usable <= 15) {
+                            time_limit_ms = std::max(1, std::min(5, my_time / 4));
+                            soft_limit_ms = 1;
+                        } else {
+                            int mtg = (movestogo > 0) ? std::min(movestogo, 40) : 26;
+                            int soft_alloc = (usable / mtg) + (my_inc * 3) / 4;
+                            soft_limit_ms = std::max(2, std::min(soft_alloc, usable / 3));
+                            time_limit_ms = std::max(soft_limit_ms, std::min((usable * 3) / 5, soft_limit_ms * 4));
+                        }
                     }
                 }
             }

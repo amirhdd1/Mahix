@@ -210,8 +210,8 @@ bool SearchEngine::check_limits() {
         m_stop_search.store(true, std::memory_order_relaxed);
         return true;
     }
-    // Check clock periodically (every 512 nodes) to eliminate QueryPerformanceCounter overhead
-    if (m_has_time_limit && (m_nodes & 511) == 0) {
+    // Check clock periodically (every 256 nodes) to eliminate QueryPerformanceCounter overhead
+    if (m_has_time_limit && (m_nodes & 255) == 0) {
         if (std::chrono::high_resolution_clock::now() >= m_deadline) {
             m_stop_search.store(true, std::memory_order_relaxed);
             return true;
@@ -820,6 +820,7 @@ int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qp
     bool q_scored = false;
 
     Move best_move;
+    int q_moves_searched = 0;
     UndoInfo undo;
     for (int i = 0; i < num_q_moves; ++i) {
         Move m;
@@ -843,7 +844,7 @@ int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qp
         }
 
         if (is_stopped()) return 0;
-        if (m_has_time_limit && (m_nodes & 511) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline) {
+        if (m_has_time_limit && (m_nodes & 255) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline) {
             m_stop_search = true;
             return 0;
         }
@@ -851,15 +852,16 @@ int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qp
         Piece mover = pos.piece_at(m.from());
         Piece cap = pos.piece_at(m.to());
 
-        // QSearch per-move futility pruning (never prune promotions, checks, or the first move)
-        if (i > 0 && m.type() != PROMOTION && std::abs(orig_alpha) < MATE_IN_MAX_PLY) {
+        // QSearch per-move futility pruning (never prune at qply 0, promotions, checks, or the first searched move)
+        if (!in_check && qply >= 1 && q_moves_searched > 0 && m.type() != PROMOTION && std::abs(orig_alpha) < MATE_IN_MAX_PLY) {
             PieceType victim = (m.type() == EN_PASSANT) ? PAWN : piece_type(cap);
             if (victim != NO_PIECE_TYPE && (check_sq[piece_type(mover)] & square_bb(m.to())) == 0) {
-                if (stand_pat + SEE_PIECE_VALUES[victim] + 220 <= orig_alpha) {
+                if (stand_pat + SEE_PIECE_VALUES[victim] + 300 <= orig_alpha) {
                     continue;
                 }
             }
         }
+        q_moves_searched++;
 
         m_move_stack[ply] = m;
         m_piece_stack[ply] = mover;
@@ -1266,15 +1268,14 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
                 if (is_quiet) {
                     r = s_lmr_table[std::min(depth, 63)][std::min(moves_searched, 63)];
 
-                    // Adjust based on TT-PV vs non-PV
-                    if (!tt_pv) r++;
+                    // Reduce less in PV or TT-PV nodes
+                    if (tt_pv) r -= 1;
 
-                    // Adjust based on improving
-                    if (!improving) r++;
+                    // Reduce more when static eval is not improving
+                    if (!improving) r += 1;
 
-                    // Cut node & TT capture adjustments
-                    if (cut_node) r++;
-                    if (tt_capture) r++;
+                    // Cut node adjustment
+                    if (cut_node && !tt_pv) r += 1;
 
                     // Killer / Countermove: reduce less
                     bool is_killer_or_cm = (ply < 128) && (m == m_killers[ply][0] || m == m_killers[ply][1]);
@@ -1292,9 +1293,9 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
 
                     // Clamp: never reduce into qsearch or extend
                     r = std::max(0, std::min(new_depth - 1, r));
-                } else if (is_capture && !is_promotion && cur_move_score < 0) {
+                } else if (is_capture && !is_promotion && cur_move_score < 0 && !tt_pv && depth >= 4 && moves_searched >= 4) {
                     // Bad-capture reduction (SEE < 0)
-                    r = std::max(0, std::min(new_depth - 1, 1 + (cut_node ? 1 : 0)));
+                    r = std::max(0, std::min(new_depth - 1, 1));
                 }
             }
 
@@ -1452,8 +1453,8 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
     int base_soft_ms = limits.soft_limit_ms;
     if (limits.time_limit_ms > 0) {
         m_has_time_limit = true;
-        int cushion_ms = std::min(8, std::max(2, static_cast<int>(limits.time_limit_ms * 0.02)));
-        hard_limit_ms = std::max(5, limits.time_limit_ms - cushion_ms);
+        int cushion_ms = std::min(10, std::max(2, static_cast<int>(limits.time_limit_ms * 0.05)));
+        hard_limit_ms = std::max(1, limits.time_limit_ms - cushion_ms);
         m_deadline = m_start_time + std::chrono::milliseconds(hard_limit_ms);
     } else {
         m_has_time_limit = false;
@@ -1739,10 +1740,10 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
             auto now = std::chrono::high_resolution_clock::now();
             double el_ms = std::chrono::duration<double, std::milli>(now - m_start_time).count();
             double remaining_ms = static_cast<double>(hard_limit_ms) - el_ms;
-            if (depth >= 2) {
-                if (remaining_ms < 4.0) {
-                    break;
-                }
+            if (remaining_ms < 4.0 || el_ms >= static_cast<double>(hard_limit_ms)) {
+                break;
+            }
+            if (depth >= 1) {
                 int score_drop = (depth >= 3) ? std::max(0, prev_iter_score - verified_best_score) : 0;
                 uint64_t tot_iter_nodes = std::max<uint64_t>(1, m_nodes - iter_start_nodes);
                 uint64_t bm_nodes = root_move_nodes[verified_best_move.from()][verified_best_move.to()];
@@ -1753,13 +1754,13 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
                     double stab_factor = stab_scale[std::min(4, bm_stability)];
                     double drop_factor = (score_drop >= 40) ? 1.35 : ((score_drop >= 18) ? 1.18 : 1.00);
                     double node_factor = (depth >= 5) ? (0.55 + 1.35 * (1.0 - bm_frac)) : 1.00;
-                    double opt_soft_ms = std::min(static_cast<double>(hard_limit_ms) * 0.90,
-                                                  static_cast<double>(base_soft_ms) * stab_factor * drop_factor * node_factor);
+                    double opt_soft_ms = std::min(static_cast<double>(hard_limit_ms) * 0.88,
+                                                  static_cast<double>(base_soft_ms) * 0.88 * stab_factor * drop_factor * node_factor);
                     if (el_ms >= opt_soft_ms) {
                         break;
                     }
                 } else {
-                    double stop_frac = (bm_stability >= 3 && score_drop < 10 && bm_frac >= 0.70) ? 0.86 : 0.93;
+                    double stop_frac = (bm_stability >= 3 && score_drop < 10 && bm_frac >= 0.70) ? 0.82 : 0.90;
                     if (el_ms >= static_cast<double>(hard_limit_ms) * stop_frac) {
                         break;
                     }

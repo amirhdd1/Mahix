@@ -97,5 +97,12 @@ def main():
     except Exception:
         pass
 
+    for backup in (old_dll, old_exe):
+        if os.path.exists(backup):
+            try:
+                os.remove(backup)
+            except Exception:
+                pass
+
 if __name__ == "__main__":
     main()

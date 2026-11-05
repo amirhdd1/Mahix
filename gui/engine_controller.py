@@ -57,7 +57,7 @@ class EngineGameController:
         self.analysis_time_limit = 0.35
 
         # Engine settings
-        self.default_model_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v13.bin")
+        self.default_model_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v18_mnn7_frozen_backbone.bin")
         self.model_path = self.default_model_path
         self.evaluator_type = "frontier_nnue"
         self.time_limit: float = 0.25      # seconds per move (250 ms standard tournament budget)
@@ -121,15 +121,20 @@ class EngineGameController:
         """Finds all available NNUE, ONNX, and PT model weights inside the repository."""
         models = []
         preferred = [
-            "models/mahix_nnue_v13.bin",
-            "models/mahix_nnue_v12.bin",
+            "models/mahix_nnue_v18_mnn7_frozen_backbone.bin",
+            "models/mahix_nnue_v19_mnn7_step3_candidate.bin",
+            "models/mahix_nnue_v17_mnn6_gen11_100pct_sf.bin",
+            "models/mahix_nnue_v16_mnn6_gen10_clean.bin",
+            "models/mahix_nnue_v15_mnn6_gen9_clean.bin",
+            "models/mahix_nnue_v14_mnn6_gen7.bin",
+            "models/mahix_nnue_v13_mnn5_step3.bin",
+            "models/mahix_nnue_v12_mnn4_gen4.bin",
             "models/mahix_nnue_v11.bin",
             "models/mahix_nnue_v10.bin",
-            "models/mahix_nnue_v8.bin",
-            "models/mahix_nnue_v5.bin",
             "models/fixed_pv_v5.onnx",
             "models/fixed_t2_v4.onnx",
             "models/fixed_t1_v4.onnx",
+            "models/fixed_t1_v3.onnx",
             "models/fixed_t1_v2.onnx",
             "models/fixed_t1_v1.onnx",
             "models/fixed_t4_v2.onnx",
@@ -162,30 +167,47 @@ class EngineGameController:
 
     def _init_evaluator(self):
         with self.evaluator_lock:
+            if self.is_evaluator_loaded and self.search_engine is not None:
+                return
             book, tb = self._get_resources()
 
-            # 1. Pure NNUE Frontier Engine (MNN5 4-Bucket 2-Hidden-Layer SCReLU + AVX2 SIMD)
-            if self.evaluator_type in ("frontier_nnue", "pure_nnue", "frontier", "nnue", "nnue_v13", "nnue_v12", "nnue_v11", "nnue_v10"):
+            # 1. Pure NNUE Frontier Engine (MNN7/MNN6/MNN5 SCReLU + AVX2 SIMD)
+            if self.evaluator_type in ("frontier_nnue", "pure_nnue", "frontier", "nnue", "nnue_v18", "nnue_v19", "nnue_v13", "nnue_v12", "nnue_v11", "nnue_v10"):
                 if self.evaluator_type == "nnue_v11":
                     nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v11.bin")
                 elif self.evaluator_type == "nnue_v10":
                     nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v10.bin")
                 elif self.evaluator_type == "nnue_v12":
-                    nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v12.bin")
+                    nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v12_mnn4_gen4.bin")
+                elif self.evaluator_type == "nnue_v13":
+                    nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v13_mnn5_step3.bin")
+                elif self.evaluator_type == "nnue_v19":
+                    nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v19_mnn7_step3_candidate.bin")
                 else:
-                    nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v13.bin")
+                    nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v18_mnn7_frozen_backbone.bin")
                     if self.model_path and self.model_path.endswith(".bin"):
                         cand_model = self.model_path if os.path.isabs(self.model_path) else os.path.join(PROJECT_ROOT, self.model_path)
                         if os.path.exists(cand_model):
                             try:
                                 with open(cand_model, "rb") as mf:
-                                    if mf.read(4) in (b"MNN1", b"MNN3", b"MNN4", b"MNN5"):
+                                    if mf.read(4) in (b"MNN1", b"MNN3", b"MNN4", b"MNN5", b"MNN6", b"MNN7"):
                                         nnue_full = cand_model
                             except Exception:
                                 pass
                 if not os.path.exists(nnue_full):
-                    for v in ["v13", "v12", "v11", "v10", "v8", "v5", "v4", "v3", "v2", "v1"]:
-                        cand = os.path.join(PROJECT_ROOT, "models", f"mahix_nnue_{v}.bin")
+                    for cand_name in [
+                        "mahix_nnue_v18_mnn7_frozen_backbone.bin",
+                        "mahix_nnue_v19_mnn7_step3_candidate.bin",
+                        "mahix_nnue_v17_mnn6_gen11_100pct_sf.bin",
+                        "mahix_nnue_v16_mnn6_gen10_clean.bin",
+                        "mahix_nnue_v15_mnn6_gen9_clean.bin",
+                        "mahix_nnue_v14_mnn6_gen7.bin",
+                        "mahix_nnue_v13_mnn5_step3.bin",
+                        "mahix_nnue_v12_mnn4_gen4.bin",
+                        "mahix_nnue_v11.bin",
+                        "mahix_nnue_v10.bin",
+                    ]:
+                        cand = os.path.join(PROJECT_ROOT, "models", cand_name)
                         if os.path.exists(cand):
                             nnue_full = cand
                             break
@@ -307,7 +329,7 @@ class EngineGameController:
 
             elif self.evaluator_type in ("champion_m17_evalcache", "m17_evalcache"):
                 model_full = os.path.join(PROJECT_ROOT, "models", "fixed_t1_v2.onnx")
-                dll_full = os.path.join(PROJECT_ROOT, "native", "mahix_m17_core.dll")
+                dll_full = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
                 self.search_engine = NativeSearchEngine(
                     model_path=model_full,
                     hash_size_mb=self.hash_size_mb,
@@ -371,7 +393,7 @@ class EngineGameController:
 
             elif self.evaluator_type == "m14_synergy":
                 model_full = os.path.join(PROJECT_ROOT, "models", "fixed_t1_v2.onnx")
-                dll_full = os.path.join(PROJECT_ROOT, "native", "mahix_m14_core.dll")
+                dll_full = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
                 self.search_engine = NativeSearchEngine(
                     model_path=model_full,
                     hash_size_mb=self.hash_size_mb,
@@ -394,7 +416,7 @@ class EngineGameController:
 
             elif self.evaluator_type == "m15_ordering":
                 model_full = os.path.join(PROJECT_ROOT, "models", "fixed_t1_v2.onnx")
-                dll_full = os.path.join(PROJECT_ROOT, "native", "mahix_m15_core.dll")
+                dll_full = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
                 self.search_engine = NativeSearchEngine(
                     model_path=model_full,
                     hash_size_mb=self.hash_size_mb,
@@ -475,6 +497,9 @@ class EngineGameController:
     def set_evaluator_config(self, evaluator_type: str, model_path: Optional[str] = None):
         """Switches evaluator type or model path and reloads evaluator."""
         self.stop_search()
+        with self.evaluator_lock:
+            self.is_evaluator_loaded = False
+            self.search_engine = None
         self.evaluator_type = evaluator_type
         if model_path:
             self.model_path = model_path

@@ -1,14 +1,45 @@
+# Python caches & virtual environments
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*$py.class
 *.pyd
 .pytest_cache/
-tools/stockfish.zip
-tools/toolchain/
-*.zip
-*.parquet
-scratch/
-scratch_*
+.venv/
+venv/
+*.egg-info/
+
+# Native build outputs & temporary backups
+mahix_uci.exe
+native/mahix_uci.exe
+native/*.old.dll
+native/*.old.exe
+native/mahix_m18_core_*.dll
 native/build/
 native/tests/*.exe
+*.o
+*.obj
 
+# External toolchains & tournament binaries
+tools/toolchain/
+tools/fastchess/
+tools/stockfish/
+tools/stockfish.zip
+
+# Large datasets, opening books & archives
+*.zip
+*.parquet
+data/openings/UHO*.epd
+data/selfplay/
+
+# Runtime logs, fastchess state & scratch directories
+logs/
+config.json
+scratch/
+scratch_*
+dist/mahix_sf_match/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -205,7 +205,10 @@ class NativeSearchEngine:
                     break
 
         if target_dll_path is not None and os.path.exists(target_dll_path):
-            self._engine_dll = ctypes.CDLL(target_dll_path)
+            if _dll is not None and os.path.abspath(target_dll_path) == os.path.abspath(DLL_PATH):
+                self._engine_dll = _dll
+            else:
+                self._engine_dll = ctypes.CDLL(target_dll_path)
             self._engine_dll.mahix_create_engine.argtypes = [ctypes.c_char_p, ctypes.c_int]
             self._engine_dll.mahix_create_engine.restype = ctypes.c_void_p
             self._engine_dll.mahix_destroy_engine.argtypes = [ctypes.c_void_p]
