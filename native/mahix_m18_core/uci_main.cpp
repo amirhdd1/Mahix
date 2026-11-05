@@ -303,100 +303,122 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
             int g_idx = games_started.fetch_add(1);
             if (g_idx >= num_games) break;
 
-            w_tt.clear();
-            w_search.clear_histories();
-
-            Position pos;
-            const std::string& start_fen = book_fens[rng() % book_fens.size()];
-            if (!pos.set_fen(start_fen)) {
-                pos.set_startpos();
-            }
-
-            // Play 2 random legal moves if starting from standard startpos
-            UndoInfo u_init[8];
-            int init_random_plies = (start_fen.rfind("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR", 0) == 0) ? 6 : 2;
-            for (int rp = 0; rp < init_random_plies; ++rp) {
-                Move legals[256];
-                int cnt = pos.generate_legal_moves_buf(legals, false);
-                if (cnt == 0) break;
-                Move rm = legals[rng() % cnt];
-                pos.make_move(rm, u_init[rp]);
-            }
-
             std::vector<PendingSample> game_samples;
             game_samples.reserve(128);
             std::vector<UndoInfo> undo_stack(512);
-            int ply = 0;
-            int win_adj_count = 0;
-            int draw_adj_count = 0;
             double game_result_white = 0.5; // 1.0 = White win, 0.0 = Black win, 0.5 = Draw
 
-            while (ply < 360) {
-                Move legals[256];
-                int cnt = pos.generate_legal_moves_buf(legals, false);
-                if (cnt == 0) {
-                    if (pos.is_check()) {
-                        game_result_white = (pos.turn() == WHITE) ? 0.0 : 1.0;
+            while (true) {
+                w_tt.clear();
+                w_search.clear_histories();
+                game_samples.clear();
+
+                Position pos;
+                const std::string& start_fen = book_fens[rng() % book_fens.size()];
+                if (!pos.set_fen(start_fen)) {
+                    pos.set_startpos();
+                }
+
+                // Play 6 to 8 random legal plies on top of the balanced book position (§4)
+                UndoInfo u_init[16];
+                int init_random_plies = 6 + static_cast<int>(rng() % 3);
+                bool random_ok = true;
+                for (int rp = 0; rp < init_random_plies; ++rp) {
+                    Move legals[256];
+                    int cnt = pos.generate_legal_moves_buf(legals, false);
+                    if (cnt == 0 || pos.halfmove_clock() >= 100 || pos.is_insufficient_material() || pos.is_repetition(3)) {
+                        random_ok = false;
+                        break;
+                    }
+                    Move rm = legals[rng() % cnt];
+                    pos.make_move(rm, u_init[rp]);
+                }
+                if (!random_ok) continue;
+
+                int ply = 0;
+                int win_adj_count = 0;
+                int draw_adj_count = 0;
+                bool discarded = false;
+                game_result_white = 0.5;
+
+                while (ply < 360) {
+                    Move legals[256];
+                    int cnt = pos.generate_legal_moves_buf(legals, false);
+                    if (cnt == 0) {
+                        if (pos.is_check()) {
+                            game_result_white = (pos.turn() == WHITE) ? 0.0 : 1.0;
+                        } else {
+                            game_result_white = 0.5;
+                        }
+                        break;
+                    }
+                    if (pos.halfmove_clock() >= 100 || pos.is_insufficient_material() || pos.is_repetition(3)) {
+                        game_result_white = 0.5;
+                        break;
+                    }
+
+                    SearchLimits limits;
+                    limits.max_depth = 32;
+                    limits.max_nodes = nodes_per_move;
+                    limits.time_limit_ms = 0;
+
+                    w_search.prepare_search();
+                    SearchResult res = w_search.search(pos, limits);
+                    total_nodes.fetch_add(res.nodes, std::memory_order_relaxed);
+
+                    Move best_m = res.best_move;
+                    if (best_m.is_null()) best_m = legals[0];
+
+                    int score_white = (pos.turn() == WHITE) ? res.score : -res.score;
+
+                    // Discard the game if the exit search after random plies (or before the first quiet sample) has |eval| > 300 (§4)
+                    if (game_samples.empty() && std::abs(score_white) > 300) {
+                        discarded = true;
+                        break;
+                    }
+
+                    // Record quiet positions (not in check, best move is not capture/promotion, |score| < 2500)
+                    bool best_is_tactical = (pos.piece_at(best_m.to()) != NO_PIECE || best_m.type() == EN_PASSANT || best_m.type() == PROMOTION);
+                    if (!pos.is_check() && !best_is_tactical && std::abs(score_white) < 2500) {
+                        game_samples.push_back(PendingSample{pos.fen(), score_white, ply});
+                    }
+
+                    // Adjudication checks
+                    if (std::abs(score_white) >= 1000) {
+                        win_adj_count++;
+                        if (win_adj_count >= 5) {
+                            game_result_white = (score_white > 0) ? 1.0 : 0.0;
+                            break;
+                        }
                     } else {
-                        game_result_white = 0.5;
+                        win_adj_count = 0;
                     }
+
+                    if (ply >= 80 && std::abs(score_white) <= 12) {
+                        draw_adj_count++;
+                        if (draw_adj_count >= 8) {
+                            game_result_white = 0.5;
+                            break;
+                        }
+                    } else {
+                        draw_adj_count = 0;
+                    }
+
+                    pos.make_move(best_m, undo_stack[ply]);
+                    ply++;
+                }
+
+                if (!discarded && !game_samples.empty()) {
                     break;
                 }
-                if (pos.halfmove_clock() >= 100 || pos.is_insufficient_material() || pos.is_repetition(3)) {
-                    game_result_white = 0.5;
-                    break;
-                }
-
-                SearchLimits limits;
-                limits.max_depth = 32;
-                limits.max_nodes = nodes_per_move;
-                limits.time_limit_ms = 0;
-
-                w_search.prepare_search();
-                SearchResult res = w_search.search(pos, limits);
-                total_nodes.fetch_add(res.nodes, std::memory_order_relaxed);
-
-                Move best_m = res.best_move;
-                if (best_m.is_null()) best_m = legals[0];
-
-                int score_white = (pos.turn() == WHITE) ? res.score : -res.score;
-
-                // Record quiet positions (not in check, best move is not capture/promotion, |score| < 2500)
-                bool best_is_tactical = (pos.piece_at(best_m.to()) != NO_PIECE || best_m.type() == EN_PASSANT || best_m.type() == PROMOTION);
-                if (ply >= 4 && !pos.is_check() && !best_is_tactical && std::abs(score_white) < 2500) {
-                    game_samples.push_back(PendingSample{pos.fen(), score_white, ply});
-                }
-
-                // Adjudication checks
-                if (std::abs(score_white) >= 1000) {
-                    win_adj_count++;
-                    if (win_adj_count >= 5) {
-                        game_result_white = (score_white > 0) ? 1.0 : 0.0;
-                        break;
-                    }
-                } else {
-                    win_adj_count = 0;
-                }
-
-                if (ply >= 80 && std::abs(score_white) <= 12) {
-                    draw_adj_count++;
-                    if (draw_adj_count >= 8) {
-                        game_result_white = 0.5;
-                        break;
-                    }
-                } else {
-                    draw_adj_count = 0;
-                }
-
-                pos.make_move(best_m, undo_stack[ply]);
-                ply++;
             }
 
             if (!game_samples.empty()) {
                 std::ostringstream batch_ss;
                 for (const auto& s : game_samples) {
                     batch_ss << "{\"fen\":\"" << s.fen << "\",\"cp\":" << s.cp_white
-                             << ",\"wdl\":" << game_result_white << ",\"ply\":" << s.ply << "}\n";
+                             << ",\"wdl\":" << game_result_white << ",\"ply\":" << s.ply
+                             << ",\"game\":" << g_idx << "}\n";
                 }
                 {
                     std::lock_guard<std::mutex> lock(out_mutex);
@@ -489,9 +511,9 @@ int main(int argc, char* argv[]) {
         } else if (cmd == "datagen") {
             int num_games = (argc >= 3) ? std::max(1, std::atoi(argv[2])) : 100;
             uint64_t nodes_lim = (argc >= 4) ? std::max<uint64_t>(100, std::strtoull(argv[3], nullptr, 10)) : 5000ULL;
-            int dg_threads = (argc >= 5) ? std::max(1, std::atoi(argv[4])) : 6;
-            std::string out_file = (argc >= 6) ? argv[5] : "data/selfplay/native_selfplay_5k.jsonl";
-            std::string epd_file = (argc >= 7) ? argv[6] : "data/openings/UHO.epd";
+            int dg_threads = (argc >= 5) ? std::max(1, std::atoi(argv[4])) : 3;
+            std::string out_file = (argc >= 6) ? argv[5] : "data/selfplay/gen1.jsonl";
+            std::string epd_file = (argc >= 7) ? argv[6] : "data/openings/datagen_balanced.epd";
             int rc = run_datagen(num_games, nodes_lim, dg_threads, out_file, epd_file);
 #ifdef _WIN32
             timeEndPeriod(1);

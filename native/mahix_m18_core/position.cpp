@@ -232,7 +232,7 @@ uint64_t Position::compute_hash() const {
         }
     }
     h ^= Zobrist::castling(m_castling_rights);
-    if (m_ep_square != -1) {
+    if (m_ep_square != -1 && (Bitboards::pawn_attacks(~m_turn, m_ep_square) & pieces(PAWN, m_turn))) {
         h ^= Zobrist::en_passant(m_ep_square);
     }
     if (m_turn == BLACK) {
@@ -810,6 +810,14 @@ void Position::make_move(Move m, UndoInfo& undo) {
     undo.nonpawn_key[0] = m_nonpawn_key[0];
     undo.nonpawn_key[1] = m_nonpawn_key[1];
 
+    // Clear old EP square from Zobrist if an en-passant capture was possible (E3)
+    if (m_ep_square != -1) {
+        if (Bitboards::pawn_attacks(~us, m_ep_square) & pieces(PAWN, us)) {
+            m_hash ^= Zobrist::en_passant(m_ep_square);
+        }
+        m_ep_square = -1;
+    }
+
     // Reset halfmove clock on pawn move or capture
     if (moved_pt == PAWN || undo.captured_piece != NO_PIECE) {
         m_halfmove_clock = 0;
@@ -868,16 +876,12 @@ void Position::make_move(Move m, UndoInfo& undo) {
         }
     }
 
-    // Update EP square in Zobrist
-    if (m_ep_square != -1) {
-        m_hash ^= Zobrist::en_passant(m_ep_square);
-    }
-
+    // Set new EP square and XOR into Zobrist only when an enemy pawn can capture it (E3)
     if (moved_pt == PAWN && std::abs(to - from) == 16) {
         m_ep_square = (from + to) / 2;
-        m_hash ^= Zobrist::en_passant(m_ep_square);
-    } else {
-        m_ep_square = -1;
+        if (Bitboards::pawn_attacks(us, m_ep_square) & pieces(PAWN, them)) {
+            m_hash ^= Zobrist::en_passant(m_ep_square);
+        }
     }
 
     // Update Castling Rights using standard CASTLING_MASKS
@@ -963,7 +967,9 @@ void Position::make_null_move(UndoInfo& undo) {
     undo.nonpawn_key[1] = m_nonpawn_key[1];
 
     if (m_ep_square != -1) {
-        m_hash ^= Zobrist::en_passant(m_ep_square);
+        if (Bitboards::pawn_attacks(~m_turn, m_ep_square) & pieces(PAWN, m_turn)) {
+            m_hash ^= Zobrist::en_passant(m_ep_square);
+        }
         m_ep_square = -1;
     }
 

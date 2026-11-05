@@ -316,7 +316,7 @@ class SelfPlayQATNNUEv12(nn.Module):
         if h is not None:
             pw = self.psqt_skip_weight
             if use_qat:
-                pw_q = torch.clamp(torch.round(pw * (1.10 * 8192.0)), -32767.0, 32767.0) / (1.10 * 8192.0)
+                pw_q = torch.clamp(torch.round(pw * (1.10 * 65536.0)), -32767.0, 32767.0) / (1.10 * 65536.0)
                 pw = pw + (pw_q - pw).detach()
             out_logits = out_logits + (h * pw[pb]).sum(dim=1)
         for b in range(NUM_PHASE_BUCKETS):
