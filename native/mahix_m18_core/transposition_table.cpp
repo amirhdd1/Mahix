@@ -5,25 +5,25 @@
 namespace mahix {
 
 static inline uint64_t pack_tt_data(int16_t score, int16_t static_eval, uint8_t depth, uint8_t flag, uint8_t gen, Move best_move, bool tt_pv) {
-    uint64_t m  = static_cast<uint64_t>(best_move.data & 0x1FFFFU);
+    uint64_t m  = static_cast<uint64_t>(best_move.data & 0xFFFFU);
     uint64_t s  = static_cast<uint64_t>(static_cast<uint16_t>(score));
     uint64_t se = static_cast<uint64_t>(static_cast<uint16_t>(static_eval));
     uint64_t d  = static_cast<uint64_t>(depth & 0x7FU);
     uint64_t f  = static_cast<uint64_t>(flag & 0x3U);
     uint64_t p  = tt_pv ? 1ULL : 0ULL;
-    uint64_t g  = static_cast<uint64_t>(gen & 0x1FU);
-    return m | (s << 17) | (se << 33) | (d << 49) | (f << 56) | (p << 58) | (g << 59);
+    uint64_t g  = static_cast<uint64_t>(gen & 0x3FU);
+    return m | (s << 16) | (se << 32) | (d << 48) | (f << 55) | (p << 57) | (g << 58);
 }
 
 static inline void unpack_tt_data(uint64_t key, uint64_t data, TTEntry& out) {
     out.key = key;
-    out.best_move.data = static_cast<uint32_t>(data & 0x1FFFFULL);
-    out.score = static_cast<int16_t>(static_cast<uint16_t>((data >> 17) & 0xFFFFULL));
-    out.static_eval = static_cast<int16_t>(static_cast<uint16_t>((data >> 33) & 0xFFFFULL));
-    out.depth = static_cast<uint8_t>((data >> 49) & 0x7FULL);
-    out.flag = static_cast<uint8_t>((data >> 56) & 0x3ULL);
-    out.tt_pv = ((data >> 58) & 1ULL) != 0;
-    out.generation = static_cast<uint8_t>((data >> 59) & 0x1FULL);
+    out.best_move.data = static_cast<uint32_t>(data & 0xFFFFULL);
+    out.score = static_cast<int16_t>(static_cast<uint16_t>((data >> 16) & 0xFFFFULL));
+    out.static_eval = static_cast<int16_t>(static_cast<uint16_t>((data >> 32) & 0xFFFFULL));
+    out.depth = static_cast<uint8_t>((data >> 48) & 0x7FULL);
+    out.flag = static_cast<uint8_t>((data >> 55) & 0x3ULL);
+    out.tt_pv = ((data >> 57) & 1ULL) != 0;
+    out.generation = static_cast<uint8_t>((data >> 58) & 0x3FULL);
 }
 
 TranspositionTable::TranspositionTable(size_t size_mb) {
@@ -45,7 +45,7 @@ void TranspositionTable::clear() {
 }
 
 void TranspositionTable::new_search() {
-    m_generation = static_cast<uint8_t>((m_generation + 1) & 0x1FU);
+    m_generation = static_cast<uint8_t>((m_generation + 1) & 0x3FU);
 }
 
 void TranspositionTable::prefetch(uint64_t key) const {
@@ -57,10 +57,10 @@ void TranspositionTable::prefetch(uint64_t key) const {
 void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score, Move best_move, int ply, bool is_pv, int static_eval) {
     TTCluster& cluster = m_clusters[key & m_mask];
 
-    // Normalize mate score to be relative to root
+    // Normalize mate and tablebase win/loss scores to be relative to root
     int tt_score = score;
-    if (tt_score >= MATE_IN_MAX_PLY) tt_score += ply;
-    else if (tt_score <= -MATE_IN_MAX_PLY) tt_score -= ply;
+    if (tt_score >= TB_WIN_IN_MAX_PLY) tt_score += ply;
+    else if (tt_score <= -TB_WIN_IN_MAX_PLY) tt_score -= ply;
 
     uint8_t clamped_depth = static_cast<uint8_t>(std::min(127, std::max(0, depth)));
     int16_t se16 = static_cast<int16_t>(std::max(-32000, std::min(static_cast<int>(VALUE_NONE), static_eval)));
@@ -87,10 +87,10 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
         }
 
         if ((old_kd ^ old_d) == key) {
-            uint8_t old_depth = static_cast<uint8_t>((old_d >> 49) & 0x7FULL);
-            uint8_t old_gen   = static_cast<uint8_t>((old_d >> 59) & 0x1FULL);
-            bool old_pv       = (old_gen == m_generation) && (((old_d >> 58) & 1ULL) != 0);
-            int16_t old_se    = static_cast<int16_t>(static_cast<uint16_t>((old_d >> 33) & 0xFFFFULL));
+            uint8_t old_depth = static_cast<uint8_t>((old_d >> 48) & 0x7FULL);
+            uint8_t old_gen   = static_cast<uint8_t>((old_d >> 58) & 0x3FULL);
+            bool old_pv       = (old_gen == m_generation) && (((old_d >> 57) & 1ULL) != 0);
+            int16_t old_se    = static_cast<int16_t>(static_cast<uint16_t>((old_d >> 32) & 0xFFFFULL));
             int16_t final_se  = (se16 != VALUE_NONE) ? se16 : old_se;
 
             // Never let a depth-0 qsearch store overwrite a current-generation main-search (old_depth > 0) entry
@@ -105,7 +105,7 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
             if (replace) {
                 Move move_to_store = best_move;
                 if (move_to_store.is_null()) {
-                    move_to_store.data = static_cast<uint32_t>(old_d & 0x1FFFFULL);
+                    move_to_store.data = static_cast<uint32_t>(old_d & 0xFFFFULL);
                 }
                 uint64_t new_d = pack_tt_data(
                     static_cast<int16_t>(tt_score),
@@ -128,10 +128,10 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
     int min_pri = 1000000;
     for (int i = 0; i < 4; ++i) {
         uint64_t d = __atomic_load_n(&cluster.slots[i].data, __ATOMIC_RELAXED);
-        int s_depth = static_cast<int>((d >> 49) & 0x7FULL);
-        uint8_t s_flag = static_cast<uint8_t>((d >> 56) & 0x3ULL);
-        bool s_pv      = ((d >> 58) & 1ULL) != 0;
-        uint8_t s_gen  = static_cast<uint8_t>((d >> 59) & 0x1FULL);
+        int s_depth = static_cast<int>((d >> 48) & 0x7FULL);
+        uint8_t s_flag = static_cast<uint8_t>((d >> 55) & 0x3ULL);
+        bool s_pv      = ((d >> 57) & 1ULL) != 0;
+        uint8_t s_gen  = static_cast<uint8_t>((d >> 58) & 0x3FULL);
 
         int pri = s_depth - ((s_gen != m_generation) ? 256 : 0) + ((s_flag == FLAG_EXACT && s_depth > 0) ? 2 : 0) + (s_pv ? 2 : 0);
         if (pri < min_pri) {
@@ -170,8 +170,8 @@ bool TranspositionTable::probe_entry(uint64_t key, TTEntry& out_entry, int& out_
             if (out_entry.flag != FLAG_NONE) {
                 m_hits++;
                 int restored_score = out_entry.score;
-                if (restored_score >= MATE_IN_MAX_PLY) restored_score -= ply;
-                else if (restored_score <= -MATE_IN_MAX_PLY) restored_score += ply;
+                if (restored_score >= TB_WIN_IN_MAX_PLY) restored_score -= ply;
+                else if (restored_score <= -TB_WIN_IN_MAX_PLY) restored_score += ply;
                 out_restored_score = restored_score;
                 return true;
             }
@@ -210,7 +210,7 @@ bool TranspositionTable::get_best_move(uint64_t key, Move& out_move) {
         uint64_t d  = __atomic_load_n(&cluster.slots[i].data, __ATOMIC_RELAXED);
         if (d != 0 && (kd ^ d) == key) {
             Move m;
-            m.data = static_cast<uint32_t>(d & 0x1FFFFULL);
+            m.data = static_cast<uint32_t>(d & 0xFFFFULL);
             if (!m.is_null()) {
                 out_move = m;
                 return true;
@@ -227,7 +227,7 @@ int TranspositionTable::hashfull() const {
     for (size_t i = 0; i < sample_clusters; ++i) {
         for (int s = 0; s < 4; ++s) {
             uint64_t d = __atomic_load_n(&m_clusters[i].slots[s].data, __ATOMIC_RELAXED);
-            if (d != 0 && static_cast<uint8_t>((d >> 59) & 0x1FULL) == m_generation) {
+            if (d != 0 && static_cast<uint8_t>((d >> 58) & 0x3FULL) == m_generation) {
                 used++;
             }
         }

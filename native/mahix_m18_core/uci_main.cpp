@@ -458,7 +458,7 @@ int main(int argc, char* argv[]) {
 
     int hash_mb = 64;
     int num_threads = 1;
-    int move_overhead_ms = 25;
+    int move_overhead_ms = 15;
     bool own_book = false;
     std::string book_path = "data/master_book.bin";
     std::string syzygy_path = "";

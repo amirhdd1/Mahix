@@ -91,16 +91,15 @@ struct Move {
         data = (static_cast<uint32_t>(from) & 0x3F) |
                ((static_cast<uint32_t>(to) & 0x3F) << 6) |
                ((static_cast<uint32_t>(type) & 0x3) << 12) |
-               ((static_cast<uint32_t>(promo == NO_PIECE_TYPE ? 0 : (promo - KNIGHT + 1)) & 0x7) << 14);
+               ((static_cast<uint32_t>(type == PROMOTION && promo >= KNIGHT ? (promo - KNIGHT) : 0) & 0x3) << 14);
     }
 
     Square from() const { return static_cast<Square>(data & 0x3F); }
     Square to() const { return static_cast<Square>((data >> 6) & 0x3F); }
     MoveType type() const { return static_cast<MoveType>((data >> 12) & 0x3); }
     PieceType promotion() const {
-        uint8_t p = (data >> 14) & 0x7;
-        if (p == 0) return NO_PIECE_TYPE;
-        return static_cast<PieceType>(p + KNIGHT - 1);
+        if (type() != PROMOTION) return NO_PIECE_TYPE;
+        return static_cast<PieceType>(((data >> 14) & 0x3) + KNIGHT);
     }
 
     bool is_null() const { return data == 0; }
@@ -138,5 +137,7 @@ constexpr int VALUE_NONE = 32001;
 constexpr int MATE_SCORE = 30000;
 constexpr int MAX_PLY = 128;
 constexpr int MATE_IN_MAX_PLY = MATE_SCORE - 200;
+constexpr int TB_WIN_SCORE = 20000;
+constexpr int TB_WIN_IN_MAX_PLY = TB_WIN_SCORE - MAX_PLY;
 
 } // namespace mahix

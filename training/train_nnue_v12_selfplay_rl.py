@@ -34,18 +34,108 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from training.train_nnue_v10_factorized_kingbucket import (
-    MASTER_500K_PARQUET,
-    FALLBACK_PARQUET,
-    NUM_BUCKETS,
-    BASE_FEATURES,
-    TOTAL_FEATURES,
-    PADDING_IDX,
-    build_mirror_permutation,
-    build_clean_2fold_kingbucket_tensors,
-)
+import chess
 
+MASTER_500K_PARQUET = os.path.join(PROJECT_ROOT, "data", "m54_lichess_master_500k_base.parquet")
+FALLBACK_PARQUET = os.path.join(PROJECT_ROOT, "data", "m52_lichess_master_base.parquet")
+NUM_BUCKETS = 4
+BASE_FEATURES = 768
+TOTAL_FEATURES = NUM_BUCKETS * BASE_FEATURES  # 3072
+PADDING_IDX = TOTAL_FEATURES  # 3072
 NUM_PHASE_BUCKETS = 8
+
+
+def king_bucket(sq: int) -> int:
+    return (sq & 7) >> 1
+
+
+def build_mirror_permutation() -> torch.Tensor:
+    """Maps feature index `pt_idx * 64 + sq` -> `pt_idx * 64 + (sq ^ 7)`."""
+    perm = torch.empty(BASE_FEATURES, dtype=torch.long)
+    for pt_idx in range(12):
+        for sq in range(64):
+            perm[pt_idx * 64 + sq] = pt_idx * 64 + (sq ^ 7)
+    return perm
+
+
+def build_clean_2fold_kingbucket_tensors(df: pd.DataFrame):
+    t0 = time.perf_counter()
+    fens = df["fen"].tolist()
+    win_probs = df["target_win_prob"].astype(np.float32).values
+    n_base = len(fens)
+    n_total = n_base * 2
+
+    print(
+        f"Building clean 2-fold 4-King-Bucket tensors for {n_base:,d} base positions ({n_total:,d} samples)...",
+        flush=True,
+    )
+
+    w_buf = np.full((n_total, 32), PADDING_IDX, dtype=np.int32)
+    b_buf = np.full((n_total, 32), PADDING_IDX, dtype=np.int32)
+    turns_buf = np.empty(n_total, dtype=np.int8)
+    targets_buf = np.empty(n_total, dtype=np.float32)
+
+    for i in range(n_base):
+        b = chess.Board(fens[i])
+        wk_sq = b.king(chess.WHITE)
+        bk_sq = b.king(chess.BLACK)
+        if wk_sq is None or bk_sq is None:
+            wk_sq = 4
+            bk_sq = 60
+
+        w_kb_0 = king_bucket(wk_sq)
+        b_kb_0 = king_bucket(bk_sq)
+        w_base_0 = w_kb_0 * BASE_FEATURES
+        b_base_0 = b_kb_0 * BASE_FEATURES
+
+        w_kb_1 = king_bucket(wk_sq ^ 7)
+        b_kb_1 = king_bucket(bk_sq ^ 7)
+        w_base_1 = w_kb_1 * BASE_FEATURES
+        b_base_1 = b_kb_1 * BASE_FEATURES
+
+        w_act = np.full(32, PADDING_IDX, dtype=np.int32)
+        b_act = np.full(32, PADDING_IDX, dtype=np.int32)
+        w_act_h = np.full(32, PADDING_IDX, dtype=np.int32)
+        b_act_h = np.full(32, PADDING_IDX, dtype=np.int32)
+
+        c = 0
+        for sq, p in b.piece_map().items():
+            if c >= 32:
+                break
+            pt = p.piece_type
+            is_white = p.color
+
+            w_pt_idx = (pt - 1) if is_white else (6 + pt - 1)
+            b_pt_idx = (pt - 1) if not is_white else (6 + pt - 1)
+
+            w_act[c] = w_base_0 + w_pt_idx * 64 + sq
+            b_act[c] = b_base_0 + b_pt_idx * 64 + (sq ^ 56)
+            w_act_h[c] = w_base_1 + w_pt_idx * 64 + (sq ^ 7)
+            b_act_h[c] = b_base_1 + b_pt_idx * 64 + ((sq ^ 56) ^ 7)
+            c += 1
+
+        turn = 1 if b.turn == chess.WHITE else -1
+        p_white = float(win_probs[i])
+        p_stm = p_white if turn == 1 else (1.0 - p_white)
+
+        base_idx = i * 2
+        w_buf[base_idx] = w_act
+        b_buf[base_idx] = b_act
+        turns_buf[base_idx] = turn
+        targets_buf[base_idx] = p_stm
+
+        w_buf[base_idx + 1] = w_act_h
+        b_buf[base_idx + 1] = b_act_h
+        turns_buf[base_idx + 1] = turn
+        targets_buf[base_idx + 1] = p_stm
+
+    print(f"Clean 2-fold 4-King-Bucket tensor build complete in {time.perf_counter() - t0:.1f}s.", flush=True)
+    return (
+        torch.from_numpy(w_buf),
+        torch.from_numpy(b_buf),
+        torch.from_numpy(turns_buf),
+        torch.from_numpy(targets_buf),
+    )
 
 V10_ANCHOR_BIN = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v10.bin")
 V12_CURRENT_BIN = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v12.bin")

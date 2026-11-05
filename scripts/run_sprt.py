@@ -34,7 +34,7 @@ def main():
     parser.add_argument("--hash", type=int, default=16, help="Hash size in MB per engine (default: 16)")
     parser.add_argument("--book", default=DEFAULT_BOOK, help="Path to EPD opening book")
     parser.add_argument("--rounds", type=int, default=20000, help="Number of 2-game rounds (default: 20000)")
-    parser.add_argument("--concurrency", type=int, default=6, help="Number of concurrent games (default: 6)")
+    parser.add_argument("--concurrency", type=int, default=3, help="Number of concurrent games (default: 3)")
     parser.add_argument("--elo0", type=float, default=0.0, help="SPRT elo0 bound (default: 0.0)")
     parser.add_argument("--elo1", type=float, default=5.0, help="SPRT elo1 bound (default: 5.0)")
     parser.add_argument("--alpha", type=float, default=0.05, help="SPRT alpha (default: 0.05)")
@@ -75,6 +75,7 @@ def main():
             "-rounds",
             str(args.rounds),
             "-repeat",
+            "-recover",
             "-concurrency",
             str(args.concurrency),
             "-pgnout",

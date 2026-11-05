@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <iostream>
 #include <cstring>
+#include <mutex>
 
 namespace mahix {
 
@@ -33,16 +34,16 @@ static const int SEE_PIECE_VALUES[] = {
 };
 
 static int s_lmr_table[64][64];
-static bool s_lmr_initialized = false;
+static std::once_flag s_lmr_init_flag;
 
 static void init_lmr_table() {
-    if (s_lmr_initialized) return;
-    for (int d = 1; d < 64; ++d) {
-        for (int m = 1; m < 64; ++m) {
-            s_lmr_table[d][m] = static_cast<int>(0.75 + std::log(d) * std::log(m) / 2.25);
+    std::call_once(s_lmr_init_flag, []() {
+        for (int d = 1; d < 64; ++d) {
+            for (int m = 1; m < 64; ++m) {
+                s_lmr_table[d][m] = static_cast<int>(0.75 + std::log(d) * std::log(m) / 2.25);
+            }
         }
-    }
-    s_lmr_initialized = true;
+    });
 }
 
 static inline void apply_history_gravity(int& stat, int bonus) {
@@ -699,10 +700,6 @@ int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qp
             }
 
             if (is_stopped()) return 0;
-            if (m_has_time_limit && (m_nodes & 511) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline) {
-                m_stop_search = true;
-                return 0;
-            }
 
             Piece mover = pos.piece_at(m.from());
             Piece cap = pos.piece_at(m.to());
@@ -742,11 +739,11 @@ int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qp
             raw_stand_pat = q_tt_entry.static_eval;
         } else {
             raw_stand_pat = evaluate_nnue_node(pos, ply);
-            if (pos.halfmove_clock() >= 40) {
-                raw_stand_pat = (raw_stand_pat * (200 - std::min(100, static_cast<int>(pos.halfmove_clock())))) / 200;
-            }
         }
         stand_pat = raw_stand_pat;
+        if (pos.halfmove_clock() >= 40) {
+            stand_pat = (stand_pat * (200 - std::min(100, static_cast<int>(pos.halfmove_clock())))) / 200;
+        }
         if (std::abs(raw_stand_pat) < 1200) {
             int corr_q = (m_pawn_corrhist[us][compute_pawn_corr_index(pos)]
                         + m_nonpawn_corrhist[us][WHITE][compute_nonpawn_corr_index(pos, WHITE)]
@@ -768,7 +765,7 @@ int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qp
     }
 
     int best_score = stand_pat;
-    if (q_tt_hit && std::abs(q_tt_val) < MATE_IN_MAX_PLY) {
+    if (q_tt_hit && std::abs(q_tt_val) < TB_WIN_IN_MAX_PLY) {
         if (q_tt_entry.flag == FLAG_EXACT ||
             (q_tt_entry.flag == FLAG_LOWERBOUND && q_tt_val > best_score) ||
             (q_tt_entry.flag == FLAG_UPPERBOUND && q_tt_val < best_score)) {
@@ -844,16 +841,12 @@ int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qp
         }
 
         if (is_stopped()) return 0;
-        if (m_has_time_limit && (m_nodes & 255) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline) {
-            m_stop_search = true;
-            return 0;
-        }
 
         Piece mover = pos.piece_at(m.from());
         Piece cap = pos.piece_at(m.to());
 
         // QSearch per-move futility pruning (never prune at qply 0, promotions, checks, or the first searched move)
-        if (!in_check && qply >= 1 && q_moves_searched > 0 && m.type() != PROMOTION && std::abs(orig_alpha) < MATE_IN_MAX_PLY) {
+        if (!in_check && qply >= 1 && q_moves_searched > 0 && m.type() != PROMOTION && std::abs(orig_alpha) < TB_WIN_IN_MAX_PLY) {
             PieceType victim = (m.type() == EN_PASSANT) ? PAWN : piece_type(cap);
             if (victim != NO_PIECE_TYPE && (check_sq[piece_type(mover)] & square_bb(m.to())) == 0) {
                 if (stand_pat + SEE_PIECE_VALUES[victim] + 300 <= orig_alpha) {
@@ -944,9 +937,10 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         }
     }
     bool tt_pv = is_pv_node || (tt_hit && tt_entry.tt_pv);
-    bool tt_capture = !tt_move.is_null() && (pos.piece_at(tt_move.to()) != NO_PIECE || tt_move.type() == EN_PASSANT || tt_move.type() == PROMOTION);
 
     // In-search Syzygy WDL Probing (active when SyzygyPath is loaded and TB_LARGEST > 0)
+    int tb_min_score = -INF;
+    int tb_max_score = INF;
     if (ply > 0 && excluded_move.is_null() && TB_LARGEST > 0 &&
         pos.halfmove_clock() == 0 && pos.castling_rights() == 0 &&
         popcount(pos.all_pieces()) <= TB_LARGEST) {
@@ -963,15 +957,32 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         );
         if (wdl != TB_RESULT_FAILED) {
             int tb_score = 0;
+            uint8_t tb_flag = FLAG_EXACT;
             if (wdl == TB_WIN) {
-                tb_score = 20000 - ply;
+                tb_score = TB_WIN_SCORE - ply;
+                tb_flag = FLAG_LOWERBOUND;
             } else if (wdl == TB_LOSS) {
-                tb_score = -20000 + ply;
+                tb_score = -TB_WIN_SCORE + ply;
+                tb_flag = FLAG_UPPERBOUND;
+            } else {
+                tb_score = 0;
+                tb_flag = FLAG_EXACT;
             }
-            if (m_tt) {
-                m_tt->store(key, std::min(126, depth + 6), FLAG_EXACT, tb_score, Move(), ply, tt_pv);
+            if (tb_flag == FLAG_EXACT ||
+                (tb_flag == FLAG_LOWERBOUND && tb_score >= beta) ||
+                (tb_flag == FLAG_UPPERBOUND && tb_score <= alpha)) {
+                if (m_tt) {
+                    m_tt->store(key, std::min(126, depth + 6), tb_flag, tb_score, Move(), ply, tt_pv);
+                }
+                return tb_score;
             }
-            return tb_score;
+            if (is_pv_node) {
+                if (tb_flag == FLAG_LOWERBOUND) {
+                    tb_min_score = tb_score;
+                } else if (tb_flag == FLAG_UPPERBOUND) {
+                    tb_max_score = tb_score;
+                }
+            }
         }
     }
 
@@ -992,17 +1003,15 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
     if (!in_check) {
         if (tt_hit && tt_entry.static_eval != VALUE_NONE) {
             raw_static_eval = tt_entry.static_eval;
+        } else if (m_use_nnue && NNUE::is_loaded()) {
+            raw_static_eval = evaluate_nnue_node(pos, ply);
         } else {
-            if (m_use_nnue && NNUE::is_loaded()) {
-                raw_static_eval = evaluate_nnue_node(pos, ply);
-            } else {
-                raw_static_eval = ClassicalEval::evaluate(pos);
-            }
-            if (pos.halfmove_clock() >= 40) {
-                raw_static_eval = (raw_static_eval * (200 - std::min(100, static_cast<int>(pos.halfmove_clock())))) / 200;
-            }
+            raw_static_eval = ClassicalEval::evaluate(pos);
         }
         static_eval = raw_static_eval;
+        if (pos.halfmove_clock() >= 40) {
+            static_eval = (static_eval * (200 - std::min(100, static_cast<int>(pos.halfmove_clock())))) / 200;
+        }
         if (std::abs(raw_static_eval) < 1200) {
             int corr_val = (m_pawn_corrhist[us][pawn_corr_idx]
                           + m_nonpawn_corrhist[us][WHITE][w_np_idx]
@@ -1010,7 +1019,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
             static_eval += std::max(-160, std::min(160, corr_val));
         }
         eval = static_eval;
-        if (tt_hit && std::abs(tt_val) < MATE_IN_MAX_PLY) {
+        if (tt_hit && std::abs(tt_val) < TB_WIN_IN_MAX_PLY) {
             if (tt_entry.flag == FLAG_EXACT ||
                 (tt_entry.flag == FLAG_LOWERBOUND && tt_val > eval) ||
                 (tt_entry.flag == FLAG_UPPERBOUND && tt_val < eval)) {
@@ -1031,7 +1040,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
     }
 
     // Razoring at shallow depth
-    if (!is_pv_node && !in_check && excluded_move.is_null() && depth <= 2 && has_static_eval && std::abs(alpha) < MATE_IN_MAX_PLY) {
+    if (!is_pv_node && !in_check && excluded_move.is_null() && depth <= 2 && has_static_eval && std::abs(alpha) < TB_WIN_IN_MAX_PLY) {
         if (eval + 300 * depth <= alpha) {
             int r_score = quiescence(pos, alpha, beta, ply, 0);
             if (r_score <= alpha) return r_score;
@@ -1039,7 +1048,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
     }
 
     // Reverse Futility Pruning (Static Null-Move Pruning)
-    if (allow_null && !is_pv_node && !in_check && excluded_move.is_null() && depth <= 6 && has_static_eval && std::abs(beta) < MATE_IN_MAX_PLY) {
+    if (allow_null && !is_pv_node && !in_check && excluded_move.is_null() && depth <= 6 && has_static_eval && std::abs(beta) < TB_WIN_IN_MAX_PLY) {
         int rfp_margin = (improving ? 70 : 95) * depth;
         if (eval - rfp_margin >= beta) {
             return eval;
@@ -1068,7 +1077,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
 
         if (is_stopped()) return 0;
         if (null_score >= beta) {
-            return (null_score >= MATE_IN_MAX_PLY) ? beta : null_score;
+            return (null_score >= TB_WIN_IN_MAX_PLY) ? beta : null_score;
         }
     }
 
@@ -1161,10 +1170,6 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         if (m == excluded_move) continue;
 
         if (is_stopped()) return 0;
-        if (m_has_time_limit && (m_nodes & 511) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline) {
-            m_stop_search = true;
-            return 0;
-        }
 
         Piece target_piece = pos.piece_at(m.to());
         bool is_capture = (target_piece != NO_PIECE || m.type() == EN_PASSANT);
@@ -1185,7 +1190,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
             combined_hist = m_history[us][m.from()][m.to()] + get_cont_history(ply, mover, m.to());
         }
 
-        if (moves_searched > 0 && !is_pv_node && !in_check && best_score > -MATE_IN_MAX_PLY) {
+        if (moves_searched > 0 && !is_pv_node && !in_check && best_score > -TB_WIN_IN_MAX_PLY) {
             bool is_killer = (m == m_killers[ply][0] || m == m_killers[ply][1]);
 
             // Late Move Pruning (LMP) at shallow depths
@@ -1223,7 +1228,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         if (ply > 0 && ply < 64 && depth >= 7 && m == tt_move && excluded_move.is_null() &&
             tt_hit && tt_entry.depth >= depth - 3 &&
             (tt_entry.flag == FLAG_LOWERBOUND || tt_entry.flag == FLAG_EXACT) &&
-            std::abs(tt_val) < MATE_IN_MAX_PLY) {
+            std::abs(tt_val) < TB_WIN_IN_MAX_PLY) {
             int s_beta = tt_val - 2 * depth;
             int s_depth = (depth - 1) / 2;
             int s_score = negamax(pos, s_depth, s_beta - 1, s_beta, ply, false, false, m, cut_node);
@@ -1390,6 +1395,10 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         return excluded_move.is_null() ? (has_static_eval ? static_eval : alpha) : alpha;
     }
 
+    if (is_pv_node) {
+        best_score = std::max(tb_min_score, std::min(tb_max_score, best_score));
+    }
+
     // TT Store & Pawn/Non-Pawn Correction History Update (only if search was not aborted and not in singular verification)
     if (!is_stopped() && excluded_move.is_null()) {
         uint8_t flag = FLAG_EXACT;
@@ -1399,7 +1408,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
             m_tt->store(key, depth, flag, best_score, best_move, ply, tt_pv, has_static_eval ? raw_static_eval : VALUE_NONE);
         }
 
-        if (!in_check && has_static_eval && std::abs(raw_static_eval) < 1200 && std::abs(best_score) < MATE_SCORE - 200) {
+        if (!in_check && has_static_eval && std::abs(raw_static_eval) < 1200 && std::abs(best_score) < TB_WIN_IN_MAX_PLY) {
             bool quiet_best = best_move.is_null() ||
                               (pos.piece_at(best_move.to()) == NO_PIECE && best_move.type() != EN_PASSANT && best_move.type() != PROMOTION);
             if (quiet_best &&
@@ -1574,13 +1583,7 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
             int beta = asp_beta;
 
             for (size_t i = 0; i < legal_moves.size(); ++i) {
-                if (is_stopped()) {
-                    m_stop_search.store(true, std::memory_order_relaxed);
-                    aborted = (depth > 1);
-                    break;
-                }
-                if (m_has_time_limit && (m_nodes & 511) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline) {
-                    m_stop_search.store(true, std::memory_order_relaxed);
+                if (check_limits()) {
                     aborted = (depth > 1);
                     break;
                 }
@@ -1623,8 +1626,7 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
                         }
                     }
                     if (score > alpha && score < beta) {
-                        if (is_stopped() || (m_has_time_limit && (m_nodes & 511) == 0 && std::chrono::high_resolution_clock::now() >= m_deadline)) {
-                            m_stop_search.store(true, std::memory_order_relaxed);
+                        if (check_limits()) {
                             pos.unmake_move(m, undo);
                             aborted = (depth > 1);
                             break;
