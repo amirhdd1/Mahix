@@ -437,10 +437,12 @@ def main():
         default=os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen1.bin"),
         help="Output .bin model path",
     )
-    parser.add_argument("--epochs", type=int, default=20, help="Number of training epochs (default: 20)")
+    parser.add_argument("--epochs", type=int, default=6, help="Number of training epochs (default: 6)")
     parser.add_argument("--patience", type=int, default=2, help="Early-stopping patience on validation MSE (default: 2)")
     parser.add_argument("--batch-size", type=int, default=1024, help="Base positions per mini-batch (x2 with on-the-fly mirroring, default: 1024)")
-    parser.add_argument("--lr", type=float, default=1e-3, help="Initial learning rate (default: 1e-3)")
+    parser.add_argument("--lr", type=float, default=1e-3, help="Initial learning rate for Epoch 1 (default: 1e-3)")
+    parser.add_argument("--epoch1-lr-drop", type=float, default=0.15, help="LR multiplier applied after Epoch 1 before cosine decay (default: 0.15 = ~6.7x drop)")
+    parser.add_argument("--max-per-game", type=int, default=16, help="Max positions sampled per unique game (default: 16; 0 = unlimited)")
     parser.add_argument("--lambda-eval", type=float, default=0.75, help="Weight on search eval vs WDL outcome (default: 0.75)")
     parser.add_argument("--output-scale", type=float, default=1.0, help="Output logit scale on export (default: 1.0, matching C++ 173.7178 cp/logit)")
     parser.add_argument("--min-positions", type=int, default=2_000_000, help="Minimum required positions for scratch training (default: 2,000,000)")
@@ -461,10 +463,34 @@ def main():
         cp_scale=effective_cp_scale,
         max_positions=args.max_positions,
     )
+    if args.max_per_game > 0 and len(fens) > 0:
+        order = np.argsort(game_ids, kind="mergesort")
+        sorted_gids = game_ids[order]
+        _, split_starts = np.unique(sorted_gids, return_index=True)
+        keep_indices = []
+        for i in range(len(split_starts)):
+            s_idx = split_starts[i]
+            e_idx = split_starts[i + 1] if (i + 1 < len(split_starts)) else len(order)
+            grp = order[s_idx:e_idx]
+            if len(grp) > args.max_per_game:
+                target_k = int(np.random.randint(min(8, args.max_per_game), args.max_per_game + 1))
+                chosen = np.random.choice(grp, size=target_k, replace=False)
+                chosen.sort()
+                keep_indices.append(chosen)
+            else:
+                keep_indices.append(grp)
+        keep_idx = np.concatenate(keep_indices)
+        keep_idx.sort()
+        if len(keep_idx) < len(fens):
+            print(f"Subsampled games with >{args.max_per_game} plies: {len(fens):,d} -> {len(keep_idx):,d} positions.", flush=True)
+            fens = [fens[i] for i in keep_idx]
+            targets_white = targets_white[keep_idx]
+            game_ids = game_ids[keep_idx]
+
     n_pos = len(fens)
     unique_games = np.unique(game_ids)
     n_games = len(unique_games)
-    print(f"Loaded {n_pos:,d} positions across {n_games:,d} distinct games.", flush=True)
+    print(f"Loaded {n_pos:,d} positions across {n_games:,d} distinct games ({n_pos / max(1, n_games):.1f} pos/game).", flush=True)
 
     # T3: Guard against overfitting the 295k-parameter feature layer on small datasets
     if n_pos < args.min_positions and not args.allow_small_dataset:
@@ -521,12 +547,27 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = ScratchMNN7NNUE(k=128, m=32, output_scale=args.output_scale).to(device)
     optimizer = optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
-    scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(1, args.epochs), eta_min=args.lr * 0.05)
+
+    # Drop LR by 5x-10x after Epoch 1, then cosine-anneal over the remaining epochs (5-6 total epochs)
+    def lr_lambda(epoch_idx: int) -> float:
+        if epoch_idx == 0:
+            return 1.0
+        rem_total = max(1, args.epochs - 1)
+        rem_step = min(epoch_idx - 1, rem_total)
+        eta_max = float(args.epoch1_lr_drop)
+        eta_min = 0.02
+        if rem_total <= 1:
+            return eta_max
+        cos_val = 0.5 * (1.0 + math.cos(math.pi * rem_step / max(1, rem_total - 1)))
+        return eta_min + (eta_max - eta_min) * cos_val
+
+    scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda)
 
     best_val_mse = float("inf")
     epochs_no_improve = 0
     for epoch in range(1, args.epochs + 1):
         t0 = time.perf_counter()
+        cur_lr = optimizer.param_groups[0]["lr"]
         model.train()
         tr_loss_sum = 0.0
         tr_count = 0
@@ -566,7 +607,7 @@ def main():
         val_mse = val_loss_sum / max(1, val_count)
         dt = time.perf_counter() - t0
         print(
-            f"Epoch [{epoch:02d}/{args.epochs:02d}] Train MSE: {tr_mse:.6f} | Val MSE: {val_mse:.6f} ({dt:.1f}s)",
+            f"Epoch [{epoch:02d}/{args.epochs:02d}] LR: {cur_lr:.2e} | Train MSE: {tr_mse:.6f} | Val MSE: {val_mse:.6f} ({dt:.1f}s)",
             flush=True,
         )
         if val_mse <= best_val_mse:

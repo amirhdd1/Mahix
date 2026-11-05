@@ -347,7 +347,7 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                 bool discarded = false;
                 game_result_white = 0.5;
 
-                while (ply < 360) {
+                while (ply < 240) {
                     Move legals[256];
                     int cnt = pos.generate_legal_moves_buf(legals, false);
                     if (cnt == 0) {
@@ -383,16 +383,10 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                         break;
                     }
 
-                    // Record quiet positions (not in check, best move is not capture/promotion, |score| < 2500)
-                    bool best_is_tactical = (pos.piece_at(best_m.to()) != NO_PIECE || best_m.type() == EN_PASSANT || best_m.type() == PROMOTION);
-                    if (!pos.is_check() && !best_is_tactical && std::abs(score_white) < 2500) {
-                        game_samples.push_back(PendingSample{pos.fen(), score_white, ply});
-                    }
-
-                    // Adjudication checks
-                    if (std::abs(score_white) >= 1000) {
+                    // Adjudication checks (tightened to put saved compute toward more unique self-play games)
+                    if (std::abs(score_white) >= 800) {
                         win_adj_count++;
-                        if (win_adj_count >= 5) {
+                        if (win_adj_count >= 4) {
                             game_result_white = (score_white > 0) ? 1.0 : 0.0;
                             break;
                         }
@@ -400,9 +394,9 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                         win_adj_count = 0;
                     }
 
-                    if (ply >= 80 && std::abs(score_white) <= 12) {
+                    if (ply >= 60 && std::abs(score_white) <= 15) {
                         draw_adj_count++;
-                        if (draw_adj_count >= 8) {
+                        if (draw_adj_count >= 6) {
                             game_result_white = 0.5;
                             break;
                         }
@@ -410,16 +404,40 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                         draw_adj_count = 0;
                     }
 
+                    // Record quiet positions only: not in check, and best move is not a capture, promotion, or check
+                    bool in_check_before = pos.is_check();
+                    bool best_is_cap_or_promo = (pos.piece_at(best_m.to()) != NO_PIECE ||
+                                                 best_m.type() == EN_PASSANT ||
+                                                 best_m.type() == PROMOTION);
+                    bool candidate_quiet = (!in_check_before && !best_is_cap_or_promo && std::abs(score_white) < 2500);
+                    std::string candidate_fen;
+                    if (candidate_quiet) {
+                        candidate_fen = pos.fen();
+                    }
+
                     pos.make_move(best_m, undo_stack[ply]);
+                    bool best_gives_check = pos.is_check();
+                    if (candidate_quiet && !best_gives_check) {
+                        game_samples.push_back(PendingSample{std::move(candidate_fen), score_white, ply});
+                    }
                     ply++;
                 }
 
-                if (!discarded && !game_samples.empty()) {
+                if (!discarded && game_samples.size() >= 4) {
                     break;
                 }
             }
 
             if (!game_samples.empty()) {
+                // Sample 8-16 random quiet positions per game instead of taking every ply
+                size_t target_samples = 8 + static_cast<size_t>(rng() % 9);
+                if (game_samples.size() > target_samples) {
+                    std::shuffle(game_samples.begin(), game_samples.end(), rng);
+                    game_samples.resize(target_samples);
+                    std::sort(game_samples.begin(), game_samples.end(),
+                              [](const PendingSample& a, const PendingSample& b) { return a.ply < b.ply; });
+                }
+
                 std::ostringstream batch_ss;
                 for (const auto& s : game_samples) {
                     batch_ss << "{\"fen\":\"" << s.fen << "\",\"cp\":" << s.cp_white
