@@ -3,7 +3,11 @@
 #include "position.h"
 #include <string>
 #include <memory>
+#ifdef _WIN32
 #include <windows.h>
+#else
+using HMODULE = void*;
+#endif
 
 // Forward declarations of ORT types
 struct OrtApi;

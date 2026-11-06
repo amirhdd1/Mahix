@@ -1,29 +1,126 @@
 #!/usr/bin/env python3
 """
-scripts/run_sprt.py — Official fastchess SPRT Testing Harness for Mahix.
+scripts/run_sprt.py — Official fastchess SPRT Testing Harness for Mahix
+with Multi-Node (Local + VPS) Pentanomial Aggregation & Statistical Early Stopping.
 
-Usage examples:
-  1. Test v19 net vs v18 net on identical search:
-     python scripts/run_sprt.py --dev mahix_uci.exe --base mahix_uci.exe \
-       --dev-eval models/mahix_nnue_v19_mnn7_step3_candidate.bin \
-       --base-eval models/mahix_nnue_v18_mnn7_frozen_backbone.bin
-
-  2. Test dev binary (with search changes) vs base binary:
-     python scripts/run_sprt.py --dev mahix_uci.exe --base tools/fastchess/base_v4_certified.exe
+Features:
+  1. Single-node or Multi-node (`--remote-hosts root@YOUR_VPS_IP`) execution.
+  2. Streams local `fastchess` output and polls remote VPS `mahix-sprt.service` logs to
+     aggregate Pentanomial `[LL, LD, DD+WL, WD, WW]`, W/L/D, and LLR across all nodes in real time.
+  3. Automatically breaks and stops all local + remote workers as soon as EITHER:
+     (a) Combined SPRT LLR crosses `[-2.94, +2.94]` (`H0` or `H1` accepted), OR
+     (b) Statistical superiority threshold is met after `--min-games` (default 200):
+         `LOS >= --los-stop` (default 99.9%, i.e. >3.1 sigma above `elo0`), preventing
+         narrow `[0, 10]` SPRT bounds from over-sampling when the true gain is +40..+200 Elo.
 """
 
 import argparse
+import math
 import os
+import re
 import subprocess
 import sys
+import threading
+import time
+from typing import Dict, List, Optional, Tuple
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FASTCHESS_EXE = os.path.join(PROJECT_ROOT, "tools", "fastchess", "fastchess.exe")
 DEFAULT_BOOK = os.path.join(PROJECT_ROOT, "data", "openings", "UHO.epd")
 
+PTNML_RE = re.compile(r"Ptnml\(0-2\):\s*\[(\d+),\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)\]")
+GAMES_RE = re.compile(r"Games:\s*(\d+),\s*Wins:\s*(\d+),\s*Losses:\s*(\d+),\s*Draws:\s*(\d+)")
+LLR_RE = re.compile(r"LLR:\s*([+-]?\d+(?:\.\d+)?)")
+
+
+def compute_pentanomial_stats(ptnml: List[int], elo0: float = 0.0) -> Tuple[int, float, float, float, float]:
+    """
+    Given pentanomial pair counts [LL, LD, DD+WL, WD, WW], returns:
+      (total_games, score_pct, elo_diff, elo_95ci, los_pct)
+    """
+    n_pairs = sum(ptnml)
+    if n_pairs <= 0:
+        return 0, 50.0, 0.0, 0.0, 50.0
+
+    weights = [0.0, 0.25, 0.5, 0.75, 1.0]
+    mean_pair = sum(c * w for c, w in zip(ptnml, weights)) / n_pairs
+    var_pair = sum(c * ((w - mean_pair) ** 2) for c, w in zip(ptnml, weights)) / n_pairs
+    se_mean = math.sqrt(max(1e-12, var_pair / n_pairs))
+
+    clamped_mu = max(1e-4, min(1.0 - 1e-4, mean_pair))
+    elo = -400.0 * math.log10(1.0 / clamped_mu - 1.0)
+
+    # Delta-method 95% CI in Elo
+    deriv = 400.0 / (math.log(10.0) * clamped_mu * (1.0 - clamped_mu))
+    elo_95ci = 1.95996 * se_mean * deriv
+
+    # Line of Superiority (LOS) relative to elo0
+    mu0 = 1.0 / (1.0 + 10.0 ** (-elo0 / 400.0))
+    z = (mean_pair - mu0) / se_mean
+    los_pct = 50.0 * (1.0 + math.erf(z / math.sqrt(2.0)))
+
+    return n_pairs * 2, mean_pair * 100.0, elo, elo_95ci, los_pct
+
+
+def parse_fastchess_text(text: str) -> Tuple[List[int], List[int], float]:
+    """Returns latest (wld=[games, W, L, D], ptnml=[LL,LD,DD,WD,WW], llr) found in text."""
+    wld = [0, 0, 0, 0]
+    ptnml = [0, 0, 0, 0, 0]
+    llr = 0.0
+    for m in GAMES_RE.finditer(text):
+        wld = [int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))]
+    for m in PTNML_RE.finditer(text):
+        ptnml = [int(m.group(i)) for i in range(1, 6)]
+    for m in LLR_RE.finditer(text):
+        llr = float(m.group(1))
+    return wld, ptnml, llr
+
+
+def stop_remote_sprt(host: str) -> None:
+    subprocess.run(
+        [
+            "ssh",
+            "-o",
+            "BatchMode=yes",
+            "-o",
+            "ConnectTimeout=8",
+            host,
+            "systemctl stop mahix-sprt.service 2>/dev/null || true; killall -q fastchess mahix_uci 2>/dev/null || true",
+        ],
+        capture_output=True,
+        timeout=15,
+    )
+
+
+def poll_remote_sprt(host: str, remote_log: str = "/root/mahix_vps_worker/sprt_gen3_vs_gen2.log") -> Tuple[List[int], List[int], float]:
+    try:
+        res = subprocess.run(
+            [
+                "ssh",
+                "-o",
+                "BatchMode=yes",
+                "-o",
+                "ConnectTimeout=8",
+                "-o",
+                "ServerAliveInterval=5",
+                host,
+                f"grep -E 'Games:|Ptnml|LLR:' {remote_log} | tail -n 9",
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=15,
+        )
+        if res.returncode == 0 and res.stdout:
+            return parse_fastchess_text(res.stdout)
+    except Exception:
+        pass
+    return [0, 0, 0, 0], [0, 0, 0, 0, 0], 0.0
+
 
 def main():
-    parser = argparse.ArgumentParser(description="Run fastchess SPRT match between dev and base engines.")
+    parser = argparse.ArgumentParser(description="Run fastchess SPRT match with multi-node aggregation & statistical early stopping.")
     parser.add_argument("--dev", default=os.path.join(PROJECT_ROOT, "mahix_uci.exe"), help="Path to dev engine executable")
     parser.add_argument("--base", default=os.path.join(PROJECT_ROOT, "tools", "fastchess", "base_v4_certified.exe"), help="Path to base engine executable")
     parser.add_argument("--dev-name", default="dev", help="Display name for dev engine")
@@ -41,6 +138,10 @@ def main():
     parser.add_argument("--alpha", type=float, default=0.05, help="SPRT alpha (default: 0.05)")
     parser.add_argument("--beta", type=float, default=0.05, help="SPRT beta (default: 0.05)")
     parser.add_argument("--no-sprt", action="store_true", help="Disable SPRT early stopping (fixed game count)")
+    parser.add_argument("--min-games", type=int, default=200, help="Minimum games before LOS statistical early-break can trigger (default: 200)")
+    parser.add_argument("--los-stop", type=float, default=99.9, help="Break early when LOS >= los-stop%% (or <= 100-los-stop%%) after --min-games (default: 99.9)")
+    parser.add_argument("--remote-hosts", default="", help="Optional comma-separated SSH hosts running parallel fastchess SPRT to aggregate with")
+    parser.add_argument("--remote-log", default="/root/mahix_vps_worker/sprt_gen3_vs_gen2.log", help="Remote fastchess log path on VPS hosts")
     parser.add_argument("--pgnout", default=os.path.join(PROJECT_ROOT, "logs", "sprt_games.pgn"), help="Output PGN path")
     args = parser.parse_args()
 
@@ -80,6 +181,13 @@ def main():
             "-recover",
             "-concurrency",
             str(args.concurrency),
+            "-resign",
+            "movecount=5",
+            "score=900",
+            "-draw",
+            "movenumber=40",
+            "movecount=8",
+            "score=15",
             "-pgnout",
             f"file={os.path.abspath(args.pgnout)}",
         ]
@@ -94,9 +202,115 @@ def main():
             f"beta={args.beta}",
         ]
 
+    upper_bound = math.log((1.0 - args.beta) / args.alpha)
+    lower_bound = math.log(args.beta / (1.0 - args.alpha))
+    remote_hosts = [h.strip() for h in args.remote_hosts.split(",") if h.strip()]
+
     print("Running command:\n  " + " ".join(cmd) + "\n", flush=True)
-    res = subprocess.run(cmd, cwd=PROJECT_ROOT)
-    sys.exit(res.returncode)
+    proc = subprocess.Popen(
+        cmd,
+        cwd=PROJECT_ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        bufsize=1,
+    )
+
+    remote_state: Dict[str, Tuple[List[int], List[int], float]] = {
+        h: ([0, 0, 0, 0], [0, 0, 0, 0, 0], 0.0) for h in remote_hosts
+    }
+    stop_event = threading.Event()
+
+    def remote_poller():
+        while not stop_event.is_set():
+            for h in remote_hosts:
+                if stop_event.is_set():
+                    break
+                remote_state[h] = poll_remote_sprt(h, args.remote_log)
+            stop_event.wait(20.0)
+
+    if remote_hosts:
+        t = threading.Thread(target=remote_poller, daemon=True)
+        t.start()
+
+    local_wld = [0, 0, 0, 0]
+    local_ptnml = [0, 0, 0, 0, 0]
+    local_llr = 0.0
+
+    try:
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            sys.stdout.write(line)
+            sys.stdout.flush()
+
+            m_g = GAMES_RE.search(line)
+            if m_g:
+                local_wld = [int(m_g.group(1)), int(m_g.group(2)), int(m_g.group(3)), int(m_g.group(4))]
+            m_p = PTNML_RE.search(line)
+            if m_p:
+                local_ptnml = [int(m_p.group(i)) for i in range(1, 6)]
+            m_l = LLR_RE.search(line)
+            if m_l and not args.no_sprt:
+                local_llr = float(m_l.group(1))
+
+                # Aggregate local + remote nodes
+                comb_wld = list(local_wld)
+                comb_ptnml = list(local_ptnml)
+                comb_llr = local_llr
+                for h in remote_hosts:
+                    rw, rp, rl = remote_state.get(h, ([0, 0, 0, 0], [0, 0, 0, 0, 0], 0.0))
+                    comb_wld = [a + b for a, b in zip(comb_wld, rw)]
+                    comb_ptnml = [a + b for a, b in zip(comb_ptnml, rp)]
+                    comb_llr += rl
+
+                tot_games, score_pct, elo, elo_ci, los = compute_pentanomial_stats(comb_ptnml, args.elo0)
+                if remote_hosts and tot_games > local_wld[0]:
+                    print(
+                        f"  [CLUSTER SPRT] Total Games: {tot_games} (W:{comb_wld[1]} L:{comb_wld[2]} D:{comb_wld[3]}, {score_pct:.2f}%) | "
+                        f"Elo: {elo:+.2f} +/- {elo_ci:.2f} | LOS: {los:.2f}% | Ptnml: {comb_ptnml} | Combined LLR: {comb_llr:+.2f} [{lower_bound:.2f}, {upper_bound:.2f}]",
+                        flush=True,
+                    )
+
+                reason = None
+                if comb_llr >= upper_bound:
+                    reason = f"H1 ACCEPTED (Combined LLR {comb_llr:+.2f} >= {upper_bound:+.2f})"
+                elif comb_llr <= lower_bound:
+                    reason = f"H0 ACCEPTED (Combined LLR {comb_llr:+.2f} <= {lower_bound:+.2f})"
+                elif tot_games >= args.min_games and los >= args.los_stop and (elo - elo_ci) > args.elo0:
+                    reason = (
+                        f"STATISTICAL SUPERIORITY REACHED ({tot_games} games, Elo {elo:+.2f} +/- {elo_ci:.2f} > {args.elo0:.1f}, "
+                        f"LOS {los:.2f}% >= {args.los_stop:.1f}%)"
+                    )
+                elif tot_games >= args.min_games and los <= (100.0 - args.los_stop) and (elo + elo_ci) < args.elo0:
+                    reason = (
+                        f"STATISTICAL INFERIORITY REACHED ({tot_games} games, Elo {elo:+.2f} +/- {elo_ci:.2f} < {args.elo0:.1f}, "
+                        f"LOS {los:.2f}% <= {100.0 - args.los_stop:.1f}%)"
+                    )
+
+                if reason is not None:
+                    print("\n" + "=" * 88, flush=True)
+                    print(f"[SPRT EARLY BREAK] {reason}", flush=True)
+                    print(
+                        f"  Final Combined: {tot_games} games (+{comb_wld[1]} -{comb_wld[2]} ={comb_wld[3]}, {score_pct:.2f}%) | "
+                        f"Elo: {elo:+.2f} +/- {elo_ci:.2f} | LOS: {los:.2f}% | Ptnml: {comb_ptnml} | LLR: {comb_llr:+.2f}",
+                        flush=True,
+                    )
+                    print("=" * 88 + "\n", flush=True)
+                    break
+    finally:
+        stop_event.set()
+        if proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except Exception:
+                proc.kill()
+        for h in remote_hosts:
+            stop_remote_sprt(h)
+
+    sys.exit(0)
 
 
 if __name__ == "__main__":

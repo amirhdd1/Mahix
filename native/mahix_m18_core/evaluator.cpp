@@ -4,7 +4,9 @@
 #include <iostream>
 #include <algorithm>
 #include <cstring>
+#ifdef _WIN32
 #include "../include/onnxruntime/onnxruntime_c_api.h"
+#endif
 
 namespace mahix {
 
@@ -14,6 +16,7 @@ inline float win_prob_to_cp(float p) {
 }
 
 Evaluator::Evaluator() {
+#ifdef _WIN32
     // Dynamic runtime loading of onnxruntime.dll
     const char* dll_paths[] = {
         "onnxruntime.dll",
@@ -69,6 +72,7 @@ Evaluator::Evaluator() {
 
     m_cache = std::make_unique<EvalCacheEntry[]>(EVAL_CACHE_SIZE);
     clear_cache();
+#endif
 }
 
 void Evaluator::clear_cache() {
@@ -78,6 +82,7 @@ void Evaluator::clear_cache() {
 }
 
 Evaluator::~Evaluator() {
+#ifdef _WIN32
     if (m_api) {
         if (m_input_tensor) m_api->ReleaseValue(m_input_tensor);
         if (m_session) m_api->ReleaseSession(m_session);
@@ -88,9 +93,11 @@ Evaluator::~Evaluator() {
     if (m_hMod) {
         FreeLibrary(m_hMod);
     }
+#endif
 }
 
 bool Evaluator::load_model(const std::string& model_path) {
+#ifdef _WIN32
     if (!m_api || !m_env || !m_session_options) return false;
 
     if (m_session) {
@@ -114,6 +121,10 @@ bool Evaluator::load_model(const std::string& model_path) {
     }
 
     return true;
+#else
+    (void)model_path;
+    return false;
+#endif
 }
 
 float Evaluator::evaluate_raw(const Position& pos) {
@@ -123,6 +134,7 @@ float Evaluator::evaluate_raw(const Position& pos) {
 
 float Evaluator::evaluate_raw_with_uncertainty(const Position& pos, float& out_uncertainty) {
     out_uncertainty = 0.0f;
+#ifdef _WIN32
     if (!m_session || !m_api) {
         // Fallback heuristic if no model loaded
         return 0.5f;
@@ -183,6 +195,10 @@ float Evaluator::evaluate_raw_with_uncertainty(const Position& pos, float& out_u
     }
 
     return val;
+#else
+    (void)pos;
+    return 0.5f;
+#endif
 }
 
 int Evaluator::evaluate(const Position& pos) {

@@ -52,12 +52,13 @@ NOMINAL_SF_ELO = {
 # Worker-local engine caches
 _worker_mahix = None
 _worker_mahix_nnue = None
+_worker_mahix_nnue_path = None
 _worker_book = None
 _worker_tb = None
 
-def get_worker_resources(use_nnue: bool = True):
-    global _worker_mahix, _worker_mahix_nnue, _worker_book, _worker_tb
-    if _worker_mahix is None or _worker_mahix_nnue != use_nnue:
+def get_worker_resources(use_nnue: bool = True, nnue_path: Optional[str] = None):
+    global _worker_mahix, _worker_mahix_nnue, _worker_mahix_nnue_path, _worker_book, _worker_tb
+    if _worker_mahix is None or _worker_mahix_nnue != use_nnue or _worker_mahix_nnue_path != nnue_path:
         dll_path = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
         if _worker_book is None:
             try:
@@ -76,10 +77,12 @@ def get_worker_resources(use_nnue: bool = True):
             search_policy="tactical_adaptive",
             use_see=True,
             use_nnue=use_nnue,
+            nnue_path=nnue_path,
             book=_worker_book,
             tablebase=_worker_tb,
         )
         _worker_mahix_nnue = use_nnue
+        _worker_mahix_nnue_path = nnue_path
     return _worker_mahix
 
 def play_single_sf_game(
@@ -90,6 +93,7 @@ def play_single_sf_game(
     time_limit_s: float = 0.250,
     max_moves: int = 150,
     use_nnue: bool = True,
+    nnue_path: Optional[str] = None,
 ) -> Dict[str, Any]:
     b = chess.Board()
     op_name, eco, op_moves = opening_info
@@ -101,7 +105,7 @@ def play_single_sf_game(
         except Exception:
             break
 
-    mahix_eng = get_worker_resources(use_nnue=use_nnue)
+    mahix_eng = get_worker_resources(use_nnue=use_nnue, nnue_path=nnue_path)
 
     sf = chess.engine.SimpleEngine.popen_uci(STOCKFISH_EXE)
     sf.configure({"Skill Level": skill_level, "Threads": 1, "Hash": 16})
@@ -229,6 +233,7 @@ def worker_play_sf_pair(task: Dict[str, Any]) -> Dict[str, Any]:
     op_info = (task["opening_name"], task["eco"], task["opening_moves"])
     time_limit = task["time_limit"]
     use_nnue = task.get("use_nnue", True)
+    nnue_path = task.get("nnue_path", None)
     g1_idx = task["g1_idx"]
     g2_idx = task["g2_idx"]
 
@@ -240,6 +245,7 @@ def worker_play_sf_pair(task: Dict[str, Any]) -> Dict[str, Any]:
         opening_info=op_info,
         time_limit_s=time_limit,
         use_nnue=use_nnue,
+        nnue_path=nnue_path,
     )
 
     # Game B: Mahix is Black
@@ -250,6 +256,7 @@ def worker_play_sf_pair(task: Dict[str, Any]) -> Dict[str, Any]:
         opening_info=op_info,
         time_limit_s=time_limit,
         use_nnue=use_nnue,
+        nnue_path=nnue_path,
     )
 
     pair_score = g1["mahix_score"] + g2["mahix_score"]
@@ -277,6 +284,7 @@ def main():
     parser.add_argument("--workers", type=int, default=4, help="Parallel worker processes (default: 4)")
     parser.add_argument("--time", type=float, default=0.250, help="Move clock in seconds (default: 0.250)")
     parser.add_argument("--tag", type=str, default="pawn_checks", help="Run tag for output filenames (default: pawn_checks)")
+    parser.add_argument("--nnue-path", type=str, default=None, help="Explicit path to .bin NNUE weights")
     parser.add_argument("--nnue", dest="use_nnue", action="store_true", default=True, help="Enable NNUE evaluation (default: True)")
     parser.add_argument("--no-nnue", dest="use_nnue", action="store_false", help="Disable NNUE evaluation (Pure Texel Classical)")
     args = parser.parse_args()
@@ -314,6 +322,7 @@ def main():
                 "opening_moves": op[2],
                 "time_limit": args.time,
                 "use_nnue": args.use_nnue,
+                "nnue_path": args.nnue_path,
                 "g1_idx": global_g,
                 "g2_idx": global_g + 1,
             }
