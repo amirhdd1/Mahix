@@ -1,6 +1,6 @@
-# Mahix (EvilTwin) — Native C++20 NNUE & Adversarial Chess Engine
+# Mahix — Native C++20 MNN7 NNUE Chess Engine
 
-**Mahix** (codenamed `EvilTwin`, UCI ID `Mahix 2.0 (MNN7 Native)`) is a hybrid C++20 / Python chess engine combining an AVX2-accelerated **MNN7 4-King-Bucket x 8-Phase-Bucket SCReLU NNUE** and native alpha-beta search core (`mahix_uci.exe` / `mahix_m18_core.dll`) with **native multi-threaded self-play data generation**, **Quantization-Aware Training (QAT)**, **Dynamic Latent Rollout (DLR)**, **Evil Twin Position Forger (ETPF)** adversarial position generation, and a zero-dependency **Web Chess Arena & Analysis Board** (`play.py`).
+**Mahix** (UCI ID `Mahix 2.0 (MNN7 Native)`) is a hybrid C++20 / Python chess engine combining an AVX2-accelerated **MNN7 4-King-Bucket x 8-Phase-Bucket SCReLU NNUE** and native alpha-beta search core (`mahix_uci.exe` / `mahix_m18_core.dll`) with **native multi-threaded self-play data generation**, **Quantization-Aware Training (QAT)**, and a zero-dependency **Web Chess Arena & Analysis Board** (`play.py`).
 
 ---
 
@@ -15,7 +15,7 @@
     - Per-phase skip readout `d2_weight[pb]` (`32 -> 1`) + `d2_bias[pb]`.
     - Per-phase second hidden layer `h2_weight[pb]` (`32 -> 32` SCReLU in transposed AVX2 FMA layout) + `d3_weight[pb]` (`32 -> 1`).
     - Per-phase direct full-precision SCReLU accumulator skip-PSQT head `psqt_skip_weight[pb]` (`256 -> 1`) computed via `_mm256_madd_epi16` over `v^2` with `x65536` `int16` weight quantization.
-  - Automatically loads `models/mahix_nnue_scratch_gen1.bin` by default (with fallback to `models/mahix_nnue_v18_mnn7_frozen_backbone.bin`, `models/mahix_nnue_v19_mnn7_step3_candidate.bin`, or classical evaluation).
+  - Automatically loads `models/mahix_nnue_scratch_gen2.bin` by default (with fallback to `models/mahix_nnue_scratch_gen1.bin`, `models/mahix_nnue_v18_mnn7_frozen_backbone.bin`, or classical evaluation).
 * **Bitboard Move Generation & Position State (`bitboard.h`, `bitboard.cpp`, `position.cpp`, `zobrist.cpp`)**:
   - Built with `-march=x86-64-v3`, using BMI2 `PEXT` slider lookups on Intel / AMD Zen 3+ and an automatic runtime Fancy Magic-Bitboard fallback on AMD Zen 1/2 (`family <= 0x17`) or when compiled with `-DMAHIX_USE_MAGIC=1`.
   - Incremental Zobrist hashing across board keys, pawn keys, and per-color non-pawn keys, with strict Polyglot/FIDE en-passant hashing (XORing the en-passant file only when a legal enemy pawn capture of the EP target square is possible).
@@ -29,16 +29,12 @@
   - Compiles to both a standalone UCI executable (`mahix_uci.exe`) and a shared library (`native/mahix_m18_core.dll`) bridged into Python via `engine/search/native_search.py`.
   - Includes built-in CLI subcommands (`bench`, `perft`, and multi-threaded `datagen` with balanced EPD book sampling, 6–8 random legal plies, `|eval| > 300` exit filtering, quiet position extraction, and win/draw adjudication).
 
-### Neural Training & Adversarial Research Stack (`training/`, `engine/`, `neural/`, `forger/`)
+### Neural Training Stack (`training/`, `engine/`, `neural/`)
 * **From-Scratch Self-Play MNN7 NNUE Trainer (`training/train_nnue_selfplay_scratch.py`)**:
   - Trains fresh MNN7 (`4x768 -> 2x128 -> 32 -> 32 -> 1 + 8-phase Skip-PSQT`) networks directly from `mahix_uci.exe datagen` JSONL self-play data.
   - Uses virtual feature factorization (`W_bucket = W_shared + W_delta`), Straight-Through Estimator (STE) QAT matching C++ fixed-point quantization (`x508` accumulator, `x64` `int8` `dense1`, `x65536` `int16` skip-PSQT), exact C++ logit-to-centipawn target scaling (`400 / ln(10) = 173.7178`), fast pure-Python compact `int16` FEN encoding (`1.28 GB` per 10M positions), on-the-fly 2-fold horizontal mirror batch augmentation, and strict game-level train/validation splitting.
 * **Continual Self-Play RL & Stockfish Teacher Distillation (`training/train_nnue_v12_selfplay_rl.py`, `scripts/distributed_nnue_v12_selfplay_coordinator.py`)**:
   - Distributed self-play data generation, Stockfish teacher labeling, and QAT fine-tuning across generations (`v12`–`v19`).
-* **Dynamic Latent Rollout (`neural/recurrent/dlr_net.py`, `dlr_policy_net.py`)**:
-  - Recurrent latent reasoning and dual-head policy-value ONNX networks (`models/fixed_pv_v5.onnx`, `models/fixed_t2_v4.onnx`).
-* **Evil Twin Position Forger (`forger/`)**:
-  - Lie detector, plausibility filter, and evolutionary adversarial position generator.
 
 ---
 
@@ -65,7 +61,7 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 # Interactive UCI mode (or via Python wrapper: python mahix_uci.py):
 .\mahix_uci.exe
 
-# Run standard 25-position search benchmark (v4 reference at depth 11: 4,382,389 nodes with gen1; 4,751,936 nodes with v18):
+# Run standard 25-position search benchmark (v4 reference at depth 11: 4,618,303 nodes with gen2; 4,382,389 nodes with gen1; 4,751,936 nodes with v18):
 .\mahix_uci.exe bench 11
 
 # Run native Perft verification suite:
@@ -81,7 +77,7 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 | `Hash` | `spin` | `64` (`1`–`4096`) | Transposition table size in MB |
 | `Threads` | `spin` | `1` (`1`–`16`) | Number of Lazy SMP search threads |
 | `MoveOverhead` | `spin` | `15` (`0`–`500`) | Clock safety overhead per move in ms |
-| `EvalFile` | `string` | `models/mahix_nnue_scratch_gen1.bin` | Path to `.bin` NNUE weights |
+| `EvalFile` | `string` | `models/mahix_nnue_scratch_gen2.bin` | Path to `.bin` NNUE weights |
 | `OwnBook` | `check` | `false` | Enable native Polyglot opening book probing |
 | `BookFile` | `string` | `data/master_book.bin` | Path to Polyglot `.bin` opening book |
 | `SyzygyPath` | `string` | `<empty>` | Path to Syzygy `.rtbw`/`.rtbz` endgame tablebases |
@@ -123,13 +119,12 @@ python -m unittest discover -s tests
 * `dist/` — Distributed self-play and Stockfish evaluation worker (`worker.py`).
 * `engine/` — Python board representation, Polyglot book, Syzygy tablebase manager, evaluators, and native C++ search bridge (`native_search.py`).
 * `evaluation/` — Fixed-node, parallel, and distributed tournament match runners.
-* `experiments/` — Milestone benchmark results, PGN archives, and certification reports (`E001`–`E018`, `M11`–`M22`, `stockfish_benchmark`).
-* `forger/` — Evil Twin Position Forger (lie detector, random walk, evolutionary novelty, plausibility scoring).
+* `experiments/` — Milestone benchmark results, PGN archives, and Stockfish rating ladder benchmarks (`stockfish_benchmark`).
 * `gui/` — Threaded game and analysis controller (`engine_controller.py`) backing `play.py`.
-* `models/` — Certified MNN7/MNN6/MNN5 NNUE binary weights (`.bin`), ONNX models (`.onnx`), and model manifests.
-* `native/` — C++20 search & MNN7 NNUE engine core (`mahix_m18_core/`), baseline core (`mahix_core/`), ONNX Runtime headers, build script (`build_m18_native.py`), and native C++ tests (`tests/`).
-* `neural/` — Board encoders, SmallValueNet, and Dynamic Latent Rollout (DLR) value/policy networks.
+* `models/` — Certified MNN7/MNN6/MNN5 NNUE binary weights (`.bin`).
+* `native/` — C++20 search & MNN7 NNUE engine core (`mahix_m18_core/`), baseline core (`mahix_core/`), build script (`build_m18_native.py`), and native C++ tests (`tests/`).
+* `neural/` — Board feature encoders (`encoder/`), move mapping (`policy/`), and baseline value networks (`value/`).
 * `scripts/` — CLI utilities for SPRT testing (`run_sprt.py`), Stockfish benchmarking (`run_stockfish_benchmark.py`), Texel tuning (`texel_tune.py`), and distributed self-play RL (`distributed_nnue_v12_selfplay_coordinator.py`).
 * `tests/` — Unit and integration test suite for engine search, encoder parity, differential perft, and Web GUI analysis.
 * `tools/` — Analysis utilities, Stockfish reference binary, bundled MinGW-w64 toolchain, and fastchess tournament runner.
-* `training/` — PyTorch training pipelines for from-scratch self-play MNN7 NNUE (`train_nnue_selfplay_scratch.py`), continual QAT/self-play RL (`train_nnue_v12_selfplay_rl.py`), and DLR value/policy networks.
+* `training/` — PyTorch training pipelines for from-scratch self-play MNN7 NNUE (`train_nnue_selfplay_scratch.py`) and continual QAT/self-play RL (`train_nnue_v12_selfplay_rl.py`).

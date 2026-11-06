@@ -144,13 +144,14 @@ class NativeSearchEngine:
         dll_path: Optional[str] = None,
         ablation_config: Optional[dict] = None,
     ):
-        self.model_path = model_path if model_path is not None else os.path.join(PROJECT_ROOT, "models", "fixed_t1_v3.onnx")
+        self.model_path = model_path if model_path is not None else ""
         self.use_nnue = use_nnue
         if nnue_path is not None:
             self.nnue_path = nnue_path
         else:
-            self.nnue_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen1.bin")
+            self.nnue_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen2.bin")
             for cand_name in [
+                "mahix_nnue_scratch_gen2.bin",
                 "mahix_nnue_scratch_gen1.bin",
                 "mahix_nnue_v18_mnn7_frozen_backbone.bin",
                 "mahix_nnue_v19_mnn7_step3_candidate.bin",
