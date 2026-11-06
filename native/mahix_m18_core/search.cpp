@@ -35,14 +35,21 @@ static const int SEE_PIECE_VALUES[] = {
 
 static int s_lmr_table[64][64];
 static std::once_flag s_lmr_init_flag;
+static int s_lmr_divisor_cached = 225;
+
+static void rebuild_lmr_table(int lmr_divisor) {
+    double div = std::max(0.50, static_cast<double>(lmr_divisor) / 100.0);
+    for (int d = 1; d < 64; ++d) {
+        for (int m = 1; m < 64; ++m) {
+            s_lmr_table[d][m] = static_cast<int>(0.75 + std::log(d) * std::log(m) / div);
+        }
+    }
+    s_lmr_divisor_cached = lmr_divisor;
+}
 
 static void init_lmr_table() {
     std::call_once(s_lmr_init_flag, []() {
-        for (int d = 1; d < 64; ++d) {
-            for (int m = 1; m < 64; ++m) {
-                s_lmr_table[d][m] = static_cast<int>(0.75 + std::log(d) * std::log(m) / 2.25);
-            }
-        }
+        rebuild_lmr_table(225);
     });
 }
 
@@ -72,6 +79,13 @@ void SearchEngine::stop() {
     m_stop_search.store(true, std::memory_order_relaxed);
     for (auto& h : m_helpers) {
         if (h) h->stop();
+    }
+}
+
+void SearchEngine::set_tuning_params(const SearchTuningParams& params) {
+    m_tune = params;
+    if (m_tune.lmr_divisor != s_lmr_divisor_cached) {
+        rebuild_lmr_table(m_tune.lmr_divisor);
     }
 }
 
@@ -1041,7 +1055,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
 
     // Razoring at shallow depth
     if (!is_pv_node && !in_check && excluded_move.is_null() && depth <= 2 && has_static_eval && std::abs(alpha) < TB_WIN_IN_MAX_PLY) {
-        if (eval + 300 * depth <= alpha) {
+        if (eval + m_tune.razor_margin * depth <= alpha) {
             int r_score = quiescence(pos, alpha, beta, ply, 0);
             if (r_score <= alpha) return r_score;
         }
@@ -1049,7 +1063,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
 
     // Reverse Futility Pruning (Static Null-Move Pruning)
     if (allow_null && !is_pv_node && !in_check && excluded_move.is_null() && depth <= 6 && has_static_eval && std::abs(beta) < TB_WIN_IN_MAX_PLY) {
-        int rfp_margin = (improving ? 70 : 95) * depth;
+        int rfp_margin = (improving ? m_tune.rfp_improving : m_tune.rfp_non_improving) * depth;
         if (eval - rfp_margin >= beta) {
             return eval;
         }
@@ -1057,7 +1071,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
 
     // Null-Move Pruning (NMP)
     if (allow_null && !is_pv_node && !in_check && excluded_move.is_null() && depth >= 3 && has_static_eval && eval >= beta && pos.has_non_pawn_material(us)) {
-        int R = 3 + depth / 4 + std::min(3, (eval - beta) / 200) + (improving ? 0 : 1);
+        int R = 3 + depth / 4 + std::min(3, (eval - beta) / std::max(1, m_tune.nmp_divisor)) + (improving ? 0 : 1);
         int nmp_depth = std::max(0, depth - 1 - R);
         UndoInfo undo;
         if (m_use_nnue && NNUE::is_loaded() && ply + 1 < MAX_PLY) {
@@ -1195,20 +1209,20 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
 
             // Late Move Pruning (LMP) at shallow depths
             if (depth <= 4 && is_quiet && !is_killer) {
-                int lmp_threshold = (improving ? 5 : 3) + 2 * depth * depth;
+                int lmp_threshold = (improving ? (m_tune.lmp_base + 2) : m_tune.lmp_base) + 2 * depth * depth;
                 if (moves_searched >= lmp_threshold) {
                     continue;
                 }
             }
 
             // Quiet History Pruning at shallow depths
-            if (depth <= 2 && is_quiet && !is_killer && combined_hist < -6000 * depth) {
+            if (depth <= 2 && is_quiet && !is_killer && combined_hist < -m_tune.hist_pruning_margin * depth) {
                 continue;
             }
 
             // Futility Pruning (FP) at depth <= 4
             if (depth <= 4 && is_quiet && has_static_eval && !is_killer) {
-                int futility_margin = 80 + (improving ? 105 : 80) * depth;
+                int futility_margin = m_tune.futility_base + (improving ? m_tune.futility_improving_slope : m_tune.futility_slope) * depth;
                 if (eval + futility_margin <= alpha) {
                     continue;
                 }
@@ -1216,7 +1230,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
 
             // Main-Search SEE Pruning for quiet moves and captures
             if (m_use_see && depth <= (is_quiet ? 5 : 4) && !is_killer) {
-                int see_thresh = is_quiet ? (-65 * depth) : (-35 * depth * depth);
+                int see_thresh = is_quiet ? (-m_tune.see_quiet_margin * depth) : (-m_tune.see_capture_margin * depth * depth);
                 if (!see_ge(pos, m, see_thresh)) {
                     continue;
                 }
@@ -1229,7 +1243,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
             tt_hit && tt_entry.depth >= depth - 3 &&
             (tt_entry.flag == FLAG_LOWERBOUND || tt_entry.flag == FLAG_EXACT) &&
             std::abs(tt_val) < TB_WIN_IN_MAX_PLY) {
-            int s_beta = tt_val - 2 * depth;
+            int s_beta = tt_val - m_tune.singular_margin * depth;
             int s_depth = (depth - 1) / 2;
             int s_score = negamax(pos, s_depth, s_beta - 1, s_beta, ply, false, false, m, cut_node);
             m_static_eval_stack[ply] = static_eval;
@@ -1534,6 +1548,7 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
             h_ptr->set_use_nnue(m_use_nnue);
             h_ptr->set_use_see(m_use_see);
             h_ptr->set_search_policy(m_policy);
+            h_ptr->set_tuning_params(m_tune);
             Position h_pos = pos;
             SearchLimits h_limits = limits;
             h_limits.time_limit_ms = 0;
@@ -1558,7 +1573,7 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
         uint64_t iter_start_nodes = m_nodes;
         std::memset(root_move_nodes, 0, sizeof(root_move_nodes));
 
-        int asp_delta = 25 + 6 * m_thread_id;
+        int asp_delta = m_tune.aspiration_delta + 6 * m_thread_id;
         int asp_alpha = -INF;
         int asp_beta = INF;
         if (depth >= 5 && std::abs(verified_best_score) < MATE_SCORE - 500) {

@@ -348,7 +348,7 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                 bool discarded = false;
                 game_result_white = 0.5;
 
-                while (ply < 240) {
+                while (ply < 320) {
                     Move legals[256];
                     int cnt = pos.generate_legal_moves_buf(legals, false);
                     if (cnt == 0) {
@@ -384,10 +384,10 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                         break;
                     }
 
-                    // Adjudication checks (tightened to put saved compute toward more unique self-play games)
-                    if (std::abs(score_white) >= 800) {
+                    // G2: Milder adjudication so generator's own eval does not prematurely bias WDL labels
+                    if (std::abs(score_white) >= 1000) {
                         win_adj_count++;
-                        if (win_adj_count >= 4) {
+                        if (win_adj_count >= 5) {
                             game_result_white = (score_white > 0) ? 1.0 : 0.0;
                             break;
                         }
@@ -395,9 +395,9 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                         win_adj_count = 0;
                     }
 
-                    if (ply >= 60 && std::abs(score_white) <= 15) {
+                    if (ply >= 80 && std::abs(score_white) <= 10) {
                         draw_adj_count++;
-                        if (draw_adj_count >= 6) {
+                        if (draw_adj_count >= 8) {
                             game_result_white = 0.5;
                             break;
                         }
@@ -512,10 +512,12 @@ int main(int argc, char* argv[]) {
 
     PolyglotBook polyglot_book;
     Evaluator evaluator;
+    SearchTuningParams tune_params;
     auto tt = std::make_unique<TranspositionTable>(hash_mb);
     auto searcher = std::make_unique<SearchEngine>(&evaluator, tt.get());
     searcher->set_num_threads(num_threads);
     searcher->set_use_nnue(NNUE::is_loaded());
+    searcher->set_tuning_params(tune_params);
 
     // CLI direct subcommands: `bench [depth]`, `perft`, `datagen [games] [nodes] [threads] [out_jsonl] [epd_book]`
     if (argc >= 2) {
@@ -587,6 +589,20 @@ int main(int argc, char* argv[]) {
             std::cout << "option name OwnBook type check default false\n";
             std::cout << "option name BookFile type string default " << book_path << "\n";
             std::cout << "option name SyzygyPath type string default <empty>\n";
+            std::cout << "option name RFPImproving type spin default 70 min 25 max 150\n";
+            std::cout << "option name RFPNonImproving type spin default 95 min 35 max 200\n";
+            std::cout << "option name RazorMargin type spin default 300 min 100 max 500\n";
+            std::cout << "option name NMPDivisor type spin default 200 min 80 max 400\n";
+            std::cout << "option name LMPBase type spin default 3 min 1 max 8\n";
+            std::cout << "option name HistoryPruningMargin type spin default 6000 min 1500 max 12000\n";
+            std::cout << "option name FutilityBase type spin default 80 min 20 max 180\n";
+            std::cout << "option name FutilitySlope type spin default 80 min 25 max 180\n";
+            std::cout << "option name FutilityImprovingSlope type spin default 105 min 35 max 220\n";
+            std::cout << "option name SEEQuietMargin type spin default 65 min 20 max 140\n";
+            std::cout << "option name SEECaptureMargin type spin default 35 min 10 max 90\n";
+            std::cout << "option name SingularMargin type spin default 2 min 1 max 5\n";
+            std::cout << "option name LMRDivisor type spin default 225 min 125 max 350\n";
+            std::cout << "option name AspirationDelta type spin default 25 min 8 max 65\n";
             std::cout << "uciok" << std::endl;
         } else if (token == "isready") {
             std::cout << "readyok" << std::endl;
@@ -617,6 +633,7 @@ int main(int argc, char* argv[]) {
                 searcher = std::make_unique<SearchEngine>(&evaluator, tt.get());
                 searcher->set_num_threads(num_threads);
                 searcher->set_use_nnue(NNUE::is_loaded());
+                searcher->set_tuning_params(tune_params);
             } else if (lower_name == "threads" && !opt_val.empty()) {
                 stop_search_thread();
                 num_threads = std::max(1, std::min(16, std::atoi(opt_val.c_str())));
@@ -658,6 +675,27 @@ int main(int argc, char* argv[]) {
                               << " pieces (WDL=" << TB_NUM_WDL << ", DTZ=" << TB_NUM_DTZ << ")" << std::endl;
                 } else {
                     std::cout << "info string WARNING: No Syzygy tablebases found in '" << syzygy_path << "'" << std::endl;
+                }
+            } else if (!opt_val.empty()) {
+                int v = std::atoi(opt_val.c_str());
+                bool tuned = true;
+                if (lower_name == "rfpimproving") tune_params.rfp_improving = std::max(25, std::min(150, v));
+                else if (lower_name == "rfpnonimproving") tune_params.rfp_non_improving = std::max(35, std::min(200, v));
+                else if (lower_name == "razormargin") tune_params.razor_margin = std::max(100, std::min(500, v));
+                else if (lower_name == "nmpdivisor") tune_params.nmp_divisor = std::max(80, std::min(400, v));
+                else if (lower_name == "lmpbase") tune_params.lmp_base = std::max(1, std::min(8, v));
+                else if (lower_name == "historypruningmargin") tune_params.hist_pruning_margin = std::max(1500, std::min(12000, v));
+                else if (lower_name == "futilitybase") tune_params.futility_base = std::max(20, std::min(180, v));
+                else if (lower_name == "futilityslope") tune_params.futility_slope = std::max(25, std::min(180, v));
+                else if (lower_name == "futilityimprovingslope") tune_params.futility_improving_slope = std::max(35, std::min(220, v));
+                else if (lower_name == "seequietmargin") tune_params.see_quiet_margin = std::max(20, std::min(140, v));
+                else if (lower_name == "seecapturemargin") tune_params.see_capture_margin = std::max(10, std::min(90, v));
+                else if (lower_name == "singularmargin") tune_params.singular_margin = std::max(1, std::min(5, v));
+                else if (lower_name == "lmrdivisor") tune_params.lmr_divisor = std::max(125, std::min(350, v));
+                else if (lower_name == "aspirationdelta") tune_params.aspiration_delta = std::max(8, std::min(65, v));
+                else tuned = false;
+                if (tuned) {
+                    searcher->set_tuning_params(tune_params);
                 }
             }
         } else if (token == "ucinewgame") {

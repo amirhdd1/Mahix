@@ -1,6 +1,7 @@
 import subprocess
 import time
 import sys
+import unittest
 
 def test_uci():
     p = subprocess.Popen(
@@ -16,29 +17,28 @@ def test_uci():
 
     p.stdin.write("isready\n")
     p.stdin.flush()
-    time.sleep(0.5)
+    time.sleep(0.2)
 
     p.stdin.write("position startpos moves e2e4 e7e5\n")
-    p.stdin.write("go movetime 300\n")
+    p.stdin.write("go movetime 150\n")
     p.stdin.flush()
-    time.sleep(1.0)
+    time.sleep(0.4)
 
     p.stdin.write("quit\n")
     p.stdin.flush()
     p.stdin.close()
 
     stdout, stderr = p.communicate(timeout=8)
-    print("=== UCI STDOUT ===")
-    print(stdout)
-    if stderr:
-        print("=== UCI STDERR ===")
-        print(stderr)
-
     assert "id name Mahix" in stdout, "Missing id name in UCI response"
     assert "uciok" in stdout, "Missing uciok"
     assert "readyok" in stdout, "Missing readyok"
     assert "bestmove" in stdout, "Missing bestmove"
-    print(">>> ALL UCI PROTOCOL TESTS PASSED! <<<")
+
+
+class TestUCIProtocol(unittest.TestCase):
+    def test_uci_handshake_and_movetime(self):
+        test_uci()
+
 
 if __name__ == "__main__":
-    test_uci()
+    unittest.main()

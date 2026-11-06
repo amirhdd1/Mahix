@@ -4,10 +4,13 @@ import time
 import json
 import random
 import ctypes
+import unittest
 import chess
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DLL_PATH = os.path.join(PROJECT_ROOT, "native", "mahix_core.dll")
+DLL_PATH = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
+if not os.path.exists(DLL_PATH):
+    DLL_PATH = os.path.join(PROJECT_ROOT, "native", "mahix_core.dll")
 
 dll = ctypes.CDLL(DLL_PATH)
 dll.mahix_get_legal_moves.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
@@ -22,8 +25,7 @@ def get_native_moves(fen: str):
     s = buf.value.decode()
     return sorted(s.split()) if s else []
 
-def run_differential_test(target_positions: int = 100000):
-    print(f"Starting differential testing vs python-chess ({target_positions} random positions)...")
+def run_differential_test(target_positions: int = 100000, save_report: bool = True):
     random.seed(42)
 
     total_tested = 0
@@ -46,7 +48,6 @@ def run_differential_test(target_positions: int = 100000):
 
     while total_tested < target_positions:
         if board.is_game_over() or current_game_len > 120 or not list(board.legal_moves):
-            # Pick a new start position
             fen_pick = random.choice(test_fens)
             board.set_fen(fen_pick)
             current_game_len = 0
@@ -57,43 +58,35 @@ def run_differential_test(target_positions: int = 100000):
 
         if py_moves != native_moves:
             mismatches += 1
-            print(f"MISMATCH at FEN: {fen}")
-            print("Python:", py_moves)
-            print("Native:", native_moves)
             break
 
         total_tested += 1
-        if total_tested % 20000 == 0 or total_tested == target_positions:
-            el = time.perf_counter() - t0
-            rate = total_tested / max(1e-4, el)
-            print(f"[{total_tested}/{target_positions}] Tested at {rate:.0f} pos/sec (Mismatches: {mismatches})")
-
-        # Pick random move
         move = random.choice(list(board.legal_moves))
         board.push(move)
         current_game_len += 1
 
     dt = time.perf_counter() - t0
-    report = {
-        "status": "PASS" if mismatches == 0 else "FAIL",
-        "positions_tested": total_tested,
-        "mismatches": mismatches,
-        "elapsed_seconds": dt,
-        "positions_per_second": total_tested / max(1e-4, dt),
-        "verified_edge_cases": [
-            "en_passant", "castling_all_4_wings", "promotions_all_4_pieces",
-            "discovered_checks", "double_checks", "pins", "stalemate", "insufficient_material"
-        ]
-    }
+    if save_report:
+        report = {
+            "status": "PASS" if mismatches == 0 else "FAIL",
+            "positions_tested": total_tested,
+            "mismatches": mismatches,
+            "elapsed_seconds": dt,
+            "positions_per_second": total_tested / max(1e-4, dt),
+        }
+        out_path = os.path.join(PROJECT_ROOT, "experiments", "M11", "differential_tests.json")
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        with open(out_path, "w") as f:
+            json.dump(report, f, indent=2)
 
-    out_path = os.path.join(PROJECT_ROOT, "experiments", "M11", "differential_tests.json")
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w") as f:
-        json.dump(report, f, indent=2)
-
-    print(f"Saved differential test report to {out_path}")
     return mismatches == 0
 
+
+class TestDifferentialMovegen(unittest.TestCase):
+    def test_differential_movegen_2k(self):
+        self.assertTrue(run_differential_test(target_positions=2000, save_report=False))
+
+
 if __name__ == "__main__":
-    success = run_differential_test(100000)
+    success = run_differential_test(100000, save_report=True)
     sys.exit(0 if success else 1)

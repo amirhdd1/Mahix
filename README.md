@@ -27,12 +27,12 @@
   - Native Polyglot opening book (`polyglot.h`, UCI options `OwnBook` / `BookFile`) and Pyrrhic Syzygy endgame tablebase probing (`pyrrhic/`, UCI option `SyzygyPath`, root DTZ and in-search WDL).
 * **Standalone UCI Binary, Native Self-Play Datagen & Python C-API (`uci_main.cpp`, `c_api.cpp`)**:
   - Compiles to both a standalone UCI executable (`mahix_uci.exe`) and a shared library (`native/mahix_m18_core.dll`) bridged into Python via `engine/search/native_search.py`.
-  - Includes built-in CLI subcommands (`bench`, `perft`, and multi-threaded `datagen` with balanced EPD book sampling, 6–8 random legal plies, `|eval| > 300` exit filtering, quiet position extraction, and win/draw adjudication).
+  - Includes built-in CLI subcommands (`bench`, `perft`, and multi-threaded `datagen` with balanced EPD book sampling, 6–8 random legal plies, `|eval| > 300` exit filtering, strictly quiet non-checking position reservoir sampling of 8–16 positions/game, and win/draw adjudication).
 
 ### Neural Training Stack (`training/`, `engine/`, `neural/`)
 * **From-Scratch Self-Play MNN7 NNUE Trainer (`training/train_nnue_selfplay_scratch.py`)**:
   - Trains fresh MNN7 (`4x768 -> 2x128 -> 32 -> 32 -> 1 + 8-phase Skip-PSQT`) networks directly from `mahix_uci.exe datagen` JSONL self-play data.
-  - Uses virtual feature factorization (`W_bucket = W_shared + W_delta`), Straight-Through Estimator (STE) QAT matching C++ fixed-point quantization (`x508` accumulator, `x64` `int8` `dense1`, `x65536` `int16` skip-PSQT), exact C++ logit-to-centipawn target scaling (`400 / ln(10) = 173.7178`), fast pure-Python compact `int16` FEN encoding (`1.28 GB` per 10M positions), on-the-fly 2-fold horizontal mirror batch augmentation, and strict game-level train/validation splitting.
+  - Uses virtual feature factorization (`W_bucket = W_shared + W_delta`), Straight-Through Estimator (STE) QAT matching C++ fixed-point quantization (`x508` accumulator, `x64` `int8` `dense1`, `x65536` `int16` skip-PSQT), exact C++ logit-to-centipawn target scaling (`400 / ln(10) = 173.7178`), default `lambda-eval = 0.55` WDL/eval blending, post-Epoch-1 LR drop + Cosine Annealing schedule, late-epoch candidate export (`--save-late-epochs`), fast pure-Python compact `int16` FEN encoding (`1.28 GB` per 10M positions), on-the-fly 2-fold horizontal mirror batch augmentation, and strict game-level train/validation splitting.
 * **Continual Self-Play RL & Stockfish Teacher Distillation (`training/train_nnue_v12_selfplay_rl.py`, `scripts/distributed_nnue_v12_selfplay_coordinator.py`)**:
   - Distributed self-play data generation, Stockfish teacher labeling, and QAT fine-tuning across generations (`v12`–`v19`).
 
@@ -81,27 +81,31 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 | `OwnBook` | `check` | `false` | Enable native Polyglot opening book probing |
 | `BookFile` | `string` | `data/master_book.bin` | Path to Polyglot `.bin` opening book |
 | `SyzygyPath` | `string` | `<empty>` | Path to Syzygy `.rtbw`/`.rtbz` endgame tablebases |
+| `RFPImproving` .. `AspirationDelta` | `spin` | Engine defaults | 14 runtime search-margin & pruning parameters (`RFPImproving`, `RFPNonImproving`, `RazorMargin`, `NMPDivisor`, `LMPBase`, `HistoryPruningMargin`, `FutilityBase`, `FutilitySlope`, `FutilityImprovingSlope`, `SEEQuietMargin`, `SEECaptureMargin`, `SingularMargin`, `LMRDivisor`, `AspirationDelta`) for SPSA search tuning |
 
 ### Train MNN7 NNUE Weights
 ```powershell
-# Train an MNN7 NNUE from scratch on native self-play JSONL data:
-python training/train_nnue_selfplay_scratch.py --jsonl "data/selfplay/*.jsonl" --out models/mahix_nnue_scratch_gen1.bin --epochs 20
+# Train an MNN7 NNUE from scratch on native self-play JSONL data (6 epochs with post-Epoch-1 LR drop + Cosine Annealing):
+python training/train_nnue_selfplay_scratch.py --jsonl "data/selfplay/gen2.jsonl" --out models/mahix_nnue_scratch_gen2.bin --epochs 6 --lambda-eval 0.55 --save-late-epochs 2
 
 # Continual self-play RL / QAT fine-tuning:
 python training/train_nnue_v12_selfplay_rl.py
 ```
 
-### Run SPRT & Stockfish Benchmarks
+### Run SPRT, SPSA Search Tuning & Stockfish Benchmarks
 ```powershell
 # 1. Test candidate NNUE weights vs baseline weights on identical search:
 python scripts/run_sprt.py --dev mahix_uci.exe --base mahix_uci.exe `
-  --dev-eval models/mahix_nnue_scratch_gen1.bin `
-  --base-eval models/mahix_nnue_v18_mnn7_frozen_backbone.bin
+  --dev-eval models/mahix_nnue_scratch_gen2.bin `
+  --base-eval models/mahix_nnue_scratch_gen1.bin
 
 # 2. Test dev engine binary vs certified v4 base engine binary:
 python scripts/run_sprt.py --dev mahix_uci.exe --base tools/fastchess/base_v4_certified.exe
 
-# 3. Run standardized Stockfish rating ladder benchmark:
+# 3. Run OpenBench/Fishtest-style SPSA search parameter tuning over fastchess:
+python scripts/run_spsa.py --iterations 150 --games-per-iter 12 --tc 4+0.04 --concurrency 3
+
+# 4. Run standardized Stockfish rating ladder benchmark:
 python scripts/run_stockfish_benchmark.py
 ```
 

@@ -38,7 +38,7 @@ class EngineConfig:
         return cls(
             name=name,
             command=[PYTHON_EXE, MAHIX_UCI_SCRIPT],
-            options={"EvaluatorType": evaluator_type, "Hash": hash_mb},
+            options={"Hash": hash_mb},
         )
 
     @classmethod

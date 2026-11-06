@@ -19,6 +19,23 @@ struct SearchLimits {
     int soft_limit_ms = 0;
 };
 
+struct SearchTuningParams {
+    int rfp_improving = 70;
+    int rfp_non_improving = 95;
+    int razor_margin = 300;
+    int nmp_divisor = 200;
+    int lmp_base = 3;
+    int hist_pruning_margin = 6000;
+    int futility_base = 80;
+    int futility_slope = 80;
+    int futility_improving_slope = 105;
+    int see_quiet_margin = 65;
+    int see_capture_margin = 35;
+    int singular_margin = 2;
+    int lmr_divisor = 225;
+    int aspiration_delta = 25;
+};
+
 struct SearchResult {
     Move best_move;
     int score = 0;
@@ -60,6 +77,9 @@ public:
     void set_custom_root_scores(const int* scores_4096);
     void clear_custom_root_scores();
 
+    void set_tuning_params(const SearchTuningParams& params);
+    const SearchTuningParams& get_tuning_params() const { return m_tune; }
+
     uint64_t nodes_searched() const { return m_nodes; }
 
     // Diagnostic & testing entrypoints
@@ -97,6 +117,7 @@ private:
     bool m_use_nnue = false;
     bool m_use_root_ordering = false;
     bool m_custom_root_scores = false;
+    SearchTuningParams m_tune;
     int m_root_scores[64][64] = {{0}};
 
     int m_thread_id = 0;

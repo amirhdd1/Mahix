@@ -443,7 +443,9 @@ def main():
     parser.add_argument("--lr", type=float, default=1e-3, help="Initial learning rate for Epoch 1 (default: 1e-3)")
     parser.add_argument("--epoch1-lr-drop", type=float, default=0.15, help="LR multiplier applied after Epoch 1 before cosine decay (default: 0.15 = ~6.7x drop)")
     parser.add_argument("--max-per-game", type=int, default=16, help="Max positions sampled per unique game (default: 16; 0 = unlimited)")
-    parser.add_argument("--lambda-eval", type=float, default=0.75, help="Weight on search eval vs WDL outcome (default: 0.75)")
+    parser.add_argument("--lambda-eval", type=float, default=0.55, help="Weight on search eval vs WDL outcome (default: 0.55)")
+    parser.add_argument("--hidden-size", type=int, default=128, help="Accumulator perspective width k (default: 128; use 256 at 15M+ positions)")
+    parser.add_argument("--save-late-epochs", type=int, default=2, help="Also export the last N epochs as <out_stem>_ep<epoch>.bin for SPRT comparison (default: 2)")
     parser.add_argument("--output-scale", type=float, default=1.0, help="Output logit scale on export (default: 1.0, matching C++ 173.7178 cp/logit)")
     parser.add_argument("--min-positions", type=int, default=2_000_000, help="Minimum required positions for scratch training (default: 2,000,000)")
     parser.add_argument("--allow-small-dataset", action="store_true", help="Allow training on fewer than --min-positions (for smoke testing)")
@@ -545,7 +547,7 @@ def main():
     )
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = ScratchMNN7NNUE(k=128, m=32, output_scale=args.output_scale).to(device)
+    model = ScratchMNN7NNUE(k=args.hidden_size, m=32, output_scale=args.output_scale).to(device)
     optimizer = optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
 
     # Drop LR by 5x-10x after Epoch 1, then cosine-anneal over the remaining epochs (5-6 total epochs)
@@ -564,7 +566,11 @@ def main():
     scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda)
 
     best_val_mse = float("inf")
+    best_epoch = 0
+    best_state_dict = None
     epochs_no_improve = 0
+    out_stem, out_ext = os.path.splitext(args.out)
+
     for epoch in range(1, args.epochs + 1):
         t0 = time.perf_counter()
         cur_lr = optimizer.param_groups[0]["lr"]
@@ -610,32 +616,46 @@ def main():
             f"Epoch [{epoch:02d}/{args.epochs:02d}] LR: {cur_lr:.2e} | Train MSE: {tr_mse:.6f} | Val MSE: {val_mse:.6f} ({dt:.1f}s)",
             flush=True,
         )
+
+        # G4: Optionally save candidate checkpoints from the final N epochs for direct SPRT comparison
+        if args.save_late_epochs > 0 and epoch > max(0, args.epochs - args.save_late_epochs):
+            ep_out = f"{out_stem}_ep{epoch}{out_ext}"
+            model.export_binary(ep_out, output_scale=args.output_scale)
+
         if val_mse <= best_val_mse:
             best_val_mse = val_mse
+            best_epoch = epoch
+            best_state_dict = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
             epochs_no_improve = 0
             model.export_binary(args.out, output_scale=args.output_scale)
         else:
             epochs_no_improve += 1
             if args.patience > 0 and epochs_no_improve >= args.patience:
                 print(
-                    f"Early stopping triggered after {epoch} epochs (no Val MSE improvement for {args.patience} epochs; best Val MSE: {best_val_mse:.6f}).",
+                    f"Early stopping triggered after {epoch} epochs (no Val MSE improvement for {args.patience} epochs; best Val MSE: {best_val_mse:.6f} at Epoch {best_epoch}).",
                     flush=True,
                 )
                 break
 
-    # §4 Material-Symmetry Sanity Check Probe on exported best model
+    # G3: Reload best_state_dict before running the Material-Symmetry Sanity Probe so probe matches shipped .bin
+    if best_state_dict is not None:
+        model.load_state_dict({k: v.to(device) for k, v in best_state_dict.items()})
+
     probe_fens = [
         ("Startpos", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"),
         ("STM missing Queen (White to move, no WQ)", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w KQkq - 0 1"),
         ("Opp missing Queen (Black to move, no WQ)", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR b KQkq - 0 1"),
         ("STM missing Queen (Black to move, no BQ)", "rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1"),
         ("Opp missing Queen (White to move, no BQ)", "rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"),
+        ("Missing knight (White to move, no Nb1)", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1"),
+        ("Missing rook (White to move, no Rh1)", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBN1 w Qkq - 0 1"),
+        ("KRK endgame (White to move, K+R vs K)", "4k3/8/8/8/8/8/8/4K2R w - - 0 1"),
     ]
     wp, bp, tp, _ = encode_fens_compact_int16([f for _, f in probe_fens], np.full(len(probe_fens), 0.5, dtype=np.float32))
     model.eval()
     with torch.no_grad():
         probs = model(wp.to(device), bp.to(device), tp.to(device), use_qat=True).cpu().numpy()
-    print("\n=== Material-Symmetry Sanity Probe (side-to-move cp) ===", flush=True)
+    print(f"\n=== Material-Symmetry Sanity Probe (Best Checkpoint: Epoch {best_epoch}, side-to-move cp) ===", flush=True)
     for (label, _), p in zip(probe_fens, probs):
         p_clamped = float(max(1e-6, min(1.0 - 1e-6, p)))
         logit = math.log(p_clamped / (1.0 - p_clamped))
