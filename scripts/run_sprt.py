@@ -76,6 +76,80 @@ def parse_fastchess_text(text: str) -> Tuple[List[int], List[int], float]:
     return wld, ptnml, llr
 
 
+VPS_SPRT_SYSTEMD_TEMPLATE = """[Unit]
+Description=Mahix Fastchess SPRT Worker (Resource-Capped, MoveOverhead=50ms)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/mahix_vps_worker
+Nice=19
+CPUAffinity={cpu_affinity}
+ExecStart=/root/mahix_vps_worker/fastchess \\
+  -engine cmd=/root/mahix_vps_worker/mahix_uci name={dev_name} option.EvalFile=/root/mahix_vps_worker/{dev_eval} \\
+  -engine cmd=/root/mahix_vps_worker/mahix_uci name={base_name} option.EvalFile=/root/mahix_vps_worker/{base_eval} \\
+  -each tc={tc} option.Hash=64 option.Threads=1 option.MoveOverhead=50 \\
+  -openings file=/root/mahix_vps_worker/data/openings/UHO.epd format=epd order=random \\
+  -games 2 -rounds 2000 -repeat -recover -concurrency {concurrency} \\
+  -resign movecount=5 score=900 -draw movenumber=40 movecount=8 score=15 \\
+  -sprt elo0={elo0} elo1={elo1} alpha={alpha} beta={beta} \\
+  -pgnout file=/root/mahix_vps_worker/sprt_games.pgn
+StandardOutput=truncate:{remote_log}
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target
+"""
+
+
+def start_remote_sprt(
+    host: str,
+    dev_eval: str,
+    base_eval: str,
+    tc: str = "8+0.08",
+    elo0: float = 0.0,
+    elo1: float = 10.0,
+    alpha: float = 0.05,
+    beta: float = 0.05,
+    remote_log: str = "/root/mahix_vps_worker/sprt_gen3_vs_gen2.log",
+) -> None:
+    """Writes /etc/systemd/system/mahix-sprt.service with MoveOverhead=50 hardcoded and starts it."""
+    is_single_core = "YOUR_SINGLE_CORE_VPS_IP" in host
+    cpu_affinity = "0" if is_single_core else "2 3"
+    concurrency = 1 if is_single_core else 2
+    tc_arg = "inf nodes=15000" if is_single_core else tc
+    dev_rel = f"models/{os.path.basename(dev_eval)}" if dev_eval else "models/mahix_nnue_scratch_gen3.bin"
+    base_rel = f"models/{os.path.basename(base_eval)}" if base_eval else "models/mahix_nnue_scratch_gen2.bin"
+
+    unit_text = VPS_SPRT_SYSTEMD_TEMPLATE.format(
+        cpu_affinity=cpu_affinity,
+        dev_name="Mahix_Dev",
+        base_name="Mahix_Base",
+        dev_eval=dev_rel,
+        base_eval=base_rel,
+        tc=tc_arg,
+        concurrency=concurrency,
+        elo0=elo0,
+        elo1=elo1,
+        alpha=alpha,
+        beta=beta,
+        remote_log=remote_log,
+    )
+    remote_cmd = (
+        "systemctl stop mahix-sprt.service 2>/dev/null || true; "
+        "systemctl reset-failed mahix-sprt.service 2>/dev/null || true; "
+        "cat > /etc/systemd/system/mahix-sprt.service << 'EOF'\n"
+        + unit_text
+        + "EOF\n"
+        "systemctl daemon-reload && systemctl start mahix-sprt.service"
+    )
+    subprocess.run(
+        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", host, remote_cmd],
+        capture_output=True,
+        timeout=20,
+    )
+
+
 def stop_remote_sprt(host: str) -> None:
     subprocess.run(
         [
@@ -129,7 +203,7 @@ def main():
     parser.add_argument("--base-eval", default="", help="Optional EvalFile UCI option for base engine")
     parser.add_argument("--tc", default="8+0.08", help="Time control (default: 8+0.08)")
     parser.add_argument("--hash", type=int, default=16, help="Hash size in MB per engine (default: 16)")
-    parser.add_argument("--move-overhead", type=int, default=40, help="MoveOverhead in ms per engine for SPRT stability (default: 40)")
+    parser.add_argument("--move-overhead", type=int, default=50, help="MoveOverhead in ms per engine for SPRT stability (default: 50)")
     parser.add_argument("--book", default=DEFAULT_BOOK, help="Path to EPD opening book")
     parser.add_argument("--rounds", type=int, default=20000, help="Number of 2-game rounds (default: 20000)")
     parser.add_argument("--concurrency", type=int, default=3, help="Number of concurrent games (default: 3)")
@@ -141,6 +215,7 @@ def main():
     parser.add_argument("--min-games", type=int, default=200, help="Minimum games before LOS statistical early-break can trigger (default: 200)")
     parser.add_argument("--los-stop", type=float, default=99.9, help="Break early when LOS >= los-stop%% (or <= 100-los-stop%%) after --min-games (default: 99.9)")
     parser.add_argument("--remote-hosts", default="", help="Optional comma-separated SSH hosts running parallel fastchess SPRT to aggregate with")
+    parser.add_argument("--launch-remote", action="store_true", help="Automatically install and start mahix-sprt.service (MoveOverhead=50) on --remote-hosts")
     parser.add_argument("--remote-log", default="/root/mahix_vps_worker/sprt_gen3_vs_gen2.log", help="Remote fastchess log path on VPS hosts")
     parser.add_argument("--pgnout", default=os.path.join(PROJECT_ROOT, "logs", "sprt_games.pgn"), help="Output PGN path")
     args = parser.parse_args()
@@ -232,6 +307,20 @@ def main():
             stop_event.wait(20.0)
 
     if remote_hosts:
+        if args.launch_remote:
+            for h in remote_hosts:
+                print(f"[CLUSTER SPRT] Installing & launching mahix-sprt.service (MoveOverhead=50ms) on {h}...", flush=True)
+                start_remote_sprt(
+                    h,
+                    dev_eval=args.dev_eval,
+                    base_eval=args.base_eval,
+                    tc=args.tc,
+                    elo0=args.elo0,
+                    elo1=args.elo1,
+                    alpha=args.alpha,
+                    beta=args.beta,
+                    remote_log=args.remote_log,
+                )
         t = threading.Thread(target=remote_poller, daemon=True)
         t.start()
 

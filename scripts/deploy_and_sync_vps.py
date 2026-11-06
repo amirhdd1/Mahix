@@ -125,6 +125,43 @@ def stage_sprt_assets(host: str, model_paths: list[str], include_uho: bool = Fal
                 tar.add(p, arcname=f"models/{p.name}")
     upload_tar_paced(host, bundle_path)
 
+    # Install persistent /etc/systemd/system/mahix-sprt.service template with MoveOverhead=50 hardcoded
+    is_single_core = "YOUR_SINGLE_CORE_VPS_IP" in host
+    cpu_affinity = "0" if is_single_core else "2 3"
+    concurrency = 1 if is_single_core else 2
+    tc_arg = "inf nodes=15000" if is_single_core else "8+0.08"
+    dev_name = Path(model_paths[0]).name if len(model_paths) >= 1 else "mahix_nnue_scratch_gen3.bin"
+    base_name = Path(model_paths[1]).name if len(model_paths) >= 2 else "mahix_nnue_scratch_gen2.bin"
+
+    unit_cmd = (
+        "cat > /etc/systemd/system/mahix-sprt.service << 'EOF'\n"
+        "[Unit]\n"
+        "Description=Mahix Fastchess SPRT Worker (Resource-Capped, MoveOverhead=50ms)\n"
+        "After=network.target\n\n"
+        "[Service]\n"
+        "Type=simple\n"
+        "WorkingDirectory=/root/mahix_vps_worker\n"
+        "Nice=19\n"
+        f"CPUAffinity={cpu_affinity}\n"
+        "ExecStart=/root/mahix_vps_worker/fastchess \\\n"
+        f"  -engine cmd=/root/mahix_vps_worker/mahix_uci name=Mahix_Dev option.EvalFile=/root/mahix_vps_worker/models/{dev_name} \\\n"
+        f"  -engine cmd=/root/mahix_vps_worker/mahix_uci name=Mahix_Base option.EvalFile=/root/mahix_vps_worker/models/{base_name} \\\n"
+        f"  -each tc={tc_arg} option.Hash=64 option.Threads=1 option.MoveOverhead=50 \\\n"
+        "  -openings file=/root/mahix_vps_worker/data/openings/UHO.epd format=epd order=random \\\n"
+        f"  -games 2 -rounds 2000 -repeat -recover -concurrency {concurrency} \\\n"
+        "  -resign movecount=5 score=900 -draw movenumber=40 movecount=8 score=15 \\\n"
+        "  -sprt elo0=0.0 elo1=10.0 alpha=0.05 beta=0.05 \\\n"
+        "  -pgnout file=/root/mahix_vps_worker/sprt_games.pgn\n"
+        "StandardOutput=truncate:/root/mahix_vps_worker/sprt_gen3_vs_gen2.log\n"
+        "StandardError=inherit\n\n"
+        "[Install]\n"
+        "WantedBy=multi-user.target\n"
+        "EOF\n"
+        "systemctl daemon-reload"
+    )
+    run_ssh(host, unit_cmd, check=False)
+    print(f"[VPS Deploy] Installed /etc/systemd/system/mahix-sprt.service (MoveOverhead=50) on {host}")
+
 
 def stop_and_finalize(host: str) -> None:
     print(f"[VPS Stop] Stopping mahix-datagen.service and finalizing .tmp chunks on {host}...", flush=True)
