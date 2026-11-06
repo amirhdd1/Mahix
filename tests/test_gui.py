@@ -16,8 +16,7 @@ class TestGUISuite(unittest.TestCase):
         models = self.controller.find_available_models()
         self.assertIsInstance(models, list)
         self.assertTrue(len(models) > 0)
-        # Should include dlr_model.pt or nnue models
-        has_models = any(".bin" in m or ".pt" in m or ".onnx" in m for m in models)
+        has_models = any(".bin" in m for m in models)
         self.assertTrue(has_models)
 
     def test_controller_moves_and_undo(self):

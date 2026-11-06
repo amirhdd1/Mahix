@@ -74,12 +74,14 @@ class TestAnalysisBoardSuite(unittest.TestCase):
 
     def test_book_move_eval_retention(self):
         """Verify that opening book evaluation does not artificially collapse to 0."""
-        from engine.search.policy_guided_search import PolicyGuidedSearchEngine
+        from engine.search.native_search import NativeSearchEngine
         model_path = self.controller.default_model_path
         dll_path = "native/mahix_m18_core.dll"
         try:
-            engine = PolicyGuidedSearchEngine(
-                model_path=model_path,
+            engine = NativeSearchEngine(
+                model_path="",
+                use_nnue=True,
+                nnue_path=model_path,
                 book=self.controller.book,
                 dll_path=dll_path,
             )

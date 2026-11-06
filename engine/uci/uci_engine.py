@@ -18,26 +18,23 @@ if PROJECT_ROOT not in sys.path:
 
 from engine.search.alpha_beta import SearchEngine
 from engine.search.time_manager import TimeManager
-from engine.search.efficient_grounded_search import EfficientGroundedEvaluator
-from engine.evaluation.dlr_evaluator import DLREvaluator
+from engine.search.native_search import NativeSearchEngine
+from engine.evaluation.classical import ClassicalEvaluator
 from engine.evaluation.neural_evaluator import NeuralEvaluator
-from engine.evaluation.onnx_dlr_evaluator import ONNXDLRModel
-from engine.evaluation.onnx_neural_evaluator import ONNXNeuralEvaluator
 from engine.tt.transposition_table import TranspositionTable
 from engine.book.opening_book import OpeningBookManager
 from engine.endgame.tablebase import TablebaseManager
-from neural.recurrent.dlr_net import DLRNetwork
-from neural.recurrent.feedforward_baseline import FeedForwardBaseline
+from neural.value.small_value_net import SmallValueNet
 
 
 class UCIEngine:
     def __init__(self, default_model_path: Optional[str] = None):
         self.default_model_path = default_model_path or os.path.join(
-            PROJECT_ROOT, "experiments", "E002_dlr_and_evolutionary", "dlr_model.pt"
+            PROJECT_ROOT, "models", "mahix_nnue_v18_mnn7_frozen_backbone.bin"
         )
         self.model_path = self.default_model_path
-        self.backend = "onnx"  # High-throughput compiled ONNX Runtime by default
-        self.evaluator_type = "dlr_t1"  # Undisputed 250ms Champion (+200.2 Elo over EGS-Full)
+        self.backend = "native"
+        self.evaluator_type = "frontier_nnue"
         self.hash_size_mb = 64
         self.move_overhead_ms = 20
         self.use_book = True
@@ -60,54 +57,28 @@ class UCIEngine:
             alt = os.path.join(PROJECT_ROOT, os.path.basename(resolved_path))
             if os.path.exists(alt):
                 resolved_path = alt
-            else:
-                for root, _, files in os.walk(PROJECT_ROOT):
-                    if os.path.basename(resolved_path) in files:
-                        resolved_path = os.path.join(root, os.path.basename(resolved_path))
-                        break
 
-        # ONNX Runtime Backend (Milestone 5 High-Throughput Compiled Engine)
-        if self.backend == "onnx":
-            t1_onnx = os.path.join(PROJECT_ROOT, "experiments", "E009_compiled_inference_benchmark", "onnx_models", "dlr_t1.onnx")
-            t4_onnx = os.path.join(PROJECT_ROOT, "experiments", "E009_compiled_inference_benchmark", "onnx_models", "dlr_t4.onnx")
-            multi_onnx = os.path.join(PROJECT_ROOT, "experiments", "E009_compiled_inference_benchmark", "onnx_models", "dlr_multi.onnx")
-            base_onnx = os.path.join(PROJECT_ROOT, "experiments", "E009_compiled_inference_benchmark", "onnx_models", "baseline_value.onnx")
+        if self.backend == "native" and self.evaluator_type not in ("classical_python", "baseline"):
+            use_nnue = self.evaluator_type not in ("hce", "classical")
+            self.search_engine = NativeSearchEngine(
+                model_path="",
+                use_nnue=use_nnue,
+                nnue_path=resolved_path if resolved_path.endswith(".bin") else None,
+                hash_size_mb=self.hash_size_mb,
+                book=self.book_manager if self.use_book else None,
+                tablebase=self.tablebase_manager,
+            )
+            self.evaluator = self.search_engine
+            return
 
-            if self.evaluator_type == "baseline":
-                self.evaluator = ONNXNeuralEvaluator(base_onnx)
-            else:
-                onnx_dlr = ONNXDLRModel(t1_onnx, t4_onnx, multi_onnx)
-                if self.evaluator_type == "dlr_t1":
-                    self.evaluator = DLREvaluator(onnx_dlr, thought_steps=1)
-                elif self.evaluator_type == "dlr_t4":
-                    self.evaluator = DLREvaluator(onnx_dlr, thought_steps=4)
-                elif self.evaluator_type == "tactical_adaptive":
-                    self.evaluator = EfficientGroundedEvaluator(onnx_dlr, enable_verifier=False, tactical_only_adaptive=True)
-                else:  # egs_full
-                    self.evaluator = EfficientGroundedEvaluator(onnx_dlr, enable_verifier=True)
+        if self.evaluator_type == "baseline" and os.path.exists(resolved_path) and resolved_path.endswith(".pt"):
+            import torch
+            net = SmallValueNet()
+            net.load_state_dict(torch.load(resolved_path, map_location="cpu"))
+            net.eval()
+            self.evaluator = NeuralEvaluator(net)
         else:
-            # Legacy PyTorch CPU Backend
-            if self.evaluator_type == "baseline":
-                base_model_path = os.path.join(PROJECT_ROOT, "experiments", "E001_baseline_vs_adversarial", "model_b_adversarial.pt")
-                from neural.value.small_value_net import SmallValueNet
-                net = SmallValueNet()
-                import torch
-                net.load_state_dict(torch.load(base_model_path, map_location="cpu"))
-                net.eval()
-                self.evaluator = NeuralEvaluator(net)
-            else:
-                net = DLRNetwork(latent_dim=128, expansion_dim=256, default_steps=4)
-                net.load_weights(resolved_path)
-                net.eval()
-
-                if self.evaluator_type == "dlr_t1":
-                    self.evaluator = DLREvaluator(net, thought_steps=1)
-                elif self.evaluator_type == "dlr_t4":
-                    self.evaluator = DLREvaluator(net, thought_steps=4)
-                elif self.evaluator_type == "tactical_adaptive":
-                    self.evaluator = EfficientGroundedEvaluator(net, enable_verifier=False, tactical_only_adaptive=True)
-                else:  # egs_full
-                    self.evaluator = EfficientGroundedEvaluator(net, enable_verifier=True)
+            self.evaluator = ClassicalEvaluator()
 
         self.search_engine = SearchEngine(
             evaluator=self.evaluator,
@@ -138,12 +109,12 @@ class UCIEngine:
         cmd = tokens[0]
 
         if cmd == "uci":
-            sys.stdout.write("id name Mahix 1.0 (EvilTwin)\n")
-            sys.stdout.write("id author EvilTwin Team\n")
+            sys.stdout.write("id name Mahix 2.0 (NNUE)\n")
+            sys.stdout.write("id author Mahix Team\n")
             sys.stdout.write("option name Hash type spin default 64 min 1 max 1024\n")
-            sys.stdout.write("option name Backend type combo default onnx var onnx var pytorch\n")
+            sys.stdout.write("option name Backend type combo default native var native var pytorch\n")
             sys.stdout.write(f"option name ModelPath type string default {self.model_path}\n")
-            sys.stdout.write("option name EvaluatorType type combo default dlr_t1 var dlr_t1 var egs_full var dlr_t4 var tactical_adaptive var baseline\n")
+            sys.stdout.write("option name EvaluatorType type combo default frontier_nnue var frontier_nnue var hce var baseline\n")
             sys.stdout.write("option name MoveOverhead type spin default 20 min 0 max 500\n")
             sys.stdout.write("option name OwnBook type check default true\n")
             sys.stdout.write(f"option name BookFile type string default {self.book_manager.book_path}\n")

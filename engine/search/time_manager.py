@@ -3,9 +3,36 @@ Dynamic Time Allocation and Clock Management for EvilTwin (Mahix).
 Optimized for fixed-time external tournament play and UCI clock controls.
 """
 
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, Tuple
 import chess
-from engine.search.efficient_grounded_search import SelectiveTacticalDetector
+
+
+def _detect_tactical_volatility(board: chess.Board) -> Tuple[bool, float]:
+    """Fast heuristic check for tactical volatility (checks, captures, promotions, king ring attacks)."""
+    if board.is_check():
+        return True, 1.0
+
+    total_legal = board.legal_moves.count()
+    if total_legal == 0:
+        return False, 0.0
+
+    forcing_count = sum(
+        1 for m in board.legal_moves
+        if board.gives_check(m) or board.is_capture(m) or m.promotion is not None
+    )
+    forcing_ratio = min(1.0, forcing_count / max(1, total_legal))
+
+    king_sq = board.king(board.turn)
+    king_exposure = 0.0
+    if king_sq is not None:
+        king_ring = chess.SquareSet(chess.BB_KING_ATTACKS[king_sq])
+        opp_color = not board.turn
+        attacks_on_ring = sum(1 for sq in king_ring if board.is_attacked_by(opp_color, sq))
+        king_exposure = min(1.0, attacks_on_ring / 3.0)
+
+    vol_score = min(1.0, 0.6 * forcing_ratio + 0.4 * king_exposure)
+    is_volatile = forcing_count >= 3 or king_exposure >= 0.33 or vol_score >= 0.35
+    return is_volatile, vol_score
 
 
 class TimeManager:
@@ -62,7 +89,7 @@ class TimeManager:
         base_time = (time_left_sec / moves_to_go) + (inc_sec * 0.75)
 
         # Tactical volatility multiplier
-        is_volatile, vol_score, _ = SelectiveTacticalDetector.detect(board)
+        is_volatile, vol_score = _detect_tactical_volatility(board)
         if is_volatile:
             # Allocate more deliberation time when position is sharp
             mult = 1.0 + (vol_score * 0.8)  # up to 1.8x

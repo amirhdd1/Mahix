@@ -59,7 +59,6 @@ def get_worker_resources(use_nnue: bool = True):
     global _worker_mahix, _worker_mahix_nnue, _worker_book, _worker_tb
     if _worker_mahix is None or _worker_mahix_nnue != use_nnue:
         dll_path = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
-        val_model = os.path.join(PROJECT_ROOT, "models", "fixed_t2_v4.onnx")
         if _worker_book is None:
             try:
                 _worker_book = OpeningBookManager()
@@ -72,7 +71,7 @@ def get_worker_resources(use_nnue: bool = True):
                 _worker_tb = None
 
         _worker_mahix = NativeSearchEngine(
-            model_path=val_model,
+            model_path="",
             dll_path=dll_path,
             search_policy="tactical_adaptive",
             use_see=True,

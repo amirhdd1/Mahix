@@ -78,77 +78,29 @@ EXPANDED_TEST_SUITE = STANDARD_TEST_SUITE + [
 def load_evaluator(model_path: str):
     import torch
     from neural.value.small_value_net import SmallValueNet
-    from neural.recurrent.dlr_net import DLRNetwork
-    from neural.recurrent.feedforward_baseline import FeedForwardBaseline
     from engine.evaluation.neural_evaluator import NeuralEvaluator
-    from engine.evaluation.dlr_evaluator import DLREvaluator
-    from engine.search.grounded_adaptive_search import GroundedAdaptiveEvaluator
-    from engine.adaptive.compute_allocator import AdaptiveEvaluator
+    from engine.evaluation.classical import ClassicalEvaluator
 
-    # Parse prefix if present (e.g. "gas_full:path/to/model.pt")
-    spec = None
     actual_path = model_path
     if ":" in model_path:
         parts = model_path.split(":", 1)
-        # Handle drive letters like "c:" vs prefix "gas_full:c:\..."
         if len(parts[0]) > 1:
-            spec = parts[0].lower()
             actual_path = parts[1]
 
     if not os.path.exists(actual_path):
-        # Fallback for distributed workers running in temporary or different directories
         base_name = os.path.basename(actual_path)
-        found_path = None
-        for root, _, files in os.walk(REPO_ROOT):
+        for root, _, files in os.walk(PROJECT_ROOT):
             if base_name in files:
-                found_path = os.path.join(root, base_name)
+                actual_path = os.path.join(root, base_name)
                 break
-        if found_path and os.path.exists(found_path):
-            actual_path = found_path
 
-    state = torch.load(actual_path, map_location="cpu")
-    if "recurrent_block.dense1.weight" in state:
-        m = DLRNetwork()
-        m.load_state_dict(state)
-        m.eval()
-
-        from engine.search.grounded_adaptive_search import UncertaintyRouter
-        from engine.search.efficient_grounded_search import EfficientGroundedEvaluator
-
-        if spec in ("egs", "egs_full", "efficient_grounded") or "egs_full" in model_path.lower():
-            return EfficientGroundedEvaluator(m, enable_verifier=True)
-        elif spec in ("tactical_adaptive", "egs_no_verif", "egs_no_verifier") or "tactical_adaptive" in model_path.lower():
-            return EfficientGroundedEvaluator(m, enable_verifier=False, tactical_only_adaptive=True)
-        elif spec in ("gas", "gas_full") or "gas_full" in model_path.lower():
-            return GroundedAdaptiveEvaluator(m, enable_verifier=True)
-        elif spec in ("gas_no_verif", "gas_no_verifier") or "no_verifier" in model_path.lower():
-            return GroundedAdaptiveEvaluator(m, enable_verifier=False)
-        elif spec in ("gas_tactical", "tactical"):
-            return GroundedAdaptiveEvaluator(m, router=UncertaintyRouter(mode="tactical"), enable_verifier=True)
-        elif spec in ("gas_uncertainty", "uncertainty"):
-            return GroundedAdaptiveEvaluator(m, router=UncertaintyRouter(mode="uncertainty"), enable_verifier=True)
-        elif spec in ("gas_random", "random"):
-            return GroundedAdaptiveEvaluator(m, router=UncertaintyRouter(mode="random"), enable_verifier=True)
-        elif spec in ("t1", "dlr_t1") or "t1" in model_path.lower():
-            return DLREvaluator(m, thought_steps=1)
-        elif spec in ("t2", "dlr_t2") or "t2" in model_path.lower():
-            return DLREvaluator(m, thought_steps=2)
-        elif spec in ("t4", "dlr_t4") or "t4" in model_path.lower():
-            return DLREvaluator(m, thought_steps=4)
-        elif spec in ("t8", "dlr_t8") or "t8" in model_path.lower():
-            return DLREvaluator(m, thought_steps=8)
-        else:
-            return GroundedAdaptiveEvaluator(m, enable_verifier=True)
-    elif "stacked_layers.0.1.weight" in state:
-        m = FeedForwardBaseline()
-        m.load_state_dict(state)
-        m.eval()
-        return NeuralEvaluator(m)
-    else:
+    if os.path.exists(actual_path) and actual_path.endswith(".pt"):
+        state = torch.load(actual_path, map_location="cpu")
         m = SmallValueNet()
         m.load_state_dict(state)
         m.eval()
         return NeuralEvaluator(m)
+    return ClassicalEvaluator()
 
 
 def _worker_play_paired_game(

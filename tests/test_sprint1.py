@@ -17,8 +17,6 @@ from engine.tt.transposition_table import TranspositionTable, FLAG_EXACT
 from engine.evaluation.classical import ClassicalEvaluator
 from engine.search.alpha_beta import SearchEngine
 from engine.evaluators import StockfishOracle
-from forger.lie_detector import GapCalculator
-from forger.plausibility import PlausibilityFilter
 from neural.encoder.board_encoder import BoardEncoder
 from neural.value.small_value_net import SmallValueNet
 from engine.evaluation.neural_evaluator import NeuralEvaluator
@@ -73,13 +71,6 @@ class TestSprint1(unittest.TestCase):
         evaluator = NeuralEvaluator(model)
         score = evaluator.evaluate(board)
         self.assertIsInstance(score, int)
-
-    def test_plausibility_and_lie_detector(self):
-        filter_ = PlausibilityFilter()
-        p1 = filter_.move_plausibility(eval_move_cp=0.0, eval_best_cp=0.0)
-        self.assertAlmostEqual(p1, 1.0)
-        p_bad = filter_.move_plausibility(eval_move_cp=-200.0, eval_best_cp=0.0)
-        self.assertLess(p_bad, 0.5)
 
     def test_stockfish_oracle(self):
         with StockfishOracle() as oracle:

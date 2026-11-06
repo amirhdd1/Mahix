@@ -1,8 +1,0 @@
-{
-  "positions_tested": 100,
-  "max_discrepancy": 0.0,
-  "cold_base_nps": 4388,
-  "cold_bit_nps": 5680,
-  "warm_bit_nps": 5564,
-  "speedup_cold": 1.2944393801276208
-}

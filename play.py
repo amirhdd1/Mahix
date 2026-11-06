@@ -537,11 +537,11 @@ HTML_PAGE = """<!DOCTYPE html>
         <div class="settings-grid">
           <div>Engine:</div>
           <select id="evaluatorSelect" onchange="updateSettings()">
-            <option value="frontier_nnue" selected>⭐ Mahix Pure NNUE v13 (MNN5 + Lazy SMP, 1816 Elo)</option>
-            <option value="nnue_v11">🔥 Mahix Pure NNUE v11 (Wide-256 4-Bucket)</option>
-            <option value="nnue_v10">⚡ Mahix Pure NNUE v10 (MNN4 4-Bucket)</option>
-            <option value="champion_pv_v5">🧠 Mahix Frontier (Dual-Head Policy+Value)</option>
-            <option value="champion_ta_v4_t2">⚡ Mahix Tactical (TA-V4-T2 Recurrent C++)</option>
+            <option value="frontier_nnue" selected>⭐ Mahix NNUE v18 (MNN7 + Lazy SMP)</option>
+            <option value="nnue_v19">🧪 Mahix NNUE v19 (MNN7 Candidate)</option>
+            <option value="nnue_v13">⚡ Mahix NNUE v13 (MNN5)</option>
+            <option value="nnue_v11">🔥 Mahix NNUE v11 (Wide-256 4-Bucket)</option>
+            <option value="nnue_v10">⚡ Mahix NNUE v10 (MNN4 4-Bucket)</option>
             <option value="hce">♟️ Mahix Classical (HCE Zero Overhead)</option>
           </select>
 
@@ -1009,12 +1009,12 @@ HTML_PAGE = """<!DOCTYPE html>
             badge.innerText = "🔥 Pure NNUE v11 (Wide-256)";
           } else if (data.evaluator === "nnue_v10") {
             badge.innerText = "⚡ Pure NNUE v10 (MNN4)";
+          } else if (data.evaluator === "nnue_v19") {
+            badge.innerText = "🧪 NNUE v19 (MNN7)";
+          } else if (data.evaluator === "nnue_v13") {
+            badge.innerText = "⚡ NNUE v13 (MNN5)";
           } else if (data.evaluator.includes("nnue") || data.evaluator === "frontier") {
-            badge.innerText = "⭐ Pure NNUE v13 (MNN5)";
-          } else if (data.evaluator.includes("pv_v5")) {
-            badge.innerText = "🧠 Frontier Dual-Head";
-          } else if (data.evaluator.includes("ta_v4")) {
-            badge.innerText = "⚡ Tactical TA-V4";
+            badge.innerText = "⭐ NNUE v18 (MNN7)";
           } else if (data.evaluator === "hce" || data.evaluator === "classical") {
             badge.innerText = "♟️ Classical HCE";
           } else {
@@ -1474,12 +1474,12 @@ HTML_PAGE = """<!DOCTYPE html>
           badge.innerText = "🔥 Pure NNUE v11 (Wide-256)";
         } else if (evaluator === "nnue_v10") {
           badge.innerText = "⚡ Pure NNUE v10 (MNN4)";
+        } else if (evaluator === "nnue_v19") {
+          badge.innerText = "🧪 NNUE v19 (MNN7)";
+        } else if (evaluator === "nnue_v13") {
+          badge.innerText = "⚡ NNUE v13 (MNN5)";
         } else if (evaluator.includes("nnue") || evaluator === "frontier") {
-          badge.innerText = "⭐ Pure NNUE v13 (MNN5 + Lazy SMP)";
-        } else if (evaluator.includes("pv_v5")) {
-          badge.innerText = "🧠 Frontier Dual-Head";
-        } else if (evaluator.includes("ta_v4")) {
-          badge.innerText = "⚡ Tactical TA-V4";
+          badge.innerText = "⭐ NNUE v18 (MNN7 + Lazy SMP)";
         } else if (evaluator === "hce" || evaluator === "classical") {
           badge.innerText = "♟️ Classical HCE";
         }

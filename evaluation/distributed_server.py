@@ -141,8 +141,8 @@ def create_worker_bundle(output_zip: str) -> str:
     """Creates a standalone zip archive of engine, models, and worker scripts."""
     os.makedirs(os.path.dirname(os.path.abspath(output_zip)), exist_ok=True)
     with zipfile.ZipFile(output_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        # Include engine, neural, forger, evaluation folders
-        for folder in ["engine", "neural", "forger", "evaluation"]:
+        # Include engine, neural, evaluation folders
+        for folder in ["engine", "neural", "evaluation"]:
             target_dir = os.path.join(REPO_ROOT, folder)
             if not os.path.exists(target_dir):
                 continue
@@ -153,11 +153,9 @@ def create_worker_bundle(output_zip: str) -> str:
                         rel = os.path.relpath(full, REPO_ROOT)
                         zf.write(full, rel)
 
-        # Include all essential models
+        # Include NNUE models
         for mpath in [
-            "experiments/E002_dlr_and_evolutionary/dlr_model.pt",
-            "experiments/E002_dlr_and_evolutionary/ff_baseline.pt",
-            "experiments/E001_baseline_vs_adversarial/model_b_adversarial.pt",
+            "models/mahix_nnue_v18_mnn7_frozen_backbone.bin",
         ]:
             full = os.path.join(REPO_ROOT, mpath)
             if os.path.exists(full):
