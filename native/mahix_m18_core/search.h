@@ -20,20 +20,20 @@ struct SearchLimits {
 };
 
 struct SearchTuningParams {
-    int rfp_improving = 70;
-    int rfp_non_improving = 95;
-    int razor_margin = 300;
-    int nmp_divisor = 200;
+    int rfp_improving = 62;
+    int rfp_non_improving = 84;
+    int razor_margin = 270;
+    int nmp_divisor = 180;
     int lmp_base = 3;
     int hist_pruning_margin = 6000;
-    int futility_base = 80;
-    int futility_slope = 80;
-    int futility_improving_slope = 105;
+    int futility_base = 72;
+    int futility_slope = 72;
+    int futility_improving_slope = 94;
     int see_quiet_margin = 65;
     int see_capture_margin = 35;
     int singular_margin = 2;
     int lmr_divisor = 225;
-    int aspiration_delta = 25;
+    int aspiration_delta = 14;
 };
 
 struct SearchResult {

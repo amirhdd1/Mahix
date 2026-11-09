@@ -61,7 +61,7 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 # Interactive UCI mode (or via Python wrapper: python mahix_uci.py):
 .\mahix_uci.exe
 
-# Run standard 25-position search benchmark (v4 reference at depth 11: 3,582,050 nodes with gen5; 3,908,378 nodes with gen4; 3,808,780 nodes with gen3; 4,618,303 nodes with gen2; 4,382,389 nodes with gen1; 4,751,936 nodes with v18):
+# Run standard 25-position search benchmark (v4 reference at depth 11: 3,355,562 nodes with gen5+search_v1; 3,582,050 nodes with gen5; 3,908,378 nodes with gen4; 3,808,780 nodes with gen3; 4,618,303 nodes with gen2; 4,382,389 nodes with gen1; 4,751,936 nodes with v18):
 .\mahix_uci.exe bench 11
 
 # Run native Perft verification suite:

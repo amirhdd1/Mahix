@@ -175,32 +175,40 @@ def stage_sprt_assets(
     tc_override: str = "",
     rounds: int = 2000,
     upload_dev_only: bool = False,
+    dev_uci_opts: str = "",
 ) -> None:
-    bundle_path = PROJECT_ROOT / "dist" / "vps_sprt_assets.tar.gz"
-    bundle_path.parent.mkdir(parents=True, exist_ok=True)
-    paths_to_upload = model_paths[:1] if upload_dev_only else model_paths
-    with tarfile.open(bundle_path, "w:gz") as tar:
-        if include_uho:
-            uho = PROJECT_ROOT / "data" / "openings" / "UHO.epd"
-            if uho.exists():
-                tar.add(uho, arcname="data/openings/UHO.epd")
-        for mp in paths_to_upload:
-            p = Path(mp)
-            if not p.is_absolute():
-                p = PROJECT_ROOT / p
-            if p.exists():
-                tar.add(p, arcname=f"models/{p.name}")
-    upload_tar_paced(host, bundle_path)
+    if model_paths or include_uho:
+        bundle_path = PROJECT_ROOT / "dist" / "vps_sprt_assets.tar.gz"
+        bundle_path.parent.mkdir(parents=True, exist_ok=True)
+        paths_to_upload = model_paths[:1] if upload_dev_only else model_paths
+        with tarfile.open(bundle_path, "w:gz") as tar:
+            if include_uho:
+                uho = PROJECT_ROOT / "data" / "openings" / "UHO.epd"
+                if uho.exists():
+                    tar.add(uho, arcname="data/openings/UHO.epd")
+            for mp in paths_to_upload:
+                p = Path(mp)
+                if not p.is_absolute():
+                    p = PROJECT_ROOT / p
+                if p.exists():
+                    tar.add(p, arcname=f"models/{p.name}")
+        upload_tar_paced(host, bundle_path)
 
     is_single_core = "YOUR_SINGLE_CORE_VPS_IP" in host
     cpu_affinity = "0" if is_single_core else "1 2 3"
     concurrency = 1 if is_single_core else 2
     tc_arg = tc_override if tc_override else ("inf nodes=15000" if is_single_core else "8+0.08")
-    dev_name = Path(model_paths[0]).name if len(model_paths) >= 1 else "mahix_nnue_scratch_gen4.bin"
-    base_name = Path(model_paths[1]).name if len(model_paths) >= 2 else "mahix_nnue_scratch_gen3.bin"
+    dev_name = Path(model_paths[0]).name if len(model_paths) >= 1 else "mahix_nnue_scratch_gen5.bin"
+    base_name = Path(model_paths[1]).name if len(model_paths) >= 2 else dev_name
     sprt_line = "  -sprt elo0=0.0 elo1=10.0 alpha=0.05 beta=0.05 \\\n" if rounds >= 500 else ""
+    extra_dev = f" {dev_uci_opts.strip()}" if dev_uci_opts.strip() else ""
 
     unit_cmd = (
+        "systemctl stop mahix-datagen.service 2>/dev/null || true && "
+        "systemctl stop mahix-sprt.service 2>/dev/null || true && "
+        "killall -q fastchess mahix_uci 2>/dev/null || true && "
+        "cp -f /root/mahix_vps_worker/models/mahix_gen5_master.bin /root/mahix_vps_worker/models/mahix_nnue_scratch_gen5.bin 2>/dev/null || true && "
+        "mv -f /root/mahix_vps_worker/sprt_games.pgn /root/mahix_vps_worker/archive_sprt_prev.pgn 2>/dev/null || true && "
         "cat > /etc/systemd/system/mahix-sprt.service << 'EOF'\n"
         "[Unit]\n"
         "Description=Mahix Fastchess SPRT Worker (Resource-Capped, MoveOverhead=150ms)\n"
@@ -211,7 +219,7 @@ def stage_sprt_assets(
         "Nice=19\n"
         f"CPUAffinity={cpu_affinity}\n"
         "ExecStart=/root/mahix_vps_worker/fastchess \\\n"
-        f"  -engine cmd=/root/mahix_vps_worker/mahix_uci name=Mahix_Dev option.EvalFile=/root/mahix_vps_worker/models/{dev_name} \\\n"
+        f"  -engine cmd=/root/mahix_vps_worker/mahix_uci name=Mahix_Dev option.EvalFile=/root/mahix_vps_worker/models/{dev_name}{extra_dev} \\\n"
         f"  -engine cmd=/root/mahix_vps_worker/mahix_uci name=Mahix_Base option.EvalFile=/root/mahix_vps_worker/models/{base_name} \\\n"
         f"  -each tc={tc_arg} option.Hash=64 option.Threads=1 option.MoveOverhead=150 \\\n"
         "  -openings file=/root/mahix_vps_worker/data/openings/UHO.epd format=epd order=random \\\n"
@@ -476,6 +484,7 @@ def main() -> None:
     parser.add_argument("--sprt-tc", default="", help="Override fastchess tc= argument for --stage-sprt")
     parser.add_argument("--sprt-rounds", type=int, default=2000, help="Number of 2-game rounds for --stage-sprt")
     parser.add_argument("--upload-dev-only", action="store_true", help="Only upload the first model in --stage-sprt")
+    parser.add_argument("--dev-uci-opts", default="", help="Extra UCI option.X=Y flags for Mahix_Dev in --stage-sprt")
     parser.add_argument("--sync-loop", action="store_true", help="Continuously coordinate depth-7 rescore and pull Gen-4 chunks")
     parser.add_argument("--no-rescore", action="store_true", help="Skip gen2.jsonl depth-7 re-scoring feeder")
     parser.add_argument("--interval", type=int, default=60, help="Seconds between chunk polls in --sync-loop")
@@ -525,6 +534,7 @@ def main() -> None:
                 tc_override=args.sprt_tc,
                 rounds=args.sprt_rounds,
                 upload_dev_only=args.upload_dev_only,
+                dev_uci_opts=args.dev_uci_opts,
             )
         return
 
