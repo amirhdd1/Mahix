@@ -22,6 +22,8 @@ struct Accumulator {
     alignas(64) std::array<int16_t, NNUE_K> black;
     uint8_t w_kb = 0;
     uint8_t b_kb = 0;
+    uint8_t w_orient = 0;
+    uint8_t b_orient = 56;
     bool computed = false;
     Move dirty_move;
     Piece dirty_moving = NO_PIECE;
@@ -32,13 +34,30 @@ class NNUE {
 public:
     static bool load_weights(const std::string& path);
     static bool is_loaded() { return s_loaded; }
+    static bool is_mnn8() { return s_is_mnn8; }
 
-    static inline uint8_t king_bucket(Square ksq) {
-        return static_cast<uint8_t>((ksq & 7) >> 1);
+    static inline uint8_t king_orient(Square ksq, Color side) {
+        uint8_t rank_flip = (side == WHITE) ? 0 : 56;
+        if (!s_is_mnn8) return rank_flip;
+        uint8_t hm_flip = ((ksq & 7) >= 4) ? 7 : 0;
+        return rank_flip ^ hm_flip;
+    }
+
+    static inline uint8_t king_bucket(Square ksq, Color side = WHITE) {
+        if (!s_is_mnn8) {
+            return static_cast<uint8_t>((ksq & 7) >> 1);
+        }
+        int k_can = static_cast<int>(ksq) ^ static_cast<int>(king_orient(ksq, side));
+        int file_half = (k_can & 7) >> 1;      // 0 = flank (a-b/g-h), 1 = center (c-d/e-f)
+        int rank_half = (k_can >> 5) & 1;      // 0 = own half (ranks 1-4), 1 = advanced half (ranks 5-8)
+        return static_cast<uint8_t>((rank_half << 1) | file_half);
     }
 
     static inline bool needs_king_bucket_refresh(Piece moving, Move m) {
-        return s_num_buckets == 4 && piece_type(moving) == KING && king_bucket(m.to()) != king_bucket(m.from());
+        if (s_num_buckets != 4 || piece_type(moving) != KING) return false;
+        Color side = piece_color(moving);
+        return king_bucket(m.to(), side) != king_bucket(m.from(), side) ||
+               king_orient(m.to(), side) != king_orient(m.from(), side);
     }
 
     static inline size_t phase_bucket(int piece_count) {
@@ -67,11 +86,12 @@ public:
 
 private:
     static bool s_loaded;
-    static bool s_use_screlu; // True when loaded from MNN3..MNN7 (SCReLU: clamp(x, 0, 1)^2)
-    static bool s_has_hidden2; // True when loaded from MNN5..MNN7 (2nd hidden layer: 32 -> 32 -> 1)
-    static bool s_has_psqt_skip; // True when loaded from MNN7 (Direct 8-Phase 256 -> 1 SCReLU Accumulator Skip-PSQT Head)
-    static size_t s_num_buckets; // 1 for MNN1/MNN3, 4 for MNN4..MNN7
-    static size_t s_num_phase_buckets; // 1 for MNN1..MNN5, 8 for MNN6/MNN7
+    static bool s_use_screlu; // True when loaded from MNN3..MNN8 (SCReLU: clamp(x, 0, 1)^2)
+    static bool s_has_hidden2; // True when loaded from MNN5..MNN8 (2nd hidden layer: 32 -> 32 -> 1)
+    static bool s_has_psqt_skip; // True when loaded from MNN7..MNN8 (Direct 8-Phase 256 -> 1 SCReLU Accumulator Skip-PSQT Head)
+    static bool s_is_mnn8; // True when loaded from MNN8 (HalfKAv2_hm King Canonicalization + 4x4 Quadrant Buckets + Per-Phase Dense1)
+    static size_t s_num_buckets; // 1 for MNN1/MNN3, 4 for MNN4..MNN8
+    static size_t s_num_phase_buckets; // 1 for MNN1..MNN5, 8 for MNN6..MNN8
     static size_t s_k; // Active feature transformer dimension (128 or 256)
 
     // Fixed-point scaling parameters
@@ -81,9 +101,9 @@ private:
     // Model parameters in int16 / int8 / float
     alignas(64) static std::array<int16_t, NNUE_K> s_feature_bias;
     alignas(64) static std::array<int16_t, NNUE_MAX_BUCKETS * 768 * NNUE_K> s_feature_weights;
-    alignas(64) static std::array<int8_t, NNUE_M * (2 * NNUE_K)> s_dense1_weights;
-    alignas(64) static std::array<int8_t, (2 * NNUE_K / 4) * NNUE_M * 4> s_dense1_sparse;
-    alignas(64) static std::array<int32_t, NNUE_M> s_dense1_bias;
+    alignas(64) static std::array<int8_t, NNUE_PHASE_BUCKETS * NNUE_M * (2 * NNUE_K)> s_dense1_weights;
+    alignas(64) static std::array<int8_t, NNUE_PHASE_BUCKETS * (2 * NNUE_K / 4) * NNUE_M * 4> s_dense1_sparse;
+    alignas(64) static std::array<int32_t, NNUE_PHASE_BUCKETS * NNUE_M> s_dense1_bias;
     alignas(64) static std::array<float, NNUE_PHASE_BUCKETS * NNUE_M> s_dense2_weights_scaled;
     alignas(64) static std::array<float, NNUE_PHASE_BUCKETS> s_dense2_bias;
     alignas(64) static std::array<float, NNUE_PHASE_BUCKETS * NNUE_M * NNUE_M> s_hidden2_weights_t;

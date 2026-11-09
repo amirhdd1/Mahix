@@ -4,14 +4,12 @@ scripts/run_sprt.py — Official fastchess SPRT Testing Harness for Mahix
 with Multi-Node (Local + VPS) Pentanomial Aggregation & Statistical Early Stopping.
 
 Features:
-  1. Single-node or Multi-node (`--remote-hosts root@YOUR_VPS_IP`) execution.
+  1. Single-node or Multi-node (`--remote-hosts root@YOUR_VPS_IP`) execution with `option.MoveOverhead=50` hardcoded on VPS workers.
   2. Streams local `fastchess` output and polls remote VPS `mahix-sprt.service` logs to
      aggregate Pentanomial `[LL, LD, DD+WL, WD, WW]`, W/L/D, and LLR across all nodes in real time.
-  3. Automatically breaks and stops all local + remote workers as soon as EITHER:
-     (a) Combined SPRT LLR crosses `[-2.94, +2.94]` (`H0` or `H1` accepted), OR
-     (b) Statistical superiority threshold is met after `--min-games` (default 200):
-         `LOS >= --los-stop` (default 99.9%, i.e. >3.1 sigma above `elo0`), preventing
-         narrow `[0, 10]` SPRT bounds from over-sampling when the true gain is +40..+200 Elo.
+  3. Automatically breaks and stops all local + remote workers strictly when combined Pentanomial
+     SPRT LLR crosses `[-2.94, +2.94]` (`H0` or `H1` accepted, `elo0=0, elo1=10, alpha=0.05, beta=0.05`),
+     avoiding repeated-significance peeking bias from fixed-LOS stopping.
 """
 
 import argparse
@@ -212,8 +210,6 @@ def main():
     parser.add_argument("--alpha", type=float, default=0.05, help="SPRT alpha (default: 0.05)")
     parser.add_argument("--beta", type=float, default=0.05, help="SPRT beta (default: 0.05)")
     parser.add_argument("--no-sprt", action="store_true", help="Disable SPRT early stopping (fixed game count)")
-    parser.add_argument("--min-games", type=int, default=200, help="Minimum games before LOS statistical early-break can trigger (default: 200)")
-    parser.add_argument("--los-stop", type=float, default=99.9, help="Break early when LOS >= los-stop%% (or <= 100-los-stop%%) after --min-games (default: 99.9)")
     parser.add_argument("--remote-hosts", default="", help="Optional comma-separated SSH hosts running parallel fastchess SPRT to aggregate with")
     parser.add_argument("--launch-remote", action="store_true", help="Automatically install and start mahix-sprt.service (MoveOverhead=50) on --remote-hosts")
     parser.add_argument("--remote-log", default="/root/mahix_vps_worker/sprt_gen3_vs_gen2.log", help="Remote fastchess log path on VPS hosts")
@@ -367,16 +363,6 @@ def main():
                     reason = f"H1 ACCEPTED (Combined LLR {comb_llr:+.2f} >= {upper_bound:+.2f})"
                 elif comb_llr <= lower_bound:
                     reason = f"H0 ACCEPTED (Combined LLR {comb_llr:+.2f} <= {lower_bound:+.2f})"
-                elif tot_games >= args.min_games and los >= args.los_stop and (elo - elo_ci) > args.elo0:
-                    reason = (
-                        f"STATISTICAL SUPERIORITY REACHED ({tot_games} games, Elo {elo:+.2f} +/- {elo_ci:.2f} > {args.elo0:.1f}, "
-                        f"LOS {los:.2f}% >= {args.los_stop:.1f}%)"
-                    )
-                elif tot_games >= args.min_games and los <= (100.0 - args.los_stop) and (elo + elo_ci) < args.elo0:
-                    reason = (
-                        f"STATISTICAL INFERIORITY REACHED ({tot_games} games, Elo {elo:+.2f} +/- {elo_ci:.2f} < {args.elo0:.1f}, "
-                        f"LOS {los:.2f}% <= {100.0 - args.los_stop:.1f}%)"
-                    )
 
                 if reason is not None:
                     print("\n" + "=" * 88, flush=True)

@@ -8,14 +8,15 @@ bool NNUE::s_loaded = false;
 bool NNUE::s_use_screlu = false;
 bool NNUE::s_has_hidden2 = false;
 bool NNUE::s_has_psqt_skip = false;
+bool NNUE::s_is_mnn8 = false;
 size_t NNUE::s_num_buckets = 1;
 size_t NNUE::s_num_phase_buckets = 1;
 size_t NNUE::s_k = 128;
 alignas(64) std::array<int16_t, NNUE_K> NNUE::s_feature_bias;
 alignas(64) std::array<int16_t, NNUE_MAX_BUCKETS * 768 * NNUE_K> NNUE::s_feature_weights;
-alignas(64) std::array<int8_t, NNUE_M * (2 * NNUE_K)> NNUE::s_dense1_weights;
-alignas(64) std::array<int8_t, (2 * NNUE_K / 4) * NNUE_M * 4> NNUE::s_dense1_sparse;
-alignas(64) std::array<int32_t, NNUE_M> NNUE::s_dense1_bias;
+alignas(64) std::array<int8_t, NNUE_PHASE_BUCKETS * NNUE_M * (2 * NNUE_K)> NNUE::s_dense1_weights;
+alignas(64) std::array<int8_t, NNUE_PHASE_BUCKETS * (2 * NNUE_K / 4) * NNUE_M * 4> NNUE::s_dense1_sparse;
+alignas(64) std::array<int32_t, NNUE_PHASE_BUCKETS * NNUE_M> NNUE::s_dense1_bias;
 alignas(64) std::array<float, NNUE_PHASE_BUCKETS * NNUE_M> NNUE::s_dense2_weights_scaled;
 alignas(64) std::array<float, NNUE_PHASE_BUCKETS> NNUE::s_dense2_bias;
 alignas(64) std::array<float, NNUE_PHASE_BUCKETS * NNUE_M * NNUE_M> NNUE::s_hidden2_weights_t;
@@ -39,7 +40,8 @@ bool NNUE::load_weights(const std::string& path) {
     bool is_mnn5 = (std::memcmp(magic, "MNN5", 4) == 0);
     bool is_mnn6 = (std::memcmp(magic, "MNN6", 4) == 0);
     bool is_mnn7 = (std::memcmp(magic, "MNN7", 4) == 0);
-    if (!is_mnn1 && !is_mnn3 && !is_mnn4 && !is_mnn5 && !is_mnn6 && !is_mnn7) {
+    bool is_mnn8 = (std::memcmp(magic, "MNN8", 4) == 0);
+    if (!is_mnn1 && !is_mnn3 && !is_mnn4 && !is_mnn5 && !is_mnn6 && !is_mnn7 && !is_mnn8) {
         std::cerr << "NNUE: Invalid magic in " << path << std::endl;
         s_loaded = false;
         return false;
@@ -56,15 +58,16 @@ bool NNUE::load_weights(const std::string& path) {
         return false;
     }
 
-    size_t num_buckets = (is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7) ? 4 : 1;
-    size_t num_phase_buckets = (is_mnn6 || is_mnn7) ? NNUE_PHASE_BUCKETS : 1;
+    size_t num_buckets = (is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8) ? 4 : 1;
+    size_t num_phase_buckets = (is_mnn6 || is_mnn7 || is_mnn8) ? NNUE_PHASE_BUCKETS : 1;
+    size_t num_d1_phase_buckets = is_mnn8 ? NNUE_PHASE_BUCKETS : 1;
     size_t num_ft_weights = num_buckets * 768 * k;
 
     // Temporary float buffers to read original float weights
     std::vector<float> f_bias(k);
     std::vector<float> f_weights(num_ft_weights);
-    std::vector<float> f_d1_w(NNUE_M * 2 * k);
-    std::vector<float> f_d1_b(NNUE_M);
+    std::vector<float> f_d1_w(num_d1_phase_buckets * NNUE_M * 2 * k);
+    std::vector<float> f_d1_b(num_d1_phase_buckets * NNUE_M);
     std::vector<float> f_d2_w(num_phase_buckets * NNUE_M, 0.0f);
     std::vector<float> f_d2_b(num_phase_buckets, 0.0f);
     std::vector<float> f_h2_w(num_phase_buckets * NNUE_M * NNUE_M, 0.0f);
@@ -74,17 +77,17 @@ bool NNUE::load_weights(const std::string& path) {
 
     f.read(reinterpret_cast<char*>(f_bias.data()), sizeof(float) * k);
     f.read(reinterpret_cast<char*>(f_weights.data()), sizeof(float) * num_ft_weights);
-    f.read(reinterpret_cast<char*>(f_d1_w.data()), sizeof(float) * (NNUE_M * 2 * k));
-    f.read(reinterpret_cast<char*>(f_d1_b.data()), sizeof(float) * NNUE_M);
+    f.read(reinterpret_cast<char*>(f_d1_w.data()), sizeof(float) * (num_d1_phase_buckets * NNUE_M * 2 * k));
+    f.read(reinterpret_cast<char*>(f_d1_b.data()), sizeof(float) * (num_d1_phase_buckets * NNUE_M));
     f.read(reinterpret_cast<char*>(f_d2_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
     f.read(reinterpret_cast<char*>(f_d2_b.data()), sizeof(float) * num_phase_buckets);
 
-    if (is_mnn5 || is_mnn6 || is_mnn7) {
+    if (is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8) {
         f.read(reinterpret_cast<char*>(f_h2_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M * NNUE_M));
         f.read(reinterpret_cast<char*>(f_h2_b.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
         f.read(reinterpret_cast<char*>(f_d3_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
     }
-    if (is_mnn7) {
+    if (is_mnn7 || is_mnn8) {
         f.read(reinterpret_cast<char*>(f_psqt_skip_w.data()), sizeof(float) * (num_phase_buckets * 2 * k));
     }
 
@@ -94,9 +97,10 @@ bool NNUE::load_weights(const std::string& path) {
         return false;
     }
 
-    s_use_screlu = (is_mnn3 || is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7);
-    s_has_hidden2 = (is_mnn5 || is_mnn6 || is_mnn7);
-    s_has_psqt_skip = is_mnn7;
+    s_use_screlu = (is_mnn3 || is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8);
+    s_has_hidden2 = (is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8);
+    s_has_psqt_skip = (is_mnn7 || is_mnn8);
+    s_is_mnn8 = is_mnn8;
     s_num_buckets = num_buckets;
     s_num_phase_buckets = num_phase_buckets;
     s_k = k;
@@ -108,21 +112,27 @@ bool NNUE::load_weights(const std::string& path) {
     for (size_t i = 0; i < num_ft_weights; ++i) {
         s_feature_weights[i] = static_cast<int16_t>(std::round(f_weights[i] * S1));
     }
-    for (size_t i = 0; i < NNUE_M * 2 * s_k; ++i) {
-        float val = std::round(f_d1_w[i] * S2);
-        val = std::max(-128.0f, std::min(127.0f, val));
-        s_dense1_weights[i] = static_cast<int8_t>(val);
-    }
     size_t num_chunks = (2 * s_k) / 4;
-    for (size_t c = 0; c < num_chunks; ++c) {
-        for (size_t j = 0; j < NNUE_M; ++j) {
-            for (size_t r = 0; r < 4; ++r) {
-                s_dense1_sparse[(c * NNUE_M + j) * 4 + r] = s_dense1_weights[j * (2 * s_k) + 4 * c + r];
+    size_t d1_stride = NNUE_M * (2 * NNUE_K);
+    size_t d1_sparse_stride = (2 * NNUE_K / 4) * NNUE_M * 4;
+    for (size_t pb = 0; pb < NNUE_PHASE_BUCKETS; ++pb) {
+        size_t src_d1_pb = (pb < num_d1_phase_buckets) ? pb : 0;
+        for (size_t i = 0; i < NNUE_M * 2 * s_k; ++i) {
+            float val = std::round(f_d1_w[src_d1_pb * (NNUE_M * 2 * s_k) + i] * S2);
+            val = std::max(-128.0f, std::min(127.0f, val));
+            s_dense1_weights[pb * d1_stride + i] = static_cast<int8_t>(val);
+        }
+        for (size_t c = 0; c < num_chunks; ++c) {
+            for (size_t j = 0; j < NNUE_M; ++j) {
+                for (size_t r = 0; r < 4; ++r) {
+                    s_dense1_sparse[pb * d1_sparse_stride + (c * NNUE_M + j) * 4 + r] =
+                        s_dense1_weights[pb * d1_stride + j * (2 * s_k) + 4 * c + r];
+                }
             }
         }
-    }
-    for (size_t j = 0; j < NNUE_M; ++j) {
-        s_dense1_bias[j] = static_cast<int32_t>(std::round(f_d1_b[j] * (127.0f * S2)));
+        for (size_t j = 0; j < NNUE_M; ++j) {
+            s_dense1_bias[pb * NNUE_M + j] = static_cast<int32_t>(std::round(f_d1_b[src_d1_pb * NNUE_M + j] * (127.0f * S2)));
+        }
     }
     for (size_t pb = 0; pb < NNUE_PHASE_BUCKETS; ++pb) {
         size_t src_pb = (pb < num_phase_buckets) ? pb : 0;
@@ -138,7 +148,7 @@ bool NNUE::load_weights(const std::string& path) {
             }
         }
         for (size_t i = 0; i < 2 * s_k; ++i) {
-            float pw = is_mnn7 ? f_psqt_skip_w[src_pb * (2 * s_k) + i] : 0.0f;
+            float pw = (is_mnn7 || is_mnn8) ? f_psqt_skip_w[src_pb * (2 * s_k) + i] : 0.0f;
             float pw_q = std::max(-32767.0f, std::min(32767.0f, std::round(pw * 65536.0f)));
             s_psqt_skip_weights_q[pb * (2 * NNUE_K) + i] = static_cast<int16_t>(pw_q);
         }
@@ -146,7 +156,7 @@ bool NNUE::load_weights(const std::string& path) {
 
     s_loaded = true;
     std::cout << "NNUE: Successfully loaded and quantized AVX2 neural weights ("
-              << (is_mnn7 ? "MNN7 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU + 256->1 Skip-PSQT Head" : (is_mnn6 ? "MNN6 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU" : (is_mnn5 ? "MNN5 4-Bucket 2-Hidden-Layer SCReLU" : (is_mnn4 ? "MNN4 4-Bucket SCReLU" : (s_use_screlu ? "MNN3 SCReLU" : "MNN1 CReLU")))))
+              << (is_mnn8 ? "MNN8 HalfKAv2_hm 4x4-Quadrant x 8-PhaseBucket Dense1+Dense2+H2+SkipPSQT" : (is_mnn7 ? "MNN7 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU + 256->1 Skip-PSQT Head" : (is_mnn6 ? "MNN6 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU" : (is_mnn5 ? "MNN5 4-Bucket 2-Hidden-Layer SCReLU" : (is_mnn4 ? "MNN4 4-Bucket SCReLU" : (s_use_screlu ? "MNN3 SCReLU" : "MNN1 CReLU"))))))
               << ", k=" << s_k << ") from " << path << std::endl;
     return true;
 }
@@ -154,8 +164,11 @@ bool NNUE::load_weights(const std::string& path) {
 void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side) {
     if (side == WHITE) {
         std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, acc.white.begin());
-        uint8_t w_kb = (s_num_buckets == 4) ? king_bucket(pos.king_square(WHITE)) : 0;
+        Square wk = pos.king_square(WHITE);
+        uint8_t w_kb = (s_num_buckets == 4) ? king_bucket(wk, WHITE) : 0;
+        uint8_t w_or = king_orient(wk, WHITE);
         acc.w_kb = w_kb;
+        acc.w_orient = w_or;
         int w_base = static_cast<int>(w_kb) * 768;
 
         for (int pt = 1; pt <= 6; ++pt) {
@@ -164,7 +177,7 @@ void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side
             Bitboard w_bb = pos.pieces(ptype, WHITE);
             while (w_bb) {
                 Square sq = pop_lsb(w_bb);
-                int w_feat = w_base + pt_idx * 64 + sq;
+                int w_feat = w_base + pt_idx * 64 + (sq ^ w_or);
                 const int16_t* w_w = &s_feature_weights[w_feat * s_k];
                 for (size_t i = 0; i < s_k; i += 16) {
                     __m256i aw = _mm256_load_si256(reinterpret_cast<const __m256i*>(&acc.white[i]));
@@ -175,7 +188,7 @@ void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side
             Bitboard b_bb = pos.pieces(ptype, BLACK);
             while (b_bb) {
                 Square sq = pop_lsb(b_bb);
-                int w_feat = w_base + (6 + pt_idx) * 64 + sq;
+                int w_feat = w_base + (6 + pt_idx) * 64 + (sq ^ w_or);
                 const int16_t* w_w = &s_feature_weights[w_feat * s_k];
                 for (size_t i = 0; i < s_k; i += 16) {
                     __m256i aw = _mm256_load_si256(reinterpret_cast<const __m256i*>(&acc.white[i]));
@@ -186,8 +199,11 @@ void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side
         }
     } else {
         std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, acc.black.begin());
-        uint8_t b_kb = (s_num_buckets == 4) ? king_bucket(pos.king_square(BLACK)) : 0;
+        Square bk = pos.king_square(BLACK);
+        uint8_t b_kb = (s_num_buckets == 4) ? king_bucket(bk, BLACK) : 0;
+        uint8_t b_or = king_orient(bk, BLACK);
         acc.b_kb = b_kb;
+        acc.b_orient = b_or;
         int b_base = static_cast<int>(b_kb) * 768;
 
         for (int pt = 1; pt <= 6; ++pt) {
@@ -196,7 +212,7 @@ void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side
             Bitboard w_bb = pos.pieces(ptype, WHITE);
             while (w_bb) {
                 Square sq = pop_lsb(w_bb);
-                int b_feat = b_base + (6 + pt_idx) * 64 + (sq ^ 56);
+                int b_feat = b_base + (6 + pt_idx) * 64 + (sq ^ b_or);
                 const int16_t* b_w = &s_feature_weights[b_feat * s_k];
                 for (size_t i = 0; i < s_k; i += 16) {
                     __m256i ab = _mm256_load_si256(reinterpret_cast<const __m256i*>(&acc.black[i]));
@@ -207,7 +223,7 @@ void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side
             Bitboard b_bb = pos.pieces(ptype, BLACK);
             while (b_bb) {
                 Square sq = pop_lsb(b_bb);
-                int b_feat = b_base + pt_idx * 64 + (sq ^ 56);
+                int b_feat = b_base + pt_idx * 64 + (sq ^ b_or);
                 const int16_t* b_w = &s_feature_weights[b_feat * s_k];
                 for (size_t i = 0; i < s_k; i += 16) {
                     __m256i ab = _mm256_load_si256(reinterpret_cast<const __m256i*>(&acc.black[i]));
@@ -223,8 +239,12 @@ void NNUE::compute_accumulator(const Position& pos, Accumulator& acc) {
     std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, acc.white.begin());
     std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, acc.black.begin());
 
-    acc.w_kb = (s_num_buckets == 4) ? king_bucket(pos.king_square(WHITE)) : 0;
-    acc.b_kb = (s_num_buckets == 4) ? king_bucket(pos.king_square(BLACK)) : 0;
+    Square wk = pos.king_square(WHITE);
+    Square bk = pos.king_square(BLACK);
+    acc.w_kb = (s_num_buckets == 4) ? king_bucket(wk, WHITE) : 0;
+    acc.b_kb = (s_num_buckets == 4) ? king_bucket(bk, BLACK) : 0;
+    acc.w_orient = king_orient(wk, WHITE);
+    acc.b_orient = king_orient(bk, BLACK);
     int w_base = static_cast<int>(acc.w_kb) * 768;
     int b_base = static_cast<int>(acc.b_kb) * 768;
 
@@ -236,8 +256,8 @@ void NNUE::compute_accumulator(const Position& pos, Accumulator& acc) {
         Bitboard w_bb = pos.pieces(ptype, WHITE);
         while (w_bb) {
             Square sq = pop_lsb(w_bb);
-            int w_feat = w_base + pt_idx * 64 + sq;
-            int b_feat = b_base + (6 + pt_idx) * 64 + (sq ^ 56);
+            int w_feat = w_base + pt_idx * 64 + (sq ^ acc.w_orient);
+            int b_feat = b_base + (6 + pt_idx) * 64 + (sq ^ acc.b_orient);
 
             const int16_t* w_w = &s_feature_weights[w_feat * s_k];
             const int16_t* b_w = &s_feature_weights[b_feat * s_k];
@@ -257,8 +277,8 @@ void NNUE::compute_accumulator(const Position& pos, Accumulator& acc) {
         Bitboard b_bb = pos.pieces(ptype, BLACK);
         while (b_bb) {
             Square sq = pop_lsb(b_bb);
-            int w_feat = w_base + (6 + pt_idx) * 64 + sq;
-            int b_feat = b_base + pt_idx * 64 + (sq ^ 56);
+            int w_feat = w_base + (6 + pt_idx) * 64 + (sq ^ acc.w_orient);
+            int b_feat = b_base + pt_idx * 64 + (sq ^ acc.b_orient);
 
             const int16_t* w_w = &s_feature_weights[w_feat * s_k];
             const int16_t* b_w = &s_feature_weights[b_feat * s_k];
@@ -283,8 +303,8 @@ void NNUE::add_piece(Accumulator& acc, Piece piece, Square sq) {
     Color c = piece_color(piece);
     int pt_idx = pt - 1;
 
-    int w_feat = static_cast<int>(acc.w_kb) * 768 + (c == WHITE ? pt_idx : (6 + pt_idx)) * 64 + sq;
-    int b_feat = static_cast<int>(acc.b_kb) * 768 + (c == BLACK ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ 56);
+    int w_feat = static_cast<int>(acc.w_kb) * 768 + (c == WHITE ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ acc.w_orient);
+    int b_feat = static_cast<int>(acc.b_kb) * 768 + (c == BLACK ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ acc.b_orient);
 
     const int16_t* w_w = &s_feature_weights[w_feat * s_k];
     const int16_t* b_w = &s_feature_weights[b_feat * s_k];
@@ -306,8 +326,8 @@ void NNUE::remove_piece(Accumulator& acc, Piece piece, Square sq) {
     Color c = piece_color(piece);
     int pt_idx = pt - 1;
 
-    int w_feat = static_cast<int>(acc.w_kb) * 768 + (c == WHITE ? pt_idx : (6 + pt_idx)) * 64 + sq;
-    int b_feat = static_cast<int>(acc.b_kb) * 768 + (c == BLACK ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ 56);
+    int w_feat = static_cast<int>(acc.w_kb) * 768 + (c == WHITE ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ acc.w_orient);
+    int b_feat = static_cast<int>(acc.b_kb) * 768 + (c == BLACK ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ acc.b_orient);
 
     const int16_t* w_w = &s_feature_weights[w_feat * s_k];
     const int16_t* b_w = &s_feature_weights[b_feat * s_k];
@@ -328,7 +348,7 @@ void NNUE::add_piece_side(Accumulator& acc, Color side, Piece piece, Square sq) 
     int pt_idx = piece_type(piece) - 1;
     Color c = piece_color(piece);
     if (side == WHITE) {
-        int w_feat = static_cast<int>(acc.w_kb) * 768 + (c == WHITE ? pt_idx : (6 + pt_idx)) * 64 + sq;
+        int w_feat = static_cast<int>(acc.w_kb) * 768 + (c == WHITE ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ acc.w_orient);
         const int16_t* w_w = &s_feature_weights[w_feat * s_k];
         for (size_t i = 0; i < s_k; i += 16) {
             __m256i aw = _mm256_load_si256(reinterpret_cast<const __m256i*>(&acc.white[i]));
@@ -336,7 +356,7 @@ void NNUE::add_piece_side(Accumulator& acc, Color side, Piece piece, Square sq) 
             _mm256_store_si256(reinterpret_cast<__m256i*>(&acc.white[i]), _mm256_add_epi16(aw, fw));
         }
     } else {
-        int b_feat = static_cast<int>(acc.b_kb) * 768 + (c == BLACK ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ 56);
+        int b_feat = static_cast<int>(acc.b_kb) * 768 + (c == BLACK ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ acc.b_orient);
         const int16_t* b_w = &s_feature_weights[b_feat * s_k];
         for (size_t i = 0; i < s_k; i += 16) {
             __m256i ab = _mm256_load_si256(reinterpret_cast<const __m256i*>(&acc.black[i]));
@@ -351,7 +371,7 @@ void NNUE::remove_piece_side(Accumulator& acc, Color side, Piece piece, Square s
     int pt_idx = piece_type(piece) - 1;
     Color c = piece_color(piece);
     if (side == WHITE) {
-        int w_feat = static_cast<int>(acc.w_kb) * 768 + (c == WHITE ? pt_idx : (6 + pt_idx)) * 64 + sq;
+        int w_feat = static_cast<int>(acc.w_kb) * 768 + (c == WHITE ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ acc.w_orient);
         const int16_t* w_w = &s_feature_weights[w_feat * s_k];
         for (size_t i = 0; i < s_k; i += 16) {
             __m256i aw = _mm256_load_si256(reinterpret_cast<const __m256i*>(&acc.white[i]));
@@ -359,7 +379,7 @@ void NNUE::remove_piece_side(Accumulator& acc, Color side, Piece piece, Square s
             _mm256_store_si256(reinterpret_cast<__m256i*>(&acc.white[i]), _mm256_sub_epi16(aw, fw));
         }
     } else {
-        int b_feat = static_cast<int>(acc.b_kb) * 768 + (c == BLACK ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ 56);
+        int b_feat = static_cast<int>(acc.b_kb) * 768 + (c == BLACK ? pt_idx : (6 + pt_idx)) * 64 + (sq ^ acc.b_orient);
         const int16_t* b_w = &s_feature_weights[b_feat * s_k];
         for (size_t i = 0; i < s_k; i += 16) {
             __m256i ab = _mm256_load_si256(reinterpret_cast<const __m256i*>(&acc.black[i]));
@@ -372,6 +392,8 @@ void NNUE::remove_piece_side(Accumulator& acc, Color side, Piece piece, Square s
 void NNUE::copy_active(Accumulator& dst, const Accumulator& src) {
     dst.w_kb = src.w_kb;
     dst.b_kb = src.b_kb;
+    dst.w_orient = src.w_orient;
+    dst.b_orient = src.b_orient;
     std::copy(src.white.begin(), src.white.begin() + s_k, dst.white.begin());
     std::copy(src.black.begin(), src.black.begin() + s_k, dst.black.begin());
     dst.computed = true;
@@ -382,6 +404,8 @@ void NNUE::apply_lazy_move(Accumulator& next, const Accumulator& curr, Move m, P
     Square to = m.to();
     next.w_kb = curr.w_kb;
     next.b_kb = curr.b_kb;
+    next.w_orient = curr.w_orient;
+    next.b_orient = curr.b_orient;
     next.computed = true;
 
     if (m.type() == NORMAL) {
@@ -393,10 +417,10 @@ void NNUE::apply_lazy_move(Accumulator& next, const Accumulator& curr, Move m, P
         int w_off = (c == WHITE ? pt_idx : (6 + pt_idx)) * 64;
         int b_off = (c == BLACK ? pt_idx : (6 + pt_idx)) * 64;
 
-        const int16_t* w_sub0 = &s_feature_weights[(w_base + w_off + from) * s_k];
-        const int16_t* w_add0 = &s_feature_weights[(w_base + w_off + to) * s_k];
-        const int16_t* b_sub0 = &s_feature_weights[(b_base + b_off + (from ^ 56)) * s_k];
-        const int16_t* b_add0 = &s_feature_weights[(b_base + b_off + (to ^ 56)) * s_k];
+        const int16_t* w_sub0 = &s_feature_weights[(w_base + w_off + (from ^ curr.w_orient)) * s_k];
+        const int16_t* w_add0 = &s_feature_weights[(w_base + w_off + (to ^ curr.w_orient)) * s_k];
+        const int16_t* b_sub0 = &s_feature_weights[(b_base + b_off + (from ^ curr.b_orient)) * s_k];
+        const int16_t* b_add0 = &s_feature_weights[(b_base + b_off + (to ^ curr.b_orient)) * s_k];
 
         if (captured == NO_PIECE) {
             for (size_t i = 0; i < s_k; i += 16) {
@@ -413,8 +437,8 @@ void NNUE::apply_lazy_move(Accumulator& next, const Accumulator& curr, Move m, P
         } else {
             int cap_pt_idx = piece_type(captured) - 1;
             Color cap_c = piece_color(captured);
-            int w_cap_feat = w_base + (cap_c == WHITE ? cap_pt_idx : (6 + cap_pt_idx)) * 64 + to;
-            int b_cap_feat = b_base + (cap_c == BLACK ? cap_pt_idx : (6 + cap_pt_idx)) * 64 + (to ^ 56);
+            int w_cap_feat = w_base + (cap_c == WHITE ? cap_pt_idx : (6 + cap_pt_idx)) * 64 + (to ^ curr.w_orient);
+            int b_cap_feat = b_base + (cap_c == BLACK ? cap_pt_idx : (6 + cap_pt_idx)) * 64 + (to ^ curr.b_orient);
             const int16_t* w_sub1 = &s_feature_weights[w_cap_feat * s_k];
             const int16_t* b_sub1 = &s_feature_weights[b_cap_feat * s_k];
 
@@ -480,12 +504,16 @@ void NNUE::update_move(Accumulator& next, const Accumulator& curr, const Positio
 
     if (s_num_buckets == 4 && piece_type(moving) == KING) {
         Color mover_c = piece_color(moving);
-        uint8_t new_kb = king_bucket(to);
+        uint8_t new_kb = king_bucket(to, mover_c);
         uint8_t old_kb = (mover_c == WHITE) ? curr.w_kb : curr.b_kb;
-        if (new_kb != old_kb) {
+        uint8_t new_or = king_orient(to, mover_c);
+        uint8_t old_or = (mover_c == WHITE) ? curr.w_orient : curr.b_orient;
+        if (new_kb != old_kb || new_or != old_or) {
             // Copy only the opponent's active s_k accumulator elements, then incrementally update opponent and recompute mover
             next.w_kb = curr.w_kb;
             next.b_kb = curr.b_kb;
+            next.w_orient = curr.w_orient;
+            next.b_orient = curr.b_orient;
             next.computed = true;
             Color opp_c = ~mover_c;
             if (opp_c == WHITE) {
@@ -510,9 +538,11 @@ void NNUE::update_move(Accumulator& next, const Accumulator& curr, const Positio
             if (mover_c == WHITE) {
                 std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, next.white.begin());
                 next.w_kb = new_kb;
+                next.w_orient = new_or;
             } else {
                 std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, next.black.begin());
                 next.b_kb = new_kb;
+                next.b_orient = new_or;
             }
             for (int pt = 1; pt <= 6; ++pt) {
                 PieceType ptype = static_cast<PieceType>(pt);
@@ -651,19 +681,21 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
         }
     }
 
-    // 2. Sparse Chunk-Transposed AVX2 Dense 1 across only non-zero 4-byte chunks
+    // 2. Sparse Chunk-Transposed AVX2 Dense 1 across only non-zero 4-byte chunks (phase-bucketed in MNN8)
     const int32_t* h32 = reinterpret_cast<const int32_t*>(h);
     const __m256i ones = _mm256_set1_epi16(1);
+    const int32_t* d1_b = &s_dense1_bias[pb * NNUE_M];
+    const int8_t* d1_sparse_pb = &s_dense1_sparse[pb * (2 * NNUE_K / 4) * NNUE_M * 4];
 
-    __m256i acc0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&s_dense1_bias[0]));
-    __m256i acc1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&s_dense1_bias[8]));
-    __m256i acc2 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&s_dense1_bias[16]));
-    __m256i acc3 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&s_dense1_bias[24]));
+    __m256i acc0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&d1_b[0]));
+    __m256i acc1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&d1_b[8]));
+    __m256i acc2 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&d1_b[16]));
+    __m256i acc3 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&d1_b[24]));
 
     for (size_t k = 0; k < nnz; ++k) {
         size_t c = nz_idx[k];
         __m256i hv = _mm256_set1_epi32(h32[c]);
-        const int8_t* w_ptr = &s_dense1_sparse[c * 128];
+        const int8_t* w_ptr = &d1_sparse_pb[c * 128];
         acc0 = _mm256_add_epi32(acc0, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 0))), ones));
         acc1 = _mm256_add_epi32(acc1, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 32))), ones));
         acc2 = _mm256_add_epi32(acc2, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 64))), ones));

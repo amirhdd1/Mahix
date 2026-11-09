@@ -95,6 +95,8 @@ uint64_t run_perft(Position& pos, int depth) {
 
 std::string find_default_nnue(const char* argv0) {
     std::vector<std::string> rel_candidates = {
+        "models/mahix_nnue_scratch_gen5.bin",
+        "models/mahix_nnue_scratch_gen4.bin",
         "models/mahix_nnue_scratch_gen3.bin",
         "models/mahix_nnue_scratch_gen2.bin",
         "models/mahix_nnue_scratch_gen1.bin",
@@ -125,7 +127,7 @@ std::string find_default_nnue(const char* argv0) {
             }
         }
     }
-    return "models/mahix_nnue_scratch_gen3.bin";
+    return "models/mahix_nnue_scratch_gen4.bin";
 }
 
 int run_perft_suite() {
@@ -483,6 +485,203 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
     return 0;
 }
 
+static std::string extract_json_str(const std::string& line, const std::string& key) {
+    std::string pat = "\"" + key + "\":";
+    size_t p = line.find(pat);
+    if (p == std::string::npos) return "";
+    p += pat.size();
+    while (p < line.size() && (line[p] == ' ' || line[p] == '\t')) ++p;
+    if (p >= line.size()) return "";
+    if (line[p] == '"') {
+        ++p;
+        size_t e = line.find('"', p);
+        if (e == std::string::npos) return "";
+        return line.substr(p, e - p);
+    }
+    size_t e = p;
+    while (e < line.size() && line[e] != ',' && line[e] != '}' && line[e] != ' ') ++e;
+    if (e <= p) return "";
+    return line.substr(p, e - p);
+}
+
+static std::string extract_json_num_str(const std::string& line, const std::string& key, const std::string& def_val) {
+    std::string pat = "\"" + key + "\":";
+    size_t p = line.find(pat);
+    if (p == std::string::npos) return def_val;
+    p += pat.size();
+    while (p < line.size() && (line[p] == ' ' || line[p] == '\t')) ++p;
+    size_t e = p;
+    while (e < line.size() && line[e] != ',' && line[e] != '}' && line[e] != ' ') ++e;
+    if (e <= p) return def_val;
+    return line.substr(p, e - p);
+}
+
+int run_rescore(const std::string& in_path, const std::string& out_path, int depth, int num_threads) {
+    std::ifstream in_file(in_path);
+    if (!in_file.is_open()) {
+        std::cerr << "Error: Cannot open input JSONL " << in_path << std::endl;
+        return 1;
+    }
+
+    fs::path p(out_path);
+    if (p.has_parent_path()) {
+        std::error_code ec;
+        fs::create_directories(p.parent_path(), ec);
+    }
+
+    // Count already written lines in out_path for crash-safe resume
+    uint64_t skip_lines = 0;
+    {
+        std::ifstream existing(out_path);
+        if (existing.is_open()) {
+            std::string l;
+            while (std::getline(existing, l)) {
+                if (!l.empty() && l.find('}') != std::string::npos) ++skip_lines;
+            }
+        }
+    }
+
+    std::ofstream out_file(out_path, skip_lines > 0 ? std::ios::app : std::ios::trunc);
+    if (!out_file.is_open()) {
+        std::cerr << "Error: Cannot open output JSONL " << out_path << std::endl;
+        return 1;
+    }
+
+    struct RescoreItem {
+        std::string fen;
+        std::string wdl_str;
+        int ply = 0;
+        std::string game_str;
+        int new_cp_white = 0;
+    };
+
+    int actual_threads = std::max(1, std::min(16, num_threads));
+    std::cout << "=== Mahix Native JSONL Batch Re-Scorer ===" << std::endl;
+    std::cout << "Input: " << in_path << " | Output: " << out_path
+              << " | Depth: " << depth << " | Threads: " << actual_threads
+              << " | Resume skip: " << skip_lines << std::endl;
+
+    auto t_start = std::chrono::high_resolution_clock::now();
+    std::atomic<uint64_t> total_nodes{0};
+    uint64_t total_processed = skip_lines;
+    uint64_t line_idx = 0;
+    int auto_game_id = -1;
+    int last_ply = 1000000;
+
+    // Persistent worker pool state across batches
+    struct WorkerCtx {
+        Evaluator ev;
+        TranspositionTable tt{16};
+        std::unique_ptr<SearchEngine> search;
+        std::string last_game;
+        WorkerCtx() {
+            search = std::make_unique<SearchEngine>(&ev, &tt);
+            search->set_num_threads(1);
+            search->set_use_nnue(NNUE::is_loaded());
+        }
+    };
+    std::vector<std::unique_ptr<WorkerCtx>> ctxs;
+    for (int t = 0; t < actual_threads; ++t) {
+        ctxs.push_back(std::make_unique<WorkerCtx>());
+    }
+
+    constexpr size_t BATCH_SIZE = 5000;
+    std::vector<RescoreItem> batch;
+    batch.reserve(BATCH_SIZE);
+
+    auto process_batch = [&]() {
+        if (batch.empty()) return;
+        std::atomic<size_t> next_i{0};
+        auto worker_fn = [&](int tid) {
+            WorkerCtx& w = *ctxs[tid];
+            Position pos;
+            SearchLimits limits;
+            limits.max_depth = depth;
+            limits.max_nodes = 0;
+            limits.time_limit_ms = 0;
+
+            while (true) {
+                size_t i = next_i.fetch_add(1, std::memory_order_relaxed);
+                if (i >= batch.size()) break;
+                RescoreItem& item = batch[i];
+                if (item.game_str != w.last_game) {
+                    w.search->clear_histories();
+                    w.last_game = item.game_str;
+                }
+                if (!pos.set_fen(item.fen)) {
+                    pos.set_startpos();
+                }
+                w.search->prepare_search();
+                SearchResult res = w.search->search(pos, limits);
+                total_nodes.fetch_add(res.nodes, std::memory_order_relaxed);
+                item.new_cp_white = (pos.turn() == WHITE) ? res.score : -res.score;
+            }
+        };
+
+        std::vector<std::thread> threads;
+        for (int t = 0; t < actual_threads; ++t) {
+            threads.emplace_back(worker_fn, t);
+        }
+        for (auto& th : threads) {
+            if (th.joinable()) th.join();
+        }
+
+        std::ostringstream oss;
+        for (const auto& item : batch) {
+            oss << "{\"fen\":\"" << item.fen << "\",\"cp\":" << item.new_cp_white
+                << ",\"wdl\":" << item.wdl_str << ",\"ply\":" << item.ply
+                << ",\"game\":\"" << item.game_str << "\"}\n";
+        }
+        out_file << oss.str();
+        out_file.flush();
+        total_processed += batch.size();
+        batch.clear();
+
+        auto now = std::chrono::high_resolution_clock::now();
+        double el_s = std::max(0.001, std::chrono::duration<double>(now - t_start).count());
+        uint64_t done_this_run = total_processed - skip_lines;
+        uint64_t nd_cnt = total_nodes.load();
+        std::cout << "[Rescore] Positions: " << total_processed
+                  << " (" << static_cast<int>(done_this_run / el_s) << " pos/s)"
+                  << " | Depth: " << depth
+                  << " | NPS: " << static_cast<uint64_t>(nd_cnt / el_s) << std::endl;
+    };
+
+    std::string line;
+    while (std::getline(in_file, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (line.empty()) continue;
+        std::string fen = extract_json_str(line, "fen");
+        if (fen.empty()) continue;
+
+        std::string ply_s = extract_json_num_str(line, "ply", "0");
+        int ply = std::atoi(ply_s.c_str());
+        std::string game_s = extract_json_str(line, "game");
+        if (game_s.empty()) {
+            if (ply <= last_ply) ++auto_game_id;
+            game_s = "gen2-" + std::to_string(auto_game_id);
+        }
+        last_ply = ply;
+
+        if (line_idx < skip_lines) {
+            ++line_idx;
+            continue;
+        }
+        ++line_idx;
+
+        std::string wdl_s = extract_json_num_str(line, "wdl", "0.5");
+        batch.push_back(RescoreItem{std::move(fen), std::move(wdl_s), ply, std::move(game_s), 0});
+        if (batch.size() >= BATCH_SIZE) {
+            process_batch();
+        }
+    }
+    if (!batch.empty()) {
+        process_batch();
+    }
+    std::cout << "=== Rescore Complete: " << total_processed << " positions written to " << out_path << " ===" << std::endl;
+    return 0;
+}
+
 } // namespace
 
 int main(int argc, char* argv[]) {
@@ -543,6 +742,20 @@ int main(int argc, char* argv[]) {
             std::string out_file = (argc >= 6) ? argv[5] : "data/selfplay/gen1.jsonl";
             std::string epd_file = (argc >= 7) ? argv[6] : "data/openings/datagen_balanced.epd";
             int rc = run_datagen(num_games, nodes_lim, dg_threads, out_file, epd_file);
+#ifdef _WIN32
+            timeEndPeriod(1);
+#endif
+            return rc;
+        } else if (cmd == "rescore") {
+            if (argc < 4) {
+                std::cerr << "Usage: mahix_uci rescore <in_jsonl> <out_jsonl> [depth=7] [threads=2]" << std::endl;
+                return 1;
+            }
+            std::string in_file = argv[2];
+            std::string out_file = argv[3];
+            int depth = (argc >= 5) ? std::max(1, std::atoi(argv[4])) : 7;
+            int rs_threads = (argc >= 6) ? std::max(1, std::atoi(argv[5])) : 2;
+            int rc = run_rescore(in_file, out_file, depth, rs_threads);
 #ifdef _WIN32
             timeEndPeriod(1);
 #endif

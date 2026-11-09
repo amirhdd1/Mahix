@@ -43,6 +43,154 @@ class TestEncoderParity(unittest.TestCase):
             max_diff = float(np.max(np.abs(py_features - c_features)))
             self.assertLess(max_diff, 1e-5, f"Feature mismatch on {name}: {max_diff}")
 
+    def test_mnn8_eval_parity_and_phase2_helpers(self):
+        import tempfile
+        import torch
+        from training.train_nnue_selfplay_scratch import (
+            CPP_LOGIT_TO_CP,
+            ScratchMNN7NNUE,
+            compute_ply_lambda,
+            encode_fens_compact_int16,
+            infer_file_generation_weight,
+        )
+
+        # Verify Phase 2 ply-dependent lambda(ply) schedule
+        self.assertAlmostEqual(compute_ply_lambda(8), 0.85, places=6)
+        self.assertAlmostEqual(compute_ply_lambda(16), 0.85, places=6)
+        self.assertAlmostEqual(compute_ply_lambda(51), 0.675, places=6)
+        self.assertAlmostEqual(compute_ply_lambda(86), 0.50, places=6)
+        self.assertAlmostEqual(compute_ply_lambda(120), 0.50, places=6)
+        # FEN fallback: fullmove 10 white -> ply 18 -> 0.85 - 0.005*2 = 0.84
+        self.assertAlmostEqual(
+            compute_ply_lambda(None, "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 10"),
+            0.84,
+            places=6,
+        )
+
+        # Verify Phase 2 generation-weighted sampling / loss weights
+        all_files = [
+            "data/selfplay/gen2_rescored_by_gen3.jsonl",
+            "data/selfplay/gen3_vps.jsonl",
+            "data/selfplay/gen4_vps.jsonl",
+        ]
+        self.assertAlmostEqual(infer_file_generation_weight("data/selfplay/gen4_vps.jsonl", all_files, 0.6), 1.0)
+        self.assertAlmostEqual(
+            infer_file_generation_weight("data/selfplay/gen2_rescored_by_gen3.jsonl", all_files, 0.6), 1.0
+        )
+        self.assertAlmostEqual(infer_file_generation_weight("data/selfplay/gen3_vps.jsonl", all_files, 0.6), 0.6)
+
+        dll_path = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
+        if not os.path.exists(dll_path):
+            self.skipTest("Native DLL not found")
+        dll = ctypes.CDLL(dll_path)
+        dll.mahix_load_nnue.argtypes = [ctypes.c_char_p]
+        dll.mahix_load_nnue.restype = ctypes.c_bool
+        dll.mahix_evaluate_nnue.argtypes = [ctypes.c_char_p]
+        dll.mahix_evaluate_nnue.restype = ctypes.c_int
+
+        torch.manual_seed(123)
+        model = ScratchMNN7NNUE(k=128, m=32, output_scale=1.0, is_mnn8=True)
+        with torch.no_grad():
+            for p in [
+                model.delta_flank,
+                model.delta_center,
+                model.delta_adv_flank,
+                model.delta_adv_center,
+                model.psqt_skip_weight,
+                model.d1_weight,
+            ]:
+                torch.nn.init.normal_(p, 0.0, 0.05)
+        model.eval()
+
+        tmp = tempfile.NamedTemporaryFile(suffix=".bin", delete=False)
+        tmp.close()
+        try:
+            model.export_binary(tmp.name)
+            self.assertTrue(dll.mahix_load_nnue(tmp.name.encode("utf-8")))
+
+            fens = [fen for _, fen in FROZEN_SUITE]
+            w_act, b_act, turns, _, _ = encode_fens_compact_int16(
+                fens, np.full(len(fens), 0.5, dtype=np.float32), is_mnn8=True
+            )
+            probs = model(w_act, b_act, turns, use_qat=True)
+            logits = torch.logit(probs)
+            for (name, fen), logit in zip(FROZEN_SUITE, logits):
+                py_cp = int(round(logit.item() * CPP_LOGIT_TO_CP))
+                cpp_cp = int(dll.mahix_evaluate_nnue(fen.encode("utf-8")))
+                self.assertLessEqual(
+                    abs(py_cp - cpp_cp), 1, f"MNN8 parity mismatch on {name}: py={py_cp} vs cpp={cpp_cp}"
+                )
+
+                # Verify HalfKAv2_hm horizontal mirror invariance
+                parts = fen.split()
+                mirrored_ranks = "/".join(r[::-1] for r in parts[0].split("/"))
+                mirrored_fen = f"{mirrored_ranks} {parts[1]} - - 0 1"
+                cpp_mir_cp = int(dll.mahix_evaluate_nnue(mirrored_fen.encode("utf-8")))
+                self.assertEqual(
+                    cpp_cp, cpp_mir_cp, f"HalfKAv2_hm horizontal mirror mismatch on {name}: {cpp_cp} != {cpp_mir_cp}"
+                )
+        finally:
+            if os.path.exists(tmp.name):
+                os.unlink(tmp.name)
+            default_bin = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen3.bin")
+            if os.path.exists(default_bin):
+                dll.mahix_load_nnue(default_bin.encode("utf-8"))
+
+    def test_weight_space_module(self):
+        import torch
+        from torch.utils.data import DataLoader, TensorDataset
+        from training.train_nnue_selfplay_scratch import ScratchMNN7NNUE, encode_fens_compact_int16
+        from training.weight_space import (
+            ILLEGAL_PAWN_INDICES,
+            ModelEMA,
+            clamp_illegal_pawn_weights,
+            evaluate_qat_power_loss,
+            fit_phase_output_heads_irls,
+            run_specialist_task_vector_merge,
+        )
+
+        torch.manual_seed(99)
+        model = ScratchMNN7NNUE(k=128, m=32, output_scale=1.0, is_mnn8=True)
+        with torch.no_grad():
+            model.w_shared[0].fill_(1.0)
+            model.delta_flank[63].fill_(1.0)
+        clamp_illegal_pawn_weights(model)
+        for idx in ILLEGAL_PAWN_INDICES:
+            self.assertEqual(float(model.w_shared[idx].abs().max().item()), 0.0)
+            self.assertEqual(float(model.delta_flank[idx].abs().max().item()), 0.0)
+
+        ema = ModelEMA(model, beta=0.9)
+        with torch.no_grad():
+            model.d2_bias.fill_(0.5)
+        ema.update(model)
+        ema.copy_to(model)
+        self.assertAlmostEqual(float(model.d2_bias[0].item()), 0.05, places=5)
+
+        fens = [fen for _, fen in FROZEN_SUITE] * 20
+        targets = np.linspace(0.15, 0.85, len(fens), dtype=np.float32)
+        w_t, b_t, turns_t, y_t, sw_t = encode_fens_compact_int16(fens, targets, is_mnn8=True)
+        loader = DataLoader(TensorDataset(w_t, b_t, turns_t, y_t, sw_t), batch_size=64, shuffle=False)
+        device = torch.device("cpu")
+
+        loss_before = evaluate_qat_power_loss(model, loader, device, loss_exponent=2.5)
+        fit_phase_output_heads_irls(model, loader, device, loss_exponent=2.5, num_steps=3)
+        loss_after = evaluate_qat_power_loss(model, loader, device, loss_exponent=2.5)
+        self.assertLessEqual(loss_after, loss_before + 1e-6)
+
+        _, _, merged_loss = run_specialist_task_vector_merge(
+            model,
+            w_t,
+            b_t,
+            turns_t,
+            y_t,
+            sw_t,
+            val_loader=loader,
+            device=device,
+            base_loss_exponent=2.5,
+            batch_size=64,
+        )
+        self.assertLessEqual(merged_loss, loss_after + 1e-6)
+
 
 if __name__ == "__main__":
     unittest.main()
