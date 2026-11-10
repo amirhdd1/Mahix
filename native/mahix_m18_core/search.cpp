@@ -58,6 +58,12 @@ static inline void apply_history_gravity(int& stat, int bonus) {
     stat += clamped - stat * std::abs(clamped) / 16384;
 }
 
+static inline void apply_corrhist_gravity(int& entry, int bonus) {
+    constexpr int MAX_CORR = 32768;
+    int clamped = std::max(-8192, std::min(8192, bonus));
+    entry += clamped - static_cast<int>((static_cast<int64_t>(entry) * std::abs(clamped)) / MAX_CORR);
+}
+
 static inline uint32_t compute_pawn_corr_index(const Position& pos) {
     uint64_t k = pos.pawn_key();
     return static_cast<uint32_t>((k ^ (k >> 32)) & 16383ULL);
@@ -226,8 +232,8 @@ bool SearchEngine::check_limits() {
         m_stop_search.store(true, std::memory_order_relaxed);
         return true;
     }
-    // Check clock periodically (every 256 nodes) to eliminate QueryPerformanceCounter overhead
-    if (m_has_time_limit && (m_nodes & 255) == 0) {
+    // Check clock periodically (every 1024 nodes) to eliminate QueryPerformanceCounter overhead
+    if (m_has_time_limit && (m_nodes & 1023) == 0) {
         if (std::chrono::high_resolution_clock::now() >= m_deadline) {
             m_stop_search.store(true, std::memory_order_relaxed);
             return true;
@@ -658,8 +664,8 @@ int SearchEngine::evaluate_nnue_node(const Position& pos, int ply) {
 }
 
 int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qply) {
-    m_nodes++;
     if (check_limits()) return 0;
+    m_nodes++;
 
     if (ply > 0 && (pos.is_repetition_draw(ply) || pos.is_insufficient_material())) {
         return 0;
@@ -1288,7 +1294,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
 
             // Futility Pruning (FP) at depth <= 4
             if (depth <= 4 && is_quiet && has_static_eval && !is_killer) {
-                int futility_margin = m_tune.futility_base + (improving ? m_tune.futility_improving_slope : m_tune.futility_slope) * depth;
+                int futility_margin = m_tune.futility_base + (improving ? m_tune.futility_improving_slope : m_tune.futility_slope) * depth + combined_hist / 128;
                 if (eval + futility_margin <= alpha) {
                     continue;
                 }
@@ -1387,26 +1393,29 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
             if (r > 0) {
                 int reduced_depth = new_depth - r;
                 score = -negamax(pos, reduced_depth, -alpha - 1, -alpha, ply + 1, false, true, Move(), true);
-            } else {
-                score = alpha + 1; // force full-depth zero-window search below
-            }
-
-            // If reduced search exceeded alpha, or if no reduction was applied, search at full depth with null window
-            if (score > alpha) {
-                if (is_stopped()) {
-                    pos.unmake_move(m, undo);
-                    return 0;
-                }
-                score = -negamax(pos, new_depth, -alpha - 1, -alpha, ply + 1, false, true, Move(), !cut_node);
-
-                // If full-depth search also beat alpha in a PV node, do a full-window re-search
-                if (is_pv_node && score > alpha && score < beta) {
-                    if (check_limits()) {
+                if (score > alpha) {
+                    if (is_stopped()) {
                         pos.unmake_move(m, undo);
                         return 0;
                     }
-                    score = -negamax(pos, new_depth, -beta, -alpha, ply + 1, true, true, Move(), false);
+                    bool do_deeper = score > best_score + 55 + 2 * new_depth;
+                    bool do_shallower = score < best_score + new_depth;
+                    int re_depth = new_depth + static_cast<int>(do_deeper) - static_cast<int>(do_shallower);
+                    if (re_depth > reduced_depth) {
+                        score = -negamax(pos, re_depth, -alpha - 1, -alpha, ply + 1, false, true, Move(), !cut_node);
+                    }
                 }
+            } else {
+                score = -negamax(pos, new_depth, -alpha - 1, -alpha, ply + 1, false, true, Move(), !cut_node);
+            }
+
+            // If full-depth search also beat alpha in a PV node, do a full-window re-search
+            if (is_pv_node && score > alpha && score < beta) {
+                if (check_limits()) {
+                    pos.unmake_move(m, undo);
+                    return 0;
+                }
+                score = -negamax(pos, new_depth, -beta, -alpha, ply + 1, true, true, Move(), false);
             }
         }
 
@@ -1499,10 +1508,11 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
                 int weight = std::min(128, depth * depth + 8 * depth + 8);
                 int& p_corr = m_pawn_corrhist[us][pawn_corr_idx];
                 p_corr = ((1024 - weight) * p_corr + weight * diff) / 1024;
+                int np_diff = std::max(-256, std::min(256, best_score - (raw_static_eval + p_corr / 512))) * 256;
                 int& w_np_corr = m_nonpawn_corrhist[us][WHITE][w_np_idx];
-                w_np_corr = ((1024 - weight) * w_np_corr + weight * diff) / 1024;
+                w_np_corr = ((1024 - weight) * w_np_corr + weight * np_diff) / 1024;
                 int& b_np_corr = m_nonpawn_corrhist[us][BLACK][b_np_idx];
-                b_np_corr = ((1024 - weight) * b_np_corr + weight * diff) / 1024;
+                b_np_corr = ((1024 - weight) * b_np_corr + weight * np_diff) / 1024;
                 if (cont_corr_idx >= 0) {
                     int static_corr = (p_corr + w_np_corr + b_np_corr) / 384;
                     int cont_diff = std::max(-256, std::min(256, best_score - (raw_static_eval + static_corr))) * 256;
@@ -1642,9 +1652,6 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
         if (m_thread_id >= 2 && depth >= 5 && ((depth + m_thread_id) % 4 == 0)) {
             continue;
         }
-
-        uint64_t iter_start_nodes = m_nodes;
-        std::memset(root_move_nodes, 0, sizeof(root_move_nodes));
 
         int asp_delta = m_tune.aspiration_delta + 6 * m_thread_id;
         int asp_alpha = -INF;
@@ -1835,17 +1842,20 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
             }
             if (depth >= 1) {
                 int score_drop = (depth >= 3) ? std::max(0, prev_iter_score - verified_best_score) : 0;
-                uint64_t tot_iter_nodes = std::max<uint64_t>(1, m_nodes - iter_start_nodes);
+                uint64_t total_root_nodes = std::max<uint64_t>(1, m_nodes);
                 uint64_t bm_nodes = root_move_nodes[verified_best_move.from()][verified_best_move.to()];
-                double bm_frac = std::min(1.0, static_cast<double>(bm_nodes) / static_cast<double>(tot_iter_nodes));
+                double bm_frac = std::clamp(static_cast<double>(bm_nodes) / static_cast<double>(total_root_nodes), 0.0, 1.0);
 
                 if (base_soft_ms > 0) {
-                    static constexpr double stab_scale[5] = {1.35, 1.15, 1.00, 0.90, 0.82};
-                    double stab_factor = stab_scale[std::min(4, bm_stability)];
-                    double drop_factor = (score_drop >= 40) ? 1.35 : ((score_drop >= 18) ? 1.18 : 1.00);
-                    double node_factor = (depth >= 5) ? (0.55 + 1.35 * (1.0 - bm_frac)) : 1.00;
-                    double opt_soft_ms = std::min(static_cast<double>(hard_limit_ms) * 0.88,
-                                                  static_cast<double>(base_soft_ms) * 0.88 * stab_factor * drop_factor * node_factor);
+                    double opt_soft_ms = static_cast<double>(base_soft_ms);
+                    if (depth >= 6) {
+                        static constexpr double stab_scale[5] = {1.35, 1.15, 1.00, 0.90, 0.82};
+                        double stab_factor = stab_scale[std::min(4, bm_stability)];
+                        double node_scale = std::clamp(1.45 - 1.35 * bm_frac, 0.55, 1.40);
+                        double drop_factor = (score_drop >= 45) ? 1.45 : ((score_drop >= 20) ? 1.25 : 1.00);
+                        opt_soft_ms *= stab_factor * node_scale * drop_factor;
+                    }
+                    opt_soft_ms = std::min(static_cast<double>(hard_limit_ms) * 0.88, opt_soft_ms);
                     if (el_ms >= opt_soft_ms) {
                         break;
                     }

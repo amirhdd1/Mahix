@@ -983,6 +983,7 @@ int main(int argc, char* argv[]) {
                 continue;
             }
 
+            auto go_recv_time = std::chrono::high_resolution_clock::now();
             int time_limit_ms = 0;
             int soft_limit_ms = 0;
             if (has_movetime) {
@@ -997,17 +998,20 @@ int main(int argc, char* argv[]) {
                         time_limit_ms = 2;
                         soft_limit_ms = 1;
                     } else {
-                        int usable = my_time - move_overhead_ms;
+                        int max_safe_hard = std::max(5, my_time - move_overhead_ms);
+                        int usable = std::max(0, my_time - move_overhead_ms);
                         if (usable <= 15) {
-                            time_limit_ms = std::max(1, std::min(5, my_time / 4));
+                            time_limit_ms = std::min(5, max_safe_hard);
                             soft_limit_ms = 1;
                         } else {
                             int mtg = (movestogo > 0) ? std::min(movestogo, 40) : 26;
                             int soft_alloc = (usable / mtg) + (my_inc * 3) / 4;
-                            int max_soft = (usable < 1000) ? (usable / 4) : (usable / 3);
-                            int hard_cap = (usable < 1000) ? (usable * 2) / 5 : (usable * 3) / 5;
+                            int max_soft = (usable < 1000) ? (usable / 5) : (usable / 4);
+                            int hard_cap = (usable < 1000) ? (usable / 3) : (usable / 2);
                             soft_limit_ms = std::max(2, std::min(soft_alloc, max_soft));
-                            time_limit_ms = std::max(soft_limit_ms, std::min(hard_cap, soft_limit_ms * 4));
+                            time_limit_ms = std::max(soft_limit_ms, std::min(hard_cap, soft_limit_ms * 3 + my_inc));
+                            time_limit_ms = std::min(time_limit_ms, max_safe_hard);
+                            soft_limit_ms = std::min(soft_limit_ms, time_limit_ms);
                         }
                     }
                 }
@@ -1024,7 +1028,15 @@ int main(int argc, char* argv[]) {
 
             Position search_pos = pos;
             searching.store(true, std::memory_order_relaxed);
-            search_thread = std::thread([&, search_pos, limits, infinite]() mutable {
+            search_thread = std::thread([&, search_pos, limits, infinite, go_recv_time]() mutable {
+                if (limits.time_limit_ms > 0) {
+                    int spawn_ms = static_cast<int>(std::chrono::duration<double, std::milli>(
+                        std::chrono::high_resolution_clock::now() - go_recv_time).count());
+                    if (spawn_ms > 0) {
+                        limits.time_limit_ms = std::max(2, limits.time_limit_ms - spawn_ms);
+                        limits.soft_limit_ms = std::min(limits.soft_limit_ms, limits.time_limit_ms);
+                    }
+                }
                 if (!infinite) {
                     // 1. Optional Polyglot Opening Book Probe (N8)
                     if (own_book && polyglot_book.is_loaded() && search_pos.fullmove_number() <= 14) {
