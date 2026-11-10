@@ -10,8 +10,8 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HOSTS = [
-    ("VPS 1 (8+0.08, SearchV1 vs Gen5-Base)", "root@YOUR_VPS_IP"),
-    ("VPS 2 (nodes=15000, SearchV1 vs Gen5-Base)", "root@YOUR_SINGLE_CORE_VPS_IP"),
+    ("VPS 1 (8+0.08, MNN7-256 vs Gen5-128)", "root@YOUR_VPS_IP"),
+    ("VPS 2 (nodes=15000, MNN7-256 vs Gen5-128)", "root@YOUR_SINGLE_CORE_VPS_IP"),
 ]
 
 

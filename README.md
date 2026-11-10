@@ -7,14 +7,14 @@
 ## 1. Architecture Overview
 
 ### Native C++20 Engine (`native/mahix_m18_core/`)
-* **MNN7 NNUE Evaluation (`nnue.h`, `nnue.cpp`)**:
-  - **4 File-Based King Buckets** (`a–b`, `c–d`, `e–f`, `g–h`) mapping `4 x 768 -> 2 x 128` (`k = 128` per perspective; also supports `k = 256` and backward compatibility with `MNN1`/`MNN3`/`MNN4`/`MNN5`/`MNN6`/`MNN7` weight files).
+* **MNN7-256 NNUE Evaluation (`nnue.h`, `nnue.cpp`)**:
+  - **4 File-Based King Buckets** (`a–b`, `c–d`, `e–f`, `g–h`) mapping `4 x 768 -> 2 x 256` (`k = 256` per perspective; also supports `k = 128` and backward compatibility with `MNN1`/`MNN3`/`MNN4`/`MNN5`/`MNN6`/`MNN7` weight files).
   - **Dual-Perspective Accumulator Stack (`m_acc_stack[128]`)** with lazy incremental updates along the search tree and single-side refresh on king-bucket transitions.
   - **Sparse Chunk-Transposed AVX2 SIMD SCReLU Inference** into **8 material-phase output buckets** (`pb = clamp((piece_count - 2) >> 2, 0, 7)`):
-    - First hidden layer `dense1` (`256 -> 32`) evaluated via sparse non-zero 4-byte chunk `maddubs` over `(v^2 + v) >> 7` SCReLU activations (`int8` weights `x64`, `int32` biases `x8128`).
+    - First hidden layer `dense1` (`512 -> 32`) evaluated via sparse non-zero 4-byte chunk `maddubs` over `(v^2 + v) >> 7` SCReLU activations (`int8` weights `x64`, `int32` biases `x8128`).
     - Per-phase skip readout `d2_weight[pb]` (`32 -> 1`) + `d2_bias[pb]`.
     - Per-phase second hidden layer `h2_weight[pb]` (`32 -> 32` SCReLU in transposed AVX2 FMA layout) + `d3_weight[pb]` (`32 -> 1`).
-    - Per-phase direct full-precision SCReLU accumulator skip-PSQT head `psqt_skip_weight[pb]` (`256 -> 1`) computed via `_mm256_madd_epi16` over `v^2` with `x65536` `int16` weight quantization.
+    - Per-phase direct full-precision SCReLU accumulator skip-PSQT head `psqt_skip_weight[pb]` (`512 -> 1`) computed via `_mm256_madd_epi16` over `v^2` with `x65536` `int16` weight quantization.
   - Automatically loads `models/mahix_nnue_scratch_gen5.bin` by default (with fallback to `models/mahix_nnue_scratch_gen4.bin`, `models/mahix_nnue_scratch_gen3.bin`, `models/mahix_nnue_scratch_gen2.bin`, `models/mahix_nnue_scratch_gen1.bin`, `models/mahix_nnue_v18_mnn7_frozen_backbone.bin`, or classical evaluation).
 * **Bitboard Move Generation & Position State (`bitboard.h`, `bitboard.cpp`, `position.cpp`, `zobrist.cpp`)**:
   - Built with `-march=x86-64-v3`, using BMI2 `PEXT` slider lookups on Intel / AMD Zen 3+ and an automatic runtime Fancy Magic-Bitboard fallback on AMD Zen 1/2 (`family <= 0x17`) or when compiled with `-DMAHIX_USE_MAGIC=1`.
@@ -61,7 +61,7 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 # Interactive UCI mode (or via Python wrapper: python mahix_uci.py):
 .\mahix_uci.exe
 
-# Run standard 25-position search benchmark (v4 reference at depth 11: 3,355,562 nodes with gen5+search_v1; 3,582,050 nodes with gen5; 3,908,378 nodes with gen4; 3,808,780 nodes with gen3; 4,618,303 nodes with gen2; 4,382,389 nodes with gen1; 4,751,936 nodes with v18):
+# Run standard 25-position search benchmark (v4 reference at depth 11: 3,518,201 nodes with gen5 k=256+search_v1; 3,355,562 nodes with gen5 k=128+search_v1; 3,582,050 nodes with gen5 k=128; 3,908,378 nodes with gen4; 3,808,780 nodes with gen3; 4,618,303 nodes with gen2; 4,382,389 nodes with gen1; 4,751,936 nodes with v18):
 .\mahix_uci.exe bench 11
 
 # Run native Perft verification suite:

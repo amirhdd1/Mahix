@@ -13,7 +13,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 
-def run_uci_bench_nodes(bin_path: str, fens: list[str], nodes: int = 15000):
+def run_uci_bench_nodes(bin_path: str, fens: list[str], nodes: int = 15000, extra_options: list[str] | None = None):
     exe = os.path.join(PROJECT_ROOT, "mahix_uci.exe")
     proc = subprocess.Popen(
         [exe],
@@ -24,7 +24,8 @@ def run_uci_bench_nodes(bin_path: str, fens: list[str], nodes: int = 15000):
         bufsize=1,
     )
     assert proc.stdin is not None and proc.stdout is not None
-    proc.stdin.write(f"uci\nsetoption name EvalFile value {bin_path}\nisready\n")
+    opt_str = "".join(f"{o}\n" for o in (extra_options or []))
+    proc.stdin.write(f"uci\nsetoption name EvalFile value {bin_path}\n{opt_str}isready\n")
     proc.stdin.flush()
     while True:
         ln = proc.stdout.readline()
@@ -62,6 +63,26 @@ def run_uci_bench_nodes(bin_path: str, fens: list[str], nodes: int = 15000):
     return depths, scores
 
 
+def run_uci_bench_11(bin_path: str, extra_options: list[str] | None = None) -> tuple[int, int]:
+    exe = os.path.join(PROJECT_ROOT, "mahix_uci.exe")
+    proc = subprocess.Popen(
+        [exe],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        bufsize=1,
+    )
+    assert proc.stdin is not None and proc.stdout is not None
+    opt_str = "".join(f"{o}\n" for o in (extra_options or []))
+    proc.stdin.write(f"uci\nsetoption name EvalFile value {bin_path}\n{opt_str}isready\nbench 11\nquit\n")
+    proc.stdin.flush()
+    out, _ = proc.communicate(timeout=30)
+    m = re.search(r"Nodes searched\s*:\s*(\d+)", out)
+    m_nps = re.search(r"Nodes/second\s*:\s*(\d+)", out)
+    return (int(m.group(1)) if m else 0), (int(m_nps.group(1)) if m_nps else 0)
+
+
 def main():
     uho_path = os.path.join(PROJECT_ROOT, "data", "openings", "UHO.epd")
     fens = []
@@ -71,18 +92,23 @@ def main():
                 break
             fens.append(ln.strip().split(";")[0].strip())
 
+    gen5_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen5.bin")
+    k256_ep5 = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen5_k256.bin")
+    k256_ep6 = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen5_k256_ep6.bin")
     models = [
-        ("Gen-3 (MNN7)", os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen3.bin")),
-        ("Gen-4 Tactical (MNN7)", os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen4.bin")),
-        ("Gen-5 Ep5 EMA (MNN7)", os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen5.bin")),
-        ("Gen-5 Ep6 EMA (MNN7)", os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen5_ep6.bin")),
+        ("Gen-4 Tactical (k=128)", os.path.join(PROJECT_ROOT, "models", "mahix_gen4_tactical.bin"), []),
+        ("Gen-5 Base (k=128, Search_v1)", gen5_path, []),
+        ("Gen-5 MNN7-256 Ep5 EMA (k=256, Best L^2.8)", k256_ep5, []),
+        ("Gen-5 MNN7-256 Ep6 EMA (k=256, Best MSE)", k256_ep6, []),
     ]
-    for label, mp in models:
-        depths, scores = run_uci_bench_nodes(mp, fens, nodes=15000)
+    for label, mp, opts in models:
+        depths, scores = run_uci_bench_nodes(mp, fens, nodes=15000, extra_options=opts)
+        b11, nps = run_uci_bench_11(mp, extra_options=opts)
         print(
-            f"{label:28s} | Avg Depth @15k nodes: {np.mean(depths):.2f} "
+            f"{label:44s} | Avg Depth @15k: {np.mean(depths):.2f} "
             f"(min={min(depths)}, max={max(depths)}) | "
-            f"Mean |cp|: {np.mean(np.abs(scores)):6.1f} | Std cp: {np.std(scores):6.1f}"
+            f"Mean |cp|: {np.mean(np.abs(scores)):5.1f} | Std cp: {np.std(scores):5.1f} | "
+            f"bench 11: {b11:,} ({nps:,} nps)"
         )
 
 
