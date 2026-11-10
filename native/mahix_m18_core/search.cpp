@@ -544,35 +544,74 @@ bool SearchEngine::see_ge(const Position& pos, Move m, int threshold) const {
     return see_score >= threshold;
 }
 
-inline void SearchEngine::ensure_accumulator(int ply) {
-    if (m_acc_stack[ply].computed) return;
-    int k = ply - 1;
-    while (k > 0 && !m_acc_stack[k].computed) {
-        --k;
+inline void SearchEngine::ensure_accumulator(const Position& pos, int ply) {
+    if (m_acc_stack[ply].computed[WHITE] && m_acc_stack[ply].computed[BLACK]) return;
+
+    int k_w = ply;
+    while (k_w > 0 && !m_acc_stack[k_w].computed[WHITE]) {
+        const Accumulator& a = m_acc_stack[k_w];
+        if (a.dirty_moving != NO_PIECE && piece_color(a.dirty_moving) == WHITE &&
+            NNUE::needs_king_bucket_refresh(a.dirty_moving, a.dirty_move)) {
+            k_w = -1;
+            break;
+        }
+        --k_w;
     }
-    for (int p = k + 1; p <= ply; ++p) {
-        Accumulator& dst = m_acc_stack[p];
-        const Accumulator& src = m_acc_stack[p - 1];
-        if (dst.dirty_moving == NO_PIECE) {
-            NNUE::copy_active(dst, src);
-        } else {
-            NNUE::apply_lazy_move(dst, src, dst.dirty_move, dst.dirty_moving, dst.dirty_captured);
+
+    int k_b = ply;
+    while (k_b > 0 && !m_acc_stack[k_b].computed[BLACK]) {
+        const Accumulator& a = m_acc_stack[k_b];
+        if (a.dirty_moving != NO_PIECE && piece_color(a.dirty_moving) == BLACK &&
+            NNUE::needs_king_bucket_refresh(a.dirty_moving, a.dirty_move)) {
+            k_b = -1;
+            break;
+        }
+        --k_b;
+    }
+
+    if (k_w == -1) {
+        NNUE::refresh_side_finny(pos, m_acc_stack[ply], WHITE, m_finny);
+    }
+    if (k_b == -1) {
+        NNUE::refresh_side_finny(pos, m_acc_stack[ply], BLACK, m_finny);
+    }
+
+    if (k_w >= 0 && k_b >= 0 && k_w == k_b) {
+        for (int p = k_w + 1; p <= ply; ++p) {
+            Accumulator& dst = m_acc_stack[p];
+            const Accumulator& src = m_acc_stack[p - 1];
+            if (dst.dirty_moving == NO_PIECE) {
+                NNUE::copy_active(dst, src);
+            } else {
+                NNUE::apply_lazy_move(dst, src, dst.dirty_move, dst.dirty_moving, dst.dirty_captured);
+            }
+        }
+    } else {
+        if (k_w >= 0) {
+            for (int p = k_w + 1; p <= ply; ++p) {
+                Accumulator& dst = m_acc_stack[p];
+                const Accumulator& src = m_acc_stack[p - 1];
+                NNUE::apply_lazy_move_side(dst, src, WHITE, dst.dirty_move, dst.dirty_moving, dst.dirty_captured);
+            }
+        }
+        if (k_b >= 0) {
+            for (int p = k_b + 1; p <= ply; ++p) {
+                Accumulator& dst = m_acc_stack[p];
+                const Accumulator& src = m_acc_stack[p - 1];
+                NNUE::apply_lazy_move_side(dst, src, BLACK, dst.dirty_move, dst.dirty_moving, dst.dirty_captured);
+            }
         }
     }
 }
 
-inline void SearchEngine::push_lazy_acc(const Position& pos, int ply, Move m, Piece mover, Piece captured) {
+inline void SearchEngine::push_lazy_acc(const Position&, int ply, Move m, Piece mover, Piece captured) {
     if (!m_use_nnue || !NNUE::is_loaded() || ply + 1 >= MAX_PLY) return;
-    if (NNUE::needs_king_bucket_refresh(mover, m)) {
-        ensure_accumulator(ply);
-        NNUE::update_move(m_acc_stack[ply + 1], m_acc_stack[ply], pos, m);
-    } else {
-        Accumulator& next_acc = m_acc_stack[ply + 1];
-        next_acc.computed = false;
-        next_acc.dirty_move = m;
-        next_acc.dirty_moving = mover;
-        next_acc.dirty_captured = captured;
-    }
+    Accumulator& next_acc = m_acc_stack[ply + 1];
+    next_acc.computed[WHITE] = false;
+    next_acc.computed[BLACK] = false;
+    next_acc.dirty_move = m;
+    next_acc.dirty_moving = mover;
+    next_acc.dirty_captured = captured;
 }
 
 int SearchEngine::evaluate_nnue_node(const Position& pos, int ply) {
@@ -612,7 +651,7 @@ int SearchEngine::evaluate_nnue_node(const Position& pos, int ply) {
         }
     }
 
-    ensure_accumulator(ply);
+    ensure_accumulator(pos, ply);
     Bitboard occ = w_all | b_all;
     return NNUE::evaluate(m_acc_stack[ply], pos.turn(), popcount(occ));
 }
@@ -1076,7 +1115,8 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         UndoInfo undo;
         if (m_use_nnue && NNUE::is_loaded() && ply + 1 < MAX_PLY) {
             Accumulator& next_acc = m_acc_stack[ply + 1];
-            next_acc.computed = false;
+            next_acc.computed[WHITE] = false;
+            next_acc.computed[BLACK] = false;
             next_acc.dirty_move = Move();
             next_acc.dirty_moving = NO_PIECE;
             next_acc.dirty_captured = NO_PIECE;
@@ -1490,7 +1530,8 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
     }
 
     if (m_use_nnue && NNUE::is_loaded()) {
-        NNUE::compute_accumulator(pos, m_acc_stack[0]);
+        NNUE::refresh_side_finny(pos, m_acc_stack[0], WHITE, m_finny);
+        NNUE::refresh_side_finny(pos, m_acc_stack[0], BLACK, m_finny);
     }
 
     // Initialize root scores if not custom set

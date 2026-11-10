@@ -24,10 +24,32 @@ struct Accumulator {
     uint8_t b_kb = 0;
     uint8_t w_orient = 0;
     uint8_t b_orient = 56;
-    bool computed = false;
+    bool computed[2] = {false, false};
     Move dirty_move;
     Piece dirty_moving = NO_PIECE;
     Piece dirty_captured = NO_PIECE;
+};
+
+struct FinnyEntry {
+    alignas(64) std::array<int16_t, NNUE_K> acc;
+    std::array<Bitboard, 2> color_bb = {0ULL, 0ULL};
+    std::array<Bitboard, 7> piece_bb = {0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL};
+    bool valid = false;
+};
+
+struct FinnyTable {
+    FinnyEntry entries[2][NNUE_MAX_BUCKETS][2];
+    uint32_t weights_gen = 0;
+
+    void clear() {
+        for (int s = 0; s < 2; ++s) {
+            for (size_t b = 0; b < NNUE_MAX_BUCKETS; ++b) {
+                for (int o = 0; o < 2; ++o) {
+                    entries[s][b][o].valid = false;
+                }
+            }
+        }
+    }
 };
 
 class NNUE {
@@ -65,9 +87,10 @@ public:
         return static_cast<size_t>(std::min(7, std::max(0, b)));
     }
 
-    // Full computation of accumulator from scratch
+    // Full computation of accumulator from scratch or FinnyTable delta
     static void compute_accumulator(const Position& pos, Accumulator& acc);
     static void compute_single_side(const Position& pos, Accumulator& acc, Color side);
+    static void refresh_side_finny(const Position& pos, Accumulator& acc, Color side, FinnyTable& finny);
 
     // Incremental update methods
     static void add_piece(Accumulator& acc, Piece piece, Square sq);
@@ -76,6 +99,7 @@ public:
     static void remove_piece_side(Accumulator& acc, Color side, Piece piece, Square sq);
     static void copy_active(Accumulator& dst, const Accumulator& src);
     static void apply_lazy_move(Accumulator& next, const Accumulator& curr, Move m, Piece moving, Piece captured);
+    static void apply_lazy_move_side(Accumulator& next, const Accumulator& curr, Color side, Move m, Piece moving, Piece captured);
     static void update_move(Accumulator& next, const Accumulator& curr, const Position& pos, Move m);
 
     // Forward pass given precomputed accumulator, side to move, and piece count -> score in centipawns
@@ -86,6 +110,7 @@ public:
 
 private:
     static bool s_loaded;
+    static uint32_t s_weights_gen;
     static bool s_use_screlu; // True when loaded from MNN3..MNN8 (SCReLU: clamp(x, 0, 1)^2)
     static bool s_has_hidden2; // True when loaded from MNN5..MNN8 (2nd hidden layer: 32 -> 32 -> 1)
     static bool s_has_psqt_skip; // True when loaded from MNN7..MNN8 (Direct 8-Phase 256 -> 1 SCReLU Accumulator Skip-PSQT Head)

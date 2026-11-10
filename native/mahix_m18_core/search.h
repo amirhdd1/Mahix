@@ -102,7 +102,7 @@ public:
     std::vector<Move> extract_pv(Position& pos, int max_depth);
 
 private:
-    inline void ensure_accumulator(int ply);
+    inline void ensure_accumulator(const Position& pos, int ply);
     inline void push_lazy_acc(const Position& pos, int ply, Move m, Piece mover, Piece captured);
     int evaluate_nnue_node(const Position& pos, int ply);
 
@@ -150,8 +150,9 @@ private:
     std::array<int, 128> m_double_ext_stack;
     std::array<std::pair<int, Move>, 256> m_scored_buf;
 
-    // Incremental NNUE accumulator stack
+    // Incremental NNUE accumulator stack & Finny table
     alignas(64) std::array<Accumulator, 128> m_acc_stack;
+    alignas(64) FinnyTable m_finny;
 };
 
 } // namespace mahix
