@@ -144,6 +144,7 @@ private:
     int m_cap_history[16][64][8] = {{{0}}};
     int m_pawn_corrhist[2][16384] = {{0}};
     int m_nonpawn_corrhist[2][2][16384] = {{{0}}};
+    std::vector<int> m_cont_corrhist; // [16][64][16][64] flattened (1,048,576 ints)
     std::array<Move, 128> m_move_stack;
     std::array<Piece, 128> m_piece_stack;
     std::array<int, 128> m_static_eval_stack;

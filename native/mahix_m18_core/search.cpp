@@ -69,7 +69,7 @@ static inline uint32_t compute_nonpawn_corr_index(const Position& pos, Color c) 
 }
 
 SearchEngine::SearchEngine(Evaluator* evaluator, TranspositionTable* tt)
-    : m_evaluator(evaluator), m_tt(tt), m_cont_history(16 * 64 * 16 * 64, 0) {
+    : m_evaluator(evaluator), m_tt(tt), m_cont_history(16 * 64 * 16 * 64, 0), m_cont_corrhist(16 * 64 * 16 * 64, 0) {
     init_lmr_table();
     clear_histories();
     reset_search_stats();
@@ -104,6 +104,7 @@ void SearchEngine::clear_histories() {
     std::memset(m_cap_history, 0, sizeof(m_cap_history));
     std::memset(m_pawn_corrhist, 0, sizeof(m_pawn_corrhist));
     std::memset(m_nonpawn_corrhist, 0, sizeof(m_nonpawn_corrhist));
+    std::fill(m_cont_corrhist.begin(), m_cont_corrhist.end(), 0);
     for (auto& h : m_helpers) {
         if (h) h->clear_histories();
     }
@@ -798,9 +799,22 @@ int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qp
             stand_pat = (stand_pat * (200 - std::min(100, static_cast<int>(pos.halfmove_clock())))) / 200;
         }
         if (std::abs(raw_stand_pat) < 1200) {
+            int cont_c = 0;
+            if (ply >= 2 && ply < 128) {
+                Move pm1 = m_move_stack[ply - 1];
+                Piece pp1 = m_piece_stack[ply - 1];
+                Move pm2 = m_move_stack[ply - 2];
+                Piece pp2 = m_piece_stack[ply - 2];
+                if (!pm1.is_null() && pp1 != NO_PIECE && !pm2.is_null() && pp2 != NO_PIECE) {
+                    int c_idx = (((static_cast<int>(pp2) & 15) << 16) | ((pm2.to() & 63) << 10) |
+                                 ((static_cast<int>(pp1) & 15) << 6) | (pm1.to() & 63));
+                    cont_c = m_cont_corrhist[c_idx];
+                }
+            }
             int corr_q = (m_pawn_corrhist[us][compute_pawn_corr_index(pos)]
                         + m_nonpawn_corrhist[us][WHITE][compute_nonpawn_corr_index(pos, WHITE)]
-                        + m_nonpawn_corrhist[us][BLACK][compute_nonpawn_corr_index(pos, BLACK)]) / 384;
+                        + m_nonpawn_corrhist[us][BLACK][compute_nonpawn_corr_index(pos, BLACK)]) / 384
+                        + cont_c / 512;
             stand_pat += std::max(-160, std::min(160, corr_q));
         }
     } else if (m_evaluator && m_evaluator->is_loaded() && (m_policy == POLICY_FIXED_T1 || m_policy == POLICY_EGS)) {
@@ -1049,6 +1063,17 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
     uint32_t pawn_corr_idx = compute_pawn_corr_index(pos);
     uint32_t w_np_idx = compute_nonpawn_corr_index(pos, WHITE);
     uint32_t b_np_idx = compute_nonpawn_corr_index(pos, BLACK);
+    int cont_corr_idx = -1;
+    if (ply >= 2 && ply < 128) {
+        Move pm1 = m_move_stack[ply - 1];
+        Piece pp1 = m_piece_stack[ply - 1];
+        Move pm2 = m_move_stack[ply - 2];
+        Piece pp2 = m_piece_stack[ply - 2];
+        if (!pm1.is_null() && pp1 != NO_PIECE && !pm2.is_null() && pp2 != NO_PIECE) {
+            cont_corr_idx = (((static_cast<int>(pp2) & 15) << 16) | ((pm2.to() & 63) << 10) |
+                             ((static_cast<int>(pp1) & 15) << 6) | (pm1.to() & 63));
+        }
+    }
     int raw_static_eval = 0;
     int static_eval = VALUE_NONE;
     int eval = 0;
@@ -1068,7 +1093,8 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         if (std::abs(raw_static_eval) < 1200) {
             int corr_val = (m_pawn_corrhist[us][pawn_corr_idx]
                           + m_nonpawn_corrhist[us][WHITE][w_np_idx]
-                          + m_nonpawn_corrhist[us][BLACK][b_np_idx]) / 384;
+                          + m_nonpawn_corrhist[us][BLACK][b_np_idx]) / 384
+                          + (cont_corr_idx >= 0 ? m_cont_corrhist[cont_corr_idx] / 512 : 0);
             static_eval += std::max(-160, std::min(160, corr_val));
         }
         eval = static_eval;
@@ -1470,13 +1496,19 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
                  (flag == FLAG_LOWERBOUND && best_score > static_eval) ||
                  (flag == FLAG_UPPERBOUND && best_score < static_eval))) {
                 int diff = std::max(-256, std::min(256, best_score - raw_static_eval)) * 256;
-                int weight = std::min(16, depth + 2);
+                int weight = std::min(128, depth * depth + 8 * depth + 8);
                 int& p_corr = m_pawn_corrhist[us][pawn_corr_idx];
-                p_corr = ((128 - weight) * p_corr + weight * diff) / 128;
+                p_corr = ((1024 - weight) * p_corr + weight * diff) / 1024;
                 int& w_np_corr = m_nonpawn_corrhist[us][WHITE][w_np_idx];
-                w_np_corr = ((128 - weight) * w_np_corr + weight * diff) / 128;
+                w_np_corr = ((1024 - weight) * w_np_corr + weight * diff) / 1024;
                 int& b_np_corr = m_nonpawn_corrhist[us][BLACK][b_np_idx];
-                b_np_corr = ((128 - weight) * b_np_corr + weight * diff) / 128;
+                b_np_corr = ((1024 - weight) * b_np_corr + weight * diff) / 1024;
+                if (cont_corr_idx >= 0) {
+                    int static_corr = (p_corr + w_np_corr + b_np_corr) / 384;
+                    int cont_diff = std::max(-256, std::min(256, best_score - (raw_static_eval + static_corr))) * 256;
+                    int& c_corr = m_cont_corrhist[cont_corr_idx];
+                    c_corr = ((1024 - weight) * c_corr + weight * cont_diff) / 1024;
+                }
             }
         }
     }
