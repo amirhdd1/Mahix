@@ -78,6 +78,8 @@ private:
     void generate_pseudo_legal_moves(std::vector<Move>& out_moves, bool captures_only) const;
     void put_piece(Piece p, Square sq);
     void remove_piece(Square sq);
+    void put_piece_nohash(Piece p, Square sq);
+    void remove_piece_nohash(Square sq);
     uint64_t compute_hash() const;
 
     std::array<Piece, 64> m_board;

@@ -926,7 +926,9 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
 
     // 2. Sparse Chunk-Transposed AVX2 Dense 1 across only non-zero 4-byte chunks (phase-bucketed in MNN8, shared L1D-resident in MNN7)
     const int32_t* h32 = reinterpret_cast<const int32_t*>(h);
+#if !defined(__AVXVNNI__) && !(defined(__AVX512VNNI__) && defined(__AVX512VL__))
     const __m256i ones = _mm256_set1_epi16(1);
+#endif
     size_t d1_pb = s_is_mnn8 ? pb : 0;
     const int32_t* d1_b = &s_dense1_bias[d1_pb * NNUE_M];
     const int8_t* d1_sparse_pb = &s_dense1_sparse[d1_pb * (2 * NNUE_K / 4) * NNUE_M * 4];
@@ -950,6 +952,17 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
         const int8_t* w0 = &d1_sparse_pb[c0 * 128];
         const int8_t* w1 = &d1_sparse_pb[c1 * 128];
 
+#if defined(__AVXVNNI__) || (defined(__AVX512VNNI__) && defined(__AVX512VL__))
+        acc0   = _mm256_dpbusd_epi32(acc0,   hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 0)));
+        acc1   = _mm256_dpbusd_epi32(acc1,   hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 32)));
+        acc2   = _mm256_dpbusd_epi32(acc2,   hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 64)));
+        acc3   = _mm256_dpbusd_epi32(acc3,   hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 96)));
+
+        acc0_b = _mm256_dpbusd_epi32(acc0_b, hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 0)));
+        acc1_b = _mm256_dpbusd_epi32(acc1_b, hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 32)));
+        acc2_b = _mm256_dpbusd_epi32(acc2_b, hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 64)));
+        acc3_b = _mm256_dpbusd_epi32(acc3_b, hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 96)));
+#else
         acc0   = _mm256_add_epi32(acc0,   _mm256_madd_epi16(_mm256_maddubs_epi16(hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 0))),  ones));
         acc1   = _mm256_add_epi32(acc1,   _mm256_madd_epi16(_mm256_maddubs_epi16(hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 32))), ones));
         acc2   = _mm256_add_epi32(acc2,   _mm256_madd_epi16(_mm256_maddubs_epi16(hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 64))), ones));
@@ -959,15 +972,23 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
         acc1_b = _mm256_add_epi32(acc1_b, _mm256_madd_epi16(_mm256_maddubs_epi16(hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 32))), ones));
         acc2_b = _mm256_add_epi32(acc2_b, _mm256_madd_epi16(_mm256_maddubs_epi16(hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 64))), ones));
         acc3_b = _mm256_add_epi32(acc3_b, _mm256_madd_epi16(_mm256_maddubs_epi16(hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 96))), ones));
+#endif
     }
     if (k < nnz) {
         size_t c = nz_idx[k];
         __m256i hv = _mm256_set1_epi32(h32[c]);
         const int8_t* w_ptr = &d1_sparse_pb[c * 128];
+#if defined(__AVXVNNI__) || (defined(__AVX512VNNI__) && defined(__AVX512VL__))
+        acc0 = _mm256_dpbusd_epi32(acc0, hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 0)));
+        acc1 = _mm256_dpbusd_epi32(acc1, hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 32)));
+        acc2 = _mm256_dpbusd_epi32(acc2, hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 64)));
+        acc3 = _mm256_dpbusd_epi32(acc3, hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 96)));
+#else
         acc0 = _mm256_add_epi32(acc0, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 0))),  ones));
         acc1 = _mm256_add_epi32(acc1, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 32))), ones));
         acc2 = _mm256_add_epi32(acc2, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 64))), ones));
         acc3 = _mm256_add_epi32(acc3, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 96))), ones));
+#endif
     }
     acc0 = _mm256_add_epi32(acc0, acc0_b);
     acc1 = _mm256_add_epi32(acc1, acc1_b);

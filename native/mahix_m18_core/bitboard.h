@@ -48,6 +48,11 @@ constexpr Bitboard RANK_8 = RANK_1 << 56;
 
 class Bitboards {
 public:
+    struct alignas(16) SliderSlot {
+        const Bitboard* table;
+        Bitboard mask;
+    };
+
     static void init();
 
     static inline Bitboard knight_attacks(Square sq) { return s_knight_attacks[sq]; }
@@ -79,18 +84,30 @@ public:
 
     static inline Bitboard bishop_attacks(Square sq, Bitboard occ) {
 #if defined(__BMI2__) && !defined(MAHIX_USE_MAGIC)
+#if defined(MAHIX_DYNAMIC_PEXT)
         if (__builtin_expect(s_use_pext, 1)) {
-            return s_bishop_table[s_bishop_offsets[sq] + _pext_u64(occ, s_bishop_masks[sq])];
+            const auto& slot = s_bishop_slots[sq];
+            return slot.table[_pext_u64(occ, slot.mask)];
         }
+#else
+        const auto& slot = s_bishop_slots[sq];
+        return slot.table[_pext_u64(occ, slot.mask)];
+#endif
 #endif
         return bishop_attacks_magic(sq, occ);
     }
 
     static inline Bitboard rook_attacks(Square sq, Bitboard occ) {
 #if defined(__BMI2__) && !defined(MAHIX_USE_MAGIC)
+#if defined(MAHIX_DYNAMIC_PEXT)
         if (__builtin_expect(s_use_pext, 1)) {
-            return s_rook_table[s_rook_offsets[sq] + _pext_u64(occ, s_rook_masks[sq])];
+            const auto& slot = s_rook_slots[sq];
+            return slot.table[_pext_u64(occ, slot.mask)];
         }
+#else
+        const auto& slot = s_rook_slots[sq];
+        return slot.table[_pext_u64(occ, slot.mask)];
+#endif
 #endif
         return rook_attacks_magic(sq, occ);
     }
@@ -112,6 +129,7 @@ private:
     static std::array<std::array<Bitboard, 64>, 2> s_pawn_attacks;
     static std::array<std::array<Bitboard, 64>, 8> s_ray_masks;
 
+    static std::array<SliderSlot, 64> s_bishop_slots;
     static std::array<Bitboard, 64> s_bishop_masks;
     static std::array<Bitboard, 64> s_bishop_magics;
     static std::array<uint8_t, 64> s_bishop_shifts;
@@ -119,6 +137,7 @@ private:
     static std::array<Bitboard, 5248> s_bishop_table;
     static std::array<Bitboard, 5248> s_bishop_magic_table;
 
+    static std::array<SliderSlot, 64> s_rook_slots;
     static std::array<Bitboard, 64> s_rook_masks;
     static std::array<Bitboard, 64> s_rook_magics;
     static std::array<uint8_t, 64> s_rook_shifts;

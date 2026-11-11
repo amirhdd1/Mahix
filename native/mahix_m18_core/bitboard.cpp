@@ -14,6 +14,7 @@ std::array<Bitboard, 64> Bitboards::s_king_attacks;
 std::array<std::array<Bitboard, 64>, 2> Bitboards::s_pawn_attacks;
 std::array<std::array<Bitboard, 64>, 8> Bitboards::s_ray_masks;
 
+std::array<Bitboards::SliderSlot, 64> Bitboards::s_bishop_slots;
 std::array<Bitboard, 64> Bitboards::s_bishop_masks;
 std::array<Bitboard, 64> Bitboards::s_bishop_magics;
 std::array<uint8_t, 64> Bitboards::s_bishop_shifts;
@@ -21,6 +22,7 @@ std::array<uint32_t, 64> Bitboards::s_bishop_offsets;
 std::array<Bitboard, 5248> Bitboards::s_bishop_table;
 std::array<Bitboard, 5248> Bitboards::s_bishop_magic_table;
 
+std::array<Bitboards::SliderSlot, 64> Bitboards::s_rook_slots;
 std::array<Bitboard, 64> Bitboards::s_rook_masks;
 std::array<Bitboard, 64> Bitboards::s_rook_magics;
 std::array<uint8_t, 64> Bitboards::s_rook_shifts;
@@ -223,6 +225,7 @@ void Bitboards::init() {
         s_bishop_masks[sq] = b_mask;
         s_bishop_shifts[sq] = b_shift;
         s_bishop_offsets[sq] = b_offset;
+        s_bishop_slots[sq] = {&s_bishop_table[b_offset], b_mask};
 
         int b_size = 0;
         Bitboard sub = 0;
@@ -267,6 +270,7 @@ void Bitboards::init() {
         s_rook_masks[sq] = r_mask;
         s_rook_shifts[sq] = r_shift;
         s_rook_offsets[sq] = r_offset;
+        s_rook_slots[sq] = {&s_rook_table[r_offset], r_mask};
 
         int r_size = 0;
         sub = 0;

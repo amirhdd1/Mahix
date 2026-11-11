@@ -53,9 +53,11 @@ static void init_lmr_table() {
     });
 }
 
-static inline void apply_history_gravity(int& stat, int bonus) {
-    int clamped = std::max(-16000, std::min(16000, bonus));
-    stat += clamped - stat * std::abs(clamped) / 16384;
+static inline void apply_history_gravity(int16_t& entry, int delta) {
+    constexpr int MAX_HISTORY = 16384;
+    int clamped = std::max(-MAX_HISTORY, std::min(MAX_HISTORY, delta));
+    int next = static_cast<int>(entry) + clamped - (static_cast<int>(entry) * std::abs(clamped)) / MAX_HISTORY;
+    entry = static_cast<int16_t>(next);
 }
 
 static inline void apply_corrhist_gravity(int& entry, int bonus) {

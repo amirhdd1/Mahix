@@ -42,6 +42,27 @@ void Position::remove_piece(Square sq) {
     }
 }
 
+inline void Position::put_piece_nohash(Piece p, Square sq) {
+    m_board[sq] = p;
+    PieceType pt = piece_type(p);
+    Color c = piece_color(p);
+    Bitboard bb = square_bb(sq);
+    m_piece_bb[pt] |= bb;
+    m_color_bb[c] |= bb;
+}
+
+inline void Position::remove_piece_nohash(Square sq) {
+    Piece p = m_board[sq];
+    if (p != NO_PIECE) {
+        PieceType pt = piece_type(p);
+        Color c = piece_color(p);
+        Bitboard mask = ~square_bb(sq);
+        m_piece_bb[pt] &= mask;
+        m_color_bb[c] &= mask;
+        m_board[sq] = NO_PIECE;
+    }
+}
+
 void Position::set_startpos() {
     set_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
 }
@@ -922,26 +943,26 @@ void Position::unmake_move(Move m, const UndoInfo& undo) {
     Color us = m_turn;
 
     Piece placed_piece = m_board[to];
-    remove_piece(to);
+    remove_piece_nohash(to);
 
     if (type == NORMAL) {
-        put_piece(placed_piece, from);
+        put_piece_nohash(placed_piece, from);
     } else if (type == PROMOTION) {
-        put_piece(make_piece(PAWN, us), from);
+        put_piece_nohash(make_piece(PAWN, us), from);
     } else if (type == EN_PASSANT) {
-        put_piece(make_piece(PAWN, us), from);
+        put_piece_nohash(make_piece(PAWN, us), from);
         Square cap_sq = make_square(file_of(to), rank_of(from));
-        put_piece(undo.captured_piece, cap_sq);
+        put_piece_nohash(undo.captured_piece, cap_sq);
     } else if (type == CASTLING) {
-        put_piece(placed_piece, from);
-        if (to == 6) { remove_piece(5); put_piece(W_ROOK, 7); }
-        else if (to == 2) { remove_piece(3); put_piece(W_ROOK, 0); }
-        else if (to == 62) { remove_piece(61); put_piece(B_ROOK, 63); }
-        else if (to == 58) { remove_piece(59); put_piece(B_ROOK, 56); }
+        put_piece_nohash(placed_piece, from);
+        if (to == 6) { remove_piece_nohash(5); put_piece_nohash(W_ROOK, 7); }
+        else if (to == 2) { remove_piece_nohash(3); put_piece_nohash(W_ROOK, 0); }
+        else if (to == 62) { remove_piece_nohash(61); put_piece_nohash(B_ROOK, 63); }
+        else if (to == 58) { remove_piece_nohash(59); put_piece_nohash(B_ROOK, 56); }
     }
 
     if (undo.captured_piece != NO_PIECE && type != EN_PASSANT) {
-        put_piece(undo.captured_piece, to);
+        put_piece_nohash(undo.captured_piece, to);
     }
 
     m_castling_rights = undo.castling_rights;

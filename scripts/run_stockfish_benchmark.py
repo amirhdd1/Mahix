@@ -106,6 +106,7 @@ def play_single_sf_game(
             break
 
     mahix_eng = get_worker_resources(use_nnue=use_nnue, nnue_path=nnue_path)
+    mahix_eng.clear()
 
     sf = chess.engine.SimpleEngine.popen_uci(STOCKFISH_EXE)
     sf.configure({"Skill Level": skill_level, "Threads": 1, "Hash": 16})
@@ -270,6 +271,53 @@ def worker_play_sf_pair(task: Dict[str, Any]) -> Dict[str, Any]:
         "g2": g2,
     }
 
+def compute_logistic_mle_elo(tier_stats: Dict[Any, Dict[str, Any]]) -> Tuple[float, float]:
+    """
+    Solves sum_i (s_i - n_i / (1 + 10^((R_i - R) / 400))) = 0 via 60-step bisection on [1000, 4000]
+    and returns (logistic_mle_rating, ci_95_halfwidth) from the Fisher information I(R).
+    """
+    active = [st for st in tier_stats.values() if st.get("games", 0) > 0]
+    if not active:
+        return 0.0, 0.0
+
+    tot_games = sum(float(st["games"]) for st in active)
+    tot_score = sum(float(st["score"]) for st in active)
+    # Regularize extreme 0% or 100% scores by 0.5 games so MLE remains finite
+    adj_scale = 1.0
+    adj_offset = 0.0
+    if tot_score <= 0.0:
+        adj_offset = 0.5 / len(active)
+    elif tot_score >= tot_games:
+        adj_scale = (tot_games - 0.5) / tot_games
+
+    lo, hi = 1000.0, 4000.0
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        grad = 0.0
+        for st in active:
+            n_i = float(st["games"])
+            s_i = float(st["score"]) * adj_scale + adj_offset
+            r_i = float(st["nominal_elo"])
+            p_i = 1.0 / (1.0 + 10.0 ** ((r_i - mid) / 400.0))
+            grad += s_i - n_i * p_i
+        if grad > 0.0:
+            lo = mid
+        else:
+            hi = mid
+
+    r_hat = 0.5 * (lo + hi)
+    k = math.log(10.0) / 400.0
+    fisher_info = 0.0
+    for st in active:
+        n_i = float(st["games"])
+        r_i = float(st["nominal_elo"])
+        p_i = 1.0 / (1.0 + 10.0 ** ((r_i - r_hat) / 400.0))
+        fisher_info += n_i * p_i * (1.0 - p_i) * (k * k)
+
+    ci_95 = (1.95996 / math.sqrt(fisher_info)) if fisher_info > 1e-12 else 0.0
+    return r_hat, ci_95
+
+
 def main():
     if sys.platform == "win32":
         try:
@@ -403,6 +451,7 @@ def main():
     clamped_pct = max(0.01, min(0.99, total_score / max(1, total_played)))
     perf_delta = -400.0 * math.log10(1.0 / clamped_pct - 1.0)
     perf_rating = weighted_opp_elo + perf_delta
+    mle_rating, mle_ci95 = compute_logistic_mle_elo(tier_stats)
 
     summary = {
         "engine_under_test": "Mahix-TA_V4 (NNUE)" if args.use_nnue else "Mahix-TA_V4 (Pure Texel)",
@@ -419,6 +468,8 @@ def main():
         "win_percentage": overall_pct,
         "weighted_opp_elo": weighted_opp_elo,
         "estimated_performance_rating": perf_rating,
+        "logistic_mle_rating": mle_rating,
+        "logistic_mle_95ci": mle_ci95,
         "tier_breakdown": tier_stats,
         "pgn_path": pgn_path,
     }
@@ -433,6 +484,7 @@ def main():
     print(f"  Match Record (+ = -) : +{total_wins} ={total_draws} -{total_losses}")
     print(f"  Average Opponent Elo : ~{weighted_opp_elo:.0f} Elo")
     print(f"  Estimated Performance: ~{perf_rating:.0f} Elo")
+    print(f"  Logistic MLE Rating  : {mle_rating:.1f} +/- {mle_ci95:.1f} Elo (95% CI)")
     print(f"  Duration             : {total_time:.1f}s ({total_time/60:.2f} min)")
     print("-" * 95)
     print("TIER-BY-TIER BREAKDOWN:")

@@ -60,6 +60,104 @@ def compute_pentanomial_stats(ptnml: List[int], elo0: float = 0.0) -> Tuple[int,
     return n_pairs * 2, mean_pair * 100.0, elo, elo_95ci, los_pct
 
 
+def compute_pentanomial_llr(
+    ptnml: List[int],
+    elo0: float = 0.0,
+    elo1: float = 10.0,
+    model: str = "normalized",
+) -> float:
+    """
+    Computes Fishtest / fastchess exact constrained-MLE Pentanomial LLR from [LL, LD, DD+WL, WD, WW].
+    Defaults to `model="normalized"` (nElo, matching fastchess `-sprt` default), with `model="logistic"` also supported.
+    """
+    n_pairs = sum(ptnml)
+    if n_pairs <= 0:
+        return 0.0
+
+    # Regularize zero counts slightly (Fishtest Laplace smoothing 1e-3 / 5) so boundary support stays well-defined
+    eps = 1e-6
+    tot = float(n_pairs) + 5.0 * eps
+    p = [(float(c) + eps) / tot for c in ptnml]
+    xs = [0.0, 0.25, 0.5, 0.75, 1.0]
+
+    def _mle_fixed_mean(p_emp: List[float], mu_target: float) -> List[float]:
+        # Solve sum_i p_i * (x_i - mu) / (1 + lam * (x_i - mu)) = 0
+        diffs = [x - mu_target for x in xs]
+        min_d = min(diffs)
+        max_d = max(diffs)
+        lo = (-1.0 / max_d) + 1e-9
+        hi = (-1.0 / min_d) - 1e-9
+        for _ in range(60):
+            mid = 0.5 * (lo + hi)
+            g = sum(pi * di / (1.0 + mid * di) for pi, di in zip(p_emp, diffs))
+            if g > 0.0:
+                lo = mid
+            else:
+                hi = mid
+        lam = 0.5 * (lo + hi)
+        q = [pi / (1.0 + lam * di) for pi, di in zip(p_emp, diffs)]
+        s = sum(q)
+        return [qi / s for qi in q]
+
+    def _mle_normalized(p_emp: List[float], nelo: float) -> List[float]:
+        # t = (mu_q - 0.5) / sigma_q where nElo = (800 / (ln(10) * sqrt(2))) * t
+        nelo_scale = 800.0 / (math.log(10.0) * math.sqrt(2.0))
+        t = nelo / nelo_scale
+        mu_q = sum(pi * xi for pi, xi in zip(p_emp, xs))
+        var_q = max(1e-9, sum(pi * ((xi - mu_q) ** 2) for pi, xi in zip(p_emp, xs)))
+        sig_q = math.sqrt(var_q)
+        q = list(p_emp)
+        for _ in range(12):
+            # Gradient of constraint F(q) = (mu_q - 0.5) - t * sigma_q on simplex tangent space:
+            psi = [
+                (xi - mu_q) - (0.5 * t / sig_q) * (((xi - mu_q) ** 2) - var_q)
+                for xi in xs
+            ]
+            # Shift psi so sum_i q_i * psi_i == 0, then solve F(q(lam)) == 0
+            mean_psi = sum(qi * ps for qi, ps in zip(q, psi))
+            psi = [ps - mean_psi for ps in psi]
+            min_ps = min(psi)
+            max_ps = max(psi)
+            if max_ps <= 1e-12 or min_ps >= -1e-12:
+                break
+            lo = (-1.0 / max_ps) * 0.999999
+            hi = (-1.0 / min_ps) * 0.999999
+            for _ in range(50):
+                mid = 0.5 * (lo + hi)
+                q_try = [pi / (1.0 + mid * ps) for pi, ps in zip(p_emp, psi)]
+                z_sum = sum(q_try)
+                q_try = [qt / z_sum for qt in q_try]
+                m_try = sum(qt * xi for qt, xi in zip(q_try, xs))
+                v_try = max(1e-12, sum(qt * ((xi - m_try) ** 2) for qt, xi in zip(q_try, xs)))
+                f_val = (m_try - 0.5) - t * math.sqrt(v_try)
+                if f_val > 0.0:
+                    lo = mid
+                else:
+                    hi = mid
+            lam = 0.5 * (lo + hi)
+            q = [pi / (1.0 + lam * ps) for pi, ps in zip(p_emp, psi)]
+            z_sum = sum(q)
+            q = [qi / z_sum for qi in q]
+            mu_q = sum(qi * xi for qi, xi in zip(q, xs))
+            var_q = max(1e-9, sum(qi * ((xi - mu_q) ** 2) for qi, xi in zip(q, xs)))
+            sig_q = math.sqrt(var_q)
+        return q
+
+    if model == "logistic":
+        mu0 = 1.0 / (1.0 + 10.0 ** (-elo0 / 400.0))
+        mu1 = 1.0 / (1.0 + 10.0 ** (-elo1 / 400.0))
+        q0 = _mle_fixed_mean(p, mu0)
+        q1 = _mle_fixed_mean(p, mu1)
+    else:
+        q0 = _mle_normalized(p, elo0)
+        q1 = _mle_normalized(p, elo1)
+
+    return float(n_pairs) * sum(
+        pi * math.log(max(1e-15, q1i) / max(1e-15, q0i))
+        for pi, q0i, q1i in zip(p, q0, q1)
+    )
+
+
 def parse_fastchess_text(text: str) -> Tuple[List[int], List[int], float]:
     """Returns latest (wld=[games, W, L, D], ptnml=[LL,LD,DD,WD,WW], llr) found in text."""
     wld = [0, 0, 0, 0]
@@ -105,6 +203,7 @@ def start_remote_sprt(
     dev_eval: str,
     base_eval: str,
     tc: str = "8+0.08",
+    nodes: Optional[int] = None,
     elo0: float = 0.0,
     elo1: float = 10.0,
     alpha: float = 0.05,
@@ -112,10 +211,10 @@ def start_remote_sprt(
     remote_log: str = "/root/mahix_vps_worker/sprt_gen3_vs_gen2.log",
 ) -> None:
     """Writes /etc/systemd/system/mahix-sprt.service with MoveOverhead=50 hardcoded and starts it."""
-    is_single_core = "YOUR_SINGLE_CORE_VPS_IP" in host
-    cpu_affinity = "0" if is_single_core else "2 3"
-    concurrency = 1 if is_single_core else 2
-    tc_arg = "inf nodes=15000" if is_single_core else tc
+    is_vps2 = "YOUR_SINGLE_CORE_VPS_IP" in host
+    cpu_affinity = "0 1 2 3" if is_vps2 else "2 3"
+    concurrency = 4 if is_vps2 else 2
+    tc_arg = f"inf nodes={nodes}" if (nodes is not None and nodes > 0) else tc
     dev_rel = f"models/{os.path.basename(dev_eval)}" if dev_eval else "models/mahix_nnue_scratch_gen3.bin"
     base_rel = f"models/{os.path.basename(base_eval)}" if base_eval else "models/mahix_nnue_scratch_gen2.bin"
 
@@ -200,6 +299,7 @@ def main():
     parser.add_argument("--dev-eval", default="", help="Optional EvalFile UCI option for dev engine")
     parser.add_argument("--base-eval", default="", help="Optional EvalFile UCI option for base engine")
     parser.add_argument("--tc", default="8+0.08", help="Time control (default: 8+0.08)")
+    parser.add_argument("--nodes", type=int, default=None, help="Fixed node limit per move (sets tc=inf nodes=<N>; default: None)")
     parser.add_argument("--hash", type=int, default=16, help="Hash size in MB per engine (default: 16)")
     parser.add_argument("--move-overhead", type=int, default=50, help="MoveOverhead in ms per engine for SPRT stability (default: 50)")
     parser.add_argument("--book", default=DEFAULT_BOOK, help="Path to EPD opening book")
@@ -230,13 +330,18 @@ def main():
     if args.base_eval:
         base_args.append(f"option.EvalFile={os.path.abspath(args.base_eval)}")
 
+    each_tc_args = (
+        ["tc=inf", f"nodes={args.nodes}"]
+        if (args.nodes is not None and args.nodes > 0)
+        else [f"tc={args.tc}"]
+    )
     cmd = (
         [FASTCHESS_EXE]
         + dev_args
         + base_args
+        + ["-each"]
+        + each_tc_args
         + [
-            "-each",
-            f"tc={args.tc}",
             f"option.Hash={args.hash}",
             "option.Threads=1",
             f"option.MoveOverhead={args.move_overhead}",
@@ -311,6 +416,7 @@ def main():
                     dev_eval=args.dev_eval,
                     base_eval=args.base_eval,
                     tc=args.tc,
+                    nodes=args.nodes,
                     elo0=args.elo0,
                     elo1=args.elo1,
                     alpha=args.alpha,
@@ -343,12 +449,16 @@ def main():
                 # Aggregate local + remote nodes
                 comb_wld = list(local_wld)
                 comb_ptnml = list(local_ptnml)
-                comb_llr = local_llr
                 for h in remote_hosts:
-                    rw, rp, rl = remote_state.get(h, ([0, 0, 0, 0], [0, 0, 0, 0, 0], 0.0))
+                    rw, rp, _ = remote_state.get(h, ([0, 0, 0, 0], [0, 0, 0, 0, 0], 0.0))
                     comb_wld = [a + b for a, b in zip(comb_wld, rw)]
                     comb_ptnml = [a + b for a, b in zip(comb_ptnml, rp)]
-                    comb_llr += rl
+
+                comb_llr = (
+                    compute_pentanomial_llr(comb_ptnml, args.elo0, args.elo1)
+                    if remote_hosts
+                    else local_llr
+                )
 
                 tot_games, score_pct, elo, elo_ci, los = compute_pentanomial_stats(comb_ptnml, args.elo0)
                 if remote_hosts and tot_games > local_wld[0]:
