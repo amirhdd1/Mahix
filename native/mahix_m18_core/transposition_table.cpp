@@ -158,7 +158,9 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
 }
 
 bool TranspositionTable::probe_entry(uint64_t key, TTEntry& out_entry, int& out_restored_score, int ply) {
+#ifdef MAHIX_TT_STATS
     m_probes++;
+#endif
     const TTCluster& cluster = m_clusters[key & m_mask];
 
     for (int i = 0; i < 4; ++i) {
@@ -168,7 +170,9 @@ bool TranspositionTable::probe_entry(uint64_t key, TTEntry& out_entry, int& out_
         if (d != 0 && (kd ^ d) == key) {
             unpack_tt_data(key, d, out_entry);
             if (out_entry.flag != FLAG_NONE) {
+#ifdef MAHIX_TT_STATS
                 m_hits++;
+#endif
                 int restored_score = out_entry.score;
                 if (restored_score >= TB_WIN_IN_MAX_PLY) restored_score -= ply;
                 else if (restored_score <= -TB_WIN_IN_MAX_PLY) restored_score += ply;

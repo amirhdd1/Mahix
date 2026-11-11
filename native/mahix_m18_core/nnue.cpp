@@ -167,7 +167,7 @@ bool NNUE::load_weights(const std::string& path) {
         }
         for (size_t i = 0; i < 2 * s_k; ++i) {
             float pw = (is_mnn7 || is_mnn8) ? f_psqt_skip_w[src_pb * (2 * s_k) + i] : 0.0f;
-            float pw_q = std::max(-32767.0f, std::min(32767.0f, std::round(pw * 65536.0f)));
+            float pw_q = std::max(-32767.0f, std::min(32767.0f, std::round(pw * 8192.0f)));
             s_psqt_skip_weights_q[pb * (2 * NNUE_K) + i] = static_cast<int16_t>(pw_q);
         }
     }
@@ -1051,7 +1051,7 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
     __m256 s23 = _mm256_add_ps(out_vec2, out_vec3);
     __m256 s_all = _mm256_add_ps(s01, s23);
     if (s_has_psqt_skip) {
-        const __m256 inv_psqt = _mm256_set1_ps(1.0f / (127.0f * 127.0f * 65536.0f));
+        const __m256 inv_psqt = _mm256_set1_ps(1.0f / (127.0f * 127.0f * 8192.0f));
         s_all = _mm256_fmadd_ps(_mm256_cvtepi32_ps(psqt_acc), inv_psqt, s_all);
     }
 

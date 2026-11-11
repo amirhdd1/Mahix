@@ -13,7 +13,7 @@ struct UndoInfo {
     Piece captured_piece = NO_PIECE;
     uint8_t castling_rights = NO_CASTLING;
     Square ep_square = -1;
-    uint8_t halfmove_clock = 0;
+    uint16_t halfmove_clock = 0;
     uint16_t plies_from_null = 0;
     uint64_t zobrist_hash = 0;
     uint64_t pawn_key = 0;
@@ -37,7 +37,7 @@ public:
     uint64_t nonpawn_key(Color c) const { return m_nonpawn_key[c]; }
     Square ep_square() const { return m_ep_square; }
     uint8_t castling_rights() const { return m_castling_rights; }
-    uint8_t halfmove_clock() const { return m_halfmove_clock; }
+    uint16_t halfmove_clock() const { return m_halfmove_clock; }
     uint16_t fullmove_number() const { return m_fullmove_number; }
     uint16_t plies_from_null() const { return m_plies_from_null; }
 
@@ -87,7 +87,7 @@ private:
     Color m_turn = WHITE;
     uint8_t m_castling_rights = NO_CASTLING;
     Square m_ep_square = -1;
-    uint8_t m_halfmove_clock = 0;
+    uint16_t m_halfmove_clock = 0;
     uint16_t m_fullmove_number = 1;
     uint16_t m_plies_from_null = 0;
     uint64_t m_hash = 0;

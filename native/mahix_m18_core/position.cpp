@@ -130,8 +130,8 @@ bool Position::set_fen(const std::string& fen) {
         }
     }
 
-    m_halfmove_clock = static_cast<uint8_t>(halfmove);
-    m_fullmove_number = static_cast<uint16_t>(fullmove);
+    m_halfmove_clock = static_cast<uint16_t>(std::max(0, std::min(65535, halfmove)));
+    m_fullmove_number = static_cast<uint16_t>(std::max(1, std::min(65535, fullmove)));
     m_hash = compute_hash();
     m_history.push_back(m_hash);
     return true;
@@ -821,10 +821,12 @@ void Position::make_move(Move m, UndoInfo& undo) {
     // Reset halfmove clock on pawn move or capture
     if (moved_pt == PAWN || undo.captured_piece != NO_PIECE) {
         m_halfmove_clock = 0;
-    } else {
+    } else if (m_halfmove_clock < 65535) {
         m_halfmove_clock++;
     }
-    m_plies_from_null++;
+    if (m_plies_from_null < 65535) {
+        m_plies_from_null++;
+    }
 
     if (us == BLACK) {
         m_fullmove_number++;
