@@ -211,9 +211,9 @@ def start_remote_sprt(
     remote_log: str = "/root/mahix_vps_worker/sprt_gen3_vs_gen2.log",
 ) -> None:
     """Writes /etc/systemd/system/mahix-sprt.service with MoveOverhead=50 hardcoded and starts it."""
-    is_vps2 = "YOUR_SINGLE_CORE_VPS_IP" in host
-    cpu_affinity = "0 1 2 3" if is_vps2 else "2 3"
-    concurrency = 4 if is_vps2 else 2
+    is_single_core = "YOUR_SINGLE_CORE_VPS_IP" in host
+    cpu_affinity = "0" if is_single_core else "2 3"
+    concurrency = 1 if is_single_core else 2
     tc_arg = f"inf nodes={nodes}" if (nodes is not None and nodes > 0) else tc
     dev_rel = f"models/{os.path.basename(dev_eval)}" if dev_eval else "models/mahix_nnue_scratch_gen3.bin"
     base_rel = f"models/{os.path.basename(base_eval)}" if base_eval else "models/mahix_nnue_scratch_gen2.bin"
