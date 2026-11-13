@@ -221,7 +221,7 @@ def stage_sprt_assets(
         "ExecStart=/root/mahix_vps_worker/fastchess \\\n"
         f"  -engine cmd=/root/mahix_vps_worker/mahix_uci name=Mahix_Dev option.EvalFile=/root/mahix_vps_worker/models/{dev_name}{extra_dev} \\\n"
         f"  -engine cmd=/root/mahix_vps_worker/mahix_uci name=Mahix_Base option.EvalFile=/root/mahix_vps_worker/models/{base_name} \\\n"
-        f"  -each tc={tc_arg} option.Hash=64 option.Threads=1 option.MoveOverhead=150 \\\n"
+        f"  -each tc={tc_arg} option.Hash=64 option.Threads=1 option.MoveOverhead=150 option.RFPImproving=62 option.RFPNonImproving=84 option.AspirationDelta=14 option.FutilityBase=72 option.FutilitySlope=72 option.FutilityImprovingSlope=94 option.RazorMargin=270 option.NMPDivisor=180 \\\n"
         "  -openings file=/root/mahix_vps_worker/data/openings/UHO.epd format=epd order=random \\\n"
         f"  -games 2 -rounds {rounds} -repeat -recover -concurrency {concurrency} \\\n"
         "  -resign movecount=5 score=900 -draw movenumber=40 movecount=8 score=15 \\\n"
@@ -275,6 +275,20 @@ def sync_once(host: str, local_out: Path, gdrive_dir: Path | None = None) -> int
         print(f"[VPS Sync] Pulling completed chunk {fname} from {host} (MTU-safe gzipped over SSH)...", flush=True)
         raw_jsonl = download_gzip_bytes_paced(host, remote_path)
         if raw_jsonl is None:
+            continue
+
+        # Validate full JSONL integrity on every non-empty line BEFORE merging or deleting the remote chunk
+        try:
+            decoded_lines = [ln for ln in raw_jsonl.decode("utf-8").splitlines() if ln.strip()]
+            if not decoded_lines:
+                print(f"[VPS Sync] Warning: empty chunk {fname} on {host}; skipping remote delete.", flush=True)
+                continue
+            for ln in decoded_lines:
+                obj = json.loads(ln)
+                if "fen" not in obj or "cp" not in obj or "wdl" not in obj:
+                    raise ValueError("Missing required fen/cp/wdl keys")
+        except Exception as e:
+            print(f"[VPS Sync] Warning: JSONL validation failed for {fname} from {host} ({e}); keeping remote file intact.", flush=True)
             continue
 
         local_chunk.write_bytes(raw_jsonl)

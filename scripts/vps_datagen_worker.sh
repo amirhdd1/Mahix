@@ -48,25 +48,31 @@ GDRIVE_REMOTE="${GDRIVE_REMOTE:-}"
 
 if [ "${NPROC}" -ge 4 ]; then
     THREADS=3
-    GAMES_PER_CHUNK=5000
+    GAMES_PER_CHUNK=2500
     RUN_PREFIX="taskset -c 1,2,3 ionice -c 3 nice -n 19"
 else
     THREADS=1
-    GAMES_PER_CHUNK=2500
+    GAMES_PER_CHUNK=1000
     RUN_PREFIX="ionice -c 3 nice -n 19"
 fi
 
-echo "[VPS Worker] Starting resource-capped Gen-5 Specialist League worker loop (${RUN_PREFIX}, ${THREADS} thread(s), ${GAMES_PER_CHUNK} games/chunk)..."
+echo "[VPS Worker] Starting resource-capped Gen-7 pure k=256 + Phase-11 worker loop (${RUN_PREFIX}, ${THREADS} thread(s), ${GAMES_PER_CHUNK} games/chunk)..."
 
 # Stop any SPRT/Round-Robin service before starting datagen
 systemctl stop mahix-sprt.service 2>/dev/null || true
 
-# Preserve original Gen-4 Main weights if not yet backed up
-if [ -f "${WORKDIR}/models/mahix_nnue_scratch_gen4.bin" ] && [ ! -f "${WORKDIR}/models/mahix_gen4_main.bin" ]; then
-    cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen4.bin" "${WORKDIR}/models/mahix_gen4_main.bin"
+# Ensure mahix_gen6_k256_master.bin points to the 3.2 MB k=256 Gen-6 model (never stale earlier generations)
+if [ -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" ]; then
+    GEN6_BYTES=$(wc -c < "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" | tr -d ' ')
+    if [ "${GEN6_BYTES}" -gt 3000000 ]; then
+        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" "${WORKDIR}/models/mahix_gen6_k256_master.bin"
+        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" "${WORKDIR}/models/mahix_gen6_master.bin"
+        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" "${WORKDIR}/models/mahix_gen5_k256_master.bin"
+        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" "${WORKDIR}/models/mahix_gen5_master.bin"
+        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen5.bin"
+    fi
 fi
 
-LEAGUE_PROFILES=("tactical" "main" "tactical" "solid" "tactical" "endgame")
 CHUNK_IDX=0
 
 while true; do
@@ -79,15 +85,15 @@ while true; do
             systemctl is-active --quiet host-service-b.service || systemctl start host-service-b.service 2>/dev/null || true
         fi
     fi
-    # Priority 1: Process any queued Gen-1/Gen-2 FEN re-scoring chunks at depth 7
+    # Priority 1: Process any queued FEN re-scoring chunks at depth 7 with Gen-6 k=256 master
     NEXT_RESCORE=$(ls -1 "${WORKDIR}/rescore_in"/chunk_*.jsonl 2>/dev/null | sort | head -n 1 || true)
     if [ -n "${NEXT_RESCORE}" ] && [ -f "${NEXT_RESCORE}" ]; then
         CNAME=$(basename "${NEXT_RESCORE}")
         TMP_RESCORE="${WORKDIR}/rescore_out/${CNAME}.tmp"
         OUT_RESCORE="${WORKDIR}/rescore_out/${CNAME}"
-        # Always use the crowned Tactical winner for depth-7 teacher re-scoring
-        if [ -f "${WORKDIR}/models/mahix_gen4_tactical.bin" ]; then
-            cp -f "${WORKDIR}/models/mahix_gen4_tactical.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen4.bin"
+        if [ -f "${WORKDIR}/models/mahix_gen6_k256_master.bin" ]; then
+            cp -f "${WORKDIR}/models/mahix_gen6_k256_master.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin"
+            cp -f "${WORKDIR}/models/mahix_gen6_k256_master.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen5.bin"
         fi
         echo "[VPS Worker] Re-scoring ${CNAME} at depth ${RESCORE_DEPTH} (${THREADS} thread(s))..."
         ${RUN_PREFIX} ./mahix_uci rescore "${NEXT_RESCORE}" "${TMP_RESCORE}" "${RESCORE_DEPTH}" "${THREADS}"
@@ -105,38 +111,21 @@ while true; do
         continue
     fi
 
-    # Priority 2: Generate new Gen-5 self-play data rotating across the 4-Specialist League
-    PROF_IDX=$(( CHUNK_IDX % 6 ))
-    PROFILE="${LEAGUE_PROFILES[$PROF_IDX]}"
+    # Priority 2: Generate new Gen-7 self-play data using 100% pure Gen-6 (k=256) + Phase 11 search
     CHUNK_IDX=$(( CHUNK_IDX + 1 ))
-    SRC_MODEL="${WORKDIR}/models/mahix_gen4_${PROFILE}.bin"
-    if [ -f "${SRC_MODEL}" ]; then
-        cp -f "${SRC_MODEL}" "${WORKDIR}/models/mahix_nnue_scratch_gen4.bin"
-        cp -f "${SRC_MODEL}" "${WORKDIR}/models/mahix_nnue_scratch_gen3.bin"
+    if [ -f "${WORKDIR}/models/mahix_gen6_k256_master.bin" ]; then
+        cp -f "${WORKDIR}/models/mahix_gen6_k256_master.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin"
+        cp -f "${WORKDIR}/models/mahix_gen6_k256_master.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen5.bin"
     fi
 
-    TS=$(date +%Y%m%d_%H%M%S)_$$
-    TMP_FILE="${WORKDIR}/chunks/gen5_vps_${PROFILE}_${TS}.jsonl.tmp"
-    OUT_FILE="${WORKDIR}/chunks/gen5_vps_${PROFILE}_${TS}.jsonl"
+    TS=$(date +%Y%m%d_%H%M%S)_$$_${CHUNK_IDX}
+    TMP_FILE="${WORKDIR}/chunks/gen7_vps_k256p11_${TS}.jsonl.tmp"
+    OUT_FILE="${WORKDIR}/chunks/gen7_vps_k256p11_${TS}.jsonl"
 
-    echo "[VPS Worker] Generating Gen-5 League chunk ${TS} [profile=${PROFILE}] (${GAMES_PER_CHUNK} games, ${NODES_PER_MOVE} nodes/move, ${THREADS} thread(s))..."
+    echo "[VPS Worker] Generating Gen-7 chunk ${TS} [profile=gen6_k256_phase11] (${GAMES_PER_CHUNK} games, ${NODES_PER_MOVE} nodes/move, ${THREADS} thread(s))..."
     ${RUN_PREFIX} ./mahix_uci datagen "${GAMES_PER_CHUNK}" "${NODES_PER_MOVE}" "${THREADS}" "${TMP_FILE}" data/openings/datagen_balanced.epd
-
-    # If trajectory was generated by a non-Tactical specialist (main/solid/endgame), re-score FENs at depth 7
-    # with the crowned Mahix_Tactical teacher so all Gen-5 chunks share a unified evaluation scale!
-    if [ "${PROFILE}" != "tactical" ] && [ -f "${WORKDIR}/models/mahix_gen4_tactical.bin" ]; then
-        cp -f "${WORKDIR}/models/mahix_gen4_tactical.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen4.bin"
-        cp -f "${WORKDIR}/models/mahix_gen4_tactical.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen3.bin"
-        RESCORED_TMP="${WORKDIR}/chunks/gen5_vps_${PROFILE}_rescored_${TS}.jsonl.tmp"
-        OUT_FILE="${WORKDIR}/chunks/gen5_vps_${PROFILE}_rescored_${TS}.jsonl"
-        echo "[VPS Worker] Unifying ${PROFILE} chunk evals with Mahix_Tactical at depth ${RESCORE_DEPTH}..."
-        ${RUN_PREFIX} ./mahix_uci rescore "${TMP_FILE}" "${RESCORED_TMP}" "${RESCORE_DEPTH}" "${THREADS}"
-        rm -f "${TMP_FILE}"
-        mv "${RESCORED_TMP}" "${OUT_FILE}"
-    else
-        mv "${TMP_FILE}" "${OUT_FILE}"
-    fi
-    echo "[VPS Worker] Completed Gen-5 chunk: ${OUT_FILE} ($(du -h "${OUT_FILE}" | awk '{print $1}'))"
+    mv "${TMP_FILE}" "${OUT_FILE}"
+    echo "[VPS Worker] Completed Gen-7 chunk: ${OUT_FILE} ($(du -h "${OUT_FILE}" | awk '{print $1}'))"
 
     if [ -n "${GDRIVE_REMOTE}" ] && command -v rclone >/dev/null 2>&1; then
         echo "[VPS Worker] Uploading ${OUT_FILE} to ${GDRIVE_REMOTE} and deleting local copy..."

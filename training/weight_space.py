@@ -181,17 +181,19 @@ def extract_frozen_head_features(
         h_l1 = h
         h_psqt = h
 
+    pb_idx = pb.view(-1, 1, 1).expand(-1, 1, model.m)
     if getattr(model, "is_mnn8", True):
         d1_w = model.d1_weight
         d1_b = model.d1_bias
         if use_qat:
             d1_w = torch.clamp(torch.round(d1_w * 64.0), -128.0, 127.0) / 64.0
             d1_b = torch.round(d1_b * 8128.0) / 8128.0
-        z1 = torch.empty(h_l1.size(0), model.m, device=h_l1.device, dtype=h_l1.dtype)
-        for b in range(NUM_PHASE_BUCKETS):
-            mask = pb == b
-            if mask.any():
-                z1[mask] = torch.clamp(F.linear(h_l1[mask], d1_w[b], d1_b[b]), 0.0, 1.0).square()
+        d1_all = F.linear(
+            h_l1,
+            d1_w.reshape(NUM_PHASE_BUCKETS * model.m, 2 * model.k),
+            d1_b.reshape(NUM_PHASE_BUCKETS * model.m),
+        ).view(-1, NUM_PHASE_BUCKETS, model.m)
+        z1 = torch.clamp(d1_all.gather(1, pb_idx).squeeze(1), 0.0, 1.0).square()
     else:
         d1_w = model.dense1.weight
         d1_b = model.dense1.bias
@@ -206,13 +208,12 @@ def extract_frozen_head_features(
         pw = torch.clamp(torch.round(pw * q_scale), -32767.0, 32767.0) / q_scale
     s_psqt = (h_psqt * pw[pb]).sum(dim=1)
 
-    z2 = torch.empty_like(z1)
-    for b in range(NUM_PHASE_BUCKETS):
-        mask = pb == b
-        if mask.any():
-            z2[mask] = torch.clamp(
-                F.linear(z1[mask], model.h2_weight[b], model.h2_bias[b]), 0.0, 1.0
-            ).square()
+    h2_all = F.linear(
+        z1,
+        model.h2_weight.reshape(NUM_PHASE_BUCKETS * model.m, model.m),
+        model.h2_bias.reshape(NUM_PHASE_BUCKETS * model.m),
+    ).view(-1, NUM_PHASE_BUCKETS, model.m)
+    z2 = torch.clamp(h2_all.gather(1, pb_idx).squeeze(1), 0.0, 1.0).square()
 
     return pb, z1, z2, s_psqt
 
@@ -254,6 +255,9 @@ def fit_phase_output_heads_irls(
     collected = 0
     for batch in train_loader:
         w_b, b_b, turns_b, targets_b, weights_b = [t.to(device, non_blocking=True) for t in batch]
+        w_b, b_b, turns_b, targets_b, weights_b = model.augment_2fold_batch(
+            w_b, b_b, turns_b, targets_b, weights_b
+        )
         pb_b, z1_b, z2_b, s_psqt_b = extract_frozen_head_features(model, w_b, b_b, turns_b, use_qat=True)
         pb_list.append(pb_b.cpu())
         z1_list.append(z1_b.cpu())
@@ -280,6 +284,9 @@ def fit_phase_output_heads_irls(
         v_pb, v_z1, v_z2, v_psqt, v_tgt, v_wgt = [], [], [], [], [], []
         for batch in val_loader:
             w_b, b_b, turns_b, targets_b, weights_b = [t.to(device, non_blocking=True) for t in batch]
+            w_b, b_b, turns_b, targets_b, weights_b = model.augment_2fold_batch(
+                w_b, b_b, turns_b, targets_b, weights_b
+            )
             pb_b, z1_b, z2_b, s_psqt_b = extract_frozen_head_features(model, w_b, b_b, turns_b, use_qat=True)
             v_pb.append(pb_b.cpu())
             v_z1.append(z1_b.cpu())

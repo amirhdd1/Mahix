@@ -40,6 +40,7 @@ import glob
 import json
 import math
 import os
+import re
 import struct
 import sys
 import time
@@ -72,7 +73,7 @@ NUM_PHASE_BUCKETS = 8
 
 # Exact C++ logit-to-centipawn conversion constant: 400.0 / ln(10.0) = 173.7177927613007
 CPP_LOGIT_TO_CP = 400.0 / math.log(10.0)
-PSQT_QUANT_SCALE = 65536.0
+PSQT_QUANT_SCALE = 8192.0
 
 # Fast lookup table for direct FEN parsing without python-chess: char -> (w_pt_idx, b_pt_idx)
 _PIECE_CHAR_MAP = {
@@ -186,40 +187,86 @@ def compute_phase_buckets_from_w_act(w_act: torch.Tensor) -> torch.Tensor:
     return torch.clamp((piece_counts - 2) >> 2, 0, NUM_PHASE_BUCKETS - 1).long()
 
 
-def infer_file_generation_weight(path: str, all_paths: List[str], old_gen_weight: float = 0.6) -> float:
+def _parse_file_gen(bname: str) -> Tuple[Optional[int], Optional[int]]:
     """
-    Phase 2.3 / Gen-5 10.72M Pure Sliding-Window Weighting:
-    - High-depth tournament PGN clashes (`*pgn_clash*`, `*rr_gen4*`): `w = 1.50`
-    - Gen-5 Tactical chunks (`gen5*tactical*`): `w = 1.00`
-    - Gen-5 Specialist Diversity chunks (`gen5*diversity*`, `solid`, `endgame`, `_main_`): `w = 0.75`
-    - Gen-4 self-play (`gen4*.jsonl`, scored by Gen-3): `w = 0.75`
-    - Gen-1/2 FENs rescored by Gen-3 (`gen2_rescored_by_gen3.jsonl`): `w = 0.65`
+    Returns `(primary_gen, rescored_by_gen)` parsed dynamically from a lowercase filename.
+    For e.g. `gen2_rescored_by_gen3.jsonl`, returns `(2, 3)`.
+    For e.g. `gen6_vps1_chunk01.jsonl`, returns `(6, None)`.
+    """
+    m_res = re.search(r"rescored_by_gen(\d+)", bname)
+    rescored_gen = int(m_res.group(1)) if m_res else None
+    stripped = re.sub(r"rescored_by_gen\d+", "", bname)
+    gens = [int(g) for g in re.findall(r"gen(\d+)", stripped)]
+    primary_gen = max(gens) if gens else None
+    return primary_gen, rescored_gen
+
+
+def infer_file_generation_weight(
+    path: str,
+    all_paths: List[str],
+    old_gen_weight: float = 0.35,
+    prev_gen_weight: Optional[float] = None,
+) -> float:
+    """
+    Dynamic `gen<N>` sliding-window weighting:
+    - High-depth tournament PGN clashes (`*pgn_clash*`, `*rr_gen*`): `w = 1.50`
+    - Latest generation `gen<max_gen>` chunks (`gen6_vps`, `gen6_local`, etc.): `w = 1.00`
+      (`0.75` for un-rescored specialist diversity when `eff_gen == max_gen`)
+    - Previous generation `gen<max_gen - 1>` (or rescored by `gen<max_gen - 1>`):
+      `prev_gen_weight` if specified, else `0.65` when `max_gen >= 6`, `0.75` when `max_gen == 5`, else `old_gen_weight`
+    - Older rescored chunks (`rescored_by_gen*` / `rescored`): `1.00` when `max_gen <= 4`, else `old_gen_weight`
+    - Older un-rescored generations (`gen<max_gen - 2>` and below): `w = old_gen_weight` (`0.35` default for Gen-6+)
     """
     bname = os.path.basename(path).lower()
-    if "pgn_clash" in bname or "rr_gen4" in bname:
+    if bname in ("gen6_vps.jsonl", "gen6_local.jsonl"):
+        return 1.00
+    if bname == "gen6_pgn_clash_depth9.jsonl" or "pgn_clash" in bname or "rr_gen" in bname:
         return 1.50
-    has_gen5 = any("gen5" in os.path.basename(p).lower() for p in all_paths)
-    has_gen4 = any("gen4" in os.path.basename(p).lower() or "rescored" in os.path.basename(p).lower() for p in all_paths)
-    has_gen3 = any("gen3" in os.path.basename(p).lower() and "rescored" not in os.path.basename(p).lower() for p in all_paths)
-    if has_gen5:
-        if "gen5" in bname:
-            if ("diversity" in bname or "solid" in bname or "endgame" in bname or "_main_" in bname) and "rescored" not in bname:
+
+    all_gens: List[int] = []
+    for p in all_paths:
+        pb = os.path.basename(p).lower()
+        if "pgn_clash" in pb or "rr_gen" in pb:
+            continue
+        p_gen, r_gen = _parse_file_gen(pb)
+        if p_gen is not None:
+            all_gens.append(p_gen)
+        if r_gen is not None:
+            all_gens.append(r_gen)
+
+    max_gen = max(all_gens) if all_gens else None
+    p_gen, r_gen = _parse_file_gen(bname)
+    eff_gen = r_gen if r_gen is not None else p_gen
+
+    if max_gen is None:
+        return 1.0
+
+    w_prev = (
+        float(prev_gen_weight)
+        if prev_gen_weight is not None
+        else (0.65 if max_gen >= 6 else (0.75 if max_gen == 5 else float(old_gen_weight)))
+    )
+
+    if eff_gen is not None:
+        if eff_gen >= max_gen:
+            if (
+                r_gen is None
+                and "rescored" not in bname
+                and ("diversity" in bname or "solid" in bname or "endgame" in bname or "_main_" in bname)
+            ):
                 return 0.75
             return 1.00
-        if "gen4" in bname:
-            return 0.75
-        if "rescored_by_gen3" in bname or "rescored" in bname:
-            return 0.65
+        if eff_gen == max_gen - 1:
+            if max_gen <= 4 and (r_gen is not None or "rescored" in bname) and prev_gen_weight is None:
+                return 1.00
+            return w_prev
+        if r_gen is not None or "rescored" in bname:
+            return 1.00 if max_gen <= 4 else float(old_gen_weight)
         return float(old_gen_weight)
+
     if "rescored" in bname:
-        return 1.0
-    if has_gen4:
-        if "gen4" in bname:
-            return 1.0
-        return float(old_gen_weight)
-    if has_gen3 and "gen2" in bname:
-        return float(old_gen_weight)
-    return 1.0
+        return 1.00 if max_gen <= 4 else float(old_gen_weight)
+    return float(old_gen_weight)
 
 
 def load_jsonl_records(
@@ -227,7 +274,8 @@ def load_jsonl_records(
     lambda_eval: Optional[float] = None,
     cp_scale: float = CPP_LOGIT_TO_CP,
     max_positions: int = 0,
-    old_gen_weight: float = 0.6,
+    old_gen_weight: float = 0.35,
+    prev_gen_weight: Optional[float] = None,
     lambda_start: float = 0.85,
     lambda_end: float = 0.50,
     return_raw_meta: bool = False,
@@ -258,7 +306,10 @@ def load_jsonl_records(
     current_game_id = -1
 
     for path in paths:
-        file_w = infer_file_generation_weight(path, paths, old_gen_weight=old_gen_weight)
+        file_w = infer_file_generation_weight(
+            path, paths, old_gen_weight=old_gen_weight, prev_gen_weight=prev_gen_weight
+        )
+        print(f"  [Dataset Weight] {os.path.basename(path):38s} -> w = {file_w:.2f}", flush=True)
         last_raw_game = None
         last_ply = 10**9
         with open(path, "r", encoding="utf-8", errors="replace") as f:
@@ -623,6 +674,7 @@ class ScratchMNN7NNUE(nn.Module):
             h_l1 = h
             h_psqt = h
 
+        pb_idx = pb.view(-1, 1, 1).expand(-1, 1, self.m)
         if self.is_mnn8:
             d1_w = self.d1_weight
             d1_b = self.d1_bias
@@ -631,11 +683,12 @@ class ScratchMNN7NNUE(nn.Module):
                 d1_w = d1_w + (d1_w_q - d1_w).detach()
                 d1_b_q = torch.round(d1_b * 8128.0) / 8128.0
                 d1_b = d1_b + (d1_b_q - d1_b).detach()
-            z1 = torch.empty(h_l1.size(0), self.m, device=h_l1.device, dtype=h_l1.dtype)
-            for b in range(NUM_PHASE_BUCKETS):
-                mask = pb == b
-                if mask.any():
-                    z1[mask] = torch.clamp(F.linear(h_l1[mask], d1_w[b], d1_b[b]), 0.0, 1.0).square()
+            d1_all = F.linear(
+                h_l1,
+                d1_w.reshape(NUM_PHASE_BUCKETS * self.m, 2 * self.k),
+                d1_b.reshape(NUM_PHASE_BUCKETS * self.m),
+            ).view(-1, NUM_PHASE_BUCKETS, self.m)
+            z1 = torch.clamp(d1_all.gather(1, pb_idx).squeeze(1), 0.0, 1.0).square()
         else:
             d1_w = self.dense1.weight
             d1_b = self.dense1.bias
@@ -655,12 +708,13 @@ class ScratchMNN7NNUE(nn.Module):
             pw = pw + (pw_q - pw).detach()
         out_logits = out_logits + (h_psqt * pw[pb]).sum(dim=1)
 
-        for b in range(NUM_PHASE_BUCKETS):
-            mask = pb == b
-            if mask.any():
-                z1_sub = z1[mask]
-                z2_sub = torch.clamp(F.linear(z1_sub, self.h2_weight[b], self.h2_bias[b]), 0.0, 1.0).square()
-                out_logits[mask] = out_logits[mask] + F.linear(z2_sub, self.d3_weight[b].unsqueeze(0)).squeeze(-1)
+        h2_all = F.linear(
+            z1,
+            self.h2_weight.reshape(NUM_PHASE_BUCKETS * self.m, self.m),
+            self.h2_bias.reshape(NUM_PHASE_BUCKETS * self.m),
+        ).view(-1, NUM_PHASE_BUCKETS, self.m)
+        z2 = torch.clamp(h2_all.gather(1, pb_idx).squeeze(1), 0.0, 1.0).square()
+        out_logits = out_logits + (z2 * self.d3_weight[pb]).sum(dim=1)
 
         if self.s_train != 1.0:
             return torch.sigmoid(out_logits / self.s_train)
@@ -724,7 +778,7 @@ def main():
         default=os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen4.bin"),
         help="Output .bin model path",
     )
-    parser.add_argument("--arch", choices=["mnn8", "mnn7"], default="mnn8", help="Architecture version (default: mnn8)")
+    parser.add_argument("--arch", choices=["mnn8", "mnn7"], default="mnn7", help="Architecture version (default: mnn7)")
     parser.add_argument("--epochs", type=int, default=7, help="Number of training epochs (default: 7)")
     parser.add_argument("--patience", type=int, default=3, help="Early-stopping patience on validation loss (default: 3)")
     parser.add_argument("--batch-size", type=int, default=1024, help="Positions per mini-batch (default: 1024)")
@@ -744,11 +798,12 @@ def main():
     )
     parser.add_argument("--static-lambda-eval", type=float, default=None, help="Optional fixed lambda_eval override (default: None = use ply-dependent lambda(ply))")
     parser.add_argument("--lambda-eval", type=float, default=None, help="Alias for --static-lambda-eval if explicitly provided")
-    parser.add_argument("--old-gen-weight", type=float, default=0.6, help="Loss weight for older-generation sliding-window positions (default: 0.6)")
+    parser.add_argument("--prev-gen-weight", type=float, default=None, help="Loss weight for (max_gen - 1) positions (default: 0.65 when max_gen >= 6)")
+    parser.add_argument("--old-gen-weight", type=float, default=0.35, help="Loss weight for older-generation sliding-window positions (default: 0.35)")
     parser.add_argument("--delta-reg", type=float, default=1e-3, help="Constant L2 penalty on virtual factorizer deltas across all epochs (default: 1e-3)")
     parser.add_argument("--anneal-delta-reg", action="store_true", help="Linearly anneal virtual factorizer L2 penalty to 0 by end of Epoch 3 (default: False = constant delta_reg)")
     parser.add_argument("--max-per-game", type=int, default=16, help="Max positions sampled per unique game (default: 16; 0 = unlimited)")
-    parser.add_argument("--hidden-size", type=int, default=128, help="Accumulator perspective width k (default: 128; use 256 at 10M+ positions)")
+    parser.add_argument("--hidden-size", type=int, default=256, help="Accumulator perspective width k (default: 256)")
     parser.add_argument("--save-late-epochs", type=int, default=2, help="Also export the last N epochs as <out_stem>_ep<epoch>.bin for SPRT comparison (default: 2)")
     parser.add_argument("--output-scale", type=float, default=1.0, help="Output logit scale on export (default: 1.0, matching C++ 173.7178 cp/logit)")
     parser.add_argument("--min-positions", type=int, default=2_000_000, help="Minimum required positions for scratch training (default: 2,000,000)")
@@ -769,26 +824,41 @@ def main():
     torch.set_num_threads(os.cpu_count() or 8)
 
     default_out = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen4.bin")
+    cli_argv = set(sys.argv[1:])
+    has_lstart = any(a == "--lambda-start" or a.startswith("--lambda-start=") for a in cli_argv)
+    has_lend = any(a == "--lambda-end" or a.startswith("--lambda-end=") for a in cli_argv)
+    has_lexp = any(a == "--loss-exponent" or a.startswith("--loss-exponent=") for a in cli_argv)
+    has_egm = any(a == "--endgame-weight-mult" or a.startswith("--endgame-weight-mult=") for a in cli_argv)
     if args.specialist_profile == "solid":
-        args.lambda_start = 0.80
-        args.lambda_end = 0.65
-        args.loss_exponent = 2.0
+        if not has_lstart:
+            args.lambda_start = 0.80
+        if not has_lend:
+            args.lambda_end = 0.65
+        if not has_lexp:
+            args.loss_exponent = 2.0
         args.train_cp_scale = 0.0
         if args.out == default_out:
             args.out = os.path.join(PROJECT_ROOT, "models", "mahix_gen4_solid.bin")
     elif args.specialist_profile == "tactical":
-        args.lambda_start = 0.90
-        args.lambda_end = 0.75
-        args.loss_exponent = 2.8
+        if not has_lstart:
+            args.lambda_start = 0.90
+        if not has_lend:
+            args.lambda_end = 0.75
+        if not has_lexp:
+            args.loss_exponent = 2.8
         args.train_cp_scale = 0.0
         if args.out == default_out:
             args.out = os.path.join(PROJECT_ROOT, "models", "mahix_gen4_tactical.bin")
     elif args.specialist_profile == "endgame":
-        args.lambda_start = 0.60
-        args.lambda_end = 0.35
-        args.loss_exponent = 2.4
+        if not has_lstart:
+            args.lambda_start = 0.60
+        if not has_lend:
+            args.lambda_end = 0.35
+        if not has_lexp:
+            args.loss_exponent = 2.4
         args.train_cp_scale = 0.0
-        args.endgame_weight_mult = 2.0
+        if not has_egm:
+            args.endgame_weight_mult = 2.0
         if args.out == default_out:
             args.out = os.path.join(PROJECT_ROOT, "models", "mahix_gen4_endgame.bin")
 
@@ -865,6 +935,7 @@ def main():
             cp_scale=effective_cp_scale,
             max_positions=args.max_positions,
             old_gen_weight=args.old_gen_weight,
+            prev_gen_weight=args.prev_gen_weight,
             lambda_start=args.lambda_start,
             lambda_end=args.lambda_end,
             return_raw_meta=True,
