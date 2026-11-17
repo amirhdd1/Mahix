@@ -13,14 +13,19 @@ Usage:
   python scripts/deploy_and_sync_vps.py --sync-loop
 """
 
+from __future__ import annotations
+
 import argparse
 import gzip
+import io
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
 import tarfile
+import threading
 import time
 from pathlib import Path
 
@@ -31,9 +36,9 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 
-def run_ssh(host: str, cmd: str, check: bool = True, timeout: int = 30) -> subprocess.CompletedProcess:
+def run_ssh(host: str, cmd: str, check: bool = True, timeout: int = 60) -> subprocess.CompletedProcess:
     return subprocess.run(
-        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "-o", "ServerAliveInterval=5", host, cmd],
+        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", host, cmd],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -117,11 +122,15 @@ def download_gzip_bytes_paced(host: str, remote_path: str) -> bytes | None:
         "[(sys.stdout.buffer.write(d[i:i+1024]), sys.stdout.buffer.flush(), time.sleep(0.001)) "
         "for i in range(0, len(d), 1024)]"
     )
-    dl_proc = subprocess.run(
-        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, f"python3 -c \"{remote_py}\""],
-        capture_output=True,
-        timeout=360,
-    )
+    try:
+        dl_proc = subprocess.run(
+            ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, f"python3 -c \"{remote_py}\""],
+            capture_output=True,
+            timeout=360,
+        )
+    except subprocess.TimeoutExpired:
+        print(f"[VPS Sync] Warning: SSH timeout after 360s pulling {host}:{remote_path}", flush=True)
+        return None
     if dl_proc.returncode != 0 or not dl_proc.stdout:
         print(f"[VPS Sync] Warning: failed to pull {host}:{remote_path}: {dl_proc.stderr.decode(errors='replace')}")
         return None
@@ -129,6 +138,111 @@ def download_gzip_bytes_paced(host: str, remote_path: str) -> bytes | None:
         return gzip.decompress(dl_proc.stdout)
     except Exception as e:
         print(f"[VPS Sync] Warning: gzip decompress failed for {host}:{remote_path}: {e}")
+        return None
+
+
+def _extract_game_prefix(ln: bytes) -> bytes | None:
+    """Extract the per-chunk millisecond prefix from a JSONL line's `"game":"<ms>-<id>"` field."""
+    idx = ln.find(b'"game":"')
+    if idx < 0:
+        idx = ln.find(b'"game": "')
+        if idx < 0:
+            return None
+        start = idx + 9
+    else:
+        start = idx + 8
+    dash = ln.find(b"-", start)
+    if dash <= start:
+        return None
+    return ln[start:dash]
+
+
+def _collect_seen_chunk_prefixes(*paths: Path) -> set[bytes]:
+    """Scan local JSONL archives once to collect already-merged chunk millisecond prefixes."""
+    seen: set[bytes] = set()
+    for p in paths:
+        if not p.exists():
+            continue
+        with open(p, "rb") as f:
+            for ln in f:
+                prefix = _extract_game_prefix(ln)
+                if prefix is not None:
+                    seen.add(prefix)
+    return seen
+
+
+def _resolve_target_out(fname: str, local_out: Path) -> Path:
+    if fname.startswith("gen6_"):
+        return local_out.parent / "gen6_vps.jsonl"
+    if fname.startswith("gen7_"):
+        return local_out.parent / "gen7_vps.jsonl"
+    return local_out
+
+
+def _validate_chunk_bytes(fname: str, host: str, raw_jsonl: bytes | None) -> tuple[bool, bytes | None]:
+    """Verify full UTF-8/JSONL schema integrity on every non-empty line and extract first-line game prefix."""
+    if not raw_jsonl:
+        print(f"[VPS Sync] Warning: missing/empty chunk {fname} on {host}; keeping remote file intact.", flush=True)
+        return False, None
+    try:
+        decoded_lines = [ln for ln in raw_jsonl.decode("utf-8").splitlines() if ln.strip()]
+        if not decoded_lines:
+            print(f"[VPS Sync] Warning: empty chunk {fname} on {host}; skipping remote delete.", flush=True)
+            return False, None
+        first_prefix: bytes | None = None
+        for idx, ln in enumerate(decoded_lines):
+            obj = json.loads(ln)
+            if "fen" not in obj or "cp" not in obj or "wdl" not in obj:
+                raise ValueError("Missing required fen/cp/wdl keys")
+            if idx == 0:
+                g = obj.get("game")
+                if isinstance(g, str) and "-" in g:
+                    first_prefix = g.split("-", 1)[0].encode("utf-8")
+        return True, first_prefix
+    except Exception as e:
+        print(f"[VPS Sync] Warning: JSONL validation failed for {fname} from {host} ({e}); keeping remote file intact.", flush=True)
+        return False, None
+
+
+def download_tar_batch_paced(host: str, remote_paths: list[str]) -> dict[str, bytes] | None:
+    """Archive a batch of remote chunks in-memory (.tar.gz) and stream MTU-safe 1 KB slices over SSH."""
+    if not remote_paths:
+        return {}
+    prefix_cmd = "taskset -c 1,2,3 ionice -c 3 nice -n 19" if "YOUR_VPS_IP" in host else "ionice -c 3 nice -n 19"
+    paths_literal = "[" + ",".join(repr(p) for p in remote_paths) + "]"
+    remote_py = (
+        "import io, os, sys, tarfile, time; "
+        "buf = io.BytesIO(); "
+        "tar = tarfile.open(fileobj=buf, mode='w:gz', compresslevel=6); "
+        f"[tar.add(p, arcname=os.path.basename(p)) for p in {paths_literal} if os.path.exists(p)]; "
+        "tar.close(); "
+        "d = buf.getvalue(); "
+        "[(sys.stdout.buffer.write(d[i:i+1024]), sys.stdout.buffer.flush(), time.sleep(0.001)) "
+        "for i in range(0, len(d), 1024)]"
+    )
+    try:
+        dl_proc = subprocess.run(
+            ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, f"{prefix_cmd} python3 -c \"{remote_py}\""],
+            capture_output=True,
+            timeout=360,
+        )
+    except subprocess.TimeoutExpired:
+        print(f"[VPS Sync] Warning: SSH timeout after 360s pulling batch of {len(remote_paths)} from {host}", flush=True)
+        return None
+    if dl_proc.returncode != 0 or not dl_proc.stdout:
+        print(f"[VPS Sync] Warning: failed batch pull from {host}: {dl_proc.stderr.decode(errors='replace')}", flush=True)
+        return None
+    try:
+        out: dict[str, bytes] = {}
+        with tarfile.open(fileobj=io.BytesIO(dl_proc.stdout), mode="r:gz") as tar:
+            for member in tar.getmembers():
+                if member.isfile():
+                    f = tar.extractfile(member)
+                    if f is not None:
+                        out[os.path.basename(member.name)] = f.read()
+        return out
+    except Exception as e:
+        print(f"[VPS Sync] Warning: tar.gz decompress/extract failed for batch from {host}: {e}", flush=True)
         return None
 
 
@@ -196,7 +310,7 @@ def stage_sprt_assets(
 
     is_single_core = "YOUR_SINGLE_CORE_VPS_IP" in host
     cpu_affinity = "0" if is_single_core else "1 2 3"
-    concurrency = 1 if is_single_core else 2
+    concurrency = 1 if is_single_core else 3
     tc_arg = tc_override if tc_override else ("inf nodes=15000" if is_single_core else "8+0.08")
     dev_name = Path(model_paths[0]).name if len(model_paths) >= 1 else "mahix_nnue_scratch_gen5.bin"
     base_name = Path(model_paths[1]).name if len(model_paths) >= 2 else dev_name
@@ -254,10 +368,53 @@ def stop_and_finalize(host: str) -> None:
     print(res.stdout or res.stderr, flush=True)
 
 
-def sync_once(host: str, local_out: Path, gdrive_dir: Path | None = None) -> int:
+def _append_chunk_with_dedup(
+    fname: str,
+    host: str,
+    raw_jsonl: bytes,
+    ms_prefix: bytes | None,
+    local_out: Path,
+    gdrive_dir: Path | None,
+    seen_prefixes: set[bytes] | None,
+    append_lock: threading.Lock | None,
+) -> bool:
+    """Append a validated chunk atomically (skipping duplicate prefixes); returns True if appended."""
+    target_out = _resolve_target_out(fname, local_out)
+    raw_bytes_out = raw_jsonl if raw_jsonl.endswith(b"\n") else raw_jsonl + b"\n"
+    lock_ctx = append_lock if append_lock is not None else threading.Lock()
+    with lock_ctx:
+        if seen_prefixes is not None and ms_prefix is not None and ms_prefix in seen_prefixes:
+            print(
+                f"[VPS Sync] Skipping already-merged duplicate chunk {fname} "
+                f"(prefix={ms_prefix.decode(errors='replace')}) from {host}.",
+                flush=True,
+            )
+            return False
+        target_out.parent.mkdir(parents=True, exist_ok=True)
+        with open(target_out, "ab") as dst:
+            dst.write(raw_bytes_out)
+        if gdrive_dir is not None:
+            gdrive_dir.mkdir(parents=True, exist_ok=True)
+            (gdrive_dir / fname).write_bytes(raw_bytes_out)
+        if seen_prefixes is not None and ms_prefix is not None:
+            seen_prefixes.add(ms_prefix)
+    print(
+        f"[VPS Sync] Merged {fname} ({len(raw_bytes_out) / 1024:.1f} KB) into {target_out.name} from {host}.",
+        flush=True,
+    )
+    return True
+
+
+def sync_once(
+    host: str,
+    local_out: Path,
+    gdrive_dir: Path | None = None,
+    seen_prefixes: set[bytes] | None = None,
+    append_lock: threading.Lock | None = None,
+) -> int:
     res = run_ssh(
         host,
-        "ls -1 ~/mahix_vps_worker/chunks/gen*_vps_*.jsonl 2>/dev/null | head -n 8 || true",
+        "ls -1 ~/mahix_vps_worker/chunks/gen*_vps_*.jsonl 2>/dev/null | head -n 16 || true",
         check=False,
     )
     files = [line.strip() for line in res.stdout.splitlines() if line.strip().endswith(".jsonl")]
@@ -265,51 +422,177 @@ def sync_once(host: str, local_out: Path, gdrive_dir: Path | None = None) -> int
         return 0
 
     local_out.parent.mkdir(parents=True, exist_ok=True)
-    tmp_dir = local_out.parent / ".vps_tmp"
-    tmp_dir.mkdir(parents=True, exist_ok=True)
 
     pulled = 0
     for remote_path in files:
         fname = os.path.basename(remote_path)
-        local_chunk = tmp_dir / fname
         print(f"[VPS Sync] Pulling completed chunk {fname} from {host} (MTU-safe gzipped over SSH)...", flush=True)
         raw_jsonl = download_gzip_bytes_paced(host, remote_path)
         if raw_jsonl is None:
             continue
 
-        # Validate full JSONL integrity on every non-empty line BEFORE merging or deleting the remote chunk
-        try:
-            decoded_lines = [ln for ln in raw_jsonl.decode("utf-8").splitlines() if ln.strip()]
-            if not decoded_lines:
-                print(f"[VPS Sync] Warning: empty chunk {fname} on {host}; skipping remote delete.", flush=True)
-                continue
-            for ln in decoded_lines:
-                obj = json.loads(ln)
-                if "fen" not in obj or "cp" not in obj or "wdl" not in obj:
-                    raise ValueError("Missing required fen/cp/wdl keys")
-        except Exception as e:
-            print(f"[VPS Sync] Warning: JSONL validation failed for {fname} from {host} ({e}); keeping remote file intact.", flush=True)
+        ok, ms_prefix = _validate_chunk_bytes(fname, host, raw_jsonl)
+        if not ok:
             continue
 
-        local_chunk.write_bytes(raw_jsonl)
-
-        with open(local_chunk, "rb") as src, open(local_out, "ab") as dst:
-            shutil.copyfileobj(src, dst)
-
-        if gdrive_dir is not None:
-            gdrive_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(local_chunk, gdrive_dir / fname)
-
-        local_chunk.unlink(missing_ok=True)
-        run_ssh(host, f"rm -f {remote_path}", check=False)
-        pulled += 1
-        print(
-            f"[VPS Sync] Merged {fname} ({len(raw_jsonl) / 1024:.1f} KB) into {local_out.name} "
-            f"and deleted remote copy on {host}.",
-            flush=True,
+        _append_chunk_with_dedup(
+            fname=fname,
+            host=host,
+            raw_jsonl=raw_jsonl,
+            ms_prefix=ms_prefix,
+            local_out=local_out,
+            gdrive_dir=gdrive_dir,
+            seen_prefixes=seen_prefixes,
+            append_lock=append_lock,
         )
+        run_ssh(host, f"rm -f {shlex.quote(remote_path)}", check=False)
+        pulled += 1
 
     return pulled
+
+
+def drain_all_parallel(hosts: list[str], local_out: Path, gdrive_dir: Path | None = None) -> None:
+    """Drain all completed .jsonl chunks sequentially (1 SSH stream at a time) via interleaved small tar.gz batches."""
+    gen6_path = local_out.parent / "gen6_vps.jsonl"
+    gen7_path = local_out.parent / "gen7_vps.jsonl"
+    print("[VPS Drain] Scanning local JSONL archives for existing chunk prefixes...", flush=True)
+    seen_prefixes = _collect_seen_chunk_prefixes(gen6_path, gen7_path)
+    print(f"[VPS Drain] Indexed {len(seen_prefixes):,} existing chunk prefixes.", flush=True)
+    append_lock = threading.Lock()
+
+    skipped: dict[str, set[str]] = {h: set() for h in hosts}
+    counts: dict[str, int] = {h: 0 for h in hosts}
+    consec_fail: dict[str, int] = {h: 0 for h in hosts}
+    done: dict[str, bool] = {h: False for h in hosts}
+
+    def _pull_one_batch(host: str, batch_size: int) -> None:
+        if done[host]:
+            return
+        res = None
+        for attempt in range(12):
+            try:
+                res = run_ssh(
+                    host,
+                    "ls -1 ~/mahix_vps_worker/chunks/gen*_vps_*.jsonl 2>/dev/null || true",
+                    check=False,
+                    timeout=60,
+                )
+                if res.returncode == 0:
+                    break
+                print(
+                    f"[VPS Drain] SSH ls failed on {host} (rc={res.returncode}, attempt {attempt + 1}/12); "
+                    "sleeping 15s for VPN/network recovery...",
+                    flush=True,
+                )
+            except Exception as e:
+                print(
+                    f"[VPS Drain] SSH ls failed on {host} ({e}, attempt {attempt + 1}/12); "
+                    "sleeping 15s for VPN/network recovery...",
+                    flush=True,
+                )
+                res = None
+            time.sleep(15)
+        if res is None or res.returncode != 0:
+            done[host] = True
+            return
+
+        files = [
+            line.strip()
+            for line in res.stdout.splitlines()
+            if line.strip().endswith(".jsonl") and line.strip() not in skipped[host]
+        ]
+        if not files:
+            done[host] = True
+            return
+
+        batch = files[:batch_size]
+        print(
+            f"[VPS Drain] Fetching batch of {len(batch)}/{len(files)} chunks from {host}...",
+            flush=True,
+        )
+        extracted = None if "YOUR_SINGLE_CORE_VPS_IP" in host else download_tar_batch_paced(host, batch)
+        if extracted is None:
+            if "YOUR_SINGLE_CORE_VPS_IP" not in host:
+                print(
+                    f"[VPS Drain] Batch timeout/fail on {host} ({len(batch)} files); falling back to single-file gzip...",
+                    flush=True,
+                )
+            extracted = {}
+            for rp in batch:
+                fn = os.path.basename(rp)
+                single = download_gzip_bytes_paced(host, rp)
+                if single is not None:
+                    extracted[fn] = single
+
+        remote_paths_ok: list[str] = []
+        for remote_path in batch:
+            fname = os.path.basename(remote_path)
+            if fname not in extracted:
+                continue
+            raw_jsonl = extracted[fname]
+            ok, ms_prefix = _validate_chunk_bytes(fname, host, raw_jsonl)
+            if not ok:
+                skipped[host].add(remote_path)
+                continue
+            _append_chunk_with_dedup(
+                fname=fname,
+                host=host,
+                raw_jsonl=raw_jsonl,
+                ms_prefix=ms_prefix,
+                local_out=local_out,
+                gdrive_dir=gdrive_dir,
+                seen_prefixes=seen_prefixes,
+                append_lock=append_lock,
+            )
+            remote_paths_ok.append(remote_path)
+
+        if remote_paths_ok:
+            rm_cmd = "rm -f " + " ".join(shlex.quote(p) for p in remote_paths_ok)
+            try:
+                run_ssh(host, rm_cmd, check=False, timeout=90)
+            except Exception as e:
+                print(
+                    f"[VPS Drain] Warning: remote rm failed on {host} (safe: prefix dedup active): {e}",
+                    flush=True,
+                )
+            counts[host] += len(remote_paths_ok)
+            consec_fail[host] = 0
+            print(
+                f"[VPS Drain] Deleted {len(remote_paths_ok)} verified chunks from {host} "
+                f"(cumulative drained from {host}: {counts[host]}).",
+                flush=True,
+            )
+        else:
+            time.sleep(15)
+            consec_fail[host] += 1
+            if consec_fail[host] >= 10:
+                print(f"[VPS Drain] Giving up on {host} after 10 consecutive empty/failed batches.", flush=True)
+                done[host] = True
+
+    vps1_hosts = [h for h in hosts if "YOUR_VPS_IP" in h]
+    other_hosts = [h for h in hosts if h not in vps1_hosts]
+
+    # Phase 1: Pull 1 fast 3-file batch from VPS 2 (~45s) for immediate proof of life
+    for h in other_hosts:
+        _pull_one_batch(h, 3)
+
+    # Phase 2: Pull 2 consecutive 2-file batches from VPS 1 to drop below 300 MB cap and unpause datagen
+    for h in vps1_hosts:
+        _pull_one_batch(h, 2)
+        if not done[h]:
+            _pull_one_batch(h, 2)
+
+    # Phase 3: Interleave small sequential batches until 0 chunks remain across all hosts
+    ordered_hosts = other_hosts + vps1_hosts
+    while not all(done.values()):
+        for h in ordered_hosts:
+            if done[h]:
+                continue
+            bs = 2 if h in vps1_hosts else 3
+            _pull_one_batch(h, bs)
+
+    for h in hosts:
+        print(f"[VPS Drain] Finished {h}: drained {counts[h]} chunks.", flush=True)
 
 
 class DistributedRescoreCoordinator:
@@ -488,7 +771,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Deploy and sync resource-capped Mahix Gen-4 & Rescore VPS workers.")
     parser.add_argument(
         "--host",
-        default="root@YOUR_VPS_IP,root@YOUR_SINGLE_CORE_VPS_IP",
+        default="root@YOUR_VPS_IP",
         help="Comma-separated SSH user@host list for VPS nodes",
     )
     parser.add_argument("--deploy", action="store_true", help="Deploy C++ source, Gen-3 weights, compile, and start worker on VPS")
@@ -500,6 +783,7 @@ def main() -> None:
     parser.add_argument("--upload-dev-only", action="store_true", help="Only upload the first model in --stage-sprt")
     parser.add_argument("--dev-uci-opts", default="", help="Extra UCI option.X=Y flags for Mahix_Dev in --stage-sprt")
     parser.add_argument("--sync-loop", action="store_true", help="Continuously coordinate depth-7 rescore and pull Gen-4 chunks")
+    parser.add_argument("--drain-all", action="store_true", help="Drain all completed chunks across all hosts in parallel tar.gz batches")
     parser.add_argument("--no-rescore", action="store_true", help="Skip gen2.jsonl depth-7 re-scoring feeder")
     parser.add_argument("--interval", type=int, default=60, help="Seconds between chunk polls in --sync-loop")
     parser.add_argument(
@@ -526,7 +810,7 @@ def main() -> None:
     gdrive_dir = Path(args.gdrive_local_dir) if args.gdrive_local_dir else None
     rescorer = (
         None
-        if (args.no_rescore or args.stop or args.stage_sprt is not None)
+        if (args.no_rescore or args.stop or args.stage_sprt is not None or args.drain_all)
         else DistributedRescoreCoordinator(Path(args.rescore_src), Path(args.rescore_out), chunk_lines=50000)
     )
 
@@ -550,6 +834,10 @@ def main() -> None:
                 upload_dev_only=args.upload_dev_only,
                 dev_uci_opts=args.dev_uci_opts,
             )
+        return
+
+    if args.drain_all:
+        drain_all_parallel(hosts, local_out, gdrive_dir)
         return
 
     if args.sync_loop:

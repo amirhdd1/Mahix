@@ -37,15 +37,24 @@ REJECTED_DEV_MOVERS = frozenset(
 )
 
 
-def is_trusted_tactical_or_gen5_mover(mover_name: str, game_date: str, source_file: str = "") -> bool:
-    """Return True if the mover is a certified/non-regressed Gen-5+ engine or Mahix_Tactical."""
+def is_trusted_tactical_or_gen5_mover(
+    mover_name: str,
+    game_date: str,
+    source_file: str = "",
+    min_trusted_gen: int = 5,
+) -> bool:
+    """Return True if the mover meets or exceeds `min_trusted_gen` (5 or 6)."""
     if mover_name in REJECTED_DEV_MOVERS:
         return False
-    # Exclude failed v1 CorrHist dev moves & Gen-4 Mahix_Base moves from Gen-5 vs Gen-4 SPRT
+    # Exclude failed v1 CorrHist dev moves & older Mahix_Base moves from SPRTs
     if "corrhist_v1" in source_file and mover_name == "Mahix_CorrHist":
         return False
     if "gen5_vs_gen4" in source_file and mover_name == "Mahix_Base":
         return False
+    if "gen6_vs_gen5" in source_file and mover_name == "Mahix_Base":
+        return False
+    if min_trusted_gen >= 6:
+        return game_date >= "2026.11.13" and mover_name.startswith("Mahix")
     if mover_name == "Mahix_Tactical":
         return True
     # From 2026.11.09 onward, certified Mahix_* SPRT / Ladder binaries use Gen-5+ (MNN7-128 / MNN7-256)
@@ -89,6 +98,7 @@ def extract_and_rescore_pgns(
     rescore_threads: int = 10,
     seed: int = 42,
     preserve_only: bool = False,
+    min_trusted_gen: int = 5,
 ) -> dict[str, int]:
     rng = random.Random(seed)
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
@@ -162,7 +172,9 @@ def extract_and_rescore_pgns(
                                 cp_w, dep, is_extreme = parse_pgn_comment_eval(next_node.comment, mover_color)
                                 if is_extreme:
                                     continue
-                                trusted = is_trusted_tactical_or_gen5_mover(mover_name, game_date, src_fname)
+                                trusted = is_trusted_tactical_or_gen5_mover(
+                                    mover_name, game_date, src_fname, min_trusted_gen=min_trusted_gen
+                                )
                                 if trusted and cp_w is not None and dep is not None and dep >= rescore_depth:
                                     candidates.append((ply_idx, fen_before, cp_w, dep, True))
                                 elif not preserve_only:
@@ -176,7 +188,7 @@ def extract_and_rescore_pgns(
                     continue
                 seen_games.add(game_sig)
                 games_count += 1
-                game_id_str = f"pgn6-{games_count}"
+                game_id_str = f"{out_jsonl.stem}-{games_count}"
 
                 if len(candidates) > max_per_game:
                     sampled = sorted(rng.sample(candidates, max_per_game), key=lambda x: x[0])
@@ -299,6 +311,13 @@ def main() -> None:
         action="store_true",
         help="Only extract trusted Gen-5+ in-game evaluations with depth >= --depth (zero local C++ rescore CPU)",
     )
+    parser.add_argument(
+        "--min-trusted-gen",
+        type=int,
+        default=5,
+        choices=[5, 6],
+        help="Minimum trusted generation whose in-game depth >= --depth evals are preserved (5 or 6)",
+    )
     args = parser.parse_args()
 
     stats = extract_and_rescore_pgns(
@@ -311,6 +330,7 @@ def main() -> None:
         rescore_depth=args.depth,
         rescore_threads=args.threads,
         preserve_only=args.preserve_only,
+        min_trusted_gen=args.min_trusted_gen,
     )
     print(
         f"[PGN -> JSONL Complete] Games: {stats['games']:,} | "

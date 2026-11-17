@@ -79,6 +79,32 @@ class TestEncoderParity(unittest.TestCase):
         )
         self.assertAlmostEqual(infer_file_generation_weight("data/selfplay/gen3_vps.jsonl", all_files, 0.6), 0.6)
 
+        gen7_files = [
+            "data/selfplay/gen7_pgn_clash_depth9.jsonl",
+            "data/selfplay/gen7_vps.jsonl",
+            "data/selfplay/gen6_pgn_clash_depth9.jsonl",
+            "data/selfplay/gen6_vps.jsonl",
+            "data/selfplay/gen6_local.jsonl",
+            "data/selfplay/gen5_pgn_clash_rescored.jsonl",
+            "data/selfplay/gen5_vps_tactical.jsonl",
+        ]
+        expected_gen7 = {
+            "data/selfplay/gen7_pgn_clash_depth9.jsonl": 1.50,
+            "data/selfplay/gen7_vps.jsonl": 1.00,
+            "data/selfplay/gen6_pgn_clash_depth9.jsonl": 1.00,
+            "data/selfplay/gen6_vps.jsonl": 0.65,
+            "data/selfplay/gen6_local.jsonl": 0.65,
+            "data/selfplay/gen5_pgn_clash_rescored.jsonl": 0.50,
+            "data/selfplay/gen5_vps_tactical.jsonl": 0.35,
+        }
+        for path, exp_w in expected_gen7.items():
+            self.assertAlmostEqual(
+                infer_file_generation_weight(path, gen7_files, old_gen_weight=0.35, prev_gen_weight=0.65),
+                exp_w,
+                places=6,
+                msg=f"Unexpected Gen-7 weight for {path}",
+            )
+
         dll_path = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
         if not os.path.exists(dll_path):
             self.skipTest("Native DLL not found")

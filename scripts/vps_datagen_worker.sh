@@ -56,20 +56,17 @@ else
     RUN_PREFIX="ionice -c 3 nice -n 19"
 fi
 
-echo "[VPS Worker] Starting resource-capped Gen-7 pure k=256 + Phase-11 worker loop (${RUN_PREFIX}, ${THREADS} thread(s), ${GAMES_PER_CHUNK} games/chunk)..."
+echo "[VPS Worker] Starting resource-capped Gen-8 pure k=256 + Phase-11 worker loop (${RUN_PREFIX}, ${THREADS} thread(s), ${GAMES_PER_CHUNK} games/chunk)..."
 
 # Stop any SPRT/Round-Robin service before starting datagen
 systemctl stop mahix-sprt.service 2>/dev/null || true
 
-# Ensure mahix_gen6_k256_master.bin points to the 3.2 MB k=256 Gen-6 model (never stale earlier generations)
-if [ -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" ]; then
-    GEN6_BYTES=$(wc -c < "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" | tr -d ' ')
-    if [ "${GEN6_BYTES}" -gt 3000000 ]; then
-        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" "${WORKDIR}/models/mahix_gen6_k256_master.bin"
-        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" "${WORKDIR}/models/mahix_gen6_master.bin"
-        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" "${WORKDIR}/models/mahix_gen5_k256_master.bin"
-        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" "${WORKDIR}/models/mahix_gen5_master.bin"
-        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen5.bin"
+# Ensure mahix_gen7_k256_master.bin points to the 3.2 MB k=256 Gen-7 model
+if [ -f "${WORKDIR}/models/mahix_nnue_scratch_gen7.bin" ]; then
+    GEN7_BYTES=$(wc -c < "${WORKDIR}/models/mahix_nnue_scratch_gen7.bin" | tr -d ' ')
+    if [ "${GEN7_BYTES}" -gt 3000000 ]; then
+        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen7.bin" "${WORKDIR}/models/mahix_gen7_k256_master.bin"
+        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen7.bin" "${WORKDIR}/models/mahix_gen7_master.bin"
     fi
 fi
 
@@ -111,21 +108,20 @@ while true; do
         continue
     fi
 
-    # Priority 2: Generate new Gen-7 self-play data using 100% pure Gen-6 (k=256) + Phase 11 search
+    # Priority 2: Generate new Gen-8 self-play data using 100% pure Gen-7 (k=256) + Phase 11 search
     CHUNK_IDX=$(( CHUNK_IDX + 1 ))
-    if [ -f "${WORKDIR}/models/mahix_gen6_k256_master.bin" ]; then
-        cp -f "${WORKDIR}/models/mahix_gen6_k256_master.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen6.bin"
-        cp -f "${WORKDIR}/models/mahix_gen6_k256_master.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen5.bin"
+    if [ -f "${WORKDIR}/models/mahix_gen7_k256_master.bin" ]; then
+        cp -f "${WORKDIR}/models/mahix_gen7_k256_master.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen7.bin"
     fi
 
     TS=$(date +%Y%m%d_%H%M%S)_$$_${CHUNK_IDX}
-    TMP_FILE="${WORKDIR}/chunks/gen7_vps_k256p11_${TS}.jsonl.tmp"
-    OUT_FILE="${WORKDIR}/chunks/gen7_vps_k256p11_${TS}.jsonl"
+    TMP_FILE="${WORKDIR}/chunks/gen8_vps_k256p11_${TS}.jsonl.tmp"
+    OUT_FILE="${WORKDIR}/chunks/gen8_vps_k256p11_${TS}.jsonl"
 
-    echo "[VPS Worker] Generating Gen-7 chunk ${TS} [profile=gen6_k256_phase11] (${GAMES_PER_CHUNK} games, ${NODES_PER_MOVE} nodes/move, ${THREADS} thread(s))..."
+    echo "[VPS Worker] Generating Gen-8 chunk ${TS} [profile=gen7_k256_phase11] (${GAMES_PER_CHUNK} games, ${NODES_PER_MOVE} nodes/move, ${THREADS} thread(s))..."
     ${RUN_PREFIX} ./mahix_uci datagen "${GAMES_PER_CHUNK}" "${NODES_PER_MOVE}" "${THREADS}" "${TMP_FILE}" data/openings/datagen_balanced.epd
     mv "${TMP_FILE}" "${OUT_FILE}"
-    echo "[VPS Worker] Completed Gen-7 chunk: ${OUT_FILE} ($(du -h "${OUT_FILE}" | awk '{print $1}'))"
+    echo "[VPS Worker] Completed Gen-8 chunk: ${OUT_FILE} ($(du -h "${OUT_FILE}" | awk '{print $1}'))"
 
     if [ -n "${GDRIVE_REMOTE}" ] && command -v rclone >/dev/null 2>&1; then
         echo "[VPS Worker] Uploading ${OUT_FILE} to ${GDRIVE_REMOTE} and deleting local copy..."

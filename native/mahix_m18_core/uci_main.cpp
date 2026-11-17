@@ -95,6 +95,7 @@ uint64_t run_perft(Position& pos, int depth) {
 
 std::string find_default_nnue(const char* argv0) {
     std::vector<std::string> rel_candidates = {
+        "models/mahix_nnue_scratch_gen7.bin",
         "models/mahix_nnue_scratch_gen6.bin",
         "models/mahix_nnue_scratch_gen5.bin",
         "models/mahix_nnue_scratch_gen4.bin",

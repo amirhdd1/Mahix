@@ -209,8 +209,9 @@ def infer_file_generation_weight(
 ) -> float:
     """
     Dynamic `gen<N>` sliding-window weighting:
-    - High-depth tournament PGN clashes (`*pgn_clash*`, `*rr_gen*`): `w = 1.50`
-    - Latest generation `gen<max_gen>` chunks (`gen6_vps`, `gen6_local`, etc.): `w = 1.00`
+    - High-depth tournament PGN clashes (`*pgn_clash*`, `*rr_gen*`):
+      `1.50` for latest `max_gen`, `1.00` for `max_gen - 1`, `0.50` for `<= max_gen - 2`
+    - Latest generation `gen<max_gen>` chunks (`gen7_vps`, `gen6_vps`, etc.): `w = 1.00`
       (`0.75` for un-rescored specialist diversity when `eff_gen == max_gen`)
     - Previous generation `gen<max_gen - 1>` (or rescored by `gen<max_gen - 1>`):
       `prev_gen_weight` if specified, else `0.65` when `max_gen >= 6`, `0.75` when `max_gen == 5`, else `old_gen_weight`
@@ -218,10 +219,6 @@ def infer_file_generation_weight(
     - Older un-rescored generations (`gen<max_gen - 2>` and below): `w = old_gen_weight` (`0.35` default for Gen-6+)
     """
     bname = os.path.basename(path).lower()
-    if bname in ("gen6_vps.jsonl", "gen6_local.jsonl"):
-        return 1.00
-    if bname == "gen6_pgn_clash_depth9.jsonl" or "pgn_clash" in bname or "rr_gen" in bname:
-        return 1.50
 
     all_gens: List[int] = []
     for p in all_paths:
@@ -237,6 +234,13 @@ def infer_file_generation_weight(
     max_gen = max(all_gens) if all_gens else None
     p_gen, r_gen = _parse_file_gen(bname)
     eff_gen = r_gen if r_gen is not None else p_gen
+
+    if "pgn_clash" in bname or "rr_gen" in bname:
+        if max_gen is None or eff_gen is None or eff_gen >= max_gen:
+            return 1.50
+        if eff_gen == max_gen - 1:
+            return 1.00
+        return 0.50
 
     if max_gen is None:
         return 1.0

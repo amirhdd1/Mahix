@@ -26,7 +26,6 @@ ENGINES = [
 
 HOSTS = [
     ("VPS 1 (tc=8+0.08, c=2)", "root@YOUR_VPS_IP"),
-    ("VPS 2 (nodes=15000, c=1)", "root@YOUR_SINGLE_CORE_VPS_IP"),
 ]
 
 
