@@ -1199,20 +1199,10 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         }
     }
 
-    Move moves[256];
-    int num_moves = pos.generate_legal_moves_buf(moves, false);
-    if (num_moves == 0) {
-        if (in_check) return -MATE_SCORE + ply;
-        return 0; // Stalemate
-    }
-    if (pos.halfmove_clock() >= 100) {
-        return 0;
-    }
-
-    // ProbCut: shallow tactical verification search to prune obvious blowouts early
+    // ProbCut: shallow tactical verification search BEFORE full move generation
     if (!is_pv_node && !in_check && excluded_move.is_null() && depth >= 5 && has_static_eval && std::abs(beta) < TB_WIN_IN_MAX_PLY) {
         int probcut_beta = std::min(TB_WIN_IN_MAX_PLY - 1, beta + 185 - 45 * (improving ? 1 : 0));
-        if (!(tt_hit && tt_entry.depth >= depth - 3 && tt_val != VALUE_NONE && tt_val < probcut_beta)) {
+        if (!(tt_hit && tt_entry.depth >= depth - 3 && tt_val != VALUE_NONE && tt_val < probcut_beta && tt_entry.flag != FLAG_LOWERBOUND)) {
             int pc_see_thresh = std::max(0, probcut_beta - static_eval);
             Color them = ~us;
             int max_victim_val = 0;
@@ -1225,17 +1215,16 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
                 max_victim_val = std::max(max_victim_val, VICTIM_SCORES[QUEEN] - VICTIM_SCORES[PAWN] + max_victim_val);
             }
             if (static_eval + max_victim_val >= probcut_beta) {
-                Move pc_moves[256];
-                int pc_scores[256];
+                Move pc_moves[128];
+                int pc_scores[128];
+                int num_pc_raw = pos.generate_legal_moves_buf(pc_moves, true);
                 int num_pc = 0;
-                for (int i = 0; i < num_moves; ++i) {
-                    Move pm = moves[i];
-                    if (pm.type() == PROMOTION && pm.promotion() != QUEEN) continue;
+                for (int i = 0; i < num_pc_raw && num_pc < 128; ++i) {
+                    Move pm = pc_moves[i];
                     Piece target_p = pos.piece_at(pm.to());
                     bool is_cap = (target_p != NO_PIECE || pm.type() == EN_PASSANT);
-                    if (!is_cap && pm.type() != PROMOTION) continue;
                     PieceType victim_t = (pm.type() == EN_PASSANT) ? PAWN : ((target_p != NO_PIECE) ? piece_type(target_p) : NO_PIECE_TYPE);
-                    int max_gain = (target_p != NO_PIECE || pm.type() == EN_PASSANT) ? VICTIM_SCORES[victim_t] : 0;
+                    int max_gain = is_cap ? VICTIM_SCORES[victim_t] : 0;
                     if (pm.type() == PROMOTION) {
                         max_gain += VICTIM_SCORES[QUEEN] - VICTIM_SCORES[PAWN];
                     }
@@ -1299,51 +1288,306 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         }
     }
 
-    Square opp_k = pos.king_square(~us);
-    Bitboard occ_all = pos.all_pieces();
-    Bitboard b_chk = Bitboards::bishop_attacks(opp_k, occ_all);
-    Bitboard r_chk = Bitboards::rook_attacks(opp_k, occ_all);
-    const Bitboard check_sq[7] = {
-        0ULL,
-        Bitboards::pawn_attacks(~us, opp_k),
-        Bitboards::knight_attacks(opp_k),
-        b_chk,
-        r_chk,
-        b_chk | r_chk,
-        0ULL
+    const Square opp_k = pos.king_square(~us);
+    const Bitboard occ_all = pos.all_pieces();
+    const Bitboard rq_us = pos.pieces(ROOK, us) | pos.pieces(QUEEN, us);
+    const Bitboard bq_us = pos.pieces(BISHOP, us) | pos.pieces(QUEEN, us);
+    Bitboard check_sq[7] = {0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL};
+    Bitboard dc_candidates = 0ULL;
+    bool check_info_ready = false;
+
+    auto ensure_check_info = [&]() {
+        if (check_info_ready) return;
+        check_info_ready = true;
+        Bitboard b_chk = Bitboards::bishop_attacks(opp_k, occ_all);
+        Bitboard r_chk = Bitboards::rook_attacks(opp_k, occ_all);
+        check_sq[PAWN]   = Bitboards::pawn_attacks(~us, opp_k);
+        check_sq[KNIGHT] = Bitboards::knight_attacks(opp_k);
+        check_sq[BISHOP] = b_chk;
+        check_sq[ROOK]   = r_chk;
+        check_sq[QUEEN]  = b_chk | r_chk;
+
+        Bitboard r_blockers = r_chk & pos.pieces(us);
+        while (r_blockers) {
+            Square bsq = pop_lsb(r_blockers);
+            if (Bitboards::rook_attacks(opp_k, occ_all ^ square_bb(bsq)) & rq_us) {
+                dc_candidates |= square_bb(bsq);
+            }
+        }
+        Bitboard b_blockers = b_chk & pos.pieces(us);
+        while (b_blockers) {
+            Square bsq = pop_lsb(b_blockers);
+            if (Bitboards::bishop_attacks(opp_k, occ_all ^ square_bb(bsq)) & bq_us) {
+                dc_candidates |= square_bb(bsq);
+            }
+        }
     };
 
-    Bitboard rq_us = pos.pieces(ROOK, us) | pos.pieces(QUEEN, us);
-    Bitboard bq_us = pos.pieces(BISHOP, us) | pos.pieces(QUEEN, us);
-    Bitboard dc_candidates = 0ULL;
-    Bitboard r_blockers = r_chk & pos.pieces(us);
-    while (r_blockers) {
-        Square bsq = pop_lsb(r_blockers);
-        if (Bitboards::rook_attacks(opp_k, occ_all ^ square_bb(bsq)) & rq_us) {
-            dc_candidates |= square_bb(bsq);
+    Move moves[256];
+    int move_scores[256];
+    uint8_t move_needs_see[256];
+    Move bad_caps[128];
+    int bad_cap_scores[128];
+    int num_bad_caps = 0;
+    int bad_cap_idx = 0;
+
+    enum PickStage : uint8_t {
+        PICK_EVASION_TT = 0,
+        PICK_EVASIONS,
+        PICK_TT,
+        PICK_GEN_CAPS,
+        PICK_GOOD_CAPS,
+        PICK_REFUTATIONS,
+        PICK_GEN_QUIETS,
+        PICK_QUIETS,
+        PICK_BAD_CAPS,
+        PICK_DONE
+    };
+
+    int move_count = 0;
+    int move_idx = 0;
+    bool evasion_scored = false;
+    bool had_any_legal_move = !excluded_move.is_null();
+    bool tt_move_legal = false;
+    PickStage stage = in_check ? PICK_EVASION_TT : PICK_TT;
+
+    if (in_check) {
+        move_count = pos.generate_legal_moves_buf(moves, false);
+        if (move_count == 0) {
+            return -MATE_SCORE + ply;
         }
-    }
-    Bitboard b_blockers = b_chk & pos.pieces(us);
-    while (b_blockers) {
-        Square bsq = pop_lsb(b_blockers);
-        if (Bitboards::bishop_attacks(opp_k, occ_all ^ square_bb(bsq)) & bq_us) {
-            dc_candidates |= square_bb(bsq);
+        if (pos.halfmove_clock() >= 100) {
+            return 0;
+        }
+        had_any_legal_move = true;
+        if (!tt_move.is_null()) {
+            bool found_tt = false;
+            for (int i = 0; i < move_count; ++i) {
+                if (moves[i] == tt_move) {
+                    std::swap(moves[0], moves[i]);
+                    found_tt = true;
+                    break;
+                }
+            }
+            if (!found_tt) stage = PICK_EVASIONS;
+        } else {
+            stage = PICK_EVASIONS;
         }
     }
 
-    bool has_tt_first = false;
-    if (!tt_move.is_null()) {
-        for (int i = 0; i < num_moves; ++i) {
-            if (moves[i] == tt_move) {
-                std::swap(moves[0], moves[i]);
-                has_tt_first = true;
-                break;
+    Move ref_cands[3];
+    int ref_cand_scores[3] = {900000, 800000, 750000};
+    int ref_idx = 0;
+    Move refs_played[3];
+    int num_refs_played = 0;
+    if (!in_check) {
+        ref_cands[0] = (ply < MAX_PLY) ? m_killers[ply][0] : Move();
+        ref_cands[1] = (ply < MAX_PLY) ? m_killers[ply][1] : Move();
+        if (ply > 0 && ply < MAX_PLY) {
+            Move prev = m_move_stack[ply - 1];
+            Piece prev_pc = m_piece_stack[ply - 1];
+            if (!prev.is_null() && prev_pc != NO_PIECE) {
+                ref_cands[2] = m_countermoves[static_cast<int>(prev_pc) & 15][prev.to()];
             }
         }
     }
-    int move_scores[256];
-    uint8_t move_needs_see[256];
-    bool rest_scored = false;
+
+    auto next_staged_move = [&](Move& out_m, int& out_sc) -> bool {
+        while (true) {
+            switch (stage) {
+                case PICK_EVASION_TT: {
+                    stage = PICK_EVASIONS;
+                    move_idx = 1;
+                    if (moves[0] != excluded_move) {
+                        tt_move_legal = true;
+                        out_m = moves[0];
+                        out_sc = 10000000;
+                        return true;
+                    }
+                    break;
+                }
+                case PICK_EVASIONS: {
+                    if (!evasion_scored) {
+                        ensure_check_info();
+                        for (int k = move_idx; k < move_count; ++k) {
+                            move_scores[k] = score_move_fast(pos, moves[k], ply, check_sq, move_needs_see[k]);
+                            if (move_needs_see[k] == 1) move_needs_see[k] = 4;
+                        }
+                        evasion_scored = true;
+                    }
+                    while (move_idx < move_count) {
+                        out_m = pick_next_move(pos, moves, move_scores, move_needs_see, move_idx, move_count, ply);
+                        out_sc = move_scores[move_idx];
+                        move_idx++;
+                        if (out_m == excluded_move) continue;
+                        return true;
+                    }
+                    stage = PICK_DONE;
+                    return false;
+                }
+                case PICK_TT: {
+                    stage = PICK_GEN_CAPS;
+                    if (!tt_move.is_null() && tt_move != excluded_move &&
+                        pos.is_pseudo_legal(tt_move) && pos.is_legal_pseudo(tt_move)) {
+                        had_any_legal_move = true;
+                        tt_move_legal = true;
+                        out_m = tt_move;
+                        out_sc = 10000000;
+                        return true;
+                    }
+                    break;
+                }
+                case PICK_GEN_CAPS: {
+                    int raw_caps = pos.generate_legal_moves_buf(moves, true);
+                    if (raw_caps > 0) had_any_legal_move = true;
+                    move_count = 0;
+                    move_idx = 0;
+                    for (int i = 0; i < raw_caps; ++i) {
+                        Move cm = moves[i];
+                        if (cm == tt_move || cm == excluded_move) continue;
+                        moves[move_count] = cm;
+                        move_scores[move_count] = score_move_fast(pos, cm, ply, check_sq, move_needs_see[move_count]);
+                        if (move_needs_see[move_count] == 1) move_needs_see[move_count] = 4;
+                        move_count++;
+                    }
+                    stage = PICK_GOOD_CAPS;
+                    break;
+                }
+                case PICK_GOOD_CAPS: {
+                    bool deferred_done = false;
+                    while (move_idx < move_count) {
+                        int best_j = move_idx;
+                        int best_sc = move_scores[move_idx];
+                        for (int j = move_idx + 1; j < move_count; ++j) {
+                            if (move_scores[j] > best_sc) {
+                                best_sc = move_scores[j];
+                                best_j = j;
+                            }
+                        }
+                        if (best_sc < 0) {
+                            deferred_done = true;
+                            break;
+                        }
+                        uint8_t ns = move_needs_see[best_j];
+                        if (ns != 0) {
+                            move_needs_see[best_j] = 0;
+                            Move cand = moves[best_j];
+                            int thresh = 0;
+                            if (ns == 3 || ns == 4) {
+                                Piece mv_p = pos.piece_at(cand.from());
+                                Piece tg_p = pos.piece_at(cand.to());
+                                PieceType vic_t = (cand.type() == EN_PASSANT) ? PAWN : piece_type(tg_p);
+                                int raw_ch = m_cap_history[static_cast<int>(mv_p) & 15][cand.to()][static_cast<int>(vic_t) & 7];
+                                thresh = -raw_ch / 32;
+                            }
+                            if (!see_ge(pos, cand, thresh)) {
+                                if (num_bad_caps < 128) {
+                                    bad_caps[num_bad_caps] = cand;
+                                    bad_cap_scores[num_bad_caps] = best_sc - 2500000;
+                                    num_bad_caps++;
+                                }
+                                if (best_j != move_idx) {
+                                    moves[best_j] = moves[move_idx];
+                                    move_scores[best_j] = move_scores[move_idx];
+                                    move_needs_see[best_j] = move_needs_see[move_idx];
+                                }
+                                move_idx++;
+                                continue;
+                            }
+                        }
+                        if (best_j != move_idx) {
+                            std::swap(moves[move_idx], moves[best_j]);
+                            std::swap(move_scores[move_idx], move_scores[best_j]);
+                            std::swap(move_needs_see[move_idx], move_needs_see[best_j]);
+                        }
+                        out_m = moves[move_idx];
+                        out_sc = move_scores[move_idx];
+                        move_idx++;
+                        return true;
+                    }
+                    if (deferred_done || move_idx >= move_count) {
+                        stage = PICK_REFUTATIONS;
+                    }
+                    break;
+                }
+                case PICK_REFUTATIONS: {
+                    while (ref_idx < 3) {
+                        Move rm = ref_cands[ref_idx];
+                        int rsc = ref_cand_scores[ref_idx];
+                        ref_idx++;
+                        if (rm.is_null() || rm == tt_move || rm == excluded_move) continue;
+                        if (rm.type() != NORMAL && rm.type() != CASTLING) continue;
+                        if (pos.piece_at(rm.to()) != NO_PIECE) continue;
+                        bool dup = false;
+                        for (int ri = 0; ri < num_refs_played; ++ri) {
+                            if (refs_played[ri] == rm) { dup = true; break; }
+                        }
+                        if (dup) continue;
+                        if (pos.is_pseudo_legal(rm) && pos.is_legal_pseudo(rm)) {
+                            had_any_legal_move = true;
+                            refs_played[num_refs_played++] = rm;
+                            out_m = rm;
+                            out_sc = rsc;
+                            return true;
+                        }
+                    }
+                    stage = PICK_GEN_QUIETS;
+                    break;
+                }
+                case PICK_GEN_QUIETS: {
+                    ensure_check_info();
+                    int raw_q = pos.generate_quiet_moves_buf(moves);
+                    if (raw_q > 0) had_any_legal_move = true;
+                    move_count = 0;
+                    move_idx = 0;
+                    for (int i = 0; i < raw_q; ++i) {
+                        Move qm = moves[i];
+                        if (qm == tt_move || qm == excluded_move) continue;
+                        bool dup = false;
+                        for (int ri = 0; ri < num_refs_played; ++ri) {
+                            if (refs_played[ri] == qm) { dup = true; break; }
+                        }
+                        if (dup) continue;
+                        moves[move_count] = qm;
+                        move_scores[move_count] = score_move_fast(pos, qm, ply, check_sq, move_needs_see[move_count]);
+                        move_count++;
+                    }
+                    stage = PICK_QUIETS;
+                    break;
+                }
+                case PICK_QUIETS: {
+                    if (move_idx < move_count) {
+                        out_m = pick_next_move(pos, moves, move_scores, move_needs_see, move_idx, move_count, ply);
+                        out_sc = move_scores[move_idx];
+                        move_idx++;
+                        return true;
+                    }
+                    stage = PICK_BAD_CAPS;
+                    break;
+                }
+                case PICK_BAD_CAPS: {
+                    if (bad_cap_idx < num_bad_caps) {
+                        int best_j = bad_cap_idx;
+                        for (int j = bad_cap_idx + 1; j < num_bad_caps; ++j) {
+                            if (bad_cap_scores[j] > bad_cap_scores[best_j]) best_j = j;
+                        }
+                        if (best_j != bad_cap_idx) {
+                            std::swap(bad_caps[bad_cap_idx], bad_caps[best_j]);
+                            std::swap(bad_cap_scores[bad_cap_idx], bad_cap_scores[best_j]);
+                        }
+                        out_m = bad_caps[bad_cap_idx];
+                        out_sc = bad_cap_scores[bad_cap_idx];
+                        bad_cap_idx++;
+                        return true;
+                    }
+                    stage = PICK_DONE;
+                    return false;
+                }
+                case PICK_DONE:
+                    return false;
+            }
+        }
+    };
 
     int best_score = -INF;
     Move best_move;
@@ -1360,24 +1604,9 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
     PieceType cap_victims[64];
     int num_caps = 0;
 
-    for (int m_idx = 0; m_idx < num_moves; ++m_idx) {
-        Move m;
-        int cur_move_score = 10000000;
-        if (m_idx == 0 && has_tt_first) {
-            m = moves[0];
-        } else {
-            if (!rest_scored) {
-                for (int k = m_idx; k < num_moves; ++k) {
-                    move_scores[k] = score_move_fast(pos, moves[k], ply, check_sq, move_needs_see[k]);
-                    if (move_needs_see[k] == 1) move_needs_see[k] = 4; // Enable -cap_h/32 threshold in main search only
-                }
-                rest_scored = true;
-            }
-            m = pick_next_move(pos, moves, move_scores, move_needs_see, m_idx, num_moves, ply);
-            cur_move_score = move_scores[m_idx];
-        }
-        if (m == excluded_move) continue;
-
+    Move m;
+    int cur_move_score = 10000000;
+    while (next_staged_move(m, cur_move_score)) {
         if (is_stopped()) return 0;
 
         Piece target_piece = pos.piece_at(m.to());
@@ -1386,17 +1615,21 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
 
         Piece mover = pos.piece_at(m.from());
         PieceType pt = piece_type(mover);
-        bool gives_chk = (check_sq[pt] & square_bb(m.to())) != 0;
-        if (!gives_chk && (dc_candidates & square_bb(m.from())) != 0) {
-            Bitboard occ_after = (occ_all ^ square_bb(m.from())) | square_bb(m.to());
-            gives_chk = ((Bitboards::rook_attacks(opp_k, occ_after) & rq_us) |
-                         (Bitboards::bishop_attacks(opp_k, occ_after) & bq_us)) != 0;
-        }
-
-        bool is_quiet = !is_capture && !is_promotion && !gives_chk;
+        bool gives_chk = false;
+        bool is_quiet = false;
         int combined_hist = 0;
-        if (is_quiet) {
-            combined_hist = m_history[us][m.from()][m.to()] + get_cont_history(ply, mover, m.to());
+        if (moves_searched > 0) {
+            ensure_check_info();
+            gives_chk = (check_sq[pt] & square_bb(m.to())) != 0;
+            if (!gives_chk && (dc_candidates & square_bb(m.from())) != 0) {
+                Bitboard occ_after = (occ_all ^ square_bb(m.from())) | square_bb(m.to());
+                gives_chk = ((Bitboards::rook_attacks(opp_k, occ_after) & rq_us) |
+                             (Bitboards::bishop_attacks(opp_k, occ_after) & bq_us)) != 0;
+            }
+            is_quiet = !is_capture && !is_promotion && !gives_chk;
+            if (is_quiet) {
+                combined_hist = m_history[us][m.from()][m.to()] + get_cont_history(ply, mover, m.to());
+            }
         }
 
         if (moves_searched > 0 && !is_pv_node && !in_check && best_score > -TB_WIN_IN_MAX_PLY) {
@@ -1505,7 +1738,8 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         } else {
             // Late Move Reductions (LMR)
             int r = 0;
-            if (moves_searched >= 3 && depth >= 3 && !in_check && !pos.is_check()) {
+            bool child_in_check = (m.type() == NORMAL && check_info_ready) ? gives_chk : pos.is_check();
+            if (moves_searched >= 3 && depth >= 3 && !in_check && !child_in_check) {
                 const bool is_underpromo = is_promotion && m.promotion() != QUEEN;
                 if (is_quiet || is_underpromo) {
                     r = s_lmr_table[std::min(depth, 63)][std::min(moves_searched, 63)];
@@ -1640,6 +1874,9 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         }
     }
 
+    if (!had_any_legal_move) {
+        return in_check ? (-MATE_SCORE + ply) : 0;
+    }
     if (moves_searched == 0) {
         return excluded_move.is_null() ? (has_static_eval ? static_eval : alpha) : alpha;
     }
