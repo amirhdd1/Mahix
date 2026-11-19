@@ -60,10 +60,20 @@ static inline void apply_history_gravity(int16_t& entry, int delta) {
     entry = static_cast<int16_t>(next);
 }
 
-static inline void apply_corrhist_gravity(int& entry, int bonus) {
-    constexpr int MAX_CORR = 32768;
-    int clamped = std::max(-8192, std::min(8192, bonus));
-    entry += clamped - static_cast<int>((static_cast<int64_t>(entry) * std::abs(clamped)) / MAX_CORR);
+static inline void apply_corrhist_gravity(int16_t& entry, int bonus) {
+    constexpr int MAX_CORR = 16384;
+    int clamped = std::clamp(bonus, -4096, 4096);
+    int next = static_cast<int>(entry) + clamped - (static_cast<int>(entry) * std::abs(clamped)) / MAX_CORR;
+    entry = static_cast<int16_t>(std::clamp(next, -MAX_CORR, MAX_CORR));
+}
+
+static inline Bitboard enemy_pawn_attacks_bb(const Position& pos, Color us) {
+    Bitboard ep = pos.pieces(PAWN, ~us);
+    if (us == WHITE) {
+        return ((ep & ~FILE_A) >> 9) | ((ep & ~FILE_H) >> 7);
+    } else {
+        return ((ep & ~FILE_A) << 7) | ((ep & ~FILE_H) << 9);
+    }
 }
 
 static inline uint32_t compute_pawn_corr_index(const Position& pos) {
@@ -77,7 +87,7 @@ static inline uint32_t compute_nonpawn_corr_index(const Position& pos, Color c) 
 }
 
 SearchEngine::SearchEngine(Evaluator* evaluator, TranspositionTable* tt)
-    : m_evaluator(evaluator), m_tt(tt), m_cont_history(16 * 64 * 16 * 64, 0), m_cont_corrhist(16 * 64 * 16 * 64, 0) {
+    : m_evaluator(evaluator), m_tt(tt), m_cont_history(16 * 64 * 16 * 64, 0), m_cont_corrhist(16 * 64 * 16 * 64, int16_t(0)) {
     init_lmr_table();
     clear_histories();
     reset_search_stats();
@@ -98,13 +108,7 @@ void SearchEngine::set_tuning_params(const SearchTuningParams& params) {
 }
 
 void SearchEngine::clear_histories() {
-    for (int c = 0; c < 2; ++c) {
-        for (int from = 0; from < 64; ++from) {
-            for (int to = 0; to < 64; ++to) {
-                m_history[c][from][to] = 0;
-            }
-        }
-    }
+    std::memset(m_history, 0, sizeof(m_history));
     for (auto& row : m_countermoves) {
         row.fill(Move());
     }
@@ -112,7 +116,7 @@ void SearchEngine::clear_histories() {
     std::memset(m_cap_history, 0, sizeof(m_cap_history));
     std::memset(m_pawn_corrhist, 0, sizeof(m_pawn_corrhist));
     std::memset(m_nonpawn_corrhist, 0, sizeof(m_nonpawn_corrhist));
-    std::fill(m_cont_corrhist.begin(), m_cont_corrhist.end(), 0);
+    std::fill(m_cont_corrhist.begin(), m_cont_corrhist.end(), int16_t(0));
     for (auto& h : m_helpers) {
         if (h) h->clear_histories();
     }
@@ -131,7 +135,11 @@ void SearchEngine::reset_search_stats() {
     for (int c = 0; c < 2; ++c) {
         for (int from = 0; from < 64; ++from) {
             for (int to = 0; to < 64; ++to) {
-                m_history[c][from][to] /= 2;
+                for (int fa = 0; fa < 2; ++fa) {
+                    for (int ta = 0; ta < 2; ++ta) {
+                        m_history[c][from][to][fa][ta] /= 2;
+                    }
+                }
             }
         }
     }
@@ -260,7 +268,10 @@ int SearchEngine::score_quiet_base(const Position& pos, Move m, int ply) const {
     Square to_sq = m.to();
     Piece mover = pos.piece_at(from_sq);
     Color c = pos.turn();
-    int hist = m_history[c][from_sq][to_sq] + get_cont_history(ply, mover, to_sq);
+    Bitboard threats = enemy_pawn_attacks_bb(pos, c);
+    int fa = (threats & square_bb(from_sq)) ? 1 : 0;
+    int ta = (threats & square_bb(to_sq)) ? 1 : 0;
+    int hist = m_history[c][from_sq][to_sq][fa][ta] + get_cont_history(ply, mover, to_sq);
     if (m_thread_id > 0) {
         uint32_t h_noise = ((m.data * 2654435761U) ^ (static_cast<uint32_t>(m_thread_id) * 2246822519U) ^ (static_cast<uint32_t>(ply) * 3266489917U)) >> 26;
         hist += static_cast<int>(h_noise) - 32;
@@ -425,7 +436,10 @@ int SearchEngine::score_move(const Position& pos, Move m, Move tt_move, int ply)
     }
 
     Color c = pos.turn();
-    int hist = m_history[c][from_sq][to_sq] + get_cont_history(ply, mover, to_sq);
+    Bitboard threats = enemy_pawn_attacks_bb(pos, c);
+    int fa = (threats & square_bb(from_sq)) ? 1 : 0;
+    int ta = (threats & square_bb(to_sq)) ? 1 : 0;
+    int hist = m_history[c][from_sq][to_sq][fa][ta] + get_cont_history(ply, mover, to_sq);
     if (m_thread_id > 0) {
         uint32_t h_noise = ((m.data * 2654435761U) ^ (static_cast<uint32_t>(m_thread_id) * 2246822519U) ^ (static_cast<uint32_t>(ply) * 3266489917U)) >> 26;
         hist += static_cast<int>(h_noise) - 32;
@@ -841,11 +855,11 @@ int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qp
                     cont_c = m_cont_corrhist[c_idx];
                 }
             }
-            int corr_q = (m_pawn_corrhist[us][compute_pawn_corr_index(pos)]
-                        + m_nonpawn_corrhist[us][WHITE][compute_nonpawn_corr_index(pos, WHITE)]
-                        + m_nonpawn_corrhist[us][BLACK][compute_nonpawn_corr_index(pos, BLACK)]
-                        + cont_c) / 512;
-            stand_pat += std::max(-160, std::min(160, corr_q));
+            int corr_q = (static_cast<int>(m_pawn_corrhist[us][compute_pawn_corr_index(pos)])
+                        + static_cast<int>(m_nonpawn_corrhist[us][WHITE][compute_nonpawn_corr_index(pos, WHITE)])
+                        + static_cast<int>(m_nonpawn_corrhist[us][BLACK][compute_nonpawn_corr_index(pos, BLACK)])
+                        + cont_c) / 256;
+            stand_pat += std::clamp(corr_q, -200, 200);
         }
     } else if (m_evaluator && m_evaluator->is_loaded() && (m_policy == POLICY_FIXED_T1 || m_policy == POLICY_EGS)) {
         stand_pat = m_evaluator->evaluate(pos);
@@ -1129,11 +1143,11 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
             static_eval = (static_eval * (200 - std::min(100, static_cast<int>(pos.halfmove_clock())))) / 200;
         }
         if (std::abs(raw_static_eval) < 1200) {
-            int corr_val = (m_pawn_corrhist[us][pawn_corr_idx]
-                          + m_nonpawn_corrhist[us][WHITE][w_np_idx]
-                          + m_nonpawn_corrhist[us][BLACK][b_np_idx]
-                          + (cont_corr_idx >= 0 ? m_cont_corrhist[cont_corr_idx] : 0)) / 512;
-            static_eval += std::max(-160, std::min(160, corr_val));
+            int corr_val = (static_cast<int>(m_pawn_corrhist[us][pawn_corr_idx])
+                          + static_cast<int>(m_nonpawn_corrhist[us][WHITE][w_np_idx])
+                          + static_cast<int>(m_nonpawn_corrhist[us][BLACK][b_np_idx])
+                          + (cont_corr_idx >= 0 ? static_cast<int>(m_cont_corrhist[cont_corr_idx]) : 0)) / 256;
+            static_eval += std::clamp(corr_val, -200, 200);
         }
         eval = static_eval;
         if (tt_hit && std::abs(tt_val) < TB_WIN_IN_MAX_PLY) {
@@ -1195,7 +1209,16 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
 
         if (is_stopped()) return 0;
         if (null_score >= beta) {
-            return (null_score >= TB_WIN_IN_MAX_PLY) ? beta : null_score;
+            if (null_score >= TB_WIN_IN_MAX_PLY) null_score = beta;
+            if (depth < 12 || nmp_depth <= 0) {
+                return null_score;
+            }
+            int v_score = negamax(pos, nmp_depth, beta - 1, beta, ply, false, false, Move(), false);
+            m_static_eval_stack[ply] = static_eval;
+            if (is_stopped()) return 0;
+            if (v_score >= beta) {
+                return null_score;
+            }
         }
     }
 
@@ -1597,6 +1620,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
     int orig_alpha = alpha;
     int moves_searched = 0;
     UndoInfo undo;
+    const Bitboard enemy_pawn_threats = enemy_pawn_attacks_bb(pos, us);
 
     Move quiets_tried[64];
     Piece quiet_pieces[64];
@@ -1634,7 +1658,9 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
             is_quiet = !is_capture && !is_promotion && !gives_chk;
             is_killer = (ply < 128) && (m == m_killers[ply][0] || m == m_killers[ply][1]);
             if (is_quiet) {
-                combined_hist = m_history[us][m.from()][m.to()] + get_cont_history(ply, mover, m.to());
+                int fa = (enemy_pawn_threats & square_bb(m.from())) ? 1 : 0;
+                int ta = (enemy_pawn_threats & square_bb(m.to())) ? 1 : 0;
+                combined_hist = m_history[us][m.from()][m.to()][fa][ta] + get_cont_history(ply, mover, m.to());
                 if (!is_killer && ply > 0 && ply < 128) {
                     Move prev = m_move_stack[ply - 1];
                     Piece prev_pc = m_piece_stack[ply - 1];
@@ -1831,18 +1857,11 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
             alpha = score;
             if (score >= beta) {
                 // Beta cutoff: reward cutoff move and apply History Malus (Gravity) to failed moves!
-                int bonus = std::min(2200, depth * depth * 16 + depth * 32);
+                bool trivial_cutoff = (depth == 1 && moves_searched == 1 && has_static_eval && static_eval >= beta);
                 if (!is_capture && !is_promotion && ply < 128) {
                     if (m_killers[ply][0] != m) {
                         m_killers[ply][1] = m_killers[ply][0];
                         m_killers[ply][0] = m;
-                    }
-                    apply_history_gravity(m_history[us][m.from()][m.to()], bonus);
-                    update_cont_history(ply, mover, m.to(), bonus);
-                    for (int q_i = 0; q_i < num_quiets; ++q_i) {
-                        Move qm = quiets_tried[q_i];
-                        apply_history_gravity(m_history[us][qm.from()][qm.to()], -bonus);
-                        update_cont_history(ply, quiet_pieces[q_i], qm.to(), -bonus);
                     }
                     if (ply > 0) {
                         Move prev = m_move_stack[ply - 1];
@@ -1851,13 +1870,30 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
                             m_countermoves[static_cast<int>(prev_pc) & 15][prev.to()] = m;
                         }
                     }
-                } else if (is_capture) {
-                    PieceType victim = (m.type() == EN_PASSANT) ? PAWN : piece_type(target_piece);
-                    apply_history_gravity(m_cap_history[static_cast<int>(mover) & 15][m.to()][static_cast<int>(victim) & 7], bonus);
                 }
-                for (int c_i = 0; c_i < num_caps; ++c_i) {
-                    Move cm = caps_tried[c_i];
-                    apply_history_gravity(m_cap_history[static_cast<int>(cap_movers[c_i]) & 15][cm.to()][static_cast<int>(cap_victims[c_i]) & 7], -bonus);
+                if (!trivial_cutoff) {
+                    int bonus_depth = depth + ((has_static_eval && static_eval <= orig_alpha) ? 1 : 0);
+                    int bonus = std::min(2200, bonus_depth * bonus_depth * 16 + bonus_depth * 32);
+                    if (!is_capture && !is_promotion && ply < 128) {
+                        int fa = (enemy_pawn_threats & square_bb(m.from())) ? 1 : 0;
+                        int ta = (enemy_pawn_threats & square_bb(m.to())) ? 1 : 0;
+                        apply_history_gravity(m_history[us][m.from()][m.to()][fa][ta], bonus);
+                        update_cont_history(ply, mover, m.to(), bonus);
+                        for (int q_i = 0; q_i < num_quiets; ++q_i) {
+                            Move qm = quiets_tried[q_i];
+                            int qfa = (enemy_pawn_threats & square_bb(qm.from())) ? 1 : 0;
+                            int qta = (enemy_pawn_threats & square_bb(qm.to())) ? 1 : 0;
+                            apply_history_gravity(m_history[us][qm.from()][qm.to()][qfa][qta], -bonus);
+                            update_cont_history(ply, quiet_pieces[q_i], qm.to(), -bonus);
+                        }
+                    } else if (is_capture) {
+                        PieceType victim = (m.type() == EN_PASSANT) ? PAWN : piece_type(target_piece);
+                        apply_history_gravity(m_cap_history[static_cast<int>(mover) & 15][m.to()][static_cast<int>(victim) & 7], bonus);
+                    }
+                    for (int c_i = 0; c_i < num_caps; ++c_i) {
+                        Move cm = caps_tried[c_i];
+                        apply_history_gravity(m_cap_history[static_cast<int>(cap_movers[c_i]) & 15][cm.to()][static_cast<int>(cap_victims[c_i]) & 7], -bonus);
+                    }
                 }
                 break;
             }
@@ -1906,20 +1942,13 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
                 (flag == FLAG_EXACT ||
                  (flag == FLAG_LOWERBOUND && best_score > static_eval) ||
                  (flag == FLAG_UPPERBOUND && best_score < static_eval))) {
-                int diff = std::max(-256, std::min(256, best_score - raw_static_eval)) * 256;
-                int weight = std::min(128, depth * depth + 8 * depth + 8);
-                int& p_corr = m_pawn_corrhist[us][pawn_corr_idx];
-                p_corr = ((1024 - weight) * p_corr + weight * diff) / 1024;
-                int np_diff = std::max(-256, std::min(256, best_score - (raw_static_eval + p_corr / 512))) * 256;
-                int& w_np_corr = m_nonpawn_corrhist[us][WHITE][w_np_idx];
-                w_np_corr = ((1024 - weight) * w_np_corr + weight * np_diff) / 1024;
-                int& b_np_corr = m_nonpawn_corrhist[us][BLACK][b_np_idx];
-                b_np_corr = ((1024 - weight) * b_np_corr + weight * np_diff) / 1024;
+                int error = std::clamp(best_score - static_eval, -256, 256);
+                int c_bonus = std::clamp(error * std::min(depth + 1, 16) * 2, -4096, 4096);
+                apply_corrhist_gravity(m_pawn_corrhist[us][pawn_corr_idx], c_bonus);
+                apply_corrhist_gravity(m_nonpawn_corrhist[us][WHITE][w_np_idx], c_bonus);
+                apply_corrhist_gravity(m_nonpawn_corrhist[us][BLACK][b_np_idx], c_bonus);
                 if (cont_corr_idx >= 0) {
-                    int static_corr = (p_corr + w_np_corr + b_np_corr) / 512;
-                    int cont_diff = std::max(-256, std::min(256, best_score - (raw_static_eval + static_corr))) * 256;
-                    int& c_corr = m_cont_corrhist[cont_corr_idx];
-                    c_corr = ((1024 - weight) * c_corr + weight * cont_diff) / 1024;
+                    apply_corrhist_gravity(m_cont_corrhist[cont_corr_idx], c_bonus);
                 }
             }
         }

@@ -138,13 +138,13 @@ private:
 
     // Move ordering & correction heuristics
     std::array<std::array<Move, 2>, 128> m_killers;
-    std::array<std::array<std::array<int16_t, 64>, 64>, 2> m_history;
+    int16_t m_history[2][64][64][2][2] = {{{{{0}}}}};
     std::array<std::array<Move, 64>, 16> m_countermoves;
     std::vector<int16_t> m_cont_history; // [16][64][16][64] flattened (1,048,576 int16_t)
     int16_t m_cap_history[16][64][8] = {{{0}}};
-    int m_pawn_corrhist[2][16384] = {{0}};
-    int m_nonpawn_corrhist[2][2][16384] = {{{0}}};
-    std::vector<int> m_cont_corrhist; // [16][64][16][64] flattened (1,048,576 ints)
+    int16_t m_pawn_corrhist[2][16384] = {{0}};
+    int16_t m_nonpawn_corrhist[2][2][16384] = {{{0}}};
+    std::vector<int16_t> m_cont_corrhist; // [16][64][16][64] flattened (1,048,576 int16_t)
     std::array<Move, 128> m_move_stack;
     std::array<Piece, 128> m_piece_stack;
     std::array<int, 128> m_static_eval_stack;
