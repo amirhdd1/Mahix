@@ -144,6 +144,15 @@ private:
         p = std::max(1e-5f, std::min(1.0f - 1e-5f, p));
         return -400.0f * std::log10((1.0f - p) / p);
     }
+
+    template <size_t K>
+    static void refresh_side_finny_impl(const Position& pos, Accumulator& acc, Color side, FinnyTable& finny);
+    template <size_t K>
+    static void apply_lazy_move_impl(Accumulator& next, const Accumulator& curr, Move m, Piece moving, Piece captured);
+    template <size_t K>
+    static void apply_lazy_move_side_impl(Accumulator& next, const Accumulator& curr, Color side, Move m, Piece moving, Piece captured);
+    template <size_t K, bool HasPsqtSkip, bool HasHidden2, bool IsMnn8>
+    static int evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_count);
 };
 
 } // namespace mahix

@@ -47,14 +47,18 @@ public:
     Bitboard all_pieces() const { return m_color_bb[WHITE] | m_color_bb[BLACK]; }
     Square king_square(Color c) const { return lsb(pieces(KING, c)); }
 
+    bool is_attacked_occ(Square sq, Color by_color, Bitboard occ) const;
     bool is_attacked(Square sq, Color by_color) const;
     bool is_check() const { return is_attacked(king_square(m_turn), ~m_turn); }
     bool is_check(Color c) const { return is_attacked(king_square(c), ~c); }
 
     void generate_legal_moves(std::vector<Move>& out_moves, bool captures_only = false);
     int generate_legal_moves_buf(Move* out_buf, bool captures_only = false) const;
+    int generate_quiet_moves_buf(Move* out_buf) const;
     int generate_quiet_checks_buf(Move* out_buf) const;
-    bool is_legal(Move m);
+    bool is_pseudo_legal(Move m) const;
+    bool is_legal_pseudo(Move m) const;
+    bool is_legal(Move m) const;
 
     void make_move(Move m, UndoInfo& undo);
     void unmake_move(Move m, const UndoInfo& undo);

@@ -457,8 +457,7 @@ void SearchEngine::order_moves(Position& pos, std::vector<Move>& moves, Move tt_
 }
 
 bool SearchEngine::see_ge(const Position& pos, Move m, int threshold) const {
-    if (m.is_null()) return 0 >= threshold;
-    if (m.type() == CASTLING) return 0 >= threshold;
+    if (m.is_null() || m.type() == CASTLING) return 0 >= threshold;
 
     Square from_sq = m.from();
     Square to_sq = m.to();
@@ -477,20 +476,16 @@ bool SearchEngine::see_ge(const Position& pos, Move m, int threshold) const {
     const bool is_promo = (m.type() == PROMOTION);
     const PieceType promo_pt = is_promo ? m.promotion() : NO_PIECE_TYPE;
 
-    int P[32];
-    P[0] = SEE_PIECE_VALUES[captured_type]
-         + (is_promo ? (SEE_PIECE_VALUES[promo_pt] - SEE_PIECE_VALUES[PAWN]) : 0);
+    int P0 = SEE_PIECE_VALUES[captured_type]
+           + (is_promo ? (SEE_PIECE_VALUES[promo_pt] - SEE_PIECE_VALUES[PAWN]) : 0);
 
-    // If initial capture (+ promotion gain) alone does not meet threshold, we can never reach threshold
-    if (P[0] < threshold) {
+    int swap = P0 - threshold;
+    if (swap < 0) {
         return false;
     }
 
     int current_target_val = is_promo ? SEE_PIECE_VALUES[promo_pt] : SEE_PIECE_VALUES[piece_type(mover)];
-
-    // If initial gain minus the piece left on to_sq still meets threshold,
-    // we are guaranteed to meet threshold even in the worst-case recapture.
-    if (P[0] - current_target_val >= threshold) {
+    if (swap - current_target_val >= 0) {
         return true;
     }
 
@@ -500,83 +495,77 @@ bool SearchEngine::see_ge(const Position& pos, Move m, int threshold) const {
         occ ^= square_bb(ep_sq);
     }
 
+    Bitboard diag_sliders = pos.pieces(BISHOP, WHITE) | pos.pieces(BISHOP, BLACK)
+                          | pos.pieces(QUEEN, WHITE) | pos.pieces(QUEEN, BLACK);
+    Bitboard ortho_sliders = pos.pieces(ROOK, WHITE) | pos.pieces(ROOK, BLACK)
+                           | pos.pieces(QUEEN, WHITE) | pos.pieces(QUEEN, BLACK);
+
+    Bitboard attackers =
+        (Bitboards::pawn_attacks(BLACK, to_sq) & pos.pieces(PAWN, WHITE)) |
+        (Bitboards::pawn_attacks(WHITE, to_sq) & pos.pieces(PAWN, BLACK)) |
+        (Bitboards::knight_attacks(to_sq) & (pos.pieces(KNIGHT, WHITE) | pos.pieces(KNIGHT, BLACK))) |
+        (Bitboards::bishop_attacks(to_sq, occ) & diag_sliders) |
+        (Bitboards::rook_attacks(to_sq, occ) & ortho_sliders) |
+        (Bitboards::king_attacks(to_sq) & (pos.pieces(KING, WHITE) | pos.pieces(KING, BLACK)));
+    attackers &= occ;
+
+    bool res = true;
     Color side = ~us;
-    int k = 0;
+    const bool is_promo_rank = (rank_of(to_sq) == 0 || rank_of(to_sq) == 7);
 
     while (true) {
-        Square next_from = -1;
-        PieceType next_attacker_type = NO_PIECE_TYPE;
-
-        // 1. Pawn
-        Bitboard pawns = Bitboards::pawn_attacks(~side, to_sq) & pos.pieces(PAWN, side) & occ;
-        if (pawns) {
-            next_from = lsb(pawns);
-            next_attacker_type = PAWN;
-        } else {
-            // 2. Knight
-            Bitboard knights = Bitboards::knight_attacks(to_sq) & pos.pieces(KNIGHT, side) & occ;
-            if (knights) {
-                next_from = lsb(knights);
-                next_attacker_type = KNIGHT;
-            } else {
-                // 3. Bishop
-                Bitboard bishops = Bitboards::bishop_attacks(to_sq, occ) & pos.pieces(BISHOP, side) & occ;
-                if (bishops) {
-                    next_from = lsb(bishops);
-                    next_attacker_type = BISHOP;
-                } else {
-                    // 4. Rook
-                    Bitboard rooks = Bitboards::rook_attacks(to_sq, occ) & pos.pieces(ROOK, side) & occ;
-                    if (rooks) {
-                        next_from = lsb(rooks);
-                        next_attacker_type = ROOK;
-                    } else {
-                        // 5. Queen
-                        Bitboard queens = Bitboards::queen_attacks(to_sq, occ) & pos.pieces(QUEEN, side) & occ;
-                        if (queens) {
-                            next_from = lsb(queens);
-                            next_attacker_type = QUEEN;
-                        } else {
-                            // 6. King
-                            Bitboard kings = Bitboards::king_attacks(to_sq) & pos.pieces(KING, side) & occ;
-                            if (kings) {
-                                Color opp = ~side;
-                                Bitboard opp_attackers =
-                                    (Bitboards::pawn_attacks(~opp, to_sq) & pos.pieces(PAWN, opp) & occ) |
-                                    (Bitboards::knight_attacks(to_sq) & pos.pieces(KNIGHT, opp) & occ) |
-                                    (Bitboards::bishop_attacks(to_sq, occ) & (pos.pieces(BISHOP, opp) | pos.pieces(QUEEN, opp)) & occ) |
-                                    (Bitboards::rook_attacks(to_sq, occ) & (pos.pieces(ROOK, opp) | pos.pieces(QUEEN, opp)) & occ) |
-                                    (Bitboards::king_attacks(to_sq) & pos.pieces(KING, opp) & occ);
-
-                                if (!opp_attackers) {
-                                    next_from = lsb(kings);
-                                    next_attacker_type = KING;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        if (next_attacker_type == NO_PIECE_TYPE) {
+        Bitboard my_att = attackers & pos.pieces(side);
+        if (!my_att) {
             break;
         }
 
-        k++;
-        const bool sub_promo = (next_attacker_type == PAWN && (rank_of(to_sq) == 0 || rank_of(to_sq) == 7));
-        P[k] = current_target_val + (sub_promo ? (SEE_PIECE_VALUES[QUEEN] - SEE_PIECE_VALUES[PAWN]) : 0);
-        current_target_val = sub_promo ? SEE_PIECE_VALUES[QUEEN] : SEE_PIECE_VALUES[next_attacker_type];
+        Square next_from;
+        PieceType lva;
+        Bitboard bb;
+        if ((bb = my_att & pos.pieces(PAWN, side))) {
+            next_from = lsb(bb);
+            lva = PAWN;
+        } else if ((bb = my_att & pos.pieces(KNIGHT, side))) {
+            next_from = lsb(bb);
+            lva = KNIGHT;
+        } else if ((bb = my_att & pos.pieces(BISHOP, side))) {
+            next_from = lsb(bb);
+            lva = BISHOP;
+        } else if ((bb = my_att & pos.pieces(ROOK, side))) {
+            next_from = lsb(bb);
+            lva = ROOK;
+        } else if ((bb = my_att & pos.pieces(QUEEN, side))) {
+            next_from = lsb(bb);
+            lva = QUEEN;
+        } else {
+            if ((attackers & pos.pieces(~side)) != 0ULL) {
+                break;
+            }
+            next_from = lsb(my_att);
+            lva = KING;
+        }
+
+        const bool sub_promo = (lva == PAWN && is_promo_rank);
+        const int pk = current_target_val + (sub_promo ? (SEE_PIECE_VALUES[QUEEN] - SEE_PIECE_VALUES[PAWN]) : 0);
+        swap = pk - swap - 1;
+        if (swap < 0) {
+            break;
+        }
+        res = !res;
+        current_target_val = sub_promo ? SEE_PIECE_VALUES[QUEEN] : SEE_PIECE_VALUES[lva];
+
         occ ^= square_bb(next_from);
+        if (lva == PAWN || lva == BISHOP || lva == QUEEN || lva == KING) {
+            attackers |= Bitboards::bishop_attacks(to_sq, occ) & diag_sliders;
+        }
+        if (lva == ROOK || lva == QUEEN || lva == KING) {
+            attackers |= Bitboards::rook_attacks(to_sq, occ) & ortho_sliders;
+        }
+        attackers &= occ;
         side = ~side;
     }
 
-    int current_val = 0;
-    for (int i = k; i >= 1; --i) {
-        current_val = std::max(0, P[i] - current_val);
-    }
-    int see_score = P[0] - current_val;
-    return see_score >= threshold;
+    return res;
 }
 
 inline void SearchEngine::ensure_accumulator(const Position& pos, int ply) {

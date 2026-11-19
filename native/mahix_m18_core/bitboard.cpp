@@ -13,6 +13,8 @@ std::array<Bitboard, 64> Bitboards::s_knight_attacks;
 std::array<Bitboard, 64> Bitboards::s_king_attacks;
 std::array<std::array<Bitboard, 64>, 2> Bitboards::s_pawn_attacks;
 std::array<std::array<Bitboard, 64>, 8> Bitboards::s_ray_masks;
+std::array<std::array<Bitboard, 64>, 64> Bitboards::s_between_bb;
+std::array<std::array<Bitboard, 64>, 64> Bitboards::s_line_bb;
 
 std::array<Bitboards::SliderSlot, 64> Bitboards::s_bishop_slots;
 std::array<Bitboard, 64> Bitboards::s_bishop_masks;
@@ -203,6 +205,30 @@ void Bitboards::init() {
                 r += dr;
             }
             s_ray_masks[dir][sq] = ray;
+        }
+    }
+
+    // Between and full-line masks for every square pair
+    for (int s1 = 0; s1 < 64; ++s1) {
+        Bitboard bb1 = square_bb(static_cast<Square>(s1));
+        Bitboard diag1 = bishop_attacks_slow(static_cast<Square>(s1), 0ULL);
+        Bitboard ortho1 = rook_attacks_slow(static_cast<Square>(s1), 0ULL);
+        for (int s2 = 0; s2 < 64; ++s2) {
+            s_between_bb[s1][s2] = 0ULL;
+            s_line_bb[s1][s2] = 0ULL;
+            if (s1 == s2) continue;
+            Bitboard bb2 = square_bb(static_cast<Square>(s2));
+            if (diag1 & bb2) {
+                Bitboard diag2 = bishop_attacks_slow(static_cast<Square>(s2), 0ULL);
+                s_line_bb[s1][s2] = (diag1 & diag2) | bb1 | bb2;
+                s_between_bb[s1][s2] = bishop_attacks_slow(static_cast<Square>(s1), bb2)
+                                     & bishop_attacks_slow(static_cast<Square>(s2), bb1);
+            } else if (ortho1 & bb2) {
+                Bitboard ortho2 = rook_attacks_slow(static_cast<Square>(s2), 0ULL);
+                s_line_bb[s1][s2] = (ortho1 & ortho2) | bb1 | bb2;
+                s_between_bb[s1][s2] = rook_attacks_slow(static_cast<Square>(s1), bb2)
+                                     & rook_attacks_slow(static_cast<Square>(s2), bb1);
+            }
         }
     }
 

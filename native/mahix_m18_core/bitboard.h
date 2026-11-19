@@ -58,6 +58,8 @@ public:
     static inline Bitboard knight_attacks(Square sq) { return s_knight_attacks[sq]; }
     static inline Bitboard king_attacks(Square sq) { return s_king_attacks[sq]; }
     static inline Bitboard pawn_attacks(Color c, Square sq) { return s_pawn_attacks[c][sq]; }
+    static inline Bitboard between_bb(Square s1, Square s2) { return s_between_bb[s1][s2]; }
+    static inline Bitboard line_bb(Square s1, Square s2) { return s_line_bb[s1][s2]; }
 
     static inline uint64_t pext_idx(Bitboard occ, Bitboard mask) {
 #ifdef __BMI2__
@@ -128,6 +130,8 @@ private:
     static std::array<Bitboard, 64> s_king_attacks;
     static std::array<std::array<Bitboard, 64>, 2> s_pawn_attacks;
     static std::array<std::array<Bitboard, 64>, 8> s_ray_masks;
+    static std::array<std::array<Bitboard, 64>, 64> s_between_bb;
+    static std::array<std::array<Bitboard, 64>, 64> s_line_bb;
 
     static std::array<SliderSlot, 64> s_bishop_slots;
     static std::array<Bitboard, 64> s_bishop_masks;

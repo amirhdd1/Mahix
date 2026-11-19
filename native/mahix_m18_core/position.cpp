@@ -262,8 +262,7 @@ uint64_t Position::compute_hash() const {
     return h;
 }
 
-bool Position::is_attacked(Square sq, Color by_color) const {
-    Bitboard occ = all_pieces();
+bool Position::is_attacked_occ(Square sq, Color by_color, Bitboard occ) const {
     // Pawn attacks from attacker
     if (Bitboards::pawn_attacks(~by_color, sq) & pieces(PAWN, by_color)) return true;
     // Knight attacks
@@ -278,6 +277,10 @@ bool Position::is_attacked(Square sq, Color by_color) const {
     if (Bitboards::king_attacks(sq) & pieces(KING, by_color)) return true;
 
     return false;
+}
+
+bool Position::is_attacked(Square sq, Color by_color) const {
+    return is_attacked_occ(sq, by_color, all_pieces());
 }
 
 void Position::generate_pseudo_legal_moves(std::vector<Move>& out_moves, bool captures_only) const {
@@ -439,8 +442,7 @@ void Position::generate_pseudo_legal_moves(std::vector<Move>& out_moves, bool ca
 }
 
 int Position::generate_legal_moves_buf(Move* out_buf, bool captures_only) const {
-    Move pseudo_buf[256];
-    int pseudo_cnt = 0;
+    int out_cnt = 0;
 
     Color us = m_turn;
     Color them = ~us;
@@ -448,12 +450,44 @@ int Position::generate_legal_moves_buf(Move* out_buf, bool captures_only) const 
     Bitboard enemy = m_color_bb[them];
     Bitboard occ = friendly | enemy;
     Bitboard target_mask = captures_only ? enemy : ~friendly;
+    Square ksq = king_square(us);
 
-    auto push_pseudo = [&](Square from, Square to, MoveType type = NORMAL, PieceType promo = NO_PIECE_TYPE) {
-        if (pseudo_cnt < 256) {
-            pseudo_buf[pseudo_cnt++] = Move(from, to, type, promo);
+    Bitboard enemy_rq = pieces(ROOK, them) | pieces(QUEEN, them);
+    Bitboard enemy_bq = pieces(BISHOP, them) | pieces(QUEEN, them);
+    Bitboard enemy_knights = pieces(KNIGHT, them);
+    Bitboard enemy_pawns = pieces(PAWN, them);
+
+    Bitboard checkers =
+        (Bitboards::pawn_attacks(us, ksq) & enemy_pawns) |
+        (Bitboards::knight_attacks(ksq) & enemy_knights) |
+        (enemy_bq ? (Bitboards::bishop_attacks(ksq, occ) & enemy_bq) : 0ULL) |
+        (enemy_rq ? (Bitboards::rook_attacks(ksq, occ) & enemy_rq) : 0ULL);
+
+    // Double check: only king moves are legal
+    if (checkers & (checkers - 1)) {
+        Bitboard k_attacks = Bitboards::king_attacks(ksq) & target_mask;
+        Bitboard occ_no_k = occ ^ square_bb(ksq);
+        while (k_attacks) {
+            Square to = pop_lsb(k_attacks);
+            if (!is_attacked_occ(to, them, occ_no_k)) {
+                out_buf[out_cnt++] = Move(ksq, to, NORMAL);
+            }
         }
-    };
+        return out_cnt;
+    }
+
+    Bitboard check_mask = checkers ? (Bitboards::between_bb(ksq, lsb(checkers)) | checkers) : ~0ULL;
+
+    Bitboard pinned = 0ULL;
+    Bitboard snipers = (enemy_rq ? (Bitboards::rook_attacks(ksq, 0ULL) & enemy_rq) : 0ULL) |
+                       (enemy_bq ? (Bitboards::bishop_attacks(ksq, 0ULL) & enemy_bq) : 0ULL);
+    while (snipers) {
+        Square s_sq = pop_lsb(snipers);
+        Bitboard b = Bitboards::between_bb(ksq, s_sq) & occ;
+        if (b && !(b & (b - 1))) {
+            pinned |= (b & friendly);
+        }
+    }
 
     // --- Pawns ---
     Bitboard my_pawns = pieces(PAWN, us);
@@ -467,29 +501,37 @@ int Position::generate_legal_moves_buf(Move* out_buf, bool captures_only) const 
             Square from = pop_lsb(p);
             Square to = from + push_dir;
             if (m_board[to] == NO_PIECE) {
+                Bitboard allow = check_mask & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
                 if (rank_of(to) == promo_rank) {
-                    push_pseudo(from, to, PROMOTION, QUEEN);
-                    push_pseudo(from, to, PROMOTION, ROOK);
-                    push_pseudo(from, to, PROMOTION, BISHOP);
-                    push_pseudo(from, to, PROMOTION, KNIGHT);
+                    if (allow & square_bb(to)) {
+                        out_buf[out_cnt++] = Move(from, to, PROMOTION, QUEEN);
+                        out_buf[out_cnt++] = Move(from, to, PROMOTION, ROOK);
+                        out_buf[out_cnt++] = Move(from, to, PROMOTION, BISHOP);
+                        out_buf[out_cnt++] = Move(from, to, PROMOTION, KNIGHT);
+                    }
                 } else {
-                    push_pseudo(from, to, NORMAL);
+                    if (allow & square_bb(to)) {
+                        out_buf[out_cnt++] = Move(from, to, NORMAL);
+                    }
                     if (rank_of(from) == start_rank) {
                         Square to2 = to + push_dir;
-                        if (m_board[to2] == NO_PIECE) {
-                            push_pseudo(from, to2, NORMAL);
+                        if (m_board[to2] == NO_PIECE && (allow & square_bb(to2))) {
+                            out_buf[out_cnt++] = Move(from, to2, NORMAL);
                         }
                     }
                 }
             }
         }
     } else {
-        Bitboard p = my_pawns;
+        Bitboard p = my_pawns & ((us == WHITE) ? RANK_7 : RANK_2);
         while (p) {
             Square from = pop_lsb(p);
             Square to = from + push_dir;
-            if (m_board[to] == NO_PIECE && rank_of(to) == promo_rank) {
-                push_pseudo(from, to, PROMOTION, QUEEN);
+            if (m_board[to] == NO_PIECE) {
+                Bitboard allow = check_mask & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
+                if (allow & square_bb(to)) {
+                    out_buf[out_cnt++] = Move(from, to, PROMOTION, QUEEN);
+                }
             }
         }
     }
@@ -498,146 +540,24 @@ int Position::generate_legal_moves_buf(Move* out_buf, bool captures_only) const 
     while (p_cap) {
         Square from = pop_lsb(p_cap);
         Bitboard attacks = Bitboards::pawn_attacks(us, from);
-        Bitboard cap_targets = attacks & enemy;
+        Bitboard allow = check_mask & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
+        Bitboard cap_targets = attacks & enemy & allow;
         while (cap_targets) {
             Square to = pop_lsb(cap_targets);
             if (rank_of(to) == promo_rank) {
-                push_pseudo(from, to, PROMOTION, QUEEN);
+                out_buf[out_cnt++] = Move(from, to, PROMOTION, QUEEN);
                 if (!captures_only) {
-                    push_pseudo(from, to, PROMOTION, ROOK);
-                    push_pseudo(from, to, PROMOTION, BISHOP);
-                    push_pseudo(from, to, PROMOTION, KNIGHT);
+                    out_buf[out_cnt++] = Move(from, to, PROMOTION, ROOK);
+                    out_buf[out_cnt++] = Move(from, to, PROMOTION, BISHOP);
+                    out_buf[out_cnt++] = Move(from, to, PROMOTION, KNIGHT);
                 }
             } else {
-                push_pseudo(from, to, NORMAL);
+                out_buf[out_cnt++] = Move(from, to, NORMAL);
             }
         }
         if (m_ep_square != -1 && (attacks & square_bb(m_ep_square))) {
-            push_pseudo(from, m_ep_square, EN_PASSANT);
-        }
-    }
-
-    // --- Knights ---
-    Bitboard my_knights = pieces(KNIGHT, us);
-    while (my_knights) {
-        Square from = pop_lsb(my_knights);
-        Bitboard attacks = Bitboards::knight_attacks(from) & target_mask;
-        while (attacks) {
-            push_pseudo(from, pop_lsb(attacks), NORMAL);
-        }
-    }
-
-    // --- Bishops ---
-    Bitboard my_bishops = pieces(BISHOP, us);
-    while (my_bishops) {
-        Square from = pop_lsb(my_bishops);
-        Bitboard attacks = Bitboards::bishop_attacks(from, occ) & target_mask;
-        while (attacks) {
-            push_pseudo(from, pop_lsb(attacks), NORMAL);
-        }
-    }
-
-    // --- Rooks ---
-    Bitboard my_rooks = pieces(ROOK, us);
-    while (my_rooks) {
-        Square from = pop_lsb(my_rooks);
-        Bitboard attacks = Bitboards::rook_attacks(from, occ) & target_mask;
-        while (attacks) {
-            push_pseudo(from, pop_lsb(attacks), NORMAL);
-        }
-    }
-
-    // --- Queens ---
-    Bitboard my_queens = pieces(QUEEN, us);
-    while (my_queens) {
-        Square from = pop_lsb(my_queens);
-        Bitboard attacks = Bitboards::queen_attacks(from, occ) & target_mask;
-        while (attacks) {
-            push_pseudo(from, pop_lsb(attacks), NORMAL);
-        }
-    }
-
-    // --- King ---
-    Square ksq = king_square(us);
-    Bitboard k_attacks = Bitboards::king_attacks(ksq) & target_mask;
-    while (k_attacks) {
-        push_pseudo(ksq, pop_lsb(k_attacks), NORMAL);
-    }
-
-    // --- Castling ---
-    if (!captures_only) {
-        if (us == WHITE) {
-            if ((m_castling_rights & WHITE_OO) &&
-                !(occ & (square_bb(5) | square_bb(6))) &&
-                !is_attacked(4, BLACK) && !is_attacked(5, BLACK) && !is_attacked(6, BLACK)) {
-                push_pseudo(4, 6, CASTLING);
-            }
-            if ((m_castling_rights & WHITE_OOO) &&
-                !(occ & (square_bb(1) | square_bb(2) | square_bb(3))) &&
-                !is_attacked(4, BLACK) && !is_attacked(3, BLACK) && !is_attacked(2, BLACK)) {
-                push_pseudo(4, 2, CASTLING);
-            }
-        } else {
-            if ((m_castling_rights & BLACK_OO) &&
-                !(occ & (square_bb(61) | square_bb(62))) &&
-                !is_attacked(60, WHITE) && !is_attacked(61, WHITE) && !is_attacked(62, WHITE)) {
-                push_pseudo(60, 62, CASTLING);
-            }
-            if ((m_castling_rights & BLACK_OOO) &&
-                !(occ & (square_bb(57) | square_bb(58) | square_bb(59))) &&
-                !is_attacked(60, WHITE) && !is_attacked(59, WHITE) && !is_attacked(58, WHITE)) {
-                push_pseudo(60, 58, CASTLING);
-            }
-        }
-    }
-
-    int out_cnt = 0;
-
-    Bitboard enemy_rq = pieces(ROOK, them) | pieces(QUEEN, them);
-    Bitboard enemy_bq = pieces(BISHOP, them) | pieces(QUEEN, them);
-    Bitboard enemy_knights = pieces(KNIGHT, them);
-    Bitboard enemy_pawns = pieces(PAWN, them);
-    Bitboard enemy_king = pieces(KING, them);
-
-    bool currently_in_check = is_attacked(ksq, them);
-    Bitboard king_slider_rays = (enemy_rq ? Bitboards::rook_attacks(ksq, 0ULL) : 0ULL) |
-                                (enemy_bq ? Bitboards::bishop_attacks(ksq, 0ULL) : 0ULL);
-
-    for (int i = 0; i < pseudo_cnt; ++i) {
-        const Move m = pseudo_buf[i];
-        Square from = m.from();
-        Square to = m.to();
-        MoveType mt = m.type();
-
-        // Fast path: non-king, non-EP move from a square not aligned with king when not in check
-        if (!currently_in_check && from != ksq && mt != EN_PASSANT && !(king_slider_rays & square_bb(from))) {
-            out_buf[out_cnt++] = m;
-            continue;
-        }
-
-        if (mt == CASTLING) {
-            out_buf[out_cnt++] = m;
-            continue;
-        }
-
-        if (from == ksq) {
-            Bitboard occ_k = (occ ^ square_bb(ksq)) | square_bb(to);
-            Bitboard not_to = ~square_bb(to);
-            bool k_att =
-                ((Bitboards::pawn_attacks(us, to) & enemy_pawns & not_to) != 0) ||
-                ((Bitboards::knight_attacks(to) & enemy_knights & not_to) != 0) ||
-                ((Bitboards::king_attacks(to) & enemy_king) != 0) ||
-                (enemy_bq && (Bitboards::bishop_attacks(to, occ_k) & enemy_bq & not_to) != 0) ||
-                (enemy_rq && (Bitboards::rook_attacks(to, occ_k) & enemy_rq & not_to) != 0);
-            if (!k_att) {
-                out_buf[out_cnt++] = m;
-            }
-            continue;
-        }
-
-        if (mt == EN_PASSANT) {
-            Square cap_sq = make_square(file_of(to), rank_of(from));
-            Bitboard occ_ep = (occ ^ square_bb(from) ^ square_bb(cap_sq)) | square_bb(to);
+            Square cap_sq = make_square(file_of(m_ep_square), rank_of(from));
+            Bitboard occ_ep = (occ ^ square_bb(from) ^ square_bb(cap_sq)) | square_bb(m_ep_square);
             Bitboard not_cap = ~square_bb(cap_sq);
             bool ep_att =
                 ((Bitboards::pawn_attacks(us, ksq) & enemy_pawns & not_cap) != 0) ||
@@ -645,25 +565,270 @@ int Position::generate_legal_moves_buf(Move* out_buf, bool captures_only) const 
                 (enemy_bq && (Bitboards::bishop_attacks(ksq, occ_ep) & enemy_bq) != 0) ||
                 (enemy_rq && (Bitboards::rook_attacks(ksq, occ_ep) & enemy_rq) != 0);
             if (!ep_att) {
-                out_buf[out_cnt++] = m;
+                out_buf[out_cnt++] = Move(from, m_ep_square, EN_PASSANT);
             }
-            continue;
-        }
-
-        Bitboard occ_after = (occ ^ square_bb(from)) | square_bb(to);
-        Bitboard not_to = ~square_bb(to);
-        bool pin_att =
-            (enemy_bq && (Bitboards::bishop_attacks(ksq, occ_after) & enemy_bq & not_to) != 0) ||
-            (enemy_rq && (Bitboards::rook_attacks(ksq, occ_after) & enemy_rq & not_to) != 0);
-        if (!pin_att && currently_in_check) {
-            pin_att =
-                ((Bitboards::pawn_attacks(us, ksq) & enemy_pawns & not_to) != 0) ||
-                ((Bitboards::knight_attacks(ksq) & enemy_knights & not_to) != 0);
-        }
-        if (!pin_att) {
-            out_buf[out_cnt++] = m;
         }
     }
+
+    Bitboard mask_non_king = target_mask & check_mask;
+
+    // --- Knights --- (a pinned knight can never move along its pin ray)
+    Bitboard my_knights = pieces(KNIGHT, us) & ~pinned;
+    while (my_knights) {
+        Square from = pop_lsb(my_knights);
+        Bitboard attacks = Bitboards::knight_attacks(from) & mask_non_king;
+        while (attacks) {
+            out_buf[out_cnt++] = Move(from, pop_lsb(attacks), NORMAL);
+        }
+    }
+
+    // --- Bishops ---
+    Bitboard my_bishops = pieces(BISHOP, us);
+    while (my_bishops) {
+        Square from = pop_lsb(my_bishops);
+        Bitboard allow = mask_non_king & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
+        Bitboard attacks = Bitboards::bishop_attacks(from, occ) & allow;
+        while (attacks) {
+            out_buf[out_cnt++] = Move(from, pop_lsb(attacks), NORMAL);
+        }
+    }
+
+    // --- Rooks ---
+    Bitboard my_rooks = pieces(ROOK, us);
+    while (my_rooks) {
+        Square from = pop_lsb(my_rooks);
+        Bitboard allow = mask_non_king & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
+        Bitboard attacks = Bitboards::rook_attacks(from, occ) & allow;
+        while (attacks) {
+            out_buf[out_cnt++] = Move(from, pop_lsb(attacks), NORMAL);
+        }
+    }
+
+    // --- Queens ---
+    Bitboard my_queens = pieces(QUEEN, us);
+    while (my_queens) {
+        Square from = pop_lsb(my_queens);
+        Bitboard allow = mask_non_king & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
+        Bitboard attacks = Bitboards::queen_attacks(from, occ) & allow;
+        while (attacks) {
+            out_buf[out_cnt++] = Move(from, pop_lsb(attacks), NORMAL);
+        }
+    }
+
+    // --- King ---
+    Bitboard k_attacks = Bitboards::king_attacks(ksq) & target_mask;
+    Bitboard occ_no_k = occ ^ square_bb(ksq);
+    while (k_attacks) {
+        Square to = pop_lsb(k_attacks);
+        if (!is_attacked_occ(to, them, occ_no_k)) {
+            out_buf[out_cnt++] = Move(ksq, to, NORMAL);
+        }
+    }
+
+    // --- Castling ---
+    if (!captures_only && !checkers) {
+        if (us == WHITE) {
+            if ((m_castling_rights & WHITE_OO) &&
+                !(occ & (square_bb(5) | square_bb(6))) &&
+                !is_attacked_occ(5, BLACK, occ) && !is_attacked_occ(6, BLACK, occ)) {
+                out_buf[out_cnt++] = Move(4, 6, CASTLING);
+            }
+            if ((m_castling_rights & WHITE_OOO) &&
+                !(occ & (square_bb(1) | square_bb(2) | square_bb(3))) &&
+                !is_attacked_occ(3, BLACK, occ) && !is_attacked_occ(2, BLACK, occ)) {
+                out_buf[out_cnt++] = Move(4, 2, CASTLING);
+            }
+        } else {
+            if ((m_castling_rights & BLACK_OO) &&
+                !(occ & (square_bb(61) | square_bb(62))) &&
+                !is_attacked_occ(61, WHITE, occ) && !is_attacked_occ(62, WHITE, occ)) {
+                out_buf[out_cnt++] = Move(60, 62, CASTLING);
+            }
+            if ((m_castling_rights & BLACK_OOO) &&
+                !(occ & (square_bb(57) | square_bb(58) | square_bb(59))) &&
+                !is_attacked_occ(59, WHITE, occ) && !is_attacked_occ(58, WHITE, occ)) {
+                out_buf[out_cnt++] = Move(60, 58, CASTLING);
+            }
+        }
+    }
+
+    return out_cnt;
+}
+
+int Position::generate_quiet_moves_buf(Move* out_buf) const {
+    int out_cnt = 0;
+
+    Color us = m_turn;
+    Color them = ~us;
+    Bitboard friendly = m_color_bb[us];
+    Bitboard enemy = m_color_bb[them];
+    Bitboard occ = friendly | enemy;
+    Bitboard empty = ~occ;
+    Square ksq = king_square(us);
+
+    Bitboard enemy_rq = pieces(ROOK, them) | pieces(QUEEN, them);
+    Bitboard enemy_bq = pieces(BISHOP, them) | pieces(QUEEN, them);
+    Bitboard enemy_knights = pieces(KNIGHT, them);
+    Bitboard enemy_pawns = pieces(PAWN, them);
+
+    Bitboard checkers =
+        (Bitboards::pawn_attacks(us, ksq) & enemy_pawns) |
+        (Bitboards::knight_attacks(ksq) & enemy_knights) |
+        (enemy_bq ? (Bitboards::bishop_attacks(ksq, occ) & enemy_bq) : 0ULL) |
+        (enemy_rq ? (Bitboards::rook_attacks(ksq, occ) & enemy_rq) : 0ULL);
+
+    if (checkers & (checkers - 1)) {
+        Bitboard k_attacks = Bitboards::king_attacks(ksq) & empty;
+        Bitboard occ_no_k = occ ^ square_bb(ksq);
+        while (k_attacks) {
+            Square to = pop_lsb(k_attacks);
+            if (!is_attacked_occ(to, them, occ_no_k)) {
+                out_buf[out_cnt++] = Move(ksq, to, NORMAL);
+            }
+        }
+        return out_cnt;
+    }
+
+    Bitboard check_mask = checkers ? (Bitboards::between_bb(ksq, lsb(checkers)) | checkers) : ~0ULL;
+
+    Bitboard pinned = 0ULL;
+    Bitboard snipers = (enemy_rq ? (Bitboards::rook_attacks(ksq, 0ULL) & enemy_rq) : 0ULL) |
+                       (enemy_bq ? (Bitboards::bishop_attacks(ksq, 0ULL) & enemy_bq) : 0ULL);
+    while (snipers) {
+        Square s_sq = pop_lsb(snipers);
+        Bitboard b = Bitboards::between_bb(ksq, s_sq) & occ;
+        if (b && !(b & (b - 1))) {
+            pinned |= (b & friendly);
+        }
+    }
+
+    // --- Pawns: non-promo pushes, double pushes, push underpromotions, capture underpromotions ---
+    Bitboard my_pawns = pieces(PAWN, us);
+    int push_dir = (us == WHITE) ? 8 : -8;
+    int start_rank = (us == WHITE) ? 1 : 6;
+    int promo_rank = (us == WHITE) ? 7 : 0;
+
+    Bitboard p = my_pawns;
+    while (p) {
+        Square from = pop_lsb(p);
+        Square to = from + push_dir;
+        if (m_board[to] == NO_PIECE) {
+            Bitboard allow = check_mask & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
+            if (rank_of(to) == promo_rank) {
+                if (allow & square_bb(to)) {
+                    out_buf[out_cnt++] = Move(from, to, PROMOTION, ROOK);
+                    out_buf[out_cnt++] = Move(from, to, PROMOTION, BISHOP);
+                    out_buf[out_cnt++] = Move(from, to, PROMOTION, KNIGHT);
+                }
+            } else {
+                if (allow & square_bb(to)) {
+                    out_buf[out_cnt++] = Move(from, to, NORMAL);
+                }
+                if (rank_of(from) == start_rank) {
+                    Square to2 = to + push_dir;
+                    if (m_board[to2] == NO_PIECE && (allow & square_bb(to2))) {
+                        out_buf[out_cnt++] = Move(from, to2, NORMAL);
+                    }
+                }
+            }
+        }
+    }
+
+    Bitboard promo_pawns = my_pawns & ((us == WHITE) ? RANK_7 : RANK_2);
+    while (promo_pawns) {
+        Square from = pop_lsb(promo_pawns);
+        Bitboard allow = check_mask & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
+        Bitboard cap_targets = Bitboards::pawn_attacks(us, from) & enemy & allow;
+        while (cap_targets) {
+            Square to = pop_lsb(cap_targets);
+            out_buf[out_cnt++] = Move(from, to, PROMOTION, ROOK);
+            out_buf[out_cnt++] = Move(from, to, PROMOTION, BISHOP);
+            out_buf[out_cnt++] = Move(from, to, PROMOTION, KNIGHT);
+        }
+    }
+
+    Bitboard mask_quiet = empty & check_mask;
+
+    // --- Knights ---
+    Bitboard my_knights = pieces(KNIGHT, us) & ~pinned;
+    while (my_knights) {
+        Square from = pop_lsb(my_knights);
+        Bitboard attacks = Bitboards::knight_attacks(from) & mask_quiet;
+        while (attacks) {
+            out_buf[out_cnt++] = Move(from, pop_lsb(attacks), NORMAL);
+        }
+    }
+
+    // --- Bishops ---
+    Bitboard my_bishops = pieces(BISHOP, us);
+    while (my_bishops) {
+        Square from = pop_lsb(my_bishops);
+        Bitboard allow = mask_quiet & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
+        Bitboard attacks = Bitboards::bishop_attacks(from, occ) & allow;
+        while (attacks) {
+            out_buf[out_cnt++] = Move(from, pop_lsb(attacks), NORMAL);
+        }
+    }
+
+    // --- Rooks ---
+    Bitboard my_rooks = pieces(ROOK, us);
+    while (my_rooks) {
+        Square from = pop_lsb(my_rooks);
+        Bitboard allow = mask_quiet & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
+        Bitboard attacks = Bitboards::rook_attacks(from, occ) & allow;
+        while (attacks) {
+            out_buf[out_cnt++] = Move(from, pop_lsb(attacks), NORMAL);
+        }
+    }
+
+    // --- Queens ---
+    Bitboard my_queens = pieces(QUEEN, us);
+    while (my_queens) {
+        Square from = pop_lsb(my_queens);
+        Bitboard allow = mask_quiet & ((pinned & square_bb(from)) ? Bitboards::line_bb(ksq, from) : ~0ULL);
+        Bitboard attacks = Bitboards::queen_attacks(from, occ) & allow;
+        while (attacks) {
+            out_buf[out_cnt++] = Move(from, pop_lsb(attacks), NORMAL);
+        }
+    }
+
+    // --- King ---
+    Bitboard k_attacks = Bitboards::king_attacks(ksq) & empty;
+    Bitboard occ_no_k = occ ^ square_bb(ksq);
+    while (k_attacks) {
+        Square to = pop_lsb(k_attacks);
+        if (!is_attacked_occ(to, them, occ_no_k)) {
+            out_buf[out_cnt++] = Move(ksq, to, NORMAL);
+        }
+    }
+
+    // --- Castling ---
+    if (!checkers) {
+        if (us == WHITE) {
+            if ((m_castling_rights & WHITE_OO) &&
+                !(occ & (square_bb(5) | square_bb(6))) &&
+                !is_attacked_occ(5, BLACK, occ) && !is_attacked_occ(6, BLACK, occ)) {
+                out_buf[out_cnt++] = Move(4, 6, CASTLING);
+            }
+            if ((m_castling_rights & WHITE_OOO) &&
+                !(occ & (square_bb(1) | square_bb(2) | square_bb(3))) &&
+                !is_attacked_occ(3, BLACK, occ) && !is_attacked_occ(2, BLACK, occ)) {
+                out_buf[out_cnt++] = Move(4, 2, CASTLING);
+            }
+        } else {
+            if ((m_castling_rights & BLACK_OO) &&
+                !(occ & (square_bb(61) | square_bb(62))) &&
+                !is_attacked_occ(61, WHITE, occ) && !is_attacked_occ(62, WHITE, occ)) {
+                out_buf[out_cnt++] = Move(60, 62, CASTLING);
+            }
+            if ((m_castling_rights & BLACK_OOO) &&
+                !(occ & (square_bb(57) | square_bb(58) | square_bb(59))) &&
+                !is_attacked_occ(59, WHITE, occ) && !is_attacked_occ(58, WHITE, occ)) {
+                out_buf[out_cnt++] = Move(60, 58, CASTLING);
+            }
+        }
+    }
+
     return out_cnt;
 }
 
@@ -802,14 +967,155 @@ int Position::generate_quiet_checks_buf(Move* out_buf) const {
     return out_cnt;
 }
 
-bool Position::is_legal(Move m) {
-    if (m.is_null()) return false;
-    Move buf[256];
-    int cnt = generate_legal_moves_buf(buf, false);
-    for (int i = 0; i < cnt; ++i) {
-        if (buf[i] == m) return true;
+bool Position::is_pseudo_legal(Move m) const {
+    if (m.is_null() || (m.data >> 16) != 0) return false;
+    Square from = m.from();
+    Square to = m.to();
+    if (from == to) return false;
+
+    MoveType mt = m.type();
+    if (mt != PROMOTION && ((m.data >> 14) & 3U) != 0) return false;
+
+    Piece moving = m_board[from];
+    Color us = m_turn;
+    if (moving == NO_PIECE || piece_color(moving) != us) return false;
+
+    PieceType pt = piece_type(moving);
+    Piece target = m_board[to];
+
+    if (mt == CASTLING) {
+        if (pt != KING) return false;
+        Bitboard occ = all_pieces();
+        if (us == WHITE) {
+            if (from != 4) return false;
+            if (to == 6) {
+                return (m_castling_rights & WHITE_OO) != 0 &&
+                       !(occ & (square_bb(5) | square_bb(6))) &&
+                       !is_attacked_occ(4, BLACK, occ) &&
+                       !is_attacked_occ(5, BLACK, occ) &&
+                       !is_attacked_occ(6, BLACK, occ);
+            }
+            if (to == 2) {
+                return (m_castling_rights & WHITE_OOO) != 0 &&
+                       !(occ & (square_bb(1) | square_bb(2) | square_bb(3))) &&
+                       !is_attacked_occ(4, BLACK, occ) &&
+                       !is_attacked_occ(3, BLACK, occ) &&
+                       !is_attacked_occ(2, BLACK, occ);
+            }
+            return false;
+        } else {
+            if (from != 60) return false;
+            if (to == 62) {
+                return (m_castling_rights & BLACK_OO) != 0 &&
+                       !(occ & (square_bb(61) | square_bb(62))) &&
+                       !is_attacked_occ(60, WHITE, occ) &&
+                       !is_attacked_occ(61, WHITE, occ) &&
+                       !is_attacked_occ(62, WHITE, occ);
+            }
+            if (to == 58) {
+                return (m_castling_rights & BLACK_OOO) != 0 &&
+                       !(occ & (square_bb(57) | square_bb(58) | square_bb(59))) &&
+                       !is_attacked_occ(60, WHITE, occ) &&
+                       !is_attacked_occ(59, WHITE, occ) &&
+                       !is_attacked_occ(58, WHITE, occ);
+            }
+            return false;
+        }
     }
-    return false;
+
+    if (mt == EN_PASSANT) {
+        if (pt != PAWN) return false;
+        if (m_ep_square == -1 || to != m_ep_square) return false;
+        if ((Bitboards::pawn_attacks(us, from) & square_bb(to)) == 0) return false;
+        if (target != NO_PIECE) return false;
+        Square cap_sq = make_square(file_of(to), rank_of(from));
+        return m_board[cap_sq] == make_piece(PAWN, ~us);
+    }
+
+    if (target != NO_PIECE && piece_color(target) == us) return false;
+
+    if (mt == PROMOTION) {
+        if (pt != PAWN) return false;
+        int promo_rank = (us == WHITE) ? 7 : 0;
+        if (rank_of(to) != promo_rank) return false;
+        if (target != NO_PIECE) {
+            return (Bitboards::pawn_attacks(us, from) & square_bb(to)) != 0;
+        } else {
+            int push_dir = (us == WHITE) ? 8 : -8;
+            return to == from + push_dir;
+        }
+    }
+
+    // mt == NORMAL
+    switch (pt) {
+        case PAWN: {
+            int promo_rank = (us == WHITE) ? 7 : 0;
+            if (rank_of(to) == promo_rank) return false;
+            if (target != NO_PIECE) {
+                return (Bitboards::pawn_attacks(us, from) & square_bb(to)) != 0;
+            }
+            int push_dir = (us == WHITE) ? 8 : -8;
+            if (to == from + push_dir) return true;
+            int start_rank = (us == WHITE) ? 1 : 6;
+            return rank_of(from) == start_rank &&
+                   to == from + 2 * push_dir &&
+                   m_board[from + push_dir] == NO_PIECE;
+        }
+        case KNIGHT:
+            return (Bitboards::knight_attacks(from) & square_bb(to)) != 0;
+        case BISHOP:
+            return (Bitboards::bishop_attacks(from, all_pieces()) & square_bb(to)) != 0;
+        case ROOK:
+            return (Bitboards::rook_attacks(from, all_pieces()) & square_bb(to)) != 0;
+        case QUEEN:
+            return (Bitboards::queen_attacks(from, all_pieces()) & square_bb(to)) != 0;
+        case KING:
+            return (Bitboards::king_attacks(from) & square_bb(to)) != 0;
+        default:
+            return false;
+    }
+}
+
+bool Position::is_legal_pseudo(Move m) const {
+    if (m.type() == CASTLING) return true;
+
+    Color us = m_turn;
+    Color them = ~us;
+    Square ksq = king_square(us);
+    Square from = m.from();
+    Square to = m.to();
+    Bitboard occ = all_pieces();
+
+    if (from == ksq) {
+        return !is_attacked_occ(to, them, occ ^ square_bb(ksq));
+    }
+
+    Bitboard enemy_rq = pieces(ROOK, them) | pieces(QUEEN, them);
+    Bitboard enemy_bq = pieces(BISHOP, them) | pieces(QUEEN, them);
+    Bitboard enemy_knights = pieces(KNIGHT, them);
+    Bitboard enemy_pawns = pieces(PAWN, them);
+
+    if (m.type() == EN_PASSANT) {
+        Square cap_sq = make_square(file_of(to), rank_of(from));
+        Bitboard occ_ep = (occ ^ square_bb(from) ^ square_bb(cap_sq)) | square_bb(to);
+        Bitboard not_cap = ~square_bb(cap_sq);
+        return ((Bitboards::pawn_attacks(us, ksq) & enemy_pawns & not_cap) == 0) &&
+               ((Bitboards::knight_attacks(ksq) & enemy_knights) == 0) &&
+               (!enemy_bq || (Bitboards::bishop_attacks(ksq, occ_ep) & enemy_bq) == 0) &&
+               (!enemy_rq || (Bitboards::rook_attacks(ksq, occ_ep) & enemy_rq) == 0);
+    }
+
+    Bitboard occ_after = (occ ^ square_bb(from)) | square_bb(to);
+    Bitboard not_to = ~square_bb(to);
+    if ((Bitboards::pawn_attacks(us, ksq) & enemy_pawns & not_to) != 0) return false;
+    if ((Bitboards::knight_attacks(ksq) & enemy_knights & not_to) != 0) return false;
+    if (enemy_bq && (Bitboards::bishop_attacks(ksq, occ_after) & enemy_bq & not_to) != 0) return false;
+    if (enemy_rq && (Bitboards::rook_attacks(ksq, occ_after) & enemy_rq & not_to) != 0) return false;
+    return true;
+}
+
+bool Position::is_legal(Move m) const {
+    return is_pseudo_legal(m) && is_legal_pseudo(m);
 }
 
 void Position::make_move(Move m, UndoInfo& undo) {
