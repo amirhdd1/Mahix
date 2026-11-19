@@ -653,12 +653,15 @@ int SearchEngine::evaluate_nnue_node(const Position& pos, int ply) {
     Bitboard w_all = pos.pieces(WHITE);
     Bitboard b_all = pos.pieces(BLACK);
     if ((b_all & (b_all - 1)) == 0 && (w_all & (w_all - 1)) != 0) {
-        int w_mat = 100 * popcount(pos.pieces(PAWN, WHITE))
-                  + 320 * popcount(pos.pieces(KNIGHT, WHITE))
-                  + 340 * popcount(pos.pieces(BISHOP, WHITE))
-                  + 500 * popcount(pos.pieces(ROOK, WHITE))
-                  + 950 * popcount(pos.pieces(QUEEN, WHITE));
-        if (w_mat >= 100 && (w_mat >= 500 || popcount(pos.pieces(PAWN, WHITE)) >= 1 || popcount(pos.pieces(BISHOP, WHITE)) >= 2 || (pos.pieces(BISHOP, WHITE) && pos.pieces(KNIGHT, WHITE)))) {
+        bool w_elem_win = pos.pieces(QUEEN, WHITE) || pos.pieces(ROOK, WHITE) ||
+                          popcount(pos.pieces(BISHOP, WHITE)) >= 2 ||
+                          (pos.pieces(BISHOP, WHITE) && pos.pieces(KNIGHT, WHITE));
+        if (w_elem_win) {
+            int w_mat = 100 * popcount(pos.pieces(PAWN, WHITE))
+                      + 320 * popcount(pos.pieces(KNIGHT, WHITE))
+                      + 340 * popcount(pos.pieces(BISHOP, WHITE))
+                      + 500 * popcount(pos.pieces(ROOK, WHITE))
+                      + 950 * popcount(pos.pieces(QUEEN, WHITE));
             int bk = static_cast<int>(pos.king_square(BLACK));
             int wk = static_cast<int>(pos.king_square(WHITE));
             int bk_f = bk & 7, bk_r = bk >> 3;
@@ -669,12 +672,15 @@ int SearchEngine::evaluate_nnue_node(const Position& pos, int ply) {
             return (pos.turn() == WHITE) ? sc : -sc;
         }
     } else if ((w_all & (w_all - 1)) == 0 && (b_all & (b_all - 1)) != 0) {
-        int b_mat = 100 * popcount(pos.pieces(PAWN, BLACK))
-                  + 320 * popcount(pos.pieces(KNIGHT, BLACK))
-                  + 340 * popcount(pos.pieces(BISHOP, BLACK))
-                  + 500 * popcount(pos.pieces(ROOK, BLACK))
-                  + 950 * popcount(pos.pieces(QUEEN, BLACK));
-        if (b_mat >= 100 && (b_mat >= 500 || popcount(pos.pieces(PAWN, BLACK)) >= 1 || popcount(pos.pieces(BISHOP, BLACK)) >= 2 || (pos.pieces(BISHOP, BLACK) && pos.pieces(KNIGHT, BLACK)))) {
+        bool b_elem_win = pos.pieces(QUEEN, BLACK) || pos.pieces(ROOK, BLACK) ||
+                          popcount(pos.pieces(BISHOP, BLACK)) >= 2 ||
+                          (pos.pieces(BISHOP, BLACK) && pos.pieces(KNIGHT, BLACK));
+        if (b_elem_win) {
+            int b_mat = 100 * popcount(pos.pieces(PAWN, BLACK))
+                      + 320 * popcount(pos.pieces(KNIGHT, BLACK))
+                      + 340 * popcount(pos.pieces(BISHOP, BLACK))
+                      + 500 * popcount(pos.pieces(ROOK, BLACK))
+                      + 950 * popcount(pos.pieces(QUEEN, BLACK));
             int wk = static_cast<int>(pos.king_square(WHITE));
             int bk = static_cast<int>(pos.king_square(BLACK));
             int wk_f = wk & 7, wk_r = wk >> 3;
@@ -888,6 +894,13 @@ int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qp
     int num_q_moves = pos.generate_legal_moves_buf(q_moves, true);
     if (qply == 0) {
         num_q_moves += pos.generate_quiet_checks_buf(q_moves + num_q_moves);
+    }
+    if (num_q_moves == 0) {
+        if (m_tt && !is_stopped()) {
+            uint8_t flag = (best_score <= orig_alpha) ? FLAG_UPPERBOUND : FLAG_EXACT;
+            m_tt->store(key, 0, flag, best_score, Move(), ply, false, raw_stand_pat);
+        }
+        return best_score;
     }
 
     Square opp_k = pos.king_square(~us);
@@ -1999,6 +2012,9 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
                 break;
             }
             if (depth >= 1) {
+                if (legal_moves.size() == 1 && base_soft_ms > 0 && depth >= 4) {
+                    break;
+                }
                 int score_drop = (depth >= 3) ? std::max(0, prev_iter_score - verified_best_score) : 0;
                 uint64_t total_root_nodes = std::max<uint64_t>(1, m_nodes);
                 uint64_t bm_nodes = root_move_nodes[verified_best_move.from()][verified_best_move.to()];
