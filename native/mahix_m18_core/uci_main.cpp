@@ -305,7 +305,7 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
 
     auto worker_fn = [&](int tid) {
         Evaluator ev;
-        TranspositionTable w_tt(16);
+        TranspositionTable w_tt(4);
         SearchEngine w_search(&ev, &w_tt);
         w_search.set_num_threads(1);
         w_search.set_use_nnue(NNUE::is_loaded());
@@ -372,7 +372,8 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
 
                     SearchLimits limits;
                     limits.max_depth = 32;
-                    limits.max_nodes = nodes_per_move;
+                    limits.soft_nodes = nodes_per_move;
+                    limits.max_nodes = nodes_per_move * 5;
                     limits.time_limit_ms = 0;
 
                     w_search.prepare_search();

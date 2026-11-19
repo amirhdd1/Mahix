@@ -289,7 +289,6 @@ void Position::generate_pseudo_legal_moves(std::vector<Move>& out_moves, bool ca
     Bitboard friendly = m_color_bb[us];
     Bitboard enemy = m_color_bb[them];
     Bitboard occ = friendly | enemy;
-    Bitboard empty = ~occ;
 
     // Target mask: if captures_only, must hit enemy (or EP)
     Bitboard target_mask = captures_only ? enemy : ~friendly;

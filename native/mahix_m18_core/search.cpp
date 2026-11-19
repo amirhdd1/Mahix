@@ -2067,6 +2067,7 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
             SearchLimits h_limits = limits;
             h_limits.time_limit_ms = 0;
             h_limits.max_nodes = 0;
+            h_limits.soft_nodes = 0;
             helper_threads.emplace_back([h_ptr, h_pos, h_limits]() mutable {
                 h_ptr->search(h_pos, h_limits, nullptr);
             });
@@ -2255,6 +2256,9 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
         }
 
         if (is_stopped()) break;
+        if (limits.soft_nodes > 0 && m_nodes >= limits.soft_nodes) {
+            break;
+        }
 
         if (depth >= 2) {
             if (verified_best_move == prev_iter_best_move) {

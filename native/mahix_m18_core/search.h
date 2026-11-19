@@ -15,6 +15,7 @@ namespace mahix {
 struct SearchLimits {
     int max_depth = 64;
     uint64_t max_nodes = 0;
+    uint64_t soft_nodes = 0;
     int time_limit_ms = 0;
     int soft_limit_ms = 0;
 };
