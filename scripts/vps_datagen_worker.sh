@@ -46,7 +46,11 @@ NODES_PER_MOVE=5000
 RESCORE_DEPTH=7
 GDRIVE_REMOTE="${GDRIVE_REMOTE:-}"
 
-if [ "${NPROC}" -ge 4 ]; then
+if [ "${NPROC}" -ge 6 ]; then
+    THREADS=$(( NPROC - 1 ))
+    GAMES_PER_CHUNK=2500
+    RUN_PREFIX="taskset -c 1-$(( NPROC - 1 )) ionice -c 3 nice -n 19"
+elif [ "${NPROC}" -ge 4 ]; then
     THREADS=3
     GAMES_PER_CHUNK=2500
     RUN_PREFIX="taskset -c 1,2,3 ionice -c 3 nice -n 19"

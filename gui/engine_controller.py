@@ -54,7 +54,7 @@ class EngineGameController:
         self.analysis_time_limit = 0.35
 
         # Engine settings
-        self.default_model_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen7.bin")
+        self.default_model_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen8.bin")
         self.model_path = self.default_model_path
         self.evaluator_type = "frontier_nnue"
         self.time_limit: float = 0.25      # seconds per move (250 ms standard tournament budget)
@@ -118,6 +118,10 @@ class EngineGameController:
         """Finds all available NNUE binary weights inside the repository."""
         models = []
         preferred = [
+            "models/mahix_nnue_scratch_gen8.bin",
+            "models/mahix_nnue_scratch_gen7.bin",
+            "models/mahix_nnue_scratch_gen6.bin",
+            "models/mahix_nnue_scratch_gen5.bin",
             "models/mahix_nnue_scratch_gen4.bin",
             "models/mahix_nnue_scratch_gen3.bin",
             "models/mahix_nnue_scratch_gen2.bin",
@@ -198,7 +202,7 @@ class EngineGameController:
             elif self.evaluator_type == "nnue_v19":
                 nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_v19_mnn7_step3_candidate.bin")
             else:
-                nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen7.bin")
+                nnue_full = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen8.bin")
                 if self.model_path and self.model_path.endswith(".bin"):
                     cand_model = self.model_path if os.path.isabs(self.model_path) else os.path.join(PROJECT_ROOT, self.model_path)
                     if os.path.exists(cand_model):
@@ -210,6 +214,7 @@ class EngineGameController:
                             pass
             if not os.path.exists(nnue_full):
                 for cand_name in [
+                    "mahix_nnue_scratch_gen8.bin",
                     "mahix_nnue_scratch_gen7.bin",
                     "mahix_nnue_scratch_gen6.bin",
                     "mahix_nnue_scratch_gen5.bin",

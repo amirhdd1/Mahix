@@ -15,7 +15,7 @@
     - Per-phase skip readout `d2_weight[pb]` (`32 -> 1`) + `d2_bias[pb]`.
     - Per-phase second hidden layer `h2_weight[pb]` (`32 -> 32` SCReLU in transposed AVX2 FMA layout) + `d3_weight[pb]` (`32 -> 1`).
     - Per-phase direct full-precision SCReLU accumulator skip-PSQT head `psqt_skip_weight[pb]` (`512 -> 1`) computed via `_mm256_madd_epi16` over `v^2` with `x65536` `int16` weight quantization.
-  - Automatically loads `models/mahix_nnue_scratch_gen7.bin` by default (with fallback to `models/mahix_nnue_scratch_gen6.bin`, `models/mahix_nnue_scratch_gen5.bin`, `models/mahix_nnue_scratch_gen4.bin`, `models/mahix_nnue_scratch_gen3.bin`, `models/mahix_nnue_scratch_gen2.bin`, `models/mahix_nnue_scratch_gen1.bin`, `models/mahix_nnue_v18_mnn7_frozen_backbone.bin`, or classical evaluation).
+  - Automatically loads `models/mahix_nnue_scratch_gen8.bin` by default (with fallback to `models/mahix_nnue_scratch_gen7.bin`, `models/mahix_nnue_scratch_gen6.bin`, `models/mahix_nnue_scratch_gen5.bin`, `models/mahix_nnue_scratch_gen4.bin`, `models/mahix_nnue_scratch_gen3.bin`, `models/mahix_nnue_scratch_gen2.bin`, `models/mahix_nnue_scratch_gen1.bin`, `models/mahix_nnue_v18_mnn7_frozen_backbone.bin`, or classical evaluation).
 * **Bitboard Move Generation & Position State (`bitboard.h`, `bitboard.cpp`, `position.cpp`, `zobrist.cpp`)**:
   - Built with `-march=x86-64-v3`, using BMI2 `PEXT` slider lookups on Intel / AMD Zen 3+ and an automatic runtime Fancy Magic-Bitboard fallback on AMD Zen 1/2 (`family <= 0x17`) or when compiled with `-DMAHIX_USE_MAGIC=1`.
   - Incremental Zobrist hashing across board keys, pawn keys, and per-color non-pawn keys, with strict Polyglot/FIDE en-passant hashing (XORing the en-passant file only when a legal enemy pawn capture of the EP target square is possible).
@@ -77,7 +77,7 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 | `Hash` | `spin` | `64` (`1`–`4096`) | Transposition table size in MB |
 | `Threads` | `spin` | `1` (`1`–`16`) | Number of Lazy SMP search threads |
 | `MoveOverhead` | `spin` | `15` (`0`–`500`) | Clock safety overhead per move in ms |
-| `EvalFile` | `string` | `models/mahix_nnue_scratch_gen7.bin` | Path to `.bin` NNUE weights |
+| `EvalFile` | `string` | `models/mahix_nnue_scratch_gen8.bin` | Path to `.bin` NNUE weights |
 | `OwnBook` | `check` | `false` | Enable native Polyglot opening book probing |
 | `BookFile` | `string` | `data/master_book.bin` | Path to Polyglot `.bin` opening book |
 | `SyzygyPath` | `string` | `<empty>` | Path to Syzygy `.rtbw`/`.rtbz` endgame tablebases |
