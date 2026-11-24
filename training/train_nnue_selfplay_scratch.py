@@ -69,7 +69,16 @@ NUM_BUCKETS = 4
 BASE_FEATURES = 768
 TOTAL_FEATURES = NUM_BUCKETS * BASE_FEATURES  # 3072
 PADDING_IDX = TOTAL_FEATURES  # 3072
+MNN9_NUM_BUCKETS = 8
+MNN9_TOTAL_FEATURES = MNN9_NUM_BUCKETS * BASE_FEATURES  # 6144
+MNN9_PADDING_IDX = MNN9_TOTAL_FEATURES  # 6144
 NUM_PHASE_BUCKETS = 8
+
+
+def arch_bucket_spec(arch: str) -> Tuple[int, int, int]:
+    if arch.lower() == "mnn9":
+        return MNN9_NUM_BUCKETS, MNN9_TOTAL_FEATURES, MNN9_PADDING_IDX
+    return NUM_BUCKETS, TOTAL_FEATURES, PADDING_IDX
 
 # Exact C++ logit-to-centipawn conversion constant: 400.0 / ln(10.0) = 173.7177927613007
 CPP_LOGIT_TO_CP = 400.0 / math.log(10.0)
@@ -92,12 +101,21 @@ _PIECE_CHAR_MAP = {
 }
 
 
-def king_bucket(sq: int, side: int = 1, is_mnn8: bool = True) -> int:
-    if not is_mnn8:
+def king_bucket(sq: int, side: int = 1, is_mnn8: bool = True, arch: Optional[str] = None) -> int:
+    resolved_arch = arch.lower() if arch is not None else ("mnn8" if is_mnn8 else "mnn7")
+    if resolved_arch == "mnn7":
         return (sq & 7) >> 1
     rank_flip = 0 if side == 1 else 56
     hm_flip = 7 if (sq & 7) >= 4 else 0
     k_can = sq ^ rank_flip ^ hm_flip
+    if resolved_arch == "mnn9":
+        kr = k_can >> 3
+        kf = k_can & 7
+        if kr == 0:
+            return kf
+        if kr == 1:
+            return 4 + (kf >> 1)
+        return 6 + (kf >> 1)
     file_half = (k_can & 7) >> 1
     rank_half = (k_can >> 5) & 1
     return (rank_half << 1) | file_half
@@ -143,6 +161,7 @@ class FastTensorDataLoader:
     def __init__(self, *tensors: torch.Tensor, batch_size: int = 1024, shuffle: bool = False):
         assert len(tensors) > 0
         self.tensors = tensors
+        self.device = tensors[0].device
         self.n = tensors[0].size(0)
         self.batch_size = max(1, int(batch_size))
         self.shuffle = bool(shuffle)
@@ -152,7 +171,7 @@ class FastTensorDataLoader:
 
     def __iter__(self):
         if self.shuffle:
-            perm = torch.randperm(self.n)
+            perm = torch.randperm(self.n, device=self.device)
             for i in range(0, self.n, self.batch_size):
                 idx = perm[i : i + self.batch_size]
                 yield tuple(t[idx] for t in self.tensors)
@@ -182,8 +201,8 @@ def build_full_feature_mirror_map() -> torch.Tensor:
     return fmap
 
 
-def compute_phase_buckets_from_w_act(w_act: torch.Tensor) -> torch.Tensor:
-    piece_counts = (w_act != PADDING_IDX).sum(dim=1)
+def compute_phase_buckets_from_w_act(w_act: torch.Tensor, padding_idx: int = PADDING_IDX) -> torch.Tensor:
+    piece_counts = (w_act != padding_idx).sum(dim=1)
     return torch.clamp((piece_counts - 2) >> 2, 0, NUM_PHASE_BUCKETS - 1).long()
 
 
@@ -395,6 +414,7 @@ def recompute_targets_and_weights_from_cache(
     lambda_end: float,
     static_lambda: Optional[float] = None,
     endgame_weight_mult: float = 1.0,
+    padding_idx: int = PADDING_IDX,
 ) -> Tuple[torch.Tensor, torch.Tensor]:
     if static_lambda is not None:
         lam = torch.full_like(wdls, float(static_lambda))
@@ -411,7 +431,7 @@ def recompute_targets_and_weights_from_cache(
     y = torch.where(turns == 1, p_white, 1.0 - p_white).float()
     sw = base_weights.float().clone()
     if endgame_weight_mult != 1.0:
-        piece_counts = (w_act != PADDING_IDX).sum(dim=1)
+        piece_counts = (w_act != padding_idx).sum(dim=1)
         sw[piece_counts <= 17] *= float(endgame_weight_mult)
     return y, sw
 
@@ -422,18 +442,23 @@ def encode_fens_compact_int16(
     sample_weights: Optional[np.ndarray] = None,
     is_mnn8: bool = True,
     endgame_weight_mult: float = 1.0,
+    arch: Optional[str] = None,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """
     Fast pure-Python FEN encoder that packs active feature indices into compact `np.int16`
     buffers of shape `(N, 32)`.
-    In MNN8 mode (`is_mnn8=True`), applies HalfKAv2_hm king file canonicalization (`sq ^= 7` when
-    `king_file >= 4`) and 4x4 quadrant king bucketing (`(rank_half << 1) | file_half`).
+    Supports:
+      - `mnn9`: HalfKAv2_hm king file canonicalization + 8 balanced king buckets (pad=6144)
+      - `mnn8`: HalfKAv2_hm king file canonicalization + 4x4 quadrant king buckets (pad=3072)
+      - `mnn7`: 4 file-based king buckets (pad=3072)
     """
     t0 = time.perf_counter()
+    resolved_arch = arch.lower() if arch is not None else ("mnn8" if is_mnn8 else "mnn7")
+    _, _, pad_idx = arch_bucket_spec(resolved_arch)
     n_base = len(fens)
 
-    w_buf = np.full((n_base, 32), PADDING_IDX, dtype=np.int16)
-    b_buf = np.full((n_base, 32), PADDING_IDX, dtype=np.int16)
+    w_buf = np.full((n_base, 32), pad_idx, dtype=np.int16)
+    b_buf = np.full((n_base, 32), pad_idx, dtype=np.int16)
     turns_buf = np.empty(n_base, dtype=np.int8)
     targets_buf = np.empty(n_base, dtype=np.float32)
     if sample_weights is not None:
@@ -473,7 +498,18 @@ def encode_fens_compact_int16(
                     pieces_tmp[c] = (w_pt, b_pt, sq)
                     c += 1
 
-        if is_mnn8:
+        if resolved_arch == "mnn9":
+            w_orient = 7 if (wk_sq & 7) >= 4 else 0
+            b_orient = 56 ^ (7 if (bk_sq & 7) >= 4 else 0)
+            wk_can = wk_sq ^ w_orient
+            bk_can = bk_sq ^ b_orient
+            w_kr = wk_can >> 3
+            w_kf = wk_can & 7
+            w_kb = w_kf if w_kr == 0 else ((4 + (w_kf >> 1)) if w_kr == 1 else (6 + (w_kf >> 1)))
+            b_kr = bk_can >> 3
+            b_kf = bk_can & 7
+            b_kb = b_kf if b_kr == 0 else ((4 + (b_kf >> 1)) if b_kr == 1 else (6 + (b_kf >> 1)))
+        elif resolved_arch == "mnn8":
             w_orient = 7 if (wk_sq & 7) >= 4 else 0
             b_orient = 56 ^ (7 if (bk_sq & 7) >= 4 else 0)
             wk_can = wk_sq ^ w_orient
@@ -504,8 +540,13 @@ def encode_fens_compact_int16(
 
     elapsed = time.perf_counter() - t0
     ram_mb = (w_buf.nbytes + b_buf.nbytes + turns_buf.nbytes + targets_buf.nbytes + weights_buf.nbytes) / (1024 * 1024)
+    arch_label = (
+        "MNN9 HalfKAv2_hm 8-Bucket"
+        if resolved_arch == "mnn9"
+        else ("MNN8 HalfKAv2_hm 4x4-Quadrant" if resolved_arch == "mnn8" else "MNN7 4-File")
+    )
     print(
-        f"Encoded {n_base:,d} FENs ({'MNN8 HalfKAv2_hm 4x4-Quadrant' if is_mnn8 else 'MNN7 4-File'}) "
+        f"Encoded {n_base:,d} FENs ({arch_label}) "
         f"into compact int16 tensors ({ram_mb:.1f} MB) in {elapsed:.2f}s",
         flush=True,
     )
@@ -520,12 +561,16 @@ def encode_fens_compact_int16(
 
 class ScratchMNN7NNUE(nn.Module):
     """
-    From-scratch MNN8 / MNN7 NNUE network:
-      - MNN8 (`is_mnn8=True`, default):
-          * 4x4 Quadrant King Buckets with HalfKAv2_hm King File Canonicalization (`w_shared + delta_quadrant[0..3]`)
+    From-scratch MNN9 / MNN8 / MNN7 NNUE network:
+      - MNN9 (`arch="mnn9"`):
+          * HalfKAv2_hm King File Canonicalization + 8 Balanced King Buckets (`w_shared + delta_buckets[0..7]`)
+          * Shared `dense1` (`[32, 2*k]`, L1D-resident 16KB at k=256)
+          * Per-Phase `d2`, `h2`, `d3`, and full-precision SCReLU `psqt_skip` (`[8, 2*k]`)
+      - MNN8 (`is_mnn8=True`, default when `arch` omitted):
+          * HalfKAv2_hm King File Canonicalization + 4x4 Quadrant King Buckets (`w_shared + delta_quadrant[0..3]`)
           * Per-Phase Bucketed `dense1` (`[8, 32, 2*k]` weights + `[8, 32]` biases)
           * Per-Phase `d2`, `h2`, `d3`, and full-precision SCReLU `psqt_skip` (`[8, 2*k]`)
-      - MNN7 (`is_mnn8=False`):
+      - MNN7 (`arch="mnn7"` / `is_mnn8=False`):
           * 4 File-Based King Buckets (`w_shared + delta_flank / delta_center`)
           * Shared `dense1` (`[32, 2*k]`)
     """
@@ -537,12 +582,17 @@ class ScratchMNN7NNUE(nn.Module):
         output_scale: float = 1.0,
         is_mnn8: bool = True,
         s_train: float = 1.0,
+        arch: Optional[str] = None,
     ):
         super().__init__()
+        resolved_arch = arch.lower() if arch is not None else ("mnn8" if is_mnn8 else "mnn7")
         self.k = k
         self.m = m
         self.output_scale = output_scale
-        self.is_mnn8 = is_mnn8
+        self.arch = resolved_arch
+        self.is_mnn8 = resolved_arch == "mnn8"
+        self.is_mnn9 = resolved_arch == "mnn9"
+        self.num_buckets, self.total_features, self.padding_idx = arch_bucket_spec(resolved_arch)
         self.s_train = float(s_train)
 
         self.register_buffer("mirror_idx", build_mirror_permutation())
@@ -551,16 +601,20 @@ class ScratchMNN7NNUE(nn.Module):
 
         # Virtual-factorized feature transformer tables initialized from scratch
         self.w_shared = nn.Parameter(torch.empty(BASE_FEATURES, k))
-        self.delta_flank = nn.Parameter(torch.zeros(BASE_FEATURES, k))
-        self.delta_center = nn.Parameter(torch.zeros(BASE_FEATURES, k))
-        self.delta_adv_flank = nn.Parameter(torch.zeros(BASE_FEATURES, k))
-        self.delta_adv_center = nn.Parameter(torch.zeros(BASE_FEATURES, k))
+        if self.is_mnn9:
+            self.delta_buckets = nn.Parameter(torch.zeros(self.num_buckets, BASE_FEATURES, k))
+        else:
+            self.delta_flank = nn.Parameter(torch.zeros(BASE_FEATURES, k))
+            self.delta_center = nn.Parameter(torch.zeros(BASE_FEATURES, k))
+            self.delta_adv_flank = nn.Parameter(torch.zeros(BASE_FEATURES, k))
+            self.delta_adv_center = nn.Parameter(torch.zeros(BASE_FEATURES, k))
         self.feature_bias = nn.Parameter(torch.zeros(k))
 
-        # Per-phase dense1 in MNN8 ([8, m, 2*k]), or shared dense1 in MNN7
+        # Per-phase dense1 in MNN8 ([8, m, 2*k]), or shared dense1 in MNN7/MNN9
         self.dense1 = nn.Linear(2 * k, m)
-        self.d1_weight = nn.Parameter(torch.empty(NUM_PHASE_BUCKETS, m, 2 * k))
-        self.d1_bias = nn.Parameter(torch.full((NUM_PHASE_BUCKETS, m), 0.10))
+        if not self.is_mnn9:
+            self.d1_weight = nn.Parameter(torch.empty(NUM_PHASE_BUCKETS, m, 2 * k))
+            self.d1_bias = nn.Parameter(torch.full((NUM_PHASE_BUCKETS, m), 0.10))
 
         self.d2_weight = nn.Parameter(torch.empty(NUM_PHASE_BUCKETS, m))
         self.d2_bias = nn.Parameter(torch.zeros(NUM_PHASE_BUCKETS))
@@ -578,14 +632,17 @@ class ScratchMNN7NNUE(nn.Module):
             nn.init.kaiming_uniform_(self.dense1.weight, a=math.sqrt(5))
             nn.init.constant_(self.dense1.bias, 0.10)
             for pb in range(NUM_PHASE_BUCKETS):
-                self.d1_weight[pb].copy_(self.dense1.weight)
-                nn.init.constant_(self.d1_bias[pb], 0.10)
+                if not self.is_mnn9:
+                    self.d1_weight[pb].copy_(self.dense1.weight)
+                    nn.init.constant_(self.d1_bias[pb], 0.10)
                 nn.init.normal_(self.d2_weight[pb], mean=0.0, std=0.10)
                 nn.init.orthogonal_(self.h2_weight[pb], gain=0.50)
                 nn.init.normal_(self.d3_weight[pb], mean=0.0, std=0.05)
             clamp_illegal_pawn_weights(self)
 
     def factorizer_l2_penalty(self) -> torch.Tensor:
+        if self.is_mnn9:
+            return self.delta_buckets.pow(2).mean(dim=(1, 2)).sum()
         if self.is_mnn8:
             return (
                 self.delta_flank.pow(2).mean()
@@ -596,17 +653,20 @@ class ScratchMNN7NNUE(nn.Module):
         return self.delta_flank.pow(2).mean() + self.delta_center.pow(2).mean()
 
     def build_effective_weights(self, use_qat: bool = True) -> torch.Tensor:
-        if self.is_mnn8:
+        if self.is_mnn9:
+            w_full = (self.w_shared.unsqueeze(0) + self.delta_buckets).reshape(self.total_features, self.k)
+        elif self.is_mnn8:
             b0 = self.w_shared + self.delta_flank
             b1 = self.w_shared + self.delta_center
             b2 = self.w_shared + self.delta_adv_flank
             b3 = self.w_shared + self.delta_adv_center
+            w_full = torch.cat([b0, b1, b2, b3], dim=0)
         else:
             b0 = self.w_shared + self.delta_flank
             b1 = self.w_shared + self.delta_center
             b2 = self.w_shared + self.delta_center[self.mirror_idx]
             b3 = self.w_shared + self.delta_flank[self.mirror_idx]
-        w_full = torch.cat([b0, b1, b2, b3], dim=0)
+            w_full = torch.cat([b0, b1, b2, b3], dim=0)
         if use_qat:
             w_q = torch.round(w_full * 508.0) / 508.0
             w_full = w_full + (w_q - w_full).detach()
@@ -621,12 +681,12 @@ class ScratchMNN7NNUE(nn.Module):
         weights: Optional[torch.Tensor] = None,
     ):
         """
-        Phase 3.1: In MNN8, horizontal king canonicalization is already active, so 2x batch
+        Phase 3.1: In MNN8 / MNN9, horizontal king canonicalization is already active, so 2x batch
         mirroring is redundant and disabled (doubling training throughput).
         """
         w_long = w_act.long()
         b_long = b_act.long()
-        if self.is_mnn8:
+        if self.is_mnn8 or self.is_mnn9:
             if weights is None:
                 return w_long, b_long, turns, targets
             return w_long, b_long, turns, targets, weights
@@ -650,15 +710,15 @@ class ScratchMNN7NNUE(nn.Module):
     def forward(self, w_act: torch.Tensor, b_act: torch.Tensor, turns: torch.Tensor, use_qat: bool = True) -> torch.Tensor:
         w_long = w_act.long()
         b_long = b_act.long()
-        pb = compute_phase_buckets_from_w_act(w_long)
+        pb = compute_phase_buckets_from_w_act(w_long, padding_idx=self.padding_idx)
         w_eff = self.build_effective_weights(use_qat=use_qat)
         fb = self.feature_bias
         if use_qat:
             fb_q = torch.round(fb * 508.0) / 508.0
             fb = fb + (fb_q - fb).detach()
 
-        acc_w = fb + F.embedding_bag(w_long, w_eff, mode="sum", padding_idx=PADDING_IDX)
-        acc_b = fb + F.embedding_bag(b_long, w_eff, mode="sum", padding_idx=PADDING_IDX)
+        acc_w = fb + F.embedding_bag(w_long, w_eff, mode="sum", padding_idx=self.padding_idx)
+        acc_b = fb + F.embedding_bag(b_long, w_eff, mode="sum", padding_idx=self.padding_idx)
 
         stm_is_white = (turns == 1).unsqueeze(-1)
         acc_stm = torch.where(stm_is_white, acc_w, acc_b)
@@ -730,7 +790,7 @@ class ScratchMNN7NNUE(nn.Module):
         os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
         with torch.no_grad():
             w_eff = (
-                self.build_effective_weights(use_qat=False)[:TOTAL_FEATURES]
+                self.build_effective_weights(use_qat=False)[: self.total_features]
                 .detach()
                 .cpu()
                 .numpy()
@@ -749,7 +809,7 @@ class ScratchMNN7NNUE(nn.Module):
             d3w_np = (self.d3_weight.detach().cpu().numpy() * output_scale).astype(np.float32)
             psqt_np = (self.psqt_skip_weight.detach().cpu().numpy() * output_scale).astype(np.float32)
 
-        magic = b"MNN8" if self.is_mnn8 else b"MNN7"
+        magic = b"MNN9" if self.is_mnn9 else (b"MNN8" if self.is_mnn8 else b"MNN7")
         with open(out_path, "wb") as f:
             f.write(magic)
             f.write(struct.pack("II", self.k, self.m))
@@ -770,7 +830,7 @@ class ScratchMNN7NNUE(nn.Module):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train a fresh MNN8 / MNN7 NNUE from scratch on self-play JSONL data.")
+    parser = argparse.ArgumentParser(description="Train a fresh MNN9 / MNN8 / MNN7 NNUE from scratch on self-play JSONL data.")
     parser.add_argument(
         "--jsonl",
         nargs="+",
@@ -782,7 +842,8 @@ def main():
         default=os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen4.bin"),
         help="Output .bin model path",
     )
-    parser.add_argument("--arch", choices=["mnn8", "mnn7"], default="mnn7", help="Architecture version (default: mnn7)")
+    parser.add_argument("--arch", choices=["mnn9", "mnn8", "mnn7"], default="mnn7", help="Architecture version (default: mnn7)")
+    parser.add_argument("--seed", type=int, default=42, help="PRNG seed for split and training (default: 42)")
     parser.add_argument("--epochs", type=int, default=7, help="Number of training epochs (default: 7)")
     parser.add_argument("--patience", type=int, default=3, help="Early-stopping patience on validation loss (default: 3)")
     parser.add_argument("--batch-size", type=int, default=1024, help="Positions per mini-batch (default: 1024)")
@@ -822,6 +883,19 @@ def main():
         "--dataset-cache",
         default="",
         help="Optional .pt cache path to save/reuse the encoded 95%/5% game-level split across Specialist profiles",
+    )
+    parser.add_argument(
+        "--gpu-preload",
+        dest="gpu_preload",
+        action="store_true",
+        default=None,
+        help="Force preloading encoded train+val tensors directly into CUDA VRAM (auto-enabled if VRAM headroom >= 2 GB)",
+    )
+    parser.add_argument(
+        "--no-gpu-preload",
+        dest="gpu_preload",
+        action="store_false",
+        help="Stream batches from CPU RAM instead of preloading into CUDA VRAM",
     )
     args = parser.parse_args()
 
@@ -866,16 +940,19 @@ def main():
         if args.out == default_out:
             args.out = os.path.join(PROJECT_ROOT, "models", "mahix_gen4_endgame.bin")
 
-    torch.manual_seed(42)
-    np.random.seed(42)
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
 
     is_mnn8 = args.arch == "mnn8"
+    _, _, pad_idx = arch_bucket_spec(args.arch)
     cpp_base_cp_scale = CPP_LOGIT_TO_CP * args.output_scale
     effective_cp_scale = args.train_cp_scale if args.train_cp_scale > 0.0 else cpp_base_cp_scale
     s_train = effective_cp_scale / cpp_base_cp_scale
     static_lambda = args.static_lambda_eval if args.static_lambda_eval is not None else args.lambda_eval
     print(
-        f"Training config: profile={args.specialist_profile} | arch={args.arch.upper()} | "
+        f"Training config: profile={args.specialist_profile} | arch={args.arch.upper()} | seed={args.seed} | "
         f"cp_scale={effective_cp_scale:.4f} (s_train={s_train:.4f}) | "
         f"lambda={'ply-dependent [' + f'{args.lambda_start:.2f}->{args.lambda_end:.2f}]' if static_lambda is None else f'{static_lambda:.2f}'} | "
         f"loss_exp={args.loss_exponent:.2f} | eg_mult={args.endgame_weight_mult:.2f} | "
@@ -892,11 +969,12 @@ def main():
     if args.dataset_cache and os.path.exists(args.dataset_cache):
         t_c0 = time.perf_counter()
         cache_obj = torch.load(args.dataset_cache, map_location="cpu", weights_only=True)
-        if bool(cache_obj.get("is_mnn8", True)) == is_mnn8:
+        cache_arch = cache_obj.get("arch", "mnn8" if bool(cache_obj.get("is_mnn8", True)) else "mnn7")
+        if cache_arch == args.arch:
             cache_valid = True
         else:
             print(
-                f"Dataset cache {args.dataset_cache} has is_mnn8={cache_obj.get('is_mnn8')} != {is_mnn8}; re-encoding from JSONL...",
+                f"Dataset cache {args.dataset_cache} has arch={cache_arch} != {args.arch}; re-encoding from JSONL...",
                 flush=True,
             )
 
@@ -921,17 +999,20 @@ def main():
             w_tr, t_tr, cps_tr_tensor, wdls_tr_tensor, ply_tr, base_sw_tr,
             cp_scale=effective_cp_scale, lambda_start=args.lambda_start, lambda_end=args.lambda_end,
             static_lambda=static_lambda, endgame_weight_mult=args.endgame_weight_mult,
+            padding_idx=pad_idx,
         )
         y_val, sw_val = recompute_targets_and_weights_from_cache(
             w_val, t_val, cp_val, wdl_val, ply_val, base_sw_val,
             cp_scale=effective_cp_scale, lambda_start=args.lambda_start, lambda_end=args.lambda_end,
             static_lambda=static_lambda, endgame_weight_mult=args.endgame_weight_mult,
+            padding_idx=pad_idx,
         )
         print(
             f"Loaded cached 95%/5% game split from {args.dataset_cache} "
             f"({w_tr.size(0):,d} train / {w_val.size(0):,d} val pos) in {time.perf_counter() - t_c0:.2f}s",
             flush=True,
         )
+        del cache_obj, ply_tr, base_sw_tr, cp_val, wdl_val, ply_val, base_sw_val
     else:
         fens, targets_white, game_ids, sample_weights, cps_all, wdls_all, plies_all = load_jsonl_records(
             args.jsonl,
@@ -1022,10 +1103,10 @@ def main():
         del fens, targets_white, game_ids, sample_weights, cps_all, wdls_all, plies_all
 
         w_tr, b_tr, t_tr, y_tr, sw_tr = encode_fens_compact_int16(
-            tr_fens, tr_targets, tr_weights, is_mnn8=is_mnn8, endgame_weight_mult=args.endgame_weight_mult
+            tr_fens, tr_targets, tr_weights, is_mnn8=is_mnn8, endgame_weight_mult=args.endgame_weight_mult, arch=args.arch
         )
         w_val, b_val, t_val, y_val, sw_val = encode_fens_compact_int16(
-            val_fens, val_targets, val_weights, is_mnn8=is_mnn8, endgame_weight_mult=args.endgame_weight_mult
+            val_fens, val_targets, val_weights, is_mnn8=is_mnn8, endgame_weight_mult=args.endgame_weight_mult, arch=args.arch
         )
         del tr_fens, val_fens
 
@@ -1048,21 +1129,52 @@ def main():
                     "ply_val": ply_val,
                     "base_sw_val": base_sw_val,
                     "is_mnn8": is_mnn8,
+                    "arch": args.arch,
                 },
                 args.dataset_cache,
             )
             print(f"Saved encoded 95%/5% split cache to {args.dataset_cache}", flush=True)
+        del ply_tr, base_sw_tr, cp_val, wdl_val, ply_val, base_sw_val
+
+    if not args.task_vectors:
+        cps_tr_tensor = None
+        wdls_tr_tensor = None
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if device.type == "cuda":
+        dataset_bytes = sum(
+            t.numel() * t.element_size()
+            for t in (w_tr, b_tr, t_tr, y_tr, sw_tr, w_val, b_val, t_val, y_val, sw_val)
+        )
+        free_vram, total_vram = torch.cuda.mem_get_info(device)
+        headroom_bytes = 2 * 1024 * 1024 * 1024
+        do_preload = (free_vram >= dataset_bytes + headroom_bytes) if args.gpu_preload is None else bool(args.gpu_preload)
+        if do_preload:
+            w_tr, b_tr, t_tr, y_tr, sw_tr = [x.to(device, non_blocking=True) for x in (w_tr, b_tr, t_tr, y_tr, sw_tr)]
+            w_val, b_val, t_val, y_val, sw_val = [x.to(device, non_blocking=True) for x in (w_val, b_val, t_val, y_val, sw_val)]
+            torch.cuda.synchronize(device)
+            print(
+                f"[GPU Preload] Pinned {dataset_bytes / (1024 * 1024):.1f} MB train+val tensors in VRAM "
+                f"({torch.cuda.get_device_name(device)}, free={free_vram / (1024**3):.2f} GB / total={total_vram / (1024**3):.2f} GB)",
+                flush=True,
+            )
+        else:
+            print(
+                f"[GPU Stream] Streaming {dataset_bytes / (1024 * 1024):.1f} MB dataset from host RAM to "
+                f"{torch.cuda.get_device_name(device)} (free VRAM={free_vram / (1024**3):.2f} GB)",
+                flush=True,
+            )
 
     train_loader = FastTensorDataLoader(w_tr, b_tr, t_tr, y_tr, sw_tr, batch_size=args.batch_size, shuffle=True)
     val_loader = FastTensorDataLoader(w_val, b_val, t_val, y_val, sw_val, batch_size=4096, shuffle=False)
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = ScratchMNN7NNUE(
         k=args.hidden_size,
         m=32,
         output_scale=args.output_scale,
         is_mnn8=is_mnn8,
         s_train=s_train,
+        arch=args.arch,
     ).to(device)
     clamp_illegal_pawn_weights(model)
     optimizer = optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
@@ -1097,8 +1209,8 @@ def main():
             print(f"[WeightSpace EMA] Activated ModelEMA (beta={args.ema_beta:.4f}) starting at Epoch {epoch}", flush=True)
 
         model.train()
-        tr_loss_sum = 0.0
-        tr_mse_sum = 0.0
+        tr_loss_acc = torch.zeros((), dtype=torch.float64, device=device)
+        tr_mse_acc = torch.zeros((), dtype=torch.float64, device=device)
         tr_count = 0
 
         for wb, bb, tb, yb, swb in train_loader:
@@ -1106,14 +1218,15 @@ def main():
             for pg in optimizer.param_groups:
                 pg["lr"] = cur_lr
 
-            wb = wb.to(device, non_blocking=True)
-            bb = bb.to(device, non_blocking=True)
-            tb = tb.to(device, non_blocking=True)
-            yb = yb.to(device, non_blocking=True)
-            swb = swb.to(device, non_blocking=True)
+            if wb.device != device:
+                wb = wb.to(device, non_blocking=True)
+                bb = bb.to(device, non_blocking=True)
+                tb = tb.to(device, non_blocking=True)
+                yb = yb.to(device, non_blocking=True)
+                swb = swb.to(device, non_blocking=True)
 
             wb2, bb2, tb2, yb2, swb2 = model.augment_2fold_batch(wb, bb, tb, yb, swb)
-            optimizer.zero_grad()
+            optimizer.zero_grad(set_to_none=True)
             pred = model(wb2, bb2, tb2, use_qat=True)
 
             err_abs = torch.abs(pred - yb2)
@@ -1139,8 +1252,8 @@ def main():
                 ema.update(model)
 
             with torch.no_grad():
-                tr_loss_sum += float(torch.sum(swb2 * torch.pow(err_abs, p_exp)).item())
-                tr_mse_sum += float(F.mse_loss(pred, yb2, reduction="sum").item())
+                tr_loss_acc += torch.sum(swb2 * torch.pow(err_abs, p_exp)).to(torch.float64)
+                tr_mse_acc += F.mse_loss(pred, yb2, reduction="sum").to(torch.float64)
                 tr_count += len(yb2)
             global_step += 1
 
@@ -1150,27 +1263,28 @@ def main():
             ema.copy_to(model)
 
         model.eval()
-        val_loss_sum = 0.0
-        val_mse_sum = 0.0
+        val_loss_acc = torch.zeros((), dtype=torch.float64, device=device)
+        val_mse_acc = torch.zeros((), dtype=torch.float64, device=device)
         val_count = 0
         with torch.no_grad():
             for wb, bb, tb, yb, swb in val_loader:
-                wb = wb.to(device, non_blocking=True)
-                bb = bb.to(device, non_blocking=True)
-                tb = tb.to(device, non_blocking=True)
-                yb = yb.to(device, non_blocking=True)
-                swb = swb.to(device, non_blocking=True)
+                if wb.device != device:
+                    wb = wb.to(device, non_blocking=True)
+                    bb = bb.to(device, non_blocking=True)
+                    tb = tb.to(device, non_blocking=True)
+                    yb = yb.to(device, non_blocking=True)
+                    swb = swb.to(device, non_blocking=True)
                 wb2, bb2, tb2, yb2, swb2 = model.augment_2fold_batch(wb, bb, tb, yb, swb)
                 val_pred = model(wb2, bb2, tb2, use_qat=True)
                 val_err_abs = torch.abs(val_pred - yb2)
-                val_loss_sum += float(torch.sum(swb2 * torch.pow(val_err_abs, p_exp)).item())
-                val_mse_sum += float(F.mse_loss(val_pred, yb2, reduction="sum").item())
+                val_loss_acc += torch.sum(swb2 * torch.pow(val_err_abs, p_exp)).to(torch.float64)
+                val_mse_acc += F.mse_loss(val_pred, yb2, reduction="sum").to(torch.float64)
                 val_count += len(yb2)
 
-        tr_loss = tr_loss_sum / max(1, tr_count)
-        tr_mse = tr_mse_sum / max(1, tr_count)
-        val_loss = val_loss_sum / max(1, val_count)
-        val_mse = val_mse_sum / max(1, val_count)
+        tr_loss = float(tr_loss_acc.item()) / max(1, tr_count)
+        tr_mse = float(tr_mse_acc.item()) / max(1, tr_count)
+        val_loss = float(val_loss_acc.item()) / max(1, val_count)
+        val_mse = float(val_mse_acc.item()) / max(1, val_count)
         dt = time.perf_counter() - t0
         end_lr = optimizer.param_groups[0]["lr"]
         ema_tag = " [EMA]" if raw_sgd_state is not None else ""
@@ -1268,6 +1382,7 @@ def main():
         [f for _, f in probe_fens],
         np.full(len(probe_fens), 0.5, dtype=np.float32),
         is_mnn8=is_mnn8,
+        arch=args.arch,
     )
     model.eval()
     with torch.no_grad():

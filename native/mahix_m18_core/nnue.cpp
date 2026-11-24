@@ -10,6 +10,7 @@ bool NNUE::s_use_screlu = false;
 bool NNUE::s_has_hidden2 = false;
 bool NNUE::s_has_psqt_skip = false;
 bool NNUE::s_is_mnn8 = false;
+bool NNUE::s_is_mnn9 = false;
 size_t NNUE::s_num_buckets = 1;
 size_t NNUE::s_num_phase_buckets = 1;
 size_t NNUE::s_k = 128;
@@ -59,7 +60,8 @@ bool NNUE::load_weights(const std::string& path) {
     bool is_mnn6 = (std::memcmp(magic, "MNN6", 4) == 0);
     bool is_mnn7 = (std::memcmp(magic, "MNN7", 4) == 0);
     bool is_mnn8 = (std::memcmp(magic, "MNN8", 4) == 0);
-    if (!is_mnn1 && !is_mnn3 && !is_mnn4 && !is_mnn5 && !is_mnn6 && !is_mnn7 && !is_mnn8) {
+    bool is_mnn9 = (std::memcmp(magic, "MNN9", 4) == 0);
+    if (!is_mnn1 && !is_mnn3 && !is_mnn4 && !is_mnn5 && !is_mnn6 && !is_mnn7 && !is_mnn8 && !is_mnn9) {
         std::cerr << "NNUE: Invalid magic in " << path << std::endl;
         s_loaded = false;
         return false;
@@ -76,8 +78,8 @@ bool NNUE::load_weights(const std::string& path) {
         return false;
     }
 
-    size_t num_buckets = (is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8) ? 4 : 1;
-    size_t num_phase_buckets = (is_mnn6 || is_mnn7 || is_mnn8) ? NNUE_PHASE_BUCKETS : 1;
+    size_t num_buckets = is_mnn9 ? 8 : ((is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8) ? 4 : 1);
+    size_t num_phase_buckets = (is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9) ? NNUE_PHASE_BUCKETS : 1;
     size_t num_d1_phase_buckets = is_mnn8 ? NNUE_PHASE_BUCKETS : 1;
     size_t num_ft_weights = num_buckets * 768 * k;
 
@@ -100,12 +102,12 @@ bool NNUE::load_weights(const std::string& path) {
     f.read(reinterpret_cast<char*>(f_d2_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
     f.read(reinterpret_cast<char*>(f_d2_b.data()), sizeof(float) * num_phase_buckets);
 
-    if (is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8) {
+    if (is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9) {
         f.read(reinterpret_cast<char*>(f_h2_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M * NNUE_M));
         f.read(reinterpret_cast<char*>(f_h2_b.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
         f.read(reinterpret_cast<char*>(f_d3_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
     }
-    if (is_mnn7 || is_mnn8) {
+    if (is_mnn7 || is_mnn8 || is_mnn9) {
         f.read(reinterpret_cast<char*>(f_psqt_skip_w.data()), sizeof(float) * (num_phase_buckets * 2 * k));
     }
 
@@ -115,10 +117,11 @@ bool NNUE::load_weights(const std::string& path) {
         return false;
     }
 
-    s_use_screlu = (is_mnn3 || is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8);
-    s_has_hidden2 = (is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8);
-    s_has_psqt_skip = (is_mnn7 || is_mnn8);
+    s_use_screlu = (is_mnn3 || is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9);
+    s_has_hidden2 = (is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9);
+    s_has_psqt_skip = (is_mnn7 || is_mnn8 || is_mnn9);
     s_is_mnn8 = is_mnn8;
+    s_is_mnn9 = is_mnn9;
     s_num_buckets = num_buckets;
     s_num_phase_buckets = num_phase_buckets;
     s_k = k;
@@ -166,7 +169,7 @@ bool NNUE::load_weights(const std::string& path) {
             }
         }
         for (size_t i = 0; i < 2 * s_k; ++i) {
-            float pw = (is_mnn7 || is_mnn8) ? f_psqt_skip_w[src_pb * (2 * s_k) + i] : 0.0f;
+            float pw = (is_mnn7 || is_mnn8 || is_mnn9) ? f_psqt_skip_w[src_pb * (2 * s_k) + i] : 0.0f;
             float pw_q = std::max(-32767.0f, std::min(32767.0f, std::round(pw * 8192.0f)));
             s_psqt_skip_weights_q[pb * (2 * NNUE_K) + i] = static_cast<int16_t>(pw_q);
         }
@@ -175,7 +178,7 @@ bool NNUE::load_weights(const std::string& path) {
     s_loaded = true;
     ++s_weights_gen;
     std::cout << "NNUE: Successfully loaded and quantized AVX2 neural weights ("
-              << (is_mnn8 ? "MNN8 HalfKAv2_hm 4x4-Quadrant x 8-PhaseBucket Dense1+Dense2+H2+SkipPSQT" : (is_mnn7 ? "MNN7 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU + 256->1 Skip-PSQT Head" : (is_mnn6 ? "MNN6 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU" : (is_mnn5 ? "MNN5 4-Bucket 2-Hidden-Layer SCReLU" : (is_mnn4 ? "MNN4 4-Bucket SCReLU" : (s_use_screlu ? "MNN3 SCReLU" : "MNN1 CReLU"))))))
+              << (is_mnn9 ? "MNN9 HalfKAv2_hm 8-KingBucket x 8-PhaseBucket Shared-Dense1+Dense2+H2+SkipPSQT" : (is_mnn8 ? "MNN8 HalfKAv2_hm 4x4-Quadrant x 8-PhaseBucket Dense1+Dense2+H2+SkipPSQT" : (is_mnn7 ? "MNN7 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU + 256->1 Skip-PSQT Head" : (is_mnn6 ? "MNN6 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU" : (is_mnn5 ? "MNN5 4-Bucket 2-Hidden-Layer SCReLU" : (is_mnn4 ? "MNN4 4-Bucket SCReLU" : (s_use_screlu ? "MNN3 SCReLU" : "MNN1 CReLU")))))))
               << ", k=" << s_k << ") from " << path << std::endl;
     return true;
 }
@@ -184,7 +187,7 @@ void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side
     if (side == WHITE) {
         std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, acc.white.begin());
         Square wk = pos.king_square(WHITE);
-        uint8_t w_kb = (s_num_buckets == 4) ? king_bucket(wk, WHITE) : 0;
+        uint8_t w_kb = (s_num_buckets > 1) ? king_bucket(wk, WHITE) : 0;
         uint8_t w_or = king_orient(wk, WHITE);
         acc.w_kb = w_kb;
         acc.w_orient = w_or;
@@ -219,7 +222,7 @@ void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side
     } else {
         std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, acc.black.begin());
         Square bk = pos.king_square(BLACK);
-        uint8_t b_kb = (s_num_buckets == 4) ? king_bucket(bk, BLACK) : 0;
+        uint8_t b_kb = (s_num_buckets > 1) ? king_bucket(bk, BLACK) : 0;
         uint8_t b_or = king_orient(bk, BLACK);
         acc.b_kb = b_kb;
         acc.b_orient = b_or;
@@ -260,8 +263,8 @@ void NNUE::compute_accumulator(const Position& pos, Accumulator& acc) {
 
     Square wk = pos.king_square(WHITE);
     Square bk = pos.king_square(BLACK);
-    acc.w_kb = (s_num_buckets == 4) ? king_bucket(wk, WHITE) : 0;
-    acc.b_kb = (s_num_buckets == 4) ? king_bucket(bk, BLACK) : 0;
+    acc.w_kb = (s_num_buckets > 1) ? king_bucket(wk, WHITE) : 0;
+    acc.b_kb = (s_num_buckets > 1) ? king_bucket(bk, BLACK) : 0;
     acc.w_orient = king_orient(wk, WHITE);
     acc.b_orient = king_orient(bk, BLACK);
     int w_base = static_cast<int>(acc.w_kb) * 768;
@@ -325,7 +328,7 @@ void NNUE::refresh_side_finny_impl(const Position& pos, Accumulator& acc, Color 
     }
 
     Square ksq = pos.king_square(side);
-    uint8_t kb = (s_num_buckets == 4) ? king_bucket(ksq, side) : 0;
+    uint8_t kb = (s_num_buckets > 1) ? king_bucket(ksq, side) : 0;
     uint8_t orient = king_orient(ksq, side);
     uint8_t orient_hm = (orient & 7) ? 1 : 0;
 
@@ -778,7 +781,7 @@ void NNUE::update_move(Accumulator& next, const Accumulator& curr, const Positio
     Square from = m.from();
     Square to = m.to();
 
-    if (s_num_buckets == 4 && piece_type(moving) == KING) {
+    if (s_num_buckets > 1 && piece_type(moving) == KING) {
         Color mover_c = piece_color(moving);
         uint8_t new_kb = king_bucket(to, mover_c);
         uint8_t old_kb = (mover_c == WHITE) ? curr.w_kb : curr.b_kb;

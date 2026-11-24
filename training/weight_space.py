@@ -63,6 +63,9 @@ def clamp_illegal_pawn_weights(model: nn.Module) -> None:
         param = getattr(model, attr, None)
         if isinstance(param, torch.Tensor) and param.ndim == 2 and param.size(0) >= 768:
             param.index_fill_(0, idx, 0.0)
+    delta_b = getattr(model, "delta_buckets", None)
+    if isinstance(delta_b, torch.Tensor) and delta_b.ndim == 3 and delta_b.size(1) >= 768:
+        delta_b.index_fill_(1, idx, 0.0)
 
 
 class ModelEMA:
@@ -121,7 +124,7 @@ def evaluate_qat_power_loss(
     val_loss_sum = 0.0
     val_count = 0
     for batch in val_loader:
-        w_b, b_b, turns_b, targets_b, weights_b = [t.to(device, non_blocking=True) for t in batch]
+        w_b, b_b, turns_b, targets_b, weights_b = [t if t.device == device else t.to(device, non_blocking=True) for t in batch]
         w_b, b_b, turns_b, targets_b, weights_b = model.augment_2fold_batch(
             w_b, b_b, turns_b, targets_b, weights_b
         )
@@ -153,15 +156,16 @@ def extract_frozen_head_features(
 
     w_long = w_act.long()
     b_long = b_act.long()
-    pb = compute_phase_buckets_from_w_act(w_long)
+    pad_idx = int(getattr(model, "padding_idx", PADDING_IDX))
+    pb = compute_phase_buckets_from_w_act(w_long, padding_idx=pad_idx)
     w_eff = model.build_effective_weights(use_qat=use_qat)
     fb = model.feature_bias
     if use_qat:
         fb_q = torch.round(fb * 508.0) / 508.0
         fb = fb + (fb_q - fb).detach()
 
-    acc_w = fb + F.embedding_bag(w_long, w_eff, mode="sum", padding_idx=PADDING_IDX)
-    acc_b = fb + F.embedding_bag(b_long, w_eff, mode="sum", padding_idx=PADDING_IDX)
+    acc_w = fb + F.embedding_bag(w_long, w_eff, mode="sum", padding_idx=pad_idx)
+    acc_b = fb + F.embedding_bag(b_long, w_eff, mode="sum", padding_idx=pad_idx)
 
     stm_is_white = (turns == 1).unsqueeze(-1)
     acc_stm = torch.where(stm_is_white, acc_w, acc_b)
@@ -254,7 +258,7 @@ def fit_phase_output_heads_irls(
 
     collected = 0
     for batch in train_loader:
-        w_b, b_b, turns_b, targets_b, weights_b = [t.to(device, non_blocking=True) for t in batch]
+        w_b, b_b, turns_b, targets_b, weights_b = [t if t.device == device else t.to(device, non_blocking=True) for t in batch]
         w_b, b_b, turns_b, targets_b, weights_b = model.augment_2fold_batch(
             w_b, b_b, turns_b, targets_b, weights_b
         )
@@ -283,7 +287,7 @@ def fit_phase_output_heads_irls(
     if val_loader is not None:
         v_pb, v_z1, v_z2, v_psqt, v_tgt, v_wgt = [], [], [], [], [], []
         for batch in val_loader:
-            w_b, b_b, turns_b, targets_b, weights_b = [t.to(device, non_blocking=True) for t in batch]
+            w_b, b_b, turns_b, targets_b, weights_b = [t if t.device == device else t.to(device, non_blocking=True) for t in batch]
             w_b, b_b, turns_b, targets_b, weights_b = model.augment_2fold_batch(
                 w_b, b_b, turns_b, targets_b, weights_b
             )
@@ -454,7 +458,7 @@ def _finetune_specialist_vector(
 
     steps = 0
     for batch in loader:
-        w_b, b_b, t_b, y_b, wgt_b = [t.to(device, non_blocking=True) for t in batch]
+        w_b, b_b, t_b, y_b, wgt_b = [t if t.device == device else t.to(device, non_blocking=True) for t in batch]
         w_aug, b_aug, t_aug, y_aug, wgt_aug = spec_model.augment_2fold_batch(w_b, b_b, t_b, y_b, wgt_b)
         optimizer.zero_grad(set_to_none=True)
         preds = spec_model(w_aug, b_aug, t_aug, use_qat=True)
@@ -500,7 +504,7 @@ def run_specialist_task_vector_merge(
       - 2D Grid Search over `alpha_1, alpha_2 in {0.0, 0.2, 0.4, 0.6}` on QAT validation loss:
             theta_final = theta_base + alpha_1 * tau_tac + alpha_2 * tau_end
     """
-    from training.train_nnue_selfplay_scratch import compute_phase_buckets_from_w_act
+    from training.train_nnue_selfplay_scratch import PADDING_IDX, compute_phase_buckets_from_w_act
 
     t0 = time.perf_counter()
     base_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
@@ -538,8 +542,9 @@ def run_specialist_task_vector_merge(
         tau_tac = {name: torch.zeros_like(param.cpu()) for name, param in model.named_parameters() if param.requires_grad}
 
     # 2. Build Endgame Specialist subset (pb <= 3, lambda = 0.40)
+    pad_idx = int(getattr(model, "padding_idx", PADDING_IDX))
     with torch.no_grad():
-        pb_train = compute_phase_buckets_from_w_act(w_train.long())
+        pb_train = compute_phase_buckets_from_w_act(w_train.long(), padding_idx=pad_idx)
     end_mask = pb_train <= 3
     if cps_train is not None and wdls_train is not None:
         p_search_end = torch.sigmoid(cps_train[end_mask].float() / cp_scale)

@@ -28,20 +28,20 @@ DEFAULT_OUT_JSON = os.path.join(PROJECT_ROOT, "logs", "spsa_search_tuning.json")
 
 # Parameter table: (uci_name, cpp_field, default_val, min_val, max_val, c_end)
 SPSA_PARAMS = [
-    ("RFPImproving", "rfp_improving", 70.0, 25.0, 150.0, 6.0),
-    ("RFPNonImproving", "rfp_non_improving", 95.0, 35.0, 200.0, 8.0),
-    ("RazorMargin", "razor_margin", 300.0, 100.0, 500.0, 20.0),
-    ("NMPDivisor", "nmp_divisor", 200.0, 80.0, 400.0, 15.0),
+    ("RFPImproving", "rfp_improving", 62.0, 25.0, 150.0, 6.0),
+    ("RFPNonImproving", "rfp_non_improving", 84.0, 35.0, 200.0, 8.0),
+    ("RazorMargin", "razor_margin", 270.0, 100.0, 500.0, 20.0),
+    ("NMPDivisor", "nmp_divisor", 180.0, 80.0, 400.0, 15.0),
     ("LMPBase", "lmp_base", 3.0, 1.0, 8.0, 1.0),
     ("HistoryPruningMargin", "hist_pruning_margin", 6000.0, 1500.0, 12000.0, 450.0),
-    ("FutilityBase", "futility_base", 80.0, 20.0, 180.0, 8.0),
-    ("FutilitySlope", "futility_slope", 80.0, 25.0, 180.0, 8.0),
-    ("FutilityImprovingSlope", "futility_improving_slope", 105.0, 35.0, 220.0, 9.0),
+    ("FutilityBase", "futility_base", 72.0, 20.0, 180.0, 8.0),
+    ("FutilitySlope", "futility_slope", 72.0, 25.0, 180.0, 8.0),
+    ("FutilityImprovingSlope", "futility_improving_slope", 94.0, 35.0, 220.0, 9.0),
     ("SEEQuietMargin", "see_quiet_margin", 65.0, 20.0, 140.0, 6.0),
     ("SEECaptureMargin", "see_capture_margin", 35.0, 10.0, 90.0, 4.0),
     ("SingularMargin", "singular_margin", 2.0, 1.0, 5.0, 1.0),
     ("LMRDivisor", "lmr_divisor", 225.0, 125.0, 350.0, 12.0),
-    ("AspirationDelta", "aspiration_delta", 25.0, 8.0, 65.0, 3.0),
+    ("AspirationDelta", "aspiration_delta", 14.0, 8.0, 65.0, 3.0),
 ]
 
 

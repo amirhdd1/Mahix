@@ -14,7 +14,7 @@ namespace mahix {
 
 constexpr size_t NNUE_K = 256; // Max Feature transformer output dimension (supports k=128 and k=256)
 constexpr size_t NNUE_M = 32;  // Dense hidden dimension
-constexpr size_t NNUE_MAX_BUCKETS = 4;
+constexpr size_t NNUE_MAX_BUCKETS = 8;
 constexpr size_t NNUE_PHASE_BUCKETS = 8;
 
 struct Accumulator {
@@ -57,15 +57,24 @@ public:
     static bool load_weights(const std::string& path);
     static bool is_loaded() { return s_loaded; }
     static bool is_mnn8() { return s_is_mnn8; }
+    static bool is_mnn9() { return s_is_mnn9; }
 
     static inline uint8_t king_orient(Square ksq, Color side) {
         uint8_t rank_flip = (side == WHITE) ? 0 : 56;
-        if (!s_is_mnn8) return rank_flip;
+        if (!s_is_mnn8 && !s_is_mnn9) return rank_flip;
         uint8_t hm_flip = ((ksq & 7) >= 4) ? 7 : 0;
         return rank_flip ^ hm_flip;
     }
 
     static inline uint8_t king_bucket(Square ksq, Color side = WHITE) {
+        if (s_is_mnn9) {
+            int k_can = static_cast<int>(ksq) ^ static_cast<int>(king_orient(ksq, side));
+            int kr = k_can >> 3;
+            int kf = k_can & 7;
+            if (kr == 0) return static_cast<uint8_t>(kf);
+            if (kr == 1) return static_cast<uint8_t>(4 + (kf >> 1));
+            return static_cast<uint8_t>(6 + (kf >> 1));
+        }
         if (!s_is_mnn8) {
             return static_cast<uint8_t>((ksq & 7) >> 1);
         }
@@ -76,7 +85,7 @@ public:
     }
 
     static inline bool needs_king_bucket_refresh(Piece moving, Move m) {
-        if (s_num_buckets != 4 || piece_type(moving) != KING) return false;
+        if (s_num_buckets <= 1 || piece_type(moving) != KING) return false;
         Color side = piece_color(moving);
         return king_bucket(m.to(), side) != king_bucket(m.from(), side) ||
                king_orient(m.to(), side) != king_orient(m.from(), side);
@@ -111,12 +120,13 @@ public:
 private:
     static bool s_loaded;
     static uint32_t s_weights_gen;
-    static bool s_use_screlu; // True when loaded from MNN3..MNN8 (SCReLU: clamp(x, 0, 1)^2)
-    static bool s_has_hidden2; // True when loaded from MNN5..MNN8 (2nd hidden layer: 32 -> 32 -> 1)
-    static bool s_has_psqt_skip; // True when loaded from MNN7..MNN8 (Direct 8-Phase 256 -> 1 SCReLU Accumulator Skip-PSQT Head)
+    static bool s_use_screlu; // True when loaded from MNN3..MNN9 (SCReLU: clamp(x, 0, 1)^2)
+    static bool s_has_hidden2; // True when loaded from MNN5..MNN9 (2nd hidden layer: 32 -> 32 -> 1)
+    static bool s_has_psqt_skip; // True when loaded from MNN7..MNN9 (Direct 8-Phase 256 -> 1 SCReLU Accumulator Skip-PSQT Head)
     static bool s_is_mnn8; // True when loaded from MNN8 (HalfKAv2_hm King Canonicalization + 4x4 Quadrant Buckets + Per-Phase Dense1)
-    static size_t s_num_buckets; // 1 for MNN1/MNN3, 4 for MNN4..MNN8
-    static size_t s_num_phase_buckets; // 1 for MNN1..MNN5, 8 for MNN6..MNN8
+    static bool s_is_mnn9; // True when loaded from MNN9 (HalfKAv2_hm 8 Balanced King Buckets + Shared 16KB Dense1)
+    static size_t s_num_buckets; // 1 for MNN1/MNN3, 4 for MNN4..MNN8, 8 for MNN9
+    static size_t s_num_phase_buckets; // 1 for MNN1..MNN5, 8 for MNN6..MNN9
     static size_t s_k; // Active feature transformer dimension (128 or 256)
 
     // Fixed-point scaling parameters

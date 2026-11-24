@@ -162,6 +162,159 @@ class TestEncoderParity(unittest.TestCase):
             if os.path.exists(default_bin):
                 dll.mahix_load_nnue(default_bin.encode("utf-8"))
 
+    def test_mnn9_eval_parity_and_symmetry(self):
+        import subprocess
+        import tempfile
+        import torch
+        from training.train_nnue_selfplay_scratch import (
+            CPP_LOGIT_TO_CP,
+            ScratchMNN7NNUE,
+            encode_fens_compact_int16,
+            king_bucket,
+        )
+        from training.weight_space import ILLEGAL_PAWN_INDICES, clamp_illegal_pawn_weights
+
+        dll_path = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
+        if not os.path.exists(dll_path):
+            self.skipTest("Native DLL not found")
+        dll = ctypes.CDLL(dll_path)
+        dll.mahix_load_nnue.argtypes = [ctypes.c_char_p]
+        dll.mahix_load_nnue.restype = ctypes.c_bool
+        dll.mahix_evaluate_nnue.argtypes = [ctypes.c_char_p]
+        dll.mahix_evaluate_nnue.restype = ctypes.c_int
+
+        torch.manual_seed(321)
+        model = ScratchMNN7NNUE(k=256, m=32, output_scale=1.0, arch="mnn9")
+        with torch.no_grad():
+            for p in [
+                model.delta_buckets,
+                model.psqt_skip_weight,
+                model.dense1.weight,
+            ]:
+                torch.nn.init.normal_(p, 0.0, 0.05)
+            model.delta_buckets[:, 0, :].fill_(1.0)
+            model.delta_buckets[:, 6 * 64 + 63, :].fill_(1.0)
+        clamp_illegal_pawn_weights(model)
+        for idx in ILLEGAL_PAWN_INDICES:
+            self.assertEqual(float(model.delta_buckets[:, idx, :].abs().max().item()), 0.0)
+        model.eval()
+
+        bucket_coverage_fens = [
+            ("Bucket 0 (Ka1)", "3r1k2/pp3ppp/2n5/8/2B5/8/PP3PPP/K2R4 w - - 0 20"),
+            ("Bucket 1 (Kg1)", "3r1k2/pp3ppp/2n5/8/2B5/8/PP3PPP/3R2K1 w - - 0 20"),
+            ("Bucket 2 (Kc1)", "3r1k2/pp3ppp/2n5/8/2B5/8/PP3PPP/2KR4 w - - 0 20"),
+            ("Bucket 3 (Ke1)", "3r1k2/pp3ppp/2n5/8/2B5/8/PP3PPP/3RK3 w - - 0 20"),
+            ("Bucket 4 (Kg2)", "3r4/pp3pkp/2n5/8/2B5/8/PP3PKP/3R4 w - - 0 25"),
+            ("Bucket 5 (Ke2)", "3r4/pp2kppp/2n5/8/2B5/8/PP2KPPP/3R4 b - - 0 25"),
+            ("Bucket 6 (Kb4)", "8/pp3ppp/5k2/8/1K6/8/PP3PPP/3R4 w - - 0 35"),
+            ("Bucket 7 (Kd5)", "8/pp3ppp/5k2/3K4/8/8/PP3PPP/3R4 w - - 0 35"),
+        ]
+        seen_buckets = set()
+        for idx, (label, fen) in enumerate(bucket_coverage_fens):
+            ksq = chess.Board(fen).king(chess.WHITE)
+            self.assertIsNotNone(ksq, label)
+            kb = king_bucket(int(ksq), side=1, arch="mnn9")
+            self.assertEqual(kb, idx, f"Expected bucket {idx} on {label}, got {kb}")
+            seen_buckets.add(kb)
+        self.assertEqual(seen_buckets, set(range(8)))
+
+        all_eval_fens = FROZEN_SUITE + bucket_coverage_fens
+        tmp = tempfile.NamedTemporaryFile(suffix=".bin", delete=False)
+        tmp.close()
+        try:
+            model.export_binary(tmp.name)
+            self.assertEqual(os.path.getsize(tmp.name), 6_410_412)
+            self.assertTrue(dll.mahix_load_nnue(tmp.name.encode("utf-8")))
+
+            fens = [fen for _, fen in all_eval_fens]
+            w_act, b_act, turns, _, _ = encode_fens_compact_int16(
+                fens, np.full(len(fens), 0.5, dtype=np.float32), arch="mnn9"
+            )
+            with torch.no_grad():
+                probs = model(w_act, b_act, turns, use_qat=True)
+                logits = torch.logit(probs)
+
+            for (name, fen), logit in zip(all_eval_fens, logits):
+                py_cp = int(round(logit.item() * CPP_LOGIT_TO_CP))
+                cpp_cp = int(dll.mahix_evaluate_nnue(fen.encode("utf-8")))
+                self.assertLessEqual(
+                    abs(py_cp - cpp_cp), 1, f"MNN9 parity mismatch on {name}: py={py_cp} vs cpp={cpp_cp}"
+                )
+
+                # Horizontal mirror invariance (HalfKAv2_hm)
+                parts = fen.split()
+                mirrored_ranks = "/".join(r[::-1] for r in parts[0].split("/"))
+                hm_fen = f"{mirrored_ranks} {parts[1]} - - 0 1"
+                cpp_hm_cp = int(dll.mahix_evaluate_nnue(hm_fen.encode("utf-8")))
+                self.assertEqual(cpp_cp, cpp_hm_cp, f"MNN9 horizontal mirror mismatch on {name}: {cpp_cp} != {cpp_hm_cp}")
+
+                # White/Black vertical flip + color swap symmetry
+                vf_fen = chess.Board(fen).mirror().fen()
+                cpp_vf_cp = int(dll.mahix_evaluate_nnue(vf_fen.encode("utf-8")))
+                self.assertEqual(cpp_cp, cpp_vf_cp, f"MNN9 W/B symmetry mismatch on {name}: {cpp_cp} != {cpp_vf_cp}")
+
+            # Verify incremental search + FinnyTable king-bucket transitions in mahix_uci.exe
+            uci_exe = os.path.join(PROJECT_ROOT, "mahix_uci.exe")
+            if os.path.exists(uci_exe):
+                castling_fen = "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1"
+                expected_ev = int(dll.mahix_evaluate_nnue(castling_fen.encode("utf-8")))
+                proc = subprocess.Popen(
+                    [uci_exe],
+                    stdin=subprocess.PIPE,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                    bufsize=1,
+                    cwd=PROJECT_ROOT,
+                )
+                try:
+                    def send(line: str):
+                        assert proc.stdin is not None
+                        proc.stdin.write(line + "\n")
+                        proc.stdin.flush()
+
+                    def read_until(tok: str) -> list[str]:
+                        assert proc.stdout is not None
+                        lines = []
+                        for ln in proc.stdout:
+                            s = ln.rstrip("\r\n")
+                            lines.append(s)
+                            if tok in s:
+                                break
+                        return lines
+
+                    send("uci")
+                    read_until("uciok")
+                    send(f"setoption name EvalFile value {tmp.name}")
+                    send("setoption name Hash value 16")
+                    send("setoption name Threads value 1")
+                    send("isready")
+                    ready_out = "\n".join(read_until("readyok"))
+                    self.assertNotIn("WARNING: Failed to load NNUE", ready_out)
+
+                    send(f"position fen {castling_fen}")
+                    send("eval")
+                    eval_lines = read_until("Eval:")
+                    self.assertIn(f"Eval: {expected_ev} cp", "\n".join(eval_lines))
+
+                    send("go depth 6")
+                    go_out = "\n".join(read_until("bestmove"))
+                    self.assertIn("info depth 6 ", go_out)
+                    self.assertIn("bestmove ", go_out)
+                    send("quit")
+                    rc = proc.wait(timeout=15)
+                    self.assertEqual(rc, 0)
+                finally:
+                    if proc.poll() is None:
+                        proc.kill()
+                        proc.wait(timeout=5)
+        finally:
+            if os.path.exists(tmp.name):
+                os.unlink(tmp.name)
+            default_bin = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen9.bin")
+            if os.path.exists(default_bin):
+                dll.mahix_load_nnue(default_bin.encode("utf-8"))
+
     def test_weight_space_module(self):
         import torch
         from torch.utils.data import DataLoader, TensorDataset

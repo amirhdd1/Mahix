@@ -172,7 +172,7 @@ def _collect_seen_chunk_prefixes(*paths: Path) -> set[bytes]:
 
 
 def _resolve_target_out(fname: str, local_out: Path) -> Path:
-    for gen_prefix in ("gen6_", "gen7_", "gen8_", "gen9_"):
+    for gen_prefix in ("gen6_", "gen7_", "gen8_", "gen9_", "gen10_"):
         if fname.startswith(gen_prefix):
             return local_out.parent / f"{gen_prefix}vps.jsonl"
     return local_out
