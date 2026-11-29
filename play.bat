@@ -1,6 +1,5 @@
 @echo off
-REM EvilTwin (Mahix 1.0) - Launch Modern Web Arena
-title Mahix Web Chess
+REM Mahix 2.0 - Dual-Eval Web Chess Arena & Analysis Board
+title Mahix 2.0 Web Chess
 python play.py
 pause
-

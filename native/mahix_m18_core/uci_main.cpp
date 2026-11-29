@@ -22,6 +22,9 @@
 #include <chrono>
 #include <filesystem>
 #include <algorithm>
+#include <cctype>
+#include <cstdlib>
+#include <cmath>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -95,6 +98,7 @@ uint64_t run_perft(Position& pos, int depth) {
 
 std::string find_default_nnue(const char* argv0) {
     std::vector<std::string> rel_candidates = {
+        "models/mahix_nnue_scratch_gen10.bin",
         "models/mahix_nnue_scratch_gen9.bin",
         "models/mahix_nnue_scratch_gen8.bin",
         "models/mahix_nnue_scratch_gen7.bin",
@@ -687,6 +691,463 @@ int run_rescore(const std::string& in_path, const std::string& out_path, int dep
     return 0;
 }
 
+static uint64_t splitmix64_hash(uint64_t x) {
+    x += 0x9e3779b97f4a7c15ULL;
+    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+    return x ^ (x >> 31);
+}
+
+static std::string to_lower_ascii(std::string s) {
+    for (char& ch : s) {
+        ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+    }
+    return s;
+}
+
+static std::pair<int, int> parse_file_gen_cpp(const std::string& bname_lower) {
+    int r_gen = -1;
+    size_t rpos = bname_lower.find("rescored_by_gen");
+    std::string stripped = bname_lower;
+    if (rpos != std::string::npos) {
+        size_t num_start = rpos + 15;
+        size_t num_end = num_start;
+        while (num_end < bname_lower.size() && std::isdigit(static_cast<unsigned char>(bname_lower[num_end]))) {
+            ++num_end;
+        }
+        if (num_end > num_start) {
+            r_gen = std::atoi(bname_lower.substr(num_start, num_end - num_start).c_str());
+            stripped = bname_lower.substr(0, rpos) + bname_lower.substr(num_end);
+        }
+    }
+    int p_gen = -1;
+    for (size_t i = 0; i + 3 < stripped.size(); ++i) {
+        if (stripped[i] == 'g' && stripped[i + 1] == 'e' && stripped[i + 2] == 'n' &&
+            std::isdigit(static_cast<unsigned char>(stripped[i + 3]))) {
+            size_t j = i + 3;
+            while (j < stripped.size() && std::isdigit(static_cast<unsigned char>(stripped[j]))) ++j;
+            int g = std::atoi(stripped.substr(i + 3, j - (i + 3)).c_str());
+            if (g > p_gen) p_gen = g;
+        }
+    }
+    return {p_gen, r_gen};
+}
+
+static float infer_file_generation_weight_cpp(
+    const std::string& path,
+    const std::vector<std::string>& all_paths,
+    float old_gen_weight,
+    float prev_gen_weight
+) {
+    int max_gen = -1;
+    for (const auto& p : all_paths) {
+        std::string pb = to_lower_ascii(fs::path(p).filename().string());
+        if (pb.find("pgn_clash") != std::string::npos || pb.find("rr_gen") != std::string::npos) {
+            continue;
+        }
+        auto [pg, rg] = parse_file_gen_cpp(pb);
+        if (pg > max_gen) max_gen = pg;
+        if (rg > max_gen) max_gen = rg;
+    }
+
+    std::string bname = to_lower_ascii(fs::path(path).filename().string());
+    auto [p_gen, r_gen] = parse_file_gen_cpp(bname);
+    int eff_gen = (r_gen >= 0) ? r_gen : p_gen;
+
+    if (bname.find("pgn_clash") != std::string::npos || bname.find("rr_gen") != std::string::npos) {
+        if (max_gen < 0 || eff_gen < 0 || eff_gen >= max_gen) return 1.50f;
+        if (eff_gen == max_gen - 1) return 1.00f;
+        return 0.50f;
+    }
+
+    if (max_gen < 0) return 1.0f;
+
+    float w_prev = (prev_gen_weight >= 0.0f)
+        ? prev_gen_weight
+        : (max_gen >= 6 ? 0.65f : (max_gen == 5 ? 0.75f : old_gen_weight));
+
+    bool has_rescored = (r_gen >= 0) || (bname.find("rescored") != std::string::npos);
+    if (eff_gen >= 0) {
+        if (eff_gen >= max_gen) {
+            if (r_gen < 0 && bname.find("rescored") == std::string::npos &&
+                (bname.find("diversity") != std::string::npos ||
+                 bname.find("solid") != std::string::npos ||
+                 bname.find("endgame") != std::string::npos ||
+                 bname.find("_main_") != std::string::npos)) {
+                return 0.75f;
+            }
+            return 1.00f;
+        }
+        if (eff_gen == max_gen - 1) {
+            if (max_gen <= 4 && has_rescored && prev_gen_weight < 0.0f) return 1.00f;
+            return w_prev;
+        }
+        return (has_rescored && max_gen <= 4) ? 1.00f : old_gen_weight;
+    }
+
+    if (bname.find("rescored") != std::string::npos) {
+        return (max_gen <= 4) ? 1.00f : old_gen_weight;
+    }
+    return old_gen_weight;
+}
+
+int run_encode_dataset(
+    const std::string& arch_raw,
+    const std::string& out_dir,
+    int num_threads,
+    uint64_t seed,
+    double val_frac,
+    int max_per_game,
+    float prev_gen_weight,
+    float old_gen_weight,
+    const std::vector<std::string>& input_files
+) {
+    std::string arch = to_lower_ascii(arch_raw);
+    int arch_mode = -1; // 0=mnn7, 1=mnn8, 2=mnn9, 3=mnn10/mnn11/4hm
+    int16_t pad_idx = 3072;
+    if (arch == "mnn7") { arch_mode = 0; pad_idx = 3072; }
+    else if (arch == "mnn8") { arch_mode = 1; pad_idx = 3072; }
+    else if (arch == "mnn9") { arch_mode = 2; pad_idx = 6144; }
+    else if (arch == "mnn10" || arch == "mnn11" || arch == "4hm") { arch_mode = 3; pad_idx = 3072; }
+    else {
+        std::cerr << "Error: Unsupported encode arch '" << arch_raw << "' (expected mnn7|mnn8|mnn9|mnn10|mnn11|4hm)" << std::endl;
+        return 1;
+    }
+
+    std::error_code ec;
+    fs::create_directories(out_dir, ec);
+
+    auto open_bin = [&](const std::string& name) {
+        return std::ofstream((fs::path(out_dir) / name).string(), std::ios::binary | std::ios::trunc);
+    };
+    std::ofstream tr_w_f = open_bin("train_w.bin");
+    std::ofstream tr_b_f = open_bin("train_b.bin");
+    std::ofstream tr_t_f = open_bin("train_t.bin");
+    std::ofstream tr_cp_f = open_bin("train_cp.bin");
+    std::ofstream tr_wdl_f = open_bin("train_wdl.bin");
+    std::ofstream tr_ply_f = open_bin("train_ply.bin");
+    std::ofstream tr_sw_f = open_bin("train_sw.bin");
+
+    std::ofstream va_w_f = open_bin("val_w.bin");
+    std::ofstream va_b_f = open_bin("val_b.bin");
+    std::ofstream va_t_f = open_bin("val_t.bin");
+    std::ofstream va_cp_f = open_bin("val_cp.bin");
+    std::ofstream va_wdl_f = open_bin("val_wdl.bin");
+    std::ofstream va_ply_f = open_bin("val_ply.bin");
+    std::ofstream va_sw_f = open_bin("val_sw.bin");
+
+    if (!tr_w_f.is_open() || !va_w_f.is_open()) {
+        std::cerr << "Error: Cannot open output binaries in " << out_dir << std::endl;
+        return 1;
+    }
+
+    struct RawItem {
+        std::string line;
+        float file_w;
+        uint8_t is_val;
+    };
+    struct EncodedItem {
+        int16_t w[32];
+        int16_t b[32];
+        int8_t turn;
+        float cp;
+        float wdl;
+        int16_t ply;
+        float sw;
+        uint8_t is_val;
+        uint8_t valid;
+    };
+
+    auto encode_one_record = [&](const RawItem& in, EncodedItem& out) {
+        out.valid = 0;
+        const std::string& line = in.line;
+        std::string fen = extract_json_str(line, "fen");
+        if (fen.empty()) return;
+
+        size_t sp1 = fen.find(' ');
+        if (sp1 == std::string::npos || sp1 + 1 >= fen.size()) return;
+        char turn_ch = fen[sp1 + 1];
+        if (turn_ch != 'w' && turn_ch != 'b') return;
+
+        int w_pt_arr[32], b_pt_arr[32], sq_arr[32];
+        int rank = 7, file = 0, wk_sq = 4, bk_sq = 60, c = 0;
+        for (size_t p = 0; p < sp1; ++p) {
+            char ch = fen[p];
+            if (ch == '/') {
+                --rank;
+                file = 0;
+            } else if (ch >= '1' && ch <= '8') {
+                file += (ch - '0');
+            } else {
+                int w_pt = -1, b_pt = -1;
+                switch (ch) {
+                    case 'P': w_pt = 0; b_pt = 6; break;
+                    case 'N': w_pt = 1; b_pt = 7; break;
+                    case 'B': w_pt = 2; b_pt = 8; break;
+                    case 'R': w_pt = 3; b_pt = 9; break;
+                    case 'Q': w_pt = 4; b_pt = 10; break;
+                    case 'K': w_pt = 5; b_pt = 11; break;
+                    case 'p': w_pt = 6; b_pt = 0; break;
+                    case 'n': w_pt = 7; b_pt = 1; break;
+                    case 'b': w_pt = 8; b_pt = 2; break;
+                    case 'r': w_pt = 9; b_pt = 3; break;
+                    case 'q': w_pt = 10; b_pt = 4; break;
+                    case 'k': w_pt = 11; b_pt = 5; break;
+                    default: return;
+                }
+                if (rank < 0 || rank > 7 || file < 0 || file > 7) return;
+                int sq = (rank << 3) | file;
+                ++file;
+                if (ch == 'K') wk_sq = sq;
+                else if (ch == 'k') bk_sq = sq;
+                if (c < 32) {
+                    w_pt_arr[c] = w_pt;
+                    b_pt_arr[c] = b_pt;
+                    sq_arr[c] = sq;
+                    ++c;
+                }
+            }
+        }
+
+        int w_orient = 0, b_orient = 56, w_kb = 0, b_kb = 0;
+        if (arch_mode == 3) { // mnn10 / mnn11 / 4hm
+            w_orient = ((wk_sq & 7) >= 4) ? 7 : 0;
+            b_orient = 56 ^ (((bk_sq & 7) >= 4) ? 7 : 0);
+            int wk_can = wk_sq ^ w_orient;
+            int bk_can = bk_sq ^ b_orient;
+            w_kb = ((((wk_can >> 3) >= 2) ? 1 : 0) << 1) | ((wk_can & 7) >> 1);
+            b_kb = ((((bk_can >> 3) >= 2) ? 1 : 0) << 1) | ((bk_can & 7) >> 1);
+        } else if (arch_mode == 2) { // mnn9
+            w_orient = ((wk_sq & 7) >= 4) ? 7 : 0;
+            b_orient = 56 ^ (((bk_sq & 7) >= 4) ? 7 : 0);
+            int wk_can = wk_sq ^ w_orient;
+            int bk_can = bk_sq ^ b_orient;
+            int w_kr = wk_can >> 3, w_kf = wk_can & 7;
+            int b_kr = bk_can >> 3, b_kf = bk_can & 7;
+            w_kb = (w_kr == 0) ? w_kf : ((w_kr == 1) ? (4 + (w_kf >> 1)) : (6 + (w_kf >> 1)));
+            b_kb = (b_kr == 0) ? b_kf : ((b_kr == 1) ? (4 + (b_kf >> 1)) : (6 + (b_kf >> 1)));
+        } else if (arch_mode == 1) { // mnn8
+            w_orient = ((wk_sq & 7) >= 4) ? 7 : 0;
+            b_orient = 56 ^ (((bk_sq & 7) >= 4) ? 7 : 0);
+            int wk_can = wk_sq ^ w_orient;
+            int bk_can = bk_sq ^ b_orient;
+            w_kb = (((wk_can >> 5) & 1) << 1) | ((wk_can & 7) >> 1);
+            b_kb = (((bk_can >> 5) & 1) << 1) | ((bk_can & 7) >> 1);
+        } else { // mnn7
+            w_orient = 0;
+            b_orient = 56;
+            w_kb = (wk_sq & 7) >> 1;
+            b_kb = (bk_sq & 7) >> 1;
+        }
+
+        int w_base = w_kb * 768;
+        int b_base = b_kb * 768;
+        for (int i = 0; i < c; ++i) {
+            out.w[i] = static_cast<int16_t>(w_base + (w_pt_arr[i] << 6) + (sq_arr[i] ^ w_orient));
+            out.b[i] = static_cast<int16_t>(b_base + (b_pt_arr[i] << 6) + (sq_arr[i] ^ b_orient));
+        }
+        for (int i = c; i < 32; ++i) {
+            out.w[i] = pad_idx;
+            out.b[i] = pad_idx;
+        }
+
+        std::string cp_s = extract_json_num_str(line, "cp", "0");
+        std::string wdl_s = extract_json_num_str(line, "wdl", "0.5");
+        std::string ply_s = extract_json_num_str(line, "ply", "-1");
+        int eff_ply = -1;
+        if (!ply_s.empty() && ply_s != "null") {
+            eff_ply = std::atoi(ply_s.c_str());
+        }
+        if (eff_ply < 0) {
+            // Fallback to FEN fullmove clock
+            std::istringstream fiss(fen.substr(sp1 + 1));
+            std::string ft, fcast, fep, fhm, ffm;
+            if (fiss >> ft >> fcast >> fep >> fhm >> ffm) {
+                int fm = std::max(1, std::atoi(ffm.c_str()));
+                eff_ply = 2 * (fm - 1) + (turn_ch == 'b' ? 1 : 0);
+            } else {
+                eff_ply = -1;
+            }
+        }
+
+        out.turn = (turn_ch == 'w') ? static_cast<int8_t>(1) : static_cast<int8_t>(-1);
+        out.cp = std::strtof(cp_s.c_str(), nullptr);
+        out.wdl = std::strtof(wdl_s.c_str(), nullptr);
+        out.ply = static_cast<int16_t>(eff_ply);
+        out.sw = in.file_w;
+        out.is_val = in.is_val;
+        out.valid = 1;
+    };
+
+    const int actual_threads = std::max(1, std::min(64, num_threads));
+    const uint64_t val_thresh = (val_frac <= 0.0) ? 0ULL : ((val_frac >= 1.0) ? 10000ULL : static_cast<uint64_t>(std::llround(val_frac * 10000.0)));
+    constexpr size_t BATCH_SIZE = 250000;
+
+    std::cout << "=== Mahix Fast C++ Dataset Encoder ===" << std::endl;
+    std::cout << "Arch: " << arch << " (pad_idx=" << pad_idx << ") | Threads: " << actual_threads
+              << " | Files: " << input_files.size() << " | OutDir: " << out_dir << std::endl;
+
+    auto t0 = std::chrono::high_resolution_clock::now();
+    std::vector<RawItem> batch;
+    batch.reserve(BATCH_SIZE);
+    std::vector<EncodedItem> encoded;
+
+    uint64_t n_train = 0, n_val = 0, n_games = 0, n_val_games = 0;
+    int64_t current_game_id = -1;
+    int current_game_pos_cnt = 0;
+    uint8_t current_game_is_val = 0;
+
+    std::vector<int16_t> tr_w_buf, tr_b_buf, va_w_buf, va_b_buf;
+    std::vector<int8_t> tr_t_buf, va_t_buf;
+    std::vector<float> tr_cp_buf, tr_wdl_buf, tr_sw_buf, va_cp_buf, va_wdl_buf, va_sw_buf;
+    std::vector<int16_t> tr_ply_buf, va_ply_buf;
+
+    auto flush_batch = [&]() {
+        if (batch.empty()) return;
+        encoded.resize(batch.size());
+        std::atomic<size_t> next_idx{0};
+        auto worker = [&]() {
+            while (true) {
+                size_t start = next_idx.fetch_add(1024, std::memory_order_relaxed);
+                if (start >= batch.size()) break;
+                size_t end = std::min(batch.size(), start + 1024);
+                for (size_t i = start; i < end; ++i) {
+                    encode_one_record(batch[i], encoded[i]);
+                }
+            }
+        };
+        if (actual_threads == 1 || batch.size() < 4096) {
+            worker();
+        } else {
+            std::vector<std::thread> workers;
+            for (int t = 0; t < actual_threads; ++t) workers.emplace_back(worker);
+            for (auto& th : workers) if (th.joinable()) th.join();
+        }
+
+        tr_w_buf.clear(); tr_b_buf.clear(); tr_t_buf.clear(); tr_cp_buf.clear(); tr_wdl_buf.clear(); tr_ply_buf.clear(); tr_sw_buf.clear();
+        va_w_buf.clear(); va_b_buf.clear(); va_t_buf.clear(); va_cp_buf.clear(); va_wdl_buf.clear(); va_ply_buf.clear(); va_sw_buf.clear();
+
+        for (const auto& e : encoded) {
+            if (!e.valid) continue;
+            if (e.is_val) {
+                va_w_buf.insert(va_w_buf.end(), e.w, e.w + 32);
+                va_b_buf.insert(va_b_buf.end(), e.b, e.b + 32);
+                va_t_buf.push_back(e.turn);
+                va_cp_buf.push_back(e.cp);
+                va_wdl_buf.push_back(e.wdl);
+                va_ply_buf.push_back(e.ply);
+                va_sw_buf.push_back(e.sw);
+                ++n_val;
+            } else {
+                tr_w_buf.insert(tr_w_buf.end(), e.w, e.w + 32);
+                tr_b_buf.insert(tr_b_buf.end(), e.b, e.b + 32);
+                tr_t_buf.push_back(e.turn);
+                tr_cp_buf.push_back(e.cp);
+                tr_wdl_buf.push_back(e.wdl);
+                tr_ply_buf.push_back(e.ply);
+                tr_sw_buf.push_back(e.sw);
+                ++n_train;
+            }
+        }
+        auto write_vec = [](std::ofstream& ofs, const auto& vec) {
+            if (!vec.empty()) {
+                ofs.write(reinterpret_cast<const char*>(vec.data()), static_cast<std::streamsize>(vec.size() * sizeof(vec[0])));
+            }
+        };
+        write_vec(tr_w_f, tr_w_buf); write_vec(tr_b_f, tr_b_buf); write_vec(tr_t_f, tr_t_buf);
+        write_vec(tr_cp_f, tr_cp_buf); write_vec(tr_wdl_f, tr_wdl_buf); write_vec(tr_ply_f, tr_ply_buf); write_vec(tr_sw_f, tr_sw_buf);
+        write_vec(va_w_f, va_w_buf); write_vec(va_b_f, va_b_buf); write_vec(va_t_f, va_t_buf);
+        write_vec(va_cp_f, va_cp_buf); write_vec(va_wdl_f, va_wdl_buf); write_vec(va_ply_f, va_ply_buf); write_vec(va_sw_f, va_sw_buf);
+        batch.clear();
+    };
+
+    for (const auto& fpath : input_files) {
+        std::ifstream ifs(fpath);
+        if (!ifs.is_open()) {
+            std::cerr << "Error: Cannot open input JSONL " << fpath << std::endl;
+            return 1;
+        }
+        float file_w = infer_file_generation_weight_cpp(fpath, input_files, old_gen_weight, prev_gen_weight);
+        std::cout << "  [Dataset Weight] " << fs::path(fpath).filename().string() << " -> w = " << file_w << std::endl;
+
+        bool has_last_raw_game = false;
+        std::string last_raw_game;
+        int last_ply = 1000000000;
+        std::string line;
+
+        while (std::getline(ifs, line)) {
+            if (!line.empty() && line.back() == '\r') line.pop_back();
+            if (line.empty()) continue;
+            if (line.find("\"fen\"") == std::string::npos || line.find('}') == std::string::npos) continue;
+
+            std::string raw_game = extract_json_str(line, "game");
+            std::string ply_s = extract_json_num_str(line, "ply", "-1");
+            int ply = (!ply_s.empty() && ply_s != "null") ? std::atoi(ply_s.c_str()) : -1;
+
+            bool new_game = false;
+            if (!raw_game.empty()) {
+                if (!has_last_raw_game || raw_game != last_raw_game || (ply >= 0 && ply <= last_ply)) {
+                    new_game = true;
+                    last_raw_game = raw_game;
+                    has_last_raw_game = true;
+                }
+            } else {
+                if (current_game_id < 0 || ply <= last_ply) {
+                    new_game = true;
+                }
+            }
+            if (ply >= 0) last_ply = ply;
+
+            if (new_game) {
+                ++current_game_id;
+                ++n_games;
+                current_game_pos_cnt = 0;
+                uint64_t h = splitmix64_hash(seed ^ static_cast<uint64_t>(current_game_id)) % 10000ULL;
+                current_game_is_val = (h < val_thresh) ? 1 : 0;
+                if (current_game_is_val) ++n_val_games;
+            }
+
+            if (max_per_game > 0 && current_game_pos_cnt >= max_per_game) {
+                continue;
+            }
+            ++current_game_pos_cnt;
+
+            batch.push_back(RawItem{std::move(line), file_w, current_game_is_val});
+            if (batch.size() >= BATCH_SIZE) {
+                flush_batch();
+            }
+        }
+    }
+    flush_batch();
+
+    tr_w_f.close(); tr_b_f.close(); tr_t_f.close(); tr_cp_f.close(); tr_wdl_f.close(); tr_ply_f.close(); tr_sw_f.close();
+    va_w_f.close(); va_b_f.close(); va_t_f.close(); va_cp_f.close(); va_wdl_f.close(); va_ply_f.close(); va_sw_f.close();
+
+    {
+        std::ofstream mf((fs::path(out_dir) / "meta.json").string(), std::ios::trunc);
+        mf << "{\n"
+           << "  \"format\": \"MED1\",\n"
+           << "  \"arch\": \"" << arch << "\",\n"
+           << "  \"pad_idx\": " << pad_idx << ",\n"
+           << "  \"n_train\": " << n_train << ",\n"
+           << "  \"n_val\": " << n_val << ",\n"
+           << "  \"n_games\": " << n_games << ",\n"
+           << "  \"n_val_games\": " << n_val_games << ",\n"
+           << "  \"seed\": " << seed << ",\n"
+           << "  \"val_frac\": " << val_frac << ",\n"
+           << "  \"max_per_game\": " << max_per_game << "\n"
+           << "}\n";
+    }
+
+    auto t1 = std::chrono::high_resolution_clock::now();
+    double elapsed_s = std::max(0.001, std::chrono::duration<double>(t1 - t0).count());
+    uint64_t tot = n_train + n_val;
+    std::cout << "Encoded " << tot << " positions (" << n_train << " train / " << n_val
+              << " val across " << n_games << " games) in " << elapsed_s << "s ("
+              << static_cast<uint64_t>(tot / elapsed_s) << " pos/s)" << std::endl;
+    return 0;
+}
+
 } // namespace
 
 int main(int argc, char* argv[]) {
@@ -761,6 +1222,29 @@ int main(int argc, char* argv[]) {
             int depth = (argc >= 5) ? std::max(1, std::atoi(argv[4])) : 7;
             int rs_threads = (argc >= 6) ? std::max(1, std::atoi(argv[5])) : 2;
             int rc = run_rescore(in_file, out_file, depth, rs_threads);
+#ifdef _WIN32
+            timeEndPeriod(1);
+#endif
+            return rc;
+        } else if (cmd == "encode") {
+            if (argc < 11) {
+                std::cerr << "Usage: mahix_uci encode <arch> <out_dir> <threads> <seed> <val_frac> <max_per_game> <prev_gen_weight> <old_gen_weight> <file1.jsonl> [file2.jsonl ...]" << std::endl;
+                return 1;
+            }
+            std::string enc_arch = argv[2];
+            std::string enc_out = argv[3];
+            int enc_threads = std::max(1, std::atoi(argv[4]));
+            uint64_t enc_seed = std::strtoull(argv[5], nullptr, 10);
+            double enc_val_frac = std::strtod(argv[6], nullptr);
+            int enc_max_per_game = std::atoi(argv[7]);
+            float enc_prev_w = std::strtof(argv[8], nullptr);
+            float enc_old_w = std::strtof(argv[9], nullptr);
+            std::vector<std::string> enc_files;
+            for (int a = 10; a < argc; ++a) enc_files.emplace_back(argv[a]);
+            int rc = run_encode_dataset(
+                enc_arch, enc_out, enc_threads, enc_seed, enc_val_frac,
+                enc_max_per_game, enc_prev_w, enc_old_w, enc_files
+            );
 #ifdef _WIN32
             timeEndPeriod(1);
 #endif

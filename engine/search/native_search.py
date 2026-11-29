@@ -149,8 +149,9 @@ class NativeSearchEngine:
         if nnue_path is not None:
             self.nnue_path = nnue_path
         else:
-            self.nnue_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen9.bin")
+            self.nnue_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen10.bin")
             for cand_name in [
+                "mahix_nnue_scratch_gen10.bin",
                 "mahix_nnue_scratch_gen9.bin",
                 "mahix_nnue_scratch_gen8.bin",
                 "mahix_nnue_scratch_gen7.bin",
@@ -169,7 +170,7 @@ class NativeSearchEngine:
                 if os.path.exists(cand):
                     try:
                         with open(cand, "rb") as mf:
-                            if mf.read(4) in (b"MNN1", b"MNN3", b"MNN4", b"MNN5", b"MNN6", b"MNN7", b"MNN8", b"MNN9"):
+                            if mf.read(4) in (b"MNN1", b"MNN3", b"MNN4", b"MNN5", b"MNN6", b"MNN7", b"MNN8", b"MNN9", b"MN10", b"MN11"):
                                 self.nnue_path = cand
                                 break
                     except Exception:

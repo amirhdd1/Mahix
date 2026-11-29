@@ -21,19 +21,19 @@ struct SearchLimits {
 };
 
 struct SearchTuningParams {
-    int rfp_improving = 62;
-    int rfp_non_improving = 84;
-    int razor_margin = 270;
-    int nmp_divisor = 180;
-    int lmp_base = 3;
-    int hist_pruning_margin = 6000;
+    int rfp_improving = 57;
+    int rfp_non_improving = 80;
+    int razor_margin = 256;
+    int nmp_divisor = 161;
+    int lmp_base = 2;
+    int hist_pruning_margin = 6175;
     int futility_base = 72;
-    int futility_slope = 72;
-    int futility_improving_slope = 94;
-    int see_quiet_margin = 65;
-    int see_capture_margin = 35;
-    int singular_margin = 2;
-    int lmr_divisor = 225;
+    int futility_slope = 76;
+    int futility_improving_slope = 93;
+    int see_quiet_margin = 72;
+    int see_capture_margin = 33;
+    int singular_margin = 1;
+    int lmr_divisor = 226;
     int aspiration_delta = 14;
 };
 
@@ -152,9 +152,9 @@ private:
     std::array<int, 128> m_double_ext_stack;
     std::array<std::pair<int, Move>, 256> m_scored_buf;
 
-    // Incremental NNUE accumulator stack & Finny table
-    alignas(64) std::array<Accumulator, 128> m_acc_stack;
-    alignas(64) FinnyTable m_finny;
+    // Incremental NNUE accumulator stack & Finny table (heap-allocated so NNUE_K=1024 stays stack-safe)
+    std::unique_ptr<std::array<Accumulator, 128>> m_acc_stack;
+    std::unique_ptr<FinnyTable> m_finny;
 };
 
 } // namespace mahix

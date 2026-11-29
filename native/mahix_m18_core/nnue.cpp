@@ -11,13 +11,15 @@ bool NNUE::s_has_hidden2 = false;
 bool NNUE::s_has_psqt_skip = false;
 bool NNUE::s_is_mnn8 = false;
 bool NNUE::s_is_mnn9 = false;
+bool NNUE::s_is_mnn10 = false;
+bool NNUE::s_is_mnn11 = false;
 size_t NNUE::s_num_buckets = 1;
 size_t NNUE::s_num_phase_buckets = 1;
 size_t NNUE::s_k = 128;
 alignas(64) std::array<int16_t, NNUE_K> NNUE::s_feature_bias;
 alignas(64) std::array<int16_t, NNUE_MAX_BUCKETS * 768 * NNUE_K> NNUE::s_feature_weights;
-alignas(64) std::array<int8_t, NNUE_PHASE_BUCKETS * NNUE_M * (2 * NNUE_K)> NNUE::s_dense1_weights;
-alignas(64) std::array<int8_t, NNUE_PHASE_BUCKETS * (2 * NNUE_K / 4) * NNUE_M * 4> NNUE::s_dense1_sparse;
+alignas(64) std::array<int8_t, NNUE_PHASE_BUCKETS * NNUE_M * NNUE_D1_IN_MAX> NNUE::s_dense1_weights;
+alignas(64) std::array<int8_t, NNUE_PHASE_BUCKETS * (NNUE_D1_IN_MAX / 4) * NNUE_M * 4> NNUE::s_dense1_sparse;
 alignas(64) std::array<int32_t, NNUE_PHASE_BUCKETS * NNUE_M> NNUE::s_dense1_bias;
 alignas(64) std::array<float, NNUE_PHASE_BUCKETS * NNUE_M> NNUE::s_dense2_weights_scaled;
 alignas(64) std::array<float, NNUE_PHASE_BUCKETS> NNUE::s_dense2_bias;
@@ -61,7 +63,9 @@ bool NNUE::load_weights(const std::string& path) {
     bool is_mnn7 = (std::memcmp(magic, "MNN7", 4) == 0);
     bool is_mnn8 = (std::memcmp(magic, "MNN8", 4) == 0);
     bool is_mnn9 = (std::memcmp(magic, "MNN9", 4) == 0);
-    if (!is_mnn1 && !is_mnn3 && !is_mnn4 && !is_mnn5 && !is_mnn6 && !is_mnn7 && !is_mnn8 && !is_mnn9) {
+    bool is_mnn10 = (std::memcmp(magic, "MN10", 4) == 0);
+    bool is_mnn11 = (std::memcmp(magic, "MN11", 4) == 0);
+    if (!is_mnn1 && !is_mnn3 && !is_mnn4 && !is_mnn5 && !is_mnn6 && !is_mnn7 && !is_mnn8 && !is_mnn9 && !is_mnn10 && !is_mnn11) {
         std::cerr << "NNUE: Invalid magic in " << path << std::endl;
         s_loaded = false;
         return false;
@@ -71,44 +75,58 @@ bool NNUE::load_weights(const std::string& path) {
     f.read(reinterpret_cast<char*>(&k), 4);
     f.read(reinterpret_cast<char*>(&m), 4);
 
-    if ((k != 128 && k != 256) || m != NNUE_M) {
-        std::cerr << "NNUE: Dimension mismatch! File has k=" << k << ", m=" << m 
-                  << "; expected k=128 or 256, m=" << NNUE_M << std::endl;
+    bool dims_ok = false;
+    if (is_mnn10) {
+        dims_ok = (k == 256 || k == 512 || k == 768 || k == 1024) && (m == 0);
+    } else if (is_mnn11) {
+        dims_ok = (k == 256 || k == 512) && (m == NNUE_M);
+    } else {
+        dims_ok = (k == 128 || k == 256) && (m == NNUE_M);
+    }
+    if (!dims_ok) {
+        std::cerr << "NNUE: Dimension mismatch! File has k=" << k << ", m=" << m << std::endl;
         s_loaded = false;
         return false;
     }
 
-    size_t num_buckets = is_mnn9 ? 8 : ((is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8) ? 4 : 1);
-    size_t num_phase_buckets = (is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9) ? NNUE_PHASE_BUCKETS : 1;
+    size_t num_buckets = is_mnn9 ? 8 : ((is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8 || is_mnn10 || is_mnn11) ? 4 : 1);
+    size_t num_phase_buckets = (is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9 || is_mnn10 || is_mnn11) ? NNUE_PHASE_BUCKETS : 1;
     size_t num_d1_phase_buckets = is_mnn8 ? NNUE_PHASE_BUCKETS : 1;
     size_t num_ft_weights = num_buckets * 768 * k;
+    size_t d1_in = is_mnn10 ? 0 : (is_mnn11 ? k : (2 * k));
+    size_t psqt_in = (is_mnn10 || is_mnn7 || is_mnn8 || is_mnn9) ? (2 * k) : (is_mnn11 ? k : 0);
 
     // Temporary float buffers to read original float weights
     std::vector<float> f_bias(k);
     std::vector<float> f_weights(num_ft_weights);
-    std::vector<float> f_d1_w(num_d1_phase_buckets * NNUE_M * 2 * k);
-    std::vector<float> f_d1_b(num_d1_phase_buckets * NNUE_M);
-    std::vector<float> f_d2_w(num_phase_buckets * NNUE_M, 0.0f);
+    std::vector<float> f_d1_w(is_mnn10 ? 0 : (num_d1_phase_buckets * NNUE_M * d1_in));
+    std::vector<float> f_d1_b(is_mnn10 ? 0 : (num_d1_phase_buckets * NNUE_M));
+    std::vector<float> f_d2_w(is_mnn10 ? 0 : (num_phase_buckets * NNUE_M), 0.0f);
     std::vector<float> f_d2_b(num_phase_buckets, 0.0f);
-    std::vector<float> f_h2_w(num_phase_buckets * NNUE_M * NNUE_M, 0.0f);
-    std::vector<float> f_h2_b(num_phase_buckets * NNUE_M, 0.0f);
-    std::vector<float> f_d3_w(num_phase_buckets * NNUE_M, 0.0f);
-    std::vector<float> f_psqt_skip_w(num_phase_buckets * 2 * k, 0.0f);
+    std::vector<float> f_h2_w(is_mnn10 ? 0 : (num_phase_buckets * NNUE_M * NNUE_M), 0.0f);
+    std::vector<float> f_h2_b(is_mnn10 ? 0 : (num_phase_buckets * NNUE_M), 0.0f);
+    std::vector<float> f_d3_w(is_mnn10 ? 0 : (num_phase_buckets * NNUE_M), 0.0f);
+    std::vector<float> f_psqt_skip_w(psqt_in > 0 ? (num_phase_buckets * psqt_in) : 0, 0.0f);
 
     f.read(reinterpret_cast<char*>(f_bias.data()), sizeof(float) * k);
     f.read(reinterpret_cast<char*>(f_weights.data()), sizeof(float) * num_ft_weights);
-    f.read(reinterpret_cast<char*>(f_d1_w.data()), sizeof(float) * (num_d1_phase_buckets * NNUE_M * 2 * k));
-    f.read(reinterpret_cast<char*>(f_d1_b.data()), sizeof(float) * (num_d1_phase_buckets * NNUE_M));
-    f.read(reinterpret_cast<char*>(f_d2_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
-    f.read(reinterpret_cast<char*>(f_d2_b.data()), sizeof(float) * num_phase_buckets);
+    if (is_mnn10) {
+        f.read(reinterpret_cast<char*>(f_psqt_skip_w.data()), sizeof(float) * (num_phase_buckets * psqt_in));
+        f.read(reinterpret_cast<char*>(f_d2_b.data()), sizeof(float) * num_phase_buckets);
+    } else {
+        f.read(reinterpret_cast<char*>(f_d1_w.data()), sizeof(float) * (num_d1_phase_buckets * NNUE_M * d1_in));
+        f.read(reinterpret_cast<char*>(f_d1_b.data()), sizeof(float) * (num_d1_phase_buckets * NNUE_M));
+        f.read(reinterpret_cast<char*>(f_d2_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
+        f.read(reinterpret_cast<char*>(f_d2_b.data()), sizeof(float) * num_phase_buckets);
 
-    if (is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9) {
-        f.read(reinterpret_cast<char*>(f_h2_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M * NNUE_M));
-        f.read(reinterpret_cast<char*>(f_h2_b.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
-        f.read(reinterpret_cast<char*>(f_d3_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
-    }
-    if (is_mnn7 || is_mnn8 || is_mnn9) {
-        f.read(reinterpret_cast<char*>(f_psqt_skip_w.data()), sizeof(float) * (num_phase_buckets * 2 * k));
+        if (is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9 || is_mnn11) {
+            f.read(reinterpret_cast<char*>(f_h2_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M * NNUE_M));
+            f.read(reinterpret_cast<char*>(f_h2_b.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
+            f.read(reinterpret_cast<char*>(f_d3_w.data()), sizeof(float) * (num_phase_buckets * NNUE_M));
+        }
+        if (is_mnn7 || is_mnn8 || is_mnn9 || is_mnn11) {
+            f.read(reinterpret_cast<char*>(f_psqt_skip_w.data()), sizeof(float) * (num_phase_buckets * psqt_in));
+        }
     }
 
     if (!f.good()) {
@@ -117,11 +135,13 @@ bool NNUE::load_weights(const std::string& path) {
         return false;
     }
 
-    s_use_screlu = (is_mnn3 || is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9);
-    s_has_hidden2 = (is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9);
-    s_has_psqt_skip = (is_mnn7 || is_mnn8 || is_mnn9);
+    s_use_screlu = (is_mnn3 || is_mnn4 || is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9 || is_mnn10 || is_mnn11);
+    s_has_hidden2 = (is_mnn5 || is_mnn6 || is_mnn7 || is_mnn8 || is_mnn9 || is_mnn11);
+    s_has_psqt_skip = (is_mnn7 || is_mnn8 || is_mnn9 || is_mnn10 || is_mnn11);
     s_is_mnn8 = is_mnn8;
     s_is_mnn9 = is_mnn9;
+    s_is_mnn10 = is_mnn10;
+    s_is_mnn11 = is_mnn11;
     s_num_buckets = num_buckets;
     s_num_phase_buckets = num_phase_buckets;
     s_k = k;
@@ -133,53 +153,68 @@ bool NNUE::load_weights(const std::string& path) {
     for (size_t i = 0; i < num_ft_weights; ++i) {
         s_feature_weights[i] = static_cast<int16_t>(std::round(f_weights[i] * S1));
     }
-    size_t num_chunks = (2 * s_k) / 4;
-    size_t d1_stride = NNUE_M * (2 * NNUE_K);
-    size_t d1_sparse_stride = (2 * NNUE_K / 4) * NNUE_M * 4;
-    for (size_t pb = 0; pb < NNUE_PHASE_BUCKETS; ++pb) {
-        size_t src_d1_pb = (pb < num_d1_phase_buckets) ? pb : 0;
-        for (size_t i = 0; i < NNUE_M * 2 * s_k; ++i) {
-            float val = std::round(f_d1_w[src_d1_pb * (NNUE_M * 2 * s_k) + i] * S2);
-            val = std::max(-128.0f, std::min(127.0f, val));
-            s_dense1_weights[pb * d1_stride + i] = static_cast<int8_t>(val);
-        }
-        for (size_t c = 0; c < num_chunks; ++c) {
-            for (size_t j = 0; j < NNUE_M; ++j) {
-                for (size_t r = 0; r < 4; ++r) {
-                    s_dense1_sparse[pb * d1_sparse_stride + (c * NNUE_M + j) * 4 + r] =
-                        s_dense1_weights[pb * d1_stride + j * (2 * s_k) + 4 * c + r];
+    if (!is_mnn10) {
+        size_t num_chunks = d1_in / 4;
+        size_t d1_stride = NNUE_M * NNUE_D1_IN_MAX;
+        size_t d1_sparse_stride = (NNUE_D1_IN_MAX / 4) * NNUE_M * 4;
+        for (size_t pb = 0; pb < NNUE_PHASE_BUCKETS; ++pb) {
+            size_t src_d1_pb = (pb < num_d1_phase_buckets) ? pb : 0;
+            for (size_t i = 0; i < NNUE_M * d1_in; ++i) {
+                float val = std::round(f_d1_w[src_d1_pb * (NNUE_M * d1_in) + i] * S2);
+                val = std::max(-128.0f, std::min(127.0f, val));
+                s_dense1_weights[pb * d1_stride + i] = static_cast<int8_t>(val);
+            }
+            for (size_t c = 0; c < num_chunks; ++c) {
+                for (size_t j = 0; j < NNUE_M; ++j) {
+                    for (size_t r = 0; r < 4; ++r) {
+                        s_dense1_sparse[pb * d1_sparse_stride + (c * NNUE_M + j) * 4 + r] =
+                            s_dense1_weights[pb * d1_stride + j * d1_in + 4 * c + r];
+                    }
                 }
             }
-        }
-        for (size_t j = 0; j < NNUE_M; ++j) {
-            s_dense1_bias[pb * NNUE_M + j] = static_cast<int32_t>(std::round(f_d1_b[src_d1_pb * NNUE_M + j] * (127.0f * S2)));
+            for (size_t j = 0; j < NNUE_M; ++j) {
+                s_dense1_bias[pb * NNUE_M + j] = static_cast<int32_t>(std::round(f_d1_b[src_d1_pb * NNUE_M + j] * (127.0f * S2)));
+            }
         }
     }
+    const float psqt_q_scale = is_mnn10 ? 1024.0f : 8192.0f;
+    const float psqt_q_max = is_mnn10 ? 2047.0f : 32767.0f;
     for (size_t pb = 0; pb < NNUE_PHASE_BUCKETS; ++pb) {
         size_t src_pb = (pb < num_phase_buckets) ? pb : 0;
         s_dense2_bias[pb] = f_d2_b[src_pb];
-        for (size_t j = 0; j < NNUE_M; ++j) {
-            float d2w = f_d2_w[src_pb * NNUE_M + j];
-            s_dense2_weights_scaled[pb * NNUE_M + j] = s_use_screlu ? d2w : (d2w / (127.0f * S2));
-            s_hidden2_bias[pb * NNUE_M + j] = f_h2_b[src_pb * NNUE_M + j];
-            s_dense3_weights_scaled[pb * NNUE_M + j] = f_d3_w[src_pb * NNUE_M + j];
-            for (size_t i = 0; i < NNUE_M; ++i) {
-                // Transpose [out_j, in_i] -> [in_i, out_j] for contiguous 32-wide AVX2 FMA
-                s_hidden2_weights_t[(pb * NNUE_M + i) * NNUE_M + j] = f_h2_w[(src_pb * NNUE_M + j) * NNUE_M + i];
+        if (!is_mnn10) {
+            for (size_t j = 0; j < NNUE_M; ++j) {
+                float d2w = f_d2_w[src_pb * NNUE_M + j];
+                s_dense2_weights_scaled[pb * NNUE_M + j] = s_use_screlu ? d2w : (d2w / (127.0f * S2));
+                s_hidden2_bias[pb * NNUE_M + j] = f_h2_b[src_pb * NNUE_M + j];
+                s_dense3_weights_scaled[pb * NNUE_M + j] = f_d3_w[src_pb * NNUE_M + j];
+                for (size_t i = 0; i < NNUE_M; ++i) {
+                    // Transpose [out_j, in_i] -> [in_i, out_j] for contiguous 32-wide AVX2 FMA
+                    s_hidden2_weights_t[(pb * NNUE_M + i) * NNUE_M + j] = f_h2_w[(src_pb * NNUE_M + j) * NNUE_M + i];
+                }
             }
         }
-        for (size_t i = 0; i < 2 * s_k; ++i) {
-            float pw = (is_mnn7 || is_mnn8 || is_mnn9) ? f_psqt_skip_w[src_pb * (2 * s_k) + i] : 0.0f;
-            float pw_q = std::max(-32767.0f, std::min(32767.0f, std::round(pw * 8192.0f)));
+        for (size_t i = 0; i < psqt_in; ++i) {
+            float pw = s_has_psqt_skip ? f_psqt_skip_w[src_pb * psqt_in + i] : 0.0f;
+            float pw_q = std::max(-psqt_q_max, std::min(psqt_q_max, std::round(pw * psqt_q_scale)));
             s_psqt_skip_weights_q[pb * (2 * NNUE_K) + i] = static_cast<int16_t>(pw_q);
         }
     }
 
     s_loaded = true;
     ++s_weights_gen;
+    const char* arch_desc =
+        is_mnn11 ? "MN11 4-HM Pairwise + Dense1+H2+SkipPSQT"
+      : is_mnn10 ? "MN10 4-HM Shallow-Wide SCReLU -> 8 PhaseBuckets"
+      : is_mnn9  ? "MNN9 HalfKAv2_hm 8-KingBucket x 8-PhaseBucket Shared-Dense1+Dense2+H2+SkipPSQT"
+      : is_mnn8  ? "MNN8 HalfKAv2_hm 4x4-Quadrant x 8-PhaseBucket Dense1+Dense2+H2+SkipPSQT"
+      : is_mnn7  ? "MNN7 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU + 256->1 Skip-PSQT Head"
+      : is_mnn6  ? "MNN6 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU"
+      : is_mnn5  ? "MNN5 4-Bucket 2-Hidden-Layer SCReLU"
+      : is_mnn4  ? "MNN4 4-Bucket SCReLU"
+      : s_use_screlu ? "MNN3 SCReLU" : "MNN1 CReLU";
     std::cout << "NNUE: Successfully loaded and quantized AVX2 neural weights ("
-              << (is_mnn9 ? "MNN9 HalfKAv2_hm 8-KingBucket x 8-PhaseBucket Shared-Dense1+Dense2+H2+SkipPSQT" : (is_mnn8 ? "MNN8 HalfKAv2_hm 4x4-Quadrant x 8-PhaseBucket Dense1+Dense2+H2+SkipPSQT" : (is_mnn7 ? "MNN7 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU + 256->1 Skip-PSQT Head" : (is_mnn6 ? "MNN6 4-KingBucket x 8-PhaseBucket 2-Layer SCReLU" : (is_mnn5 ? "MNN5 4-Bucket 2-Hidden-Layer SCReLU" : (is_mnn4 ? "MNN4 4-Bucket SCReLU" : (s_use_screlu ? "MNN3 SCReLU" : "MNN1 CReLU")))))))
-              << ", k=" << s_k << ") from " << path << std::endl;
+              << arch_desc << ", k=" << s_k << ") from " << path << std::endl;
     return true;
 }
 
@@ -431,8 +466,13 @@ void NNUE::refresh_side_finny_impl(const Position& pos, Accumulator& acc, Color 
 }
 
 void NNUE::refresh_side_finny(const Position& pos, Accumulator& acc, Color side, FinnyTable& finny) {
-    if (s_k == 256) refresh_side_finny_impl<256>(pos, acc, side, finny);
-    else refresh_side_finny_impl<128>(pos, acc, side, finny);
+    switch (s_k) {
+        case 1024: refresh_side_finny_impl<1024>(pos, acc, side, finny); break;
+        case 768:  refresh_side_finny_impl<768>(pos, acc, side, finny); break;
+        case 512:  refresh_side_finny_impl<512>(pos, acc, side, finny); break;
+        case 256:  refresh_side_finny_impl<256>(pos, acc, side, finny); break;
+        default:   refresh_side_finny_impl<128>(pos, acc, side, finny); break;
+    }
 }
 
 void NNUE::add_piece(Accumulator& acc, Piece piece, Square sq) {
@@ -532,13 +572,8 @@ void NNUE::copy_active(Accumulator& dst, const Accumulator& src) {
     dst.b_kb = src.b_kb;
     dst.w_orient = src.w_orient;
     dst.b_orient = src.b_orient;
-    if (s_k == 256) {
-        std::memcpy(dst.white.data(), src.white.data(), 256 * sizeof(int16_t));
-        std::memcpy(dst.black.data(), src.black.data(), 256 * sizeof(int16_t));
-    } else {
-        std::memcpy(dst.white.data(), src.white.data(), 128 * sizeof(int16_t));
-        std::memcpy(dst.black.data(), src.black.data(), 128 * sizeof(int16_t));
-    }
+    std::memcpy(dst.white.data(), src.white.data(), s_k * sizeof(int16_t));
+    std::memcpy(dst.black.data(), src.black.data(), s_k * sizeof(int16_t));
     dst.computed[WHITE] = true;
     dst.computed[BLACK] = true;
 }
@@ -635,8 +670,13 @@ void NNUE::apply_lazy_move_side_impl(Accumulator& next, const Accumulator& curr,
 }
 
 void NNUE::apply_lazy_move_side(Accumulator& next, const Accumulator& curr, Color side, Move m, Piece moving, Piece captured) {
-    if (s_k == 256) apply_lazy_move_side_impl<256>(next, curr, side, m, moving, captured);
-    else apply_lazy_move_side_impl<128>(next, curr, side, m, moving, captured);
+    switch (s_k) {
+        case 1024: apply_lazy_move_side_impl<1024>(next, curr, side, m, moving, captured); break;
+        case 768:  apply_lazy_move_side_impl<768>(next, curr, side, m, moving, captured); break;
+        case 512:  apply_lazy_move_side_impl<512>(next, curr, side, m, moving, captured); break;
+        case 256:  apply_lazy_move_side_impl<256>(next, curr, side, m, moving, captured); break;
+        default:   apply_lazy_move_side_impl<128>(next, curr, side, m, moving, captured); break;
+    }
 }
 
 template <size_t K>
@@ -772,8 +812,13 @@ void NNUE::apply_lazy_move_impl(Accumulator& next, const Accumulator& curr, Move
 }
 
 void NNUE::apply_lazy_move(Accumulator& next, const Accumulator& curr, Move m, Piece moving, Piece captured) {
-    if (s_k == 256) apply_lazy_move_impl<256>(next, curr, m, moving, captured);
-    else apply_lazy_move_impl<128>(next, curr, m, moving, captured);
+    switch (s_k) {
+        case 1024: apply_lazy_move_impl<1024>(next, curr, m, moving, captured); break;
+        case 768:  apply_lazy_move_impl<768>(next, curr, m, moving, captured); break;
+        case 512:  apply_lazy_move_impl<512>(next, curr, m, moving, captured); break;
+        case 256:  apply_lazy_move_impl<256>(next, curr, m, moving, captured); break;
+        default:   apply_lazy_move_impl<128>(next, curr, m, moving, captured); break;
+    }
 }
 
 void NNUE::update_move(Accumulator& next, const Accumulator& curr, const Position& pos, Move m) {
@@ -853,72 +898,18 @@ void NNUE::update_move(Accumulator& next, const Accumulator& curr, const Positio
     apply_lazy_move(next, curr, m, moving, pos.piece_at(to));
 }
 
-template <size_t K, bool HasPsqtSkip, bool HasHidden2, bool IsMnn8>
-int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_count) {
-    const int16_t* stm = (turn == WHITE) ? acc.white.data() : acc.black.data();
-    const int16_t* opp = (turn == WHITE) ? acc.black.data() : acc.white.data();
-
-    alignas(64) uint8_t h[2 * NNUE_K];
-    alignas(8) uint8_t nz_idx[2 * NNUE_K / 4 + 8];
-    size_t nnz = 0;
+template <bool HasPsqtSkip, bool HasHidden2, bool IsMnn8, bool UseSCReLU>
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((always_inline))
+#endif
+inline int NNUE::evaluate_dense_head_impl(const int32_t* h32, const uint8_t* nz_idx, size_t nnz, size_t pb, const int32_t* psqt_lanes) {
     const __m256i zero256 = _mm256_setzero_si256();
-    const __m256i max127 = _mm256_set1_epi16(127);
-
-    const size_t pb = (s_num_phase_buckets == NNUE_PHASE_BUCKETS) ? phase_bucket(piece_count) : 0;
-    const int16_t* psqt_w = &s_psqt_skip_weights_q[pb * (2 * NNUE_K)];
-    __m256i psqt_acc = zero256;
-
-    for (size_t i = 0; i < K; i += 32) {
-        __m256i v0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i]));
-        __m256i v1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i + 16]));
-        v0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v0, 2), max127));
-        v1 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v1, 2), max127));
-        __m256i v0_sq = _mm256_mullo_epi16(v0, v0);
-        __m256i v1_sq = _mm256_mullo_epi16(v1, v1);
-        if constexpr (HasPsqtSkip) {
-            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v0_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i]))));
-            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v1_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i + 16]))));
-        }
-        v0 = _mm256_srli_epi16(_mm256_add_epi16(v0_sq, v0), 7);
-        v1 = _mm256_srli_epi16(_mm256_add_epi16(v1_sq, v1), 7);
-        __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(v0, v1), 0xD8);
-        _mm256_store_si256(reinterpret_cast<__m256i*>(&h[i]), packed);
-
-        uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
-        uint64_t base_c = static_cast<uint64_t>(i >> 2);
-        *reinterpret_cast<uint64_t*>(&nz_idx[nnz]) = s_nz_lut[mask] + 0x0101010101010101ULL * base_c;
-        nnz += __builtin_popcount(mask);
-    }
-
-    for (size_t i = 0; i < K; i += 32) {
-        __m256i v0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[i]));
-        __m256i v1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[i + 16]));
-        v0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v0, 2), max127));
-        v1 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v1, 2), max127));
-        __m256i v0_sq = _mm256_mullo_epi16(v0, v0);
-        __m256i v1_sq = _mm256_mullo_epi16(v1, v1);
-        if constexpr (HasPsqtSkip) {
-            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v0_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[K + i]))));
-            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v1_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[K + i + 16]))));
-        }
-        v0 = _mm256_srli_epi16(_mm256_add_epi16(v0_sq, v0), 7);
-        v1 = _mm256_srli_epi16(_mm256_add_epi16(v1_sq, v1), 7);
-        __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(v0, v1), 0xD8);
-        _mm256_store_si256(reinterpret_cast<__m256i*>(&h[K + i]), packed);
-
-        uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
-        uint64_t base_c = static_cast<uint64_t>((K + i) >> 2);
-        *reinterpret_cast<uint64_t*>(&nz_idx[nnz]) = s_nz_lut[mask] + 0x0101010101010101ULL * base_c;
-        nnz += __builtin_popcount(mask);
-    }
-
-    const int32_t* h32 = reinterpret_cast<const int32_t*>(h);
 #if !defined(__AVXVNNI__) && !(defined(__AVX512VNNI__) && defined(__AVX512VL__))
     const __m256i ones = _mm256_set1_epi16(1);
 #endif
     const size_t d1_pb = IsMnn8 ? pb : 0;
     const int32_t* d1_b = &s_dense1_bias[d1_pb * NNUE_M];
-    const int8_t* d1_sparse_pb = &s_dense1_sparse[d1_pb * (2 * NNUE_K / 4) * NNUE_M * 4];
+    const int8_t* d1_sparse_pb = &s_dense1_sparse[d1_pb * (NNUE_D1_IN_MAX / 4) * NNUE_M * 4];
 
     __m256i acc0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&d1_b[0]));
     __m256i acc1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&d1_b[8]));
@@ -993,11 +984,13 @@ int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_cou
     __m256 zf2 = _mm256_cvtepi32_ps(acc2);
     __m256 zf3 = _mm256_cvtepi32_ps(acc3);
 
-    const __m256 inv8128 = _mm256_set1_ps(1.0f / 8128.0f);
-    zf0 = _mm256_mul_ps(zf0, inv8128); zf0 = _mm256_mul_ps(zf0, zf0);
-    zf1 = _mm256_mul_ps(zf1, inv8128); zf1 = _mm256_mul_ps(zf1, zf1);
-    zf2 = _mm256_mul_ps(zf2, inv8128); zf2 = _mm256_mul_ps(zf2, zf2);
-    zf3 = _mm256_mul_ps(zf3, inv8128); zf3 = _mm256_mul_ps(zf3, zf3);
+    if constexpr (UseSCReLU) {
+        const __m256 inv8128 = _mm256_set1_ps(1.0f / 8128.0f);
+        zf0 = _mm256_mul_ps(zf0, inv8128); zf0 = _mm256_mul_ps(zf0, zf0);
+        zf1 = _mm256_mul_ps(zf1, inv8128); zf1 = _mm256_mul_ps(zf1, zf1);
+        zf2 = _mm256_mul_ps(zf2, inv8128); zf2 = _mm256_mul_ps(zf2, zf2);
+        zf3 = _mm256_mul_ps(zf3, inv8128); zf3 = _mm256_mul_ps(zf3, zf3);
+    }
 
     const float* d2_w = &s_dense2_weights_scaled[pb * NNUE_M];
 
@@ -1056,7 +1049,10 @@ int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_cou
     __m256 s_all = _mm256_add_ps(s01, s23);
     if constexpr (HasPsqtSkip) {
         const __m256 inv_psqt = _mm256_set1_ps(1.0f / (127.0f * 127.0f * 8192.0f));
-        s_all = _mm256_fmadd_ps(_mm256_cvtepi32_ps(psqt_acc), inv_psqt, s_all);
+        __m256i psqt_vec = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(psqt_lanes));
+        s_all = _mm256_fmadd_ps(_mm256_cvtepi32_ps(psqt_vec), inv_psqt, s_all);
+    } else {
+        (void)psqt_lanes;
     }
 
     __m128 flo = _mm256_castps256_ps128(s_all);
@@ -1070,8 +1066,211 @@ int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_cou
     return static_cast<int>(std::lround(cp));
 }
 
+template <size_t K, bool HasPsqtSkip, bool HasHidden2, bool IsMnn8>
+int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_count) {
+    const int16_t* stm = (turn == WHITE) ? acc.white.data() : acc.black.data();
+    const int16_t* opp = (turn == WHITE) ? acc.black.data() : acc.white.data();
+
+    alignas(64) uint8_t h[NNUE_D1_IN_MAX];
+    alignas(8) uint8_t nz_idx[NNUE_D1_IN_MAX / 4 + 8];
+    size_t nnz = 0;
+    const __m256i zero256 = _mm256_setzero_si256();
+    const __m256i max127 = _mm256_set1_epi16(127);
+
+    const size_t pb = (s_num_phase_buckets == NNUE_PHASE_BUCKETS) ? phase_bucket(piece_count) : 0;
+    const int16_t* psqt_w = &s_psqt_skip_weights_q[pb * (2 * NNUE_K)];
+    __m256i psqt_acc = zero256;
+
+    for (size_t i = 0; i < K; i += 32) {
+        __m256i v0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i]));
+        __m256i v1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i + 16]));
+        v0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v0, 2), max127));
+        v1 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v1, 2), max127));
+        __m256i v0_sq = _mm256_mullo_epi16(v0, v0);
+        __m256i v1_sq = _mm256_mullo_epi16(v1, v1);
+        if constexpr (HasPsqtSkip) {
+            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v0_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i]))));
+            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v1_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i + 16]))));
+        }
+        v0 = _mm256_srli_epi16(_mm256_add_epi16(v0_sq, v0), 7);
+        v1 = _mm256_srli_epi16(_mm256_add_epi16(v1_sq, v1), 7);
+        __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(v0, v1), 0xD8);
+        _mm256_store_si256(reinterpret_cast<__m256i*>(&h[i]), packed);
+
+        uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
+        uint64_t base_c = static_cast<uint64_t>(i >> 2);
+        *reinterpret_cast<uint64_t*>(&nz_idx[nnz]) = s_nz_lut[mask] + 0x0101010101010101ULL * base_c;
+        nnz += __builtin_popcount(mask);
+    }
+
+    for (size_t i = 0; i < K; i += 32) {
+        __m256i v0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[i]));
+        __m256i v1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[i + 16]));
+        v0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v0, 2), max127));
+        v1 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v1, 2), max127));
+        __m256i v0_sq = _mm256_mullo_epi16(v0, v0);
+        __m256i v1_sq = _mm256_mullo_epi16(v1, v1);
+        if constexpr (HasPsqtSkip) {
+            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v0_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[K + i]))));
+            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v1_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[K + i + 16]))));
+        }
+        v0 = _mm256_srli_epi16(_mm256_add_epi16(v0_sq, v0), 7);
+        v1 = _mm256_srli_epi16(_mm256_add_epi16(v1_sq, v1), 7);
+        __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(v0, v1), 0xD8);
+        _mm256_store_si256(reinterpret_cast<__m256i*>(&h[K + i]), packed);
+
+        uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
+        uint64_t base_c = static_cast<uint64_t>((K + i) >> 2);
+        *reinterpret_cast<uint64_t*>(&nz_idx[nnz]) = s_nz_lut[mask] + 0x0101010101010101ULL * base_c;
+        nnz += __builtin_popcount(mask);
+    }
+
+    int32_t psqt_lanes[8];
+    if constexpr (HasPsqtSkip) {
+        _mm256_storeu_si256(reinterpret_cast<__m256i*>(psqt_lanes), psqt_acc);
+    }
+    return evaluate_dense_head_impl<HasPsqtSkip, HasHidden2, IsMnn8, true>(
+        reinterpret_cast<const int32_t*>(h), nz_idx, nnz, pb, HasPsqtSkip ? psqt_lanes : nullptr
+    );
+}
+
+template <size_t K>
+int NNUE::evaluate_wide_screlu_impl(const Accumulator& acc, Color turn, int piece_count) {
+    const int16_t* stm = (turn == WHITE) ? acc.white.data() : acc.black.data();
+    const int16_t* opp = (turn == WHITE) ? acc.black.data() : acc.white.data();
+
+    const size_t pb = phase_bucket(piece_count);
+    const int16_t* w_out = &s_psqt_skip_weights_q[pb * (2 * NNUE_K)];
+
+    const __m256i zero256 = _mm256_setzero_si256();
+    const __m256i max127 = _mm256_set1_epi16(127);
+
+    // Four independent int32 accumulators keep partial lane sums <= 2.11e9 (< INT32_MAX) even at K=1024
+    __m256i acc0 = zero256;
+    __m256i acc1 = zero256;
+    __m256i acc2 = zero256;
+    __m256i acc3 = zero256;
+
+    for (size_t i = 0; i < K; i += 32) {
+        __m256i v0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i]));
+        __m256i v1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i + 16]));
+        v0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v0, 2), max127));
+        v1 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v1, 2), max127));
+        __m256i sq0 = _mm256_mullo_epi16(v0, v0);
+        __m256i sq1 = _mm256_mullo_epi16(v1, v1);
+        acc0 = _mm256_add_epi32(acc0, _mm256_madd_epi16(sq0, _mm256_load_si256(reinterpret_cast<const __m256i*>(&w_out[i]))));
+        acc1 = _mm256_add_epi32(acc1, _mm256_madd_epi16(sq1, _mm256_load_si256(reinterpret_cast<const __m256i*>(&w_out[i + 16]))));
+    }
+
+    for (size_t i = 0; i < K; i += 32) {
+        __m256i v0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[i]));
+        __m256i v1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[i + 16]));
+        v0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v0, 2), max127));
+        v1 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(v1, 2), max127));
+        __m256i sq0 = _mm256_mullo_epi16(v0, v0);
+        __m256i sq1 = _mm256_mullo_epi16(v1, v1);
+        acc2 = _mm256_add_epi32(acc2, _mm256_madd_epi16(sq0, _mm256_load_si256(reinterpret_cast<const __m256i*>(&w_out[K + i]))));
+        acc3 = _mm256_add_epi32(acc3, _mm256_madd_epi16(sq1, _mm256_load_si256(reinterpret_cast<const __m256i*>(&w_out[K + i + 16]))));
+    }
+
+    __m256 sum_stm = _mm256_add_ps(_mm256_cvtepi32_ps(acc0), _mm256_cvtepi32_ps(acc1));
+    __m256 sum_opp = _mm256_add_ps(_mm256_cvtepi32_ps(acc2), _mm256_cvtepi32_ps(acc3));
+    __m256 s_all = _mm256_mul_ps(_mm256_add_ps(sum_stm, sum_opp), _mm256_set1_ps(1.0f / (127.0f * 127.0f * 1024.0f)));
+
+    __m128 flo = _mm256_castps256_ps128(s_all);
+    __m128 fhi = _mm256_extractf128_ps(s_all, 1);
+    __m128 fs = _mm_add_ps(flo, fhi);
+    fs = _mm_hadd_ps(fs, fs);
+    fs = _mm_hadd_ps(fs, fs);
+    float out = _mm_cvtss_f32(fs) + s_dense2_bias[pb];
+
+    float cp = std::max(-2000.0f, std::min(2000.0f, out * 173.71779276f));
+    return static_cast<int>(std::lround(cp));
+}
+
+template <size_t K>
+int NNUE::evaluate_pairwise_impl(const Accumulator& acc, Color turn, int piece_count) {
+    constexpr size_t KH = K / 2;
+    const int16_t* stm = (turn == WHITE) ? acc.white.data() : acc.black.data();
+    const int16_t* opp = (turn == WHITE) ? acc.black.data() : acc.white.data();
+
+    alignas(64) uint8_t h[NNUE_D1_IN_MAX];
+    alignas(8) uint8_t nz_idx[NNUE_D1_IN_MAX / 4 + 8];
+    size_t nnz = 0;
+    const __m256i zero256 = _mm256_setzero_si256();
+    const __m256i max127 = _mm256_set1_epi16(127);
+
+    const size_t pb = phase_bucket(piece_count);
+    const int16_t* psqt_w = &s_psqt_skip_weights_q[pb * (2 * NNUE_K)];
+    __m256i psqt_acc = zero256;
+
+    for (size_t i = 0; i < KH; i += 32) {
+        __m256i a0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(_mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i])), 2), max127));
+        __m256i a1 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(_mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i + 16])), 2), max127));
+        __m256i b0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(_mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[KH + i])), 2), max127));
+        __m256i b1 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(_mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[KH + i + 16])), 2), max127));
+
+        __m256i ab0 = _mm256_mullo_epi16(a0, b0);
+        __m256i ab1 = _mm256_mullo_epi16(a1, b1);
+        psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(ab0, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i]))));
+        psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(ab1, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i + 16]))));
+
+        __m256i p0 = _mm256_srli_epi16(ab0, 7);
+        __m256i p1 = _mm256_srli_epi16(ab1, 7);
+        __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(p0, p1), 0xD8);
+        _mm256_store_si256(reinterpret_cast<__m256i*>(&h[i]), packed);
+
+        uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
+        uint64_t base_c = static_cast<uint64_t>(i >> 2);
+        *reinterpret_cast<uint64_t*>(&nz_idx[nnz]) = s_nz_lut[mask] + 0x0101010101010101ULL * base_c;
+        nnz += __builtin_popcount(mask);
+    }
+
+    for (size_t i = 0; i < KH; i += 32) {
+        __m256i a0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(_mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[i])), 2), max127));
+        __m256i a1 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(_mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[i + 16])), 2), max127));
+        __m256i b0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(_mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[KH + i])), 2), max127));
+        __m256i b1 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(_mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[KH + i + 16])), 2), max127));
+
+        __m256i ab0 = _mm256_mullo_epi16(a0, b0);
+        __m256i ab1 = _mm256_mullo_epi16(a1, b1);
+        psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(ab0, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[KH + i]))));
+        psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(ab1, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[KH + i + 16]))));
+
+        __m256i p0 = _mm256_srli_epi16(ab0, 7);
+        __m256i p1 = _mm256_srli_epi16(ab1, 7);
+        __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(p0, p1), 0xD8);
+        _mm256_store_si256(reinterpret_cast<__m256i*>(&h[KH + i]), packed);
+
+        uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
+        uint64_t base_c = static_cast<uint64_t>((KH + i) >> 2);
+        *reinterpret_cast<uint64_t*>(&nz_idx[nnz]) = s_nz_lut[mask] + 0x0101010101010101ULL * base_c;
+        nnz += __builtin_popcount(mask);
+    }
+
+    int32_t psqt_lanes[8];
+    _mm256_storeu_si256(reinterpret_cast<__m256i*>(psqt_lanes), psqt_acc);
+    return evaluate_dense_head_impl<true, true, false, true>(
+        reinterpret_cast<const int32_t*>(h), nz_idx, nnz, pb, psqt_lanes
+    );
+}
+
 int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
     if (!s_loaded) return 0;
+
+    if (s_is_mnn10) {
+        switch (s_k) {
+            case 1024: return evaluate_wide_screlu_impl<1024>(acc, turn, piece_count);
+            case 768:  return evaluate_wide_screlu_impl<768>(acc, turn, piece_count);
+            case 512:  return evaluate_wide_screlu_impl<512>(acc, turn, piece_count);
+            default:   return evaluate_wide_screlu_impl<256>(acc, turn, piece_count);
+        }
+    }
+    if (s_is_mnn11) {
+        return (s_k == 512)
+            ? evaluate_pairwise_impl<512>(acc, turn, piece_count)
+            : evaluate_pairwise_impl<256>(acc, turn, piece_count);
+    }
 
     if (s_use_screlu && s_has_psqt_skip && s_has_hidden2) {
         if (s_k == 256) {
@@ -1087,9 +1286,8 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
     const int16_t* stm = (turn == WHITE) ? acc.white.data() : acc.black.data();
     const int16_t* opp = (turn == WHITE) ? acc.black.data() : acc.white.data();
 
-    // 1. Pack accumulator to uint8_t [0..127] using 256-bit AVX2 and extract non-zero 4-byte chunk indices via branchless LUT
-    alignas(64) uint8_t h[2 * NNUE_K];
-    alignas(8) uint8_t nz_idx[2 * NNUE_K / 4 + 8];
+    alignas(64) uint8_t h[NNUE_D1_IN_MAX];
+    alignas(8) uint8_t nz_idx[NNUE_D1_IN_MAX / 4 + 8];
     size_t nnz = 0;
     const __m256i zero256 = _mm256_setzero_si256();
 
@@ -1144,6 +1342,12 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
             *reinterpret_cast<uint64_t*>(&nz_idx[nnz]) = s_nz_lut[mask] + 0x0101010101010101ULL * base_c;
             nnz += __builtin_popcount(mask);
         }
+
+        const int32_t* h32 = reinterpret_cast<const int32_t*>(h);
+        if (s_has_hidden2) {
+            return evaluate_dense_head_impl<false, true, false, true>(h32, nz_idx, nnz, pb, nullptr);
+        }
+        return evaluate_dense_head_impl<false, false, false, true>(h32, nz_idx, nnz, pb, nullptr);
     } else {
         const __m256i clamp_max = _mm256_set1_epi8(127);
 
@@ -1176,174 +1380,16 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
             *reinterpret_cast<uint64_t*>(&nz_idx[nnz]) = s_nz_lut[mask] + 0x0101010101010101ULL * base_c;
             nnz += __builtin_popcount(mask);
         }
+
+        return evaluate_dense_head_impl<false, false, false, false>(
+            reinterpret_cast<const int32_t*>(h), nz_idx, nnz, pb, nullptr
+        );
     }
-
-    // 2. Sparse Chunk-Transposed AVX2 Dense 1 across only non-zero 4-byte chunks (phase-bucketed in MNN8, shared L1D-resident in MNN7)
-    const int32_t* h32 = reinterpret_cast<const int32_t*>(h);
-#if !defined(__AVXVNNI__) && !(defined(__AVX512VNNI__) && defined(__AVX512VL__))
-    const __m256i ones = _mm256_set1_epi16(1);
-#endif
-    size_t d1_pb = s_is_mnn8 ? pb : 0;
-    const int32_t* d1_b = &s_dense1_bias[d1_pb * NNUE_M];
-    const int8_t* d1_sparse_pb = &s_dense1_sparse[d1_pb * (2 * NNUE_K / 4) * NNUE_M * 4];
-
-    __m256i acc0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&d1_b[0]));
-    __m256i acc1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&d1_b[8]));
-    __m256i acc2 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&d1_b[16]));
-    __m256i acc3 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&d1_b[24]));
-
-    __m256i acc0_b = zero256;
-    __m256i acc1_b = zero256;
-    __m256i acc2_b = zero256;
-    __m256i acc3_b = zero256;
-
-    size_t k = 0;
-    for (; k + 1 < nnz; k += 2) {
-        size_t c0 = nz_idx[k];
-        size_t c1 = nz_idx[k + 1];
-        __m256i hv0 = _mm256_set1_epi32(h32[c0]);
-        __m256i hv1 = _mm256_set1_epi32(h32[c1]);
-        const int8_t* w0 = &d1_sparse_pb[c0 * 128];
-        const int8_t* w1 = &d1_sparse_pb[c1 * 128];
-
-#if defined(__AVXVNNI__) || (defined(__AVX512VNNI__) && defined(__AVX512VL__))
-        acc0   = _mm256_dpbusd_epi32(acc0,   hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 0)));
-        acc1   = _mm256_dpbusd_epi32(acc1,   hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 32)));
-        acc2   = _mm256_dpbusd_epi32(acc2,   hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 64)));
-        acc3   = _mm256_dpbusd_epi32(acc3,   hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 96)));
-
-        acc0_b = _mm256_dpbusd_epi32(acc0_b, hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 0)));
-        acc1_b = _mm256_dpbusd_epi32(acc1_b, hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 32)));
-        acc2_b = _mm256_dpbusd_epi32(acc2_b, hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 64)));
-        acc3_b = _mm256_dpbusd_epi32(acc3_b, hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 96)));
-#else
-        acc0   = _mm256_add_epi32(acc0,   _mm256_madd_epi16(_mm256_maddubs_epi16(hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 0))),  ones));
-        acc1   = _mm256_add_epi32(acc1,   _mm256_madd_epi16(_mm256_maddubs_epi16(hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 32))), ones));
-        acc2   = _mm256_add_epi32(acc2,   _mm256_madd_epi16(_mm256_maddubs_epi16(hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 64))), ones));
-        acc3   = _mm256_add_epi32(acc3,   _mm256_madd_epi16(_mm256_maddubs_epi16(hv0, _mm256_load_si256(reinterpret_cast<const __m256i*>(w0 + 96))), ones));
-
-        acc0_b = _mm256_add_epi32(acc0_b, _mm256_madd_epi16(_mm256_maddubs_epi16(hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 0))),  ones));
-        acc1_b = _mm256_add_epi32(acc1_b, _mm256_madd_epi16(_mm256_maddubs_epi16(hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 32))), ones));
-        acc2_b = _mm256_add_epi32(acc2_b, _mm256_madd_epi16(_mm256_maddubs_epi16(hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 64))), ones));
-        acc3_b = _mm256_add_epi32(acc3_b, _mm256_madd_epi16(_mm256_maddubs_epi16(hv1, _mm256_load_si256(reinterpret_cast<const __m256i*>(w1 + 96))), ones));
-#endif
-    }
-    if (k < nnz) {
-        size_t c = nz_idx[k];
-        __m256i hv = _mm256_set1_epi32(h32[c]);
-        const int8_t* w_ptr = &d1_sparse_pb[c * 128];
-#if defined(__AVXVNNI__) || (defined(__AVX512VNNI__) && defined(__AVX512VL__))
-        acc0 = _mm256_dpbusd_epi32(acc0, hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 0)));
-        acc1 = _mm256_dpbusd_epi32(acc1, hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 32)));
-        acc2 = _mm256_dpbusd_epi32(acc2, hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 64)));
-        acc3 = _mm256_dpbusd_epi32(acc3, hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 96)));
-#else
-        acc0 = _mm256_add_epi32(acc0, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 0))),  ones));
-        acc1 = _mm256_add_epi32(acc1, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 32))), ones));
-        acc2 = _mm256_add_epi32(acc2, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 64))), ones));
-        acc3 = _mm256_add_epi32(acc3, _mm256_madd_epi16(_mm256_maddubs_epi16(hv, _mm256_load_si256(reinterpret_cast<const __m256i*>(w_ptr + 96))), ones));
-#endif
-    }
-    acc0 = _mm256_add_epi32(acc0, acc0_b);
-    acc1 = _mm256_add_epi32(acc1, acc1_b);
-    acc2 = _mm256_add_epi32(acc2, acc2_b);
-    acc3 = _mm256_add_epi32(acc3, acc3_b);
-
-    const __m256i max8128 = _mm256_set1_epi32(8128);
-    acc0 = _mm256_max_epi32(zero256, _mm256_min_epi32(max8128, acc0));
-    acc1 = _mm256_max_epi32(zero256, _mm256_min_epi32(max8128, acc1));
-    acc2 = _mm256_max_epi32(zero256, _mm256_min_epi32(max8128, acc2));
-    acc3 = _mm256_max_epi32(zero256, _mm256_min_epi32(max8128, acc3));
-
-    __m256 zf0 = _mm256_cvtepi32_ps(acc0);
-    __m256 zf1 = _mm256_cvtepi32_ps(acc1);
-    __m256 zf2 = _mm256_cvtepi32_ps(acc2);
-    __m256 zf3 = _mm256_cvtepi32_ps(acc3);
-
-    if (s_use_screlu) {
-        const __m256 inv8128 = _mm256_set1_ps(1.0f / 8128.0f);
-        zf0 = _mm256_mul_ps(zf0, inv8128); zf0 = _mm256_mul_ps(zf0, zf0);
-        zf1 = _mm256_mul_ps(zf1, inv8128); zf1 = _mm256_mul_ps(zf1, zf1);
-        zf2 = _mm256_mul_ps(zf2, inv8128); zf2 = _mm256_mul_ps(zf2, zf2);
-        zf3 = _mm256_mul_ps(zf3, inv8128); zf3 = _mm256_mul_ps(zf3, zf3);
-    }
-
-    const float* d2_w = &s_dense2_weights_scaled[pb * NNUE_M];
-
-    // 3. Dense 2 (skip connection from z1 -> out) fused directly in YMM registers
-    __m256 out_vec0 = _mm256_mul_ps(zf0, _mm256_load_ps(d2_w + 0));
-    __m256 out_vec1 = _mm256_mul_ps(zf1, _mm256_load_ps(d2_w + 8));
-    __m256 out_vec2 = _mm256_mul_ps(zf2, _mm256_load_ps(d2_w + 16));
-    __m256 out_vec3 = _mm256_mul_ps(zf3, _mm256_load_ps(d2_w + 24));
-
-    // 4. Optional MNN5/MNN6/MNN7 Second Hidden Layer (32 -> 32 SCReLU -> 1) in YMM registers
-    if (s_has_hidden2) {
-        alignas(32) float z1_buf[NNUE_M];
-        _mm256_store_ps(&z1_buf[0], zf0);
-        _mm256_store_ps(&z1_buf[8], zf1);
-        _mm256_store_ps(&z1_buf[16], zf2);
-        _mm256_store_ps(&z1_buf[24], zf3);
-
-        uint32_t z1_mask = static_cast<uint32_t>(_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpgt_epi32(acc0, zero256))) & 0xFF)
-                         | (static_cast<uint32_t>(_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpgt_epi32(acc1, zero256))) & 0xFF) << 8)
-                         | (static_cast<uint32_t>(_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpgt_epi32(acc2, zero256))) & 0xFF) << 16)
-                         | (static_cast<uint32_t>(_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpgt_epi32(acc3, zero256))) & 0xFF) << 24);
-
-        const float* h2_b = &s_hidden2_bias[pb * NNUE_M];
-        const float* h2_w_base = &s_hidden2_weights_t[pb * NNUE_M * NNUE_M];
-        const float* d3_w = &s_dense3_weights_scaled[pb * NNUE_M];
-
-        __m256 h2_0 = _mm256_load_ps(h2_b + 0);
-        __m256 h2_1 = _mm256_load_ps(h2_b + 8);
-        __m256 h2_2 = _mm256_load_ps(h2_b + 16);
-        __m256 h2_3 = _mm256_load_ps(h2_b + 24);
-
-        while (z1_mask) {
-            int i = __builtin_ctz(z1_mask);
-            z1_mask &= z1_mask - 1;
-            __m256 zv = _mm256_set1_ps(z1_buf[i]);
-            const float* w2 = &h2_w_base[i * NNUE_M];
-            h2_0 = _mm256_fmadd_ps(zv, _mm256_load_ps(w2 + 0),  h2_0);
-            h2_1 = _mm256_fmadd_ps(zv, _mm256_load_ps(w2 + 8),  h2_1);
-            h2_2 = _mm256_fmadd_ps(zv, _mm256_load_ps(w2 + 16), h2_2);
-            h2_3 = _mm256_fmadd_ps(zv, _mm256_load_ps(w2 + 24), h2_3);
-        }
-
-        const __m256 zero_ps = _mm256_setzero_ps();
-        const __m256 one_ps  = _mm256_set1_ps(1.0f);
-        h2_0 = _mm256_min_ps(one_ps, _mm256_max_ps(zero_ps, h2_0)); h2_0 = _mm256_mul_ps(h2_0, h2_0);
-        h2_1 = _mm256_min_ps(one_ps, _mm256_max_ps(zero_ps, h2_1)); h2_1 = _mm256_mul_ps(h2_1, h2_1);
-        h2_2 = _mm256_min_ps(one_ps, _mm256_max_ps(zero_ps, h2_2)); h2_2 = _mm256_mul_ps(h2_2, h2_2);
-        h2_3 = _mm256_min_ps(one_ps, _mm256_max_ps(zero_ps, h2_3)); h2_3 = _mm256_mul_ps(h2_3, h2_3);
-
-        out_vec0 = _mm256_fmadd_ps(h2_0, _mm256_load_ps(d3_w + 0),  out_vec0);
-        out_vec1 = _mm256_fmadd_ps(h2_1, _mm256_load_ps(d3_w + 8),  out_vec1);
-        out_vec2 = _mm256_fmadd_ps(h2_2, _mm256_load_ps(d3_w + 16), out_vec2);
-        out_vec3 = _mm256_fmadd_ps(h2_3, _mm256_load_ps(d3_w + 24), out_vec3);
-    }
-
-    __m256 s01 = _mm256_add_ps(out_vec0, out_vec1);
-    __m256 s23 = _mm256_add_ps(out_vec2, out_vec3);
-    __m256 s_all = _mm256_add_ps(s01, s23);
-    if (s_has_psqt_skip) {
-        const __m256 inv_psqt = _mm256_set1_ps(1.0f / (127.0f * 127.0f * 8192.0f));
-        s_all = _mm256_fmadd_ps(_mm256_cvtepi32_ps(psqt_acc), inv_psqt, s_all);
-    }
-
-    __m128 flo = _mm256_castps256_ps128(s_all);
-    __m128 fhi = _mm256_extractf128_ps(s_all, 1);
-    __m128 fs = _mm_add_ps(flo, fhi);
-    fs = _mm_hadd_ps(fs, fs);
-    fs = _mm_hadd_ps(fs, fs);
-    float out = _mm_cvtss_f32(fs) + s_dense2_bias[pb];
-
-    float cp = std::max(-2000.0f, std::min(2000.0f, out * 173.71779276f));
-    return static_cast<int>(std::lround(cp));
 }
 
 int NNUE::evaluate(const Position& pos) {
     if (!s_loaded) return 0;
-    Accumulator acc;
+    alignas(64) Accumulator acc;
     compute_accumulator(pos, acc);
     return evaluate(acc, pos.turn(), popcount(pos.all_pieces()));
 }

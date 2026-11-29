@@ -18,12 +18,13 @@ import time
 import random
 import argparse
 import subprocess
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Tuple
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FASTCHESS_EXE = os.path.join(PROJECT_ROOT, "tools", "fastchess", "fastchess.exe")
 DEFAULT_ENGINE = os.path.join(PROJECT_ROOT, "mahix_uci.exe")
 DEFAULT_BOOK = os.path.join(PROJECT_ROOT, "data", "openings", "UHO.epd")
+DEFAULT_EVAL = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen10.bin")
 DEFAULT_OUT_JSON = os.path.join(PROJECT_ROOT, "logs", "spsa_search_tuning.json")
 
 # Parameter table: (uci_name, cpp_field, default_val, min_val, max_val, c_end)
@@ -55,25 +56,28 @@ def run_spsa_pair_batch(
     move_overhead: int,
     book_path: str,
     seed: int,
-) -> float:
+    eval_path: str = "",
+) -> Tuple[float, int, int, int, int]:
     """
     Runs `rounds` opening pairs (`2 * rounds` games) between Theta+ and Theta- using fastchess.exe.
-    Returns normalized net score in [-1.0, +1.0]: (plus_points - minus_points) / total_games.
+    Returns `(net_score, wins, losses, draws, games)` where net_score in [-1.0, +1.0].
     """
+    eval_opts = [f"option.EvalFile={os.path.abspath(eval_path)}"] if eval_path else []
+
     plus_cmd = [
         "-engine",
         f"cmd={engine_path}",
         "name=Mahix_ThetaPlus",
-    ] + [f"option.{k}={v}" for k, v in plus_opts.items()]
+    ] + eval_opts + [f"option.{k}={v}" for k, v in plus_opts.items()]
 
     minus_cmd = [
         "-engine",
         f"cmd={engine_path}",
         "name=Mahix_ThetaMinus",
-    ] + [f"option.{k}={v}" for k, v in minus_opts.items()]
+    ] + eval_opts + [f"option.{k}={v}" for k, v in minus_opts.items()]
 
     cmd = (
-        [FASTCHESS_EXE]
+        [FASTCHESS_EXE, "-srand", str(seed)]
         + plus_cmd
         + minus_cmd
         + [
@@ -86,12 +90,18 @@ def run_spsa_pair_batch(
             f"file={book_path}",
             "format=epd",
             "order=random",
-            f"srand={seed}",
             "-games",
             "2",
             "-rounds",
             str(rounds),
             "-repeat",
+            "-resign",
+            "movecount=5",
+            "score=900",
+            "-draw",
+            "movenumber=40",
+            "movecount=8",
+            "score=15",
             "-recover",
             "-concurrency",
             str(concurrency),
@@ -99,7 +109,8 @@ def run_spsa_pair_batch(
     )
 
     proc = subprocess.run(cmd, cwd=PROJECT_ROOT, text=True, capture_output=True)
-    out = proc.stdout
+    out = proc.stdout or ""
+    err = proc.stderr or ""
 
     # Parse last `Games: G, Wins: W, Losses: L, Draws: D` block for Mahix_ThetaPlus
     wins, losses, draws, games = 0, 0, 0, 0
@@ -111,9 +122,15 @@ def run_spsa_pair_batch(
             losses = int(m.group(3))
             draws = int(m.group(4))
 
-    if games <= 0:
-        return 0.0
-    return float(wins - losses) / float(games)
+    if proc.returncode != 0 or games <= 0:
+        out_snip = out[-1200:] if out else ""
+        err_snip = err[-1200:] if err else ""
+        raise RuntimeError(
+            f"fastchess failed (rc={proc.returncode}, games={games}).\nSTDOUT:\n{out_snip}\nSTDERR:\n{err_snip}"
+        )
+
+    net_score = float(wins - losses) / float(games)
+    return net_score, wins, losses, draws, games
 
 
 def format_cpp_struct(theta: Dict[str, float]) -> str:
@@ -134,10 +151,21 @@ def main():
     parser.add_argument("--tc", default="4+0.04", help="Time control for SPSA games (default: 4+0.04)")
     parser.add_argument("--concurrency", type=int, default=3, help="Concurrent games (default: 3)")
     parser.add_argument("--move-overhead", type=int, default=40, help="UCI MoveOverhead in ms (default: 40)")
-    parser.add_argument("--r-end", type=float, default=0.002, help="Final SPSA normalized step size r_end (default: 0.002)")
+    parser.add_argument("--r-end", type=float, default=0.025, help="Final SPSA normalized step size r_end (default: 0.025)")
+    parser.add_argument("--eval", default=DEFAULT_EVAL, help="Path to .bin NNUE weights (empty string to use engine default)")
     parser.add_argument("--out", default=DEFAULT_OUT_JSON, help="Output JSON checkpoint path")
+    parser.add_argument("--resume", action="store_true", help="Resume from existing checkpoint JSON at --out")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     args = parser.parse_args()
+
+    if not os.path.exists(FASTCHESS_EXE):
+        raise FileNotFoundError(f"fastchess.exe not found: {FASTCHESS_EXE}")
+    if not os.path.exists(args.engine):
+        raise FileNotFoundError(f"Engine binary not found: {args.engine}")
+    if not os.path.exists(args.book):
+        raise FileNotFoundError(f"Opening book not found: {args.book}")
+    if args.eval and not os.path.exists(args.eval):
+        raise FileNotFoundError(f"EvalFile not found: {args.eval}")
 
     random.seed(args.seed)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
@@ -149,12 +177,29 @@ def main():
 
     theta: Dict[str, float] = {name: default_val for name, _, default_val, _, _, _ in SPSA_PARAMS}
     history: List[Dict[str, Any]] = []
+    start_iter = 1
 
-    print(f"=== Mahix SPSA Search Tuner ({args.iterations} iters x {rounds * 2} games @ {args.tc}, concurrency={args.concurrency}) ===", flush=True)
+    if args.resume and os.path.exists(args.out):
+        with open(args.out, "r", encoding="utf-8") as f:
+            ckpt = json.load(f)
+        start_iter = int(ckpt.get("iterations_completed", 0)) + 1
+        loaded_theta = ckpt.get("theta_float")
+        if isinstance(loaded_theta, dict):
+            for name, _, _, lo, hi, _ in SPSA_PARAMS:
+                if name in loaded_theta:
+                    theta[name] = max(lo, min(hi, float(loaded_theta[name])))
+        loaded_hist = ckpt.get("history")
+        if isinstance(loaded_hist, list):
+            history = loaded_hist
+        print(f"[SPSA Resume] Loaded {args.out}: resuming at iter {start_iter}/{args.iterations}", flush=True)
+
+    eval_desc = os.path.abspath(args.eval) if args.eval else "<engine default>"
+    print(f"=== Mahix SPSA Search Tuner ({args.iterations} iters x {rounds * 2} games @ {args.tc}, concurrency={args.concurrency}, eval={eval_desc}) ===", flush=True)
     t0 = time.perf_counter()
 
-    for k in range(1, args.iterations + 1):
+    for k in range(start_iter, args.iterations + 1):
         iter_t0 = time.perf_counter()
+        iter_rng = random.Random(args.seed + k * 7919)
         deltas: Dict[str, int] = {}
         c_k_map: Dict[str, float] = {}
         a_k_map: Dict[str, float] = {}
@@ -168,7 +213,7 @@ def main():
             a_0 = a_end * ((big_a + args.iterations) ** alpha_spsa)
             a_k = a_0 / ((big_a + k) ** alpha_spsa)
 
-            d = 1 if random.random() < 0.5 else -1
+            d = 1 if iter_rng.random() < 0.5 else -1
             deltas[name] = d
             c_k_map[name] = c_k
             a_k_map[name] = a_k
@@ -183,7 +228,7 @@ def main():
             plus_opts[name] = p_val
             minus_opts[name] = m_val
 
-        net_score = run_spsa_pair_batch(
+        net_score, wins, losses, draws, games = run_spsa_pair_batch(
             engine_path=os.path.abspath(args.engine),
             plus_opts=plus_opts,
             minus_opts=minus_opts,
@@ -193,6 +238,7 @@ def main():
             move_overhead=args.move_overhead,
             book_path=os.path.abspath(args.book),
             seed=args.seed + k * 997,
+            eval_path=args.eval,
         )
 
         # Update theta along SPSA gradient estimate
@@ -202,7 +248,18 @@ def main():
 
         dt = time.perf_counter() - iter_t0
         rounded = {name: int(round(theta[name])) for name, _, _, _, _, _ in SPSA_PARAMS}
-        history.append({"iter": k, "net_score": net_score, "theta": dict(theta), "rounded": rounded})
+        history.append(
+            {
+                "iter": k,
+                "net_score": net_score,
+                "wins": wins,
+                "losses": losses,
+                "draws": draws,
+                "games": games,
+                "theta": dict(theta),
+                "rounded": rounded,
+            }
+        )
 
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(
@@ -211,6 +268,8 @@ def main():
                     "total_iterations": args.iterations,
                     "games_per_iter": rounds * 2,
                     "tc": args.tc,
+                    "eval_file": os.path.abspath(args.eval) if args.eval else "",
+                    "r_end": args.r_end,
                     "theta_float": theta,
                     "theta_int": rounded,
                     "cpp_struct": format_cpp_struct(theta),
@@ -222,7 +281,7 @@ def main():
 
         summary_str = " ".join(f"{name}={rounded[name]}" for name in ["RFPImproving", "RFPNonImproving", "FutilityBase", "FutilitySlope", "LMRDivisor", "AspirationDelta"])
         print(
-            f"[SPSA {k:03d}/{args.iterations:03d}] net={net_score:+.3f} ({dt:.1f}s) | {summary_str}",
+            f"[SPSA {k:03d}/{args.iterations:03d}] +{wins} ={draws} -{losses} net={net_score:+.3f} ({dt:.1f}s) | {summary_str}",
             flush=True,
         )
 

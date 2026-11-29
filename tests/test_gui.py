@@ -12,6 +12,9 @@ class TestGUISuite(unittest.TestCase):
     def setUp(self):
         self.controller = EngineGameController()
 
+    def tearDown(self):
+        self.controller.shutdown()
+
     def test_model_discovery(self):
         models = self.controller.find_available_models()
         self.assertIsInstance(models, list)

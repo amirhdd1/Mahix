@@ -35,7 +35,7 @@ static const int SEE_PIECE_VALUES[] = {
 
 static int s_lmr_fp[64][64];
 static std::once_flag s_lmr_init_flag;
-static int s_lmr_divisor_cached = 225;
+static int s_lmr_divisor_cached = SearchTuningParams{}.lmr_divisor;
 
 static void rebuild_lmr_table(int lmr_divisor) {
     double div = std::max(0.50, static_cast<double>(lmr_divisor) / 100.0);
@@ -49,7 +49,7 @@ static void rebuild_lmr_table(int lmr_divisor) {
 
 static void init_lmr_table() {
     std::call_once(s_lmr_init_flag, []() {
-        rebuild_lmr_table(225);
+        rebuild_lmr_table(SearchTuningParams{}.lmr_divisor);
     });
 }
 
@@ -87,7 +87,12 @@ static inline uint32_t compute_nonpawn_corr_index(const Position& pos, Color c) 
 }
 
 SearchEngine::SearchEngine(Evaluator* evaluator, TranspositionTable* tt)
-    : m_evaluator(evaluator), m_tt(tt), m_cont_history(16 * 64 * 16 * 64, 0), m_cont_corrhist(16 * 64 * 16 * 64, int16_t(0)) {
+    : m_evaluator(evaluator),
+      m_tt(tt),
+      m_cont_history(16 * 64 * 16 * 64, 0),
+      m_cont_corrhist(16 * 64 * 16 * 64, int16_t(0)),
+      m_acc_stack(std::make_unique<std::array<Accumulator, 128>>()),
+      m_finny(std::make_unique<FinnyTable>()) {
     init_lmr_table();
     clear_histories();
     reset_search_stats();
@@ -583,11 +588,12 @@ bool SearchEngine::see_ge(const Position& pos, Move m, int threshold) const {
 }
 
 inline void SearchEngine::ensure_accumulator(const Position& pos, int ply) {
-    if (m_acc_stack[ply].computed[WHITE] && m_acc_stack[ply].computed[BLACK]) return;
+    auto& acc_stack = *m_acc_stack;
+    if (acc_stack[ply].computed[WHITE] && acc_stack[ply].computed[BLACK]) return;
 
     int k_w = ply;
-    while (k_w > 0 && !m_acc_stack[k_w].computed[WHITE]) {
-        const Accumulator& a = m_acc_stack[k_w];
+    while (k_w > 0 && !acc_stack[k_w].computed[WHITE]) {
+        const Accumulator& a = acc_stack[k_w];
         if (a.dirty_moving != NO_PIECE && piece_color(a.dirty_moving) == WHITE &&
             NNUE::needs_king_bucket_refresh(a.dirty_moving, a.dirty_move)) {
             k_w = -1;
@@ -597,8 +603,8 @@ inline void SearchEngine::ensure_accumulator(const Position& pos, int ply) {
     }
 
     int k_b = ply;
-    while (k_b > 0 && !m_acc_stack[k_b].computed[BLACK]) {
-        const Accumulator& a = m_acc_stack[k_b];
+    while (k_b > 0 && !acc_stack[k_b].computed[BLACK]) {
+        const Accumulator& a = acc_stack[k_b];
         if (a.dirty_moving != NO_PIECE && piece_color(a.dirty_moving) == BLACK &&
             NNUE::needs_king_bucket_refresh(a.dirty_moving, a.dirty_move)) {
             k_b = -1;
@@ -608,16 +614,16 @@ inline void SearchEngine::ensure_accumulator(const Position& pos, int ply) {
     }
 
     if (k_w == -1) {
-        NNUE::refresh_side_finny(pos, m_acc_stack[ply], WHITE, m_finny);
+        NNUE::refresh_side_finny(pos, acc_stack[ply], WHITE, *m_finny);
     }
     if (k_b == -1) {
-        NNUE::refresh_side_finny(pos, m_acc_stack[ply], BLACK, m_finny);
+        NNUE::refresh_side_finny(pos, acc_stack[ply], BLACK, *m_finny);
     }
 
     if (k_w >= 0 && k_b >= 0 && k_w == k_b) {
         for (int p = k_w + 1; p <= ply; ++p) {
-            Accumulator& dst = m_acc_stack[p];
-            const Accumulator& src = m_acc_stack[p - 1];
+            Accumulator& dst = acc_stack[p];
+            const Accumulator& src = acc_stack[p - 1];
             if (dst.dirty_moving == NO_PIECE) {
                 NNUE::copy_active(dst, src);
             } else {
@@ -627,15 +633,15 @@ inline void SearchEngine::ensure_accumulator(const Position& pos, int ply) {
     } else {
         if (k_w >= 0) {
             for (int p = k_w + 1; p <= ply; ++p) {
-                Accumulator& dst = m_acc_stack[p];
-                const Accumulator& src = m_acc_stack[p - 1];
+                Accumulator& dst = acc_stack[p];
+                const Accumulator& src = acc_stack[p - 1];
                 NNUE::apply_lazy_move_side(dst, src, WHITE, dst.dirty_move, dst.dirty_moving, dst.dirty_captured);
             }
         }
         if (k_b >= 0) {
             for (int p = k_b + 1; p <= ply; ++p) {
-                Accumulator& dst = m_acc_stack[p];
-                const Accumulator& src = m_acc_stack[p - 1];
+                Accumulator& dst = acc_stack[p];
+                const Accumulator& src = acc_stack[p - 1];
                 NNUE::apply_lazy_move_side(dst, src, BLACK, dst.dirty_move, dst.dirty_moving, dst.dirty_captured);
             }
         }
@@ -644,7 +650,7 @@ inline void SearchEngine::ensure_accumulator(const Position& pos, int ply) {
 
 inline void SearchEngine::push_lazy_acc(const Position&, int ply, Move m, Piece mover, Piece captured) {
     if (!m_use_nnue || !NNUE::is_loaded() || ply + 1 >= MAX_PLY) return;
-    Accumulator& next_acc = m_acc_stack[ply + 1];
+    Accumulator& next_acc = (*m_acc_stack)[ply + 1];
     next_acc.computed[WHITE] = false;
     next_acc.computed[BLACK] = false;
     next_acc.dirty_move = m;
@@ -697,7 +703,7 @@ int SearchEngine::evaluate_nnue_node(const Position& pos, int ply) {
 
     ensure_accumulator(pos, ply);
     Bitboard occ = w_all | b_all;
-    return NNUE::evaluate(m_acc_stack[ply], pos.turn(), popcount(occ));
+    return NNUE::evaluate((*m_acc_stack)[ply], pos.turn(), popcount(occ));
 }
 
 int SearchEngine::quiescence(Position& pos, int alpha, int beta, int ply, int qply) {
@@ -1192,7 +1198,7 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
         int nmp_depth = std::max(0, depth - 1 - R);
         UndoInfo undo;
         if (m_use_nnue && NNUE::is_loaded() && ply + 1 < MAX_PLY) {
-            Accumulator& next_acc = m_acc_stack[ply + 1];
+            Accumulator& next_acc = (*m_acc_stack)[ply + 1];
             next_acc.computed[WHITE] = false;
             next_acc.computed[BLACK] = false;
             next_acc.dirty_move = Move();
@@ -2003,8 +2009,8 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
     }
 
     if (m_use_nnue && NNUE::is_loaded()) {
-        NNUE::refresh_side_finny(pos, m_acc_stack[0], WHITE, m_finny);
-        NNUE::refresh_side_finny(pos, m_acc_stack[0], BLACK, m_finny);
+        NNUE::refresh_side_finny(pos, (*m_acc_stack)[0], WHITE, *m_finny);
+        NNUE::refresh_side_finny(pos, (*m_acc_stack)[0], BLACK, *m_finny);
     }
 
     // Initialize root scores if not custom set

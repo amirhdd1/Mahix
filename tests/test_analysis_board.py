@@ -11,6 +11,9 @@ class TestAnalysisBoardSuite(unittest.TestCase):
     def setUp(self):
         self.controller = EngineGameController()
 
+    def tearDown(self):
+        self.controller.shutdown()
+
     def test_analysis_mode_interactive_moves(self):
         """Verify that in analysis mode, moves can be played freely for both White and Black."""
         self.controller.game_mode = "analysis"

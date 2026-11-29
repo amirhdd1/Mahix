@@ -172,7 +172,7 @@ def _collect_seen_chunk_prefixes(*paths: Path) -> set[bytes]:
 
 
 def _resolve_target_out(fname: str, local_out: Path) -> Path:
-    for gen_prefix in ("gen6_", "gen7_", "gen8_", "gen9_", "gen10_"):
+    for gen_prefix in ("gen6_", "gen7_", "gen8_", "gen9_", "gen10_", "gen11_"):
         if fname.startswith(gen_prefix):
             return local_out.parent / f"{gen_prefix}vps.jsonl"
     return local_out
@@ -255,13 +255,16 @@ def deploy_worker(host: str, gdrive_remote: str = "", code_only: bool = False) -
         tar.add(PROJECT_ROOT / "native" / "mahix_m18_core", arcname="native/mahix_m18_core")
         if not code_only:
             tar.add(
-                PROJECT_ROOT / "models" / "mahix_nnue_scratch_gen3.bin",
-                arcname="models/mahix_nnue_scratch_gen3.bin",
+                PROJECT_ROOT / "models" / "mahix_nnue_scratch_gen10.bin",
+                arcname="models/mahix_nnue_scratch_gen10.bin",
             )
             tar.add(
                 PROJECT_ROOT / "data" / "openings" / "datagen_balanced.epd",
                 arcname="data/openings/datagen_balanced.epd",
             )
+            mixed_epd = PROJECT_ROOT / "data" / "openings" / "datagen_gen10_mixed.epd"
+            if mixed_epd.exists():
+                tar.add(mixed_epd, arcname="data/openings/datagen_gen10_mixed.epd")
         tar.add(sh_path, arcname="vps_datagen_worker.sh")
 
     upload_tar_paced(host, bundle_path)
@@ -455,7 +458,7 @@ def drain_all_parallel(hosts: list[str], local_out: Path, gdrive_dir: Path | Non
     gen6_path = local_out.parent / "gen6_vps.jsonl"
     gen7_path = local_out.parent / "gen7_vps.jsonl"
     print("[VPS Drain] Scanning local JSONL archives for existing chunk prefixes...", flush=True)
-    seen_prefixes = _collect_seen_chunk_prefixes(gen6_path, gen7_path)
+    seen_prefixes = _collect_seen_chunk_prefixes(gen6_path, gen7_path, local_out)
     print(f"[VPS Drain] Indexed {len(seen_prefixes):,} existing chunk prefixes.", flush=True)
     append_lock = threading.Lock()
 
