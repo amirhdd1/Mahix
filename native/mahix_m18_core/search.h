@@ -91,15 +91,24 @@ public:
         return m_stop_search.load(std::memory_order_relaxed) ||
                (m_master_stop && m_master_stop->load(std::memory_order_relaxed));
     }
+    struct ContHistPtrs {
+        const int16_t* pawn = nullptr;
+        const int16_t* p1 = nullptr;
+        const int16_t* p2 = nullptr;
+        const int16_t* p4 = nullptr;
+        const int16_t* p6 = nullptr;
+    };
+
     bool see_ge(const Position& pos, Move m, int threshold = 0) const;
-    int score_quiet_base(const Position& pos, Move m, int ply) const;
-    int score_move_fast(const Position& pos, Move m, int ply, const Bitboard* check_sq, uint8_t& out_needs_see) const;
-    Move pick_next_move(const Position& pos, Move* moves, int* scores, uint8_t* needs_see, int idx, int count, int ply) const;
+    ContHistPtrs get_cont_hist_ptrs(const Position& pos, int ply) const;
+    int score_quiet_base(const Position& pos, Move m, int ply, Bitboard enemy_pawn_threats, const ContHistPtrs& ch) const;
+    int score_move_fast(const Position& pos, Move m, int ply, const Bitboard* check_sq, Bitboard enemy_pawn_threats, const ContHistPtrs& ch, uint8_t& out_needs_see) const;
+    Move pick_next_move(const Position& pos, Move* moves, int* scores, uint8_t* needs_see, int idx, int count, int ply, Bitboard enemy_pawn_threats, const ContHistPtrs& ch) const;
     int score_move(const Position& pos, Move m, Move tt_move, int ply);
     void order_moves(Position& pos, std::vector<Move>& moves, Move tt_move, int ply);
     void order_moves_buf(Position& pos, Move* moves, int count, Move tt_move, int ply);
-    int quiescence(Position& pos, int alpha, int beta, int ply, int qply = 0);
-    int negamax(Position& pos, int depth, int alpha, int beta, int ply, bool is_pv_node, bool allow_null, Move excluded_move = Move(), bool cut_node = false);
+    int quiescence(Position& pos, int alpha, int beta, int ply, int qply = 0, int8_t known_in_check = -1);
+    int negamax(Position& pos, int depth, int alpha, int beta, int ply, bool is_pv_node, bool allow_null, Move excluded_move = Move(), bool cut_node = false, int8_t known_in_check = -1);
     std::vector<Move> extract_pv(Position& pos, int max_depth);
 
 private:
@@ -107,7 +116,7 @@ private:
     inline void push_lazy_acc(const Position& pos, int ply, Move m, Piece mover, Piece captured);
     int evaluate_nnue_node(const Position& pos, int ply);
 
-    int get_cont_history(int ply, Piece mover, Square to) const;
+    int get_cont_history(const Position& pos, int ply, Piece mover, Square to) const;
     void update_cont_history(int ply, Piece mover, Square to, int bonus);
 
     Evaluator* m_evaluator = nullptr;
@@ -141,19 +150,24 @@ private:
     std::array<std::array<Move, 2>, 128> m_killers;
     int16_t m_history[2][64][64][2][2] = {{{{{0}}}}};
     std::array<std::array<Move, 64>, 16> m_countermoves;
-    std::vector<int16_t> m_cont_history; // [16][64][16][64] flattened (1,048,576 int16_t)
+    std::vector<int16_t> m_cont_history; // [12][64][12][64] flattened (589,824 int16_t = 1.125 MB)
+    std::vector<int16_t> m_pawn_history; // [512][12][64] flattened (393,216 int16_t = 768 KB)
     int16_t m_cap_history[16][64][8] = {{{0}}};
     int16_t m_pawn_corrhist[2][16384] = {{0}};
     int16_t m_nonpawn_corrhist[2][2][16384] = {{{0}}};
-    std::vector<int16_t> m_cont_corrhist; // [16][64][16][64] flattened (1,048,576 int16_t)
+    int16_t m_minor_corrhist[2][16384] = {{0}};
+    int16_t m_major_corrhist[2][16384] = {{0}};
+    std::vector<int16_t> m_cont_corrhist; // [12][64][12][64] flattened (589,824 int16_t = 1.125 MB)
     std::array<Move, 128> m_move_stack;
     std::array<Piece, 128> m_piece_stack;
     std::array<int, 128> m_static_eval_stack;
     std::array<int, 128> m_double_ext_stack;
+    std::array<int16_t*, 128> m_quiet_hist_ptr_stack;
+    int m_nmp_verif_ply = -1;
     std::array<std::pair<int, Move>, 256> m_scored_buf;
 
-    // Incremental NNUE accumulator stack & Finny table (heap-allocated so NNUE_K=1024 stays stack-safe)
-    std::unique_ptr<std::array<Accumulator, 128>> m_acc_stack;
+    // Compact dynamic-stride NNUE accumulator stack & Finny table (1 KB/ply at k=256)
+    std::unique_ptr<AccumulatorStack> m_acc_stack;
     std::unique_ptr<FinnyTable> m_finny;
 };
 

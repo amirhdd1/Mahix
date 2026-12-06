@@ -164,10 +164,14 @@ bool NNUE::load_weights(const std::string& path) {
                 val = std::max(-128.0f, std::min(127.0f, val));
                 s_dense1_weights[pb * d1_stride + i] = static_cast<int8_t>(val);
             }
+            // Pre-permute 4-byte chunks within each 32-byte block (2<->4, 3<->5) to match
+            // unpermuted _mm256_packus_epi16 output, eliminating 16 vpermq instructions per eval.
+            static constexpr size_t kPackChunkPerm[8] = {0, 1, 4, 5, 2, 3, 6, 7};
             for (size_t c = 0; c < num_chunks; ++c) {
+                size_t perm_c = (c & ~size_t(7)) | kPackChunkPerm[c & 7];
                 for (size_t j = 0; j < NNUE_M; ++j) {
                     for (size_t r = 0; r < 4; ++r) {
-                        s_dense1_sparse[pb * d1_sparse_stride + (c * NNUE_M + j) * 4 + r] =
+                        s_dense1_sparse[pb * d1_sparse_stride + (perm_c * NNUE_M + j) * 4 + r] =
                             s_dense1_weights[pb * d1_stride + j * d1_in + 4 * c + r];
                     }
                 }
@@ -220,7 +224,7 @@ bool NNUE::load_weights(const std::string& path) {
 
 void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side) {
     if (side == WHITE) {
-        std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, acc.white.begin());
+        std::memcpy(acc.white, s_feature_bias.data(), s_k * sizeof(int16_t));
         Square wk = pos.king_square(WHITE);
         uint8_t w_kb = (s_num_buckets > 1) ? king_bucket(wk, WHITE) : 0;
         uint8_t w_or = king_orient(wk, WHITE);
@@ -255,7 +259,7 @@ void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side
             }
         }
     } else {
-        std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, acc.black.begin());
+        std::memcpy(acc.black, s_feature_bias.data(), s_k * sizeof(int16_t));
         Square bk = pos.king_square(BLACK);
         uint8_t b_kb = (s_num_buckets > 1) ? king_bucket(bk, BLACK) : 0;
         uint8_t b_or = king_orient(bk, BLACK);
@@ -293,8 +297,8 @@ void NNUE::compute_single_side(const Position& pos, Accumulator& acc, Color side
 }
 
 void NNUE::compute_accumulator(const Position& pos, Accumulator& acc) {
-    std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, acc.white.begin());
-    std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, acc.black.begin());
+    std::memcpy(acc.white, s_feature_bias.data(), s_k * sizeof(int16_t));
+    std::memcpy(acc.black, s_feature_bias.data(), s_k * sizeof(int16_t));
 
     Square wk = pos.king_square(WHITE);
     Square bk = pos.king_square(BLACK);
@@ -357,7 +361,10 @@ void NNUE::compute_accumulator(const Position& pos, Accumulator& acc) {
 
 template <size_t K>
 void NNUE::refresh_side_finny_impl(const Position& pos, Accumulator& acc, Color side, FinnyTable& finny) {
-    if (finny.weights_gen != s_weights_gen) {
+    if (finny.bound_k != K) {
+        finny.bind(K);
+        finny.weights_gen = s_weights_gen;
+    } else if (finny.weights_gen != s_weights_gen) {
         finny.clear();
         finny.weights_gen = s_weights_gen;
     }
@@ -429,8 +436,8 @@ void NNUE::refresh_side_finny_impl(const Position& pos, Accumulator& acc, Color 
     entry.color_bb[BLACK] = pos.pieces(BLACK);
     entry.valid = true;
 
-    int16_t* dst = (side == WHITE) ? acc.white.data() : acc.black.data();
-    const int16_t* src_base = was_valid ? entry.acc.data() : s_feature_bias.data();
+    int16_t* dst = (side == WHITE) ? acc.white : acc.black;
+    const int16_t* src_base = was_valid ? entry.acc : s_feature_bias.data();
 
     for (size_t i = 0; i < K; i += 64) {
         __m256i v0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&src_base[i + 0]));
@@ -572,8 +579,8 @@ void NNUE::copy_active(Accumulator& dst, const Accumulator& src) {
     dst.b_kb = src.b_kb;
     dst.w_orient = src.w_orient;
     dst.b_orient = src.b_orient;
-    std::memcpy(dst.white.data(), src.white.data(), s_k * sizeof(int16_t));
-    std::memcpy(dst.black.data(), src.black.data(), s_k * sizeof(int16_t));
+    std::memcpy(dst.white, src.white, s_k * sizeof(int16_t));
+    std::memcpy(dst.black, src.black, s_k * sizeof(int16_t));
     dst.computed[WHITE] = true;
     dst.computed[BLACK] = true;
 }
@@ -590,8 +597,8 @@ void NNUE::apply_lazy_move_side_impl(Accumulator& next, const Accumulator& curr,
         next.computed[BLACK] = true;
     }
 
-    int16_t* dst = (side == WHITE) ? next.white.data() : next.black.data();
-    const int16_t* src = (side == WHITE) ? curr.white.data() : curr.black.data();
+    int16_t* dst = (side == WHITE) ? next.white : next.black;
+    const int16_t* src = (side == WHITE) ? curr.white : curr.black;
 
     if (moving == NO_PIECE) {
         std::memcpy(dst, src, K * sizeof(int16_t));
@@ -774,8 +781,8 @@ void NNUE::apply_lazy_move_impl(Accumulator& next, const Accumulator& curr, Move
     }
 
     // Special moves (Castling without bucket change, En Passant, Promotion): copy active K elements only
-    std::memcpy(next.white.data(), curr.white.data(), K * sizeof(int16_t));
-    std::memcpy(next.black.data(), curr.black.data(), K * sizeof(int16_t));
+    std::memcpy(next.white, curr.white, K * sizeof(int16_t));
+    std::memcpy(next.black, curr.black, K * sizeof(int16_t));
 
     if (m.type() == CASTLING) {
         remove_piece(next, moving, from);
@@ -842,9 +849,9 @@ void NNUE::update_move(Accumulator& next, const Accumulator& curr, const Positio
             next.computed[BLACK] = true;
             Color opp_c = ~mover_c;
             if (opp_c == WHITE) {
-                std::copy(curr.white.begin(), curr.white.begin() + s_k, next.white.begin());
+                std::memcpy(next.white, curr.white, s_k * sizeof(int16_t));
             } else {
-                std::copy(curr.black.begin(), curr.black.begin() + s_k, next.black.begin());
+                std::memcpy(next.black, curr.black, s_k * sizeof(int16_t));
             }
             if (m.type() == NORMAL) {
                 Piece cap = pos.piece_at(to);
@@ -861,11 +868,11 @@ void NNUE::update_move(Accumulator& next, const Accumulator& curr, const Positio
             }
             // Recompute mover_c perspective for the post-move board state
             if (mover_c == WHITE) {
-                std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, next.white.begin());
+                std::memcpy(next.white, s_feature_bias.data(), s_k * sizeof(int16_t));
                 next.w_kb = new_kb;
                 next.w_orient = new_or;
             } else {
-                std::copy(s_feature_bias.begin(), s_feature_bias.begin() + s_k, next.black.begin());
+                std::memcpy(next.black, s_feature_bias.data(), s_k * sizeof(int16_t));
                 next.b_kb = new_kb;
                 next.b_orient = new_or;
             }
@@ -1063,13 +1070,13 @@ inline int NNUE::evaluate_dense_head_impl(const int32_t* h32, const uint8_t* nz_
     float out = _mm_cvtss_f32(fs) + s_dense2_bias[pb];
 
     float cp = std::max(-2000.0f, std::min(2000.0f, out * 173.71779276f));
-    return static_cast<int>(std::lround(cp));
+    return static_cast<int>(cp + (cp >= 0.0f ? 0.5f : -0.5f));
 }
 
 template <size_t K, bool HasPsqtSkip, bool HasHidden2, bool IsMnn8>
 int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_count) {
-    const int16_t* stm = (turn == WHITE) ? acc.white.data() : acc.black.data();
-    const int16_t* opp = (turn == WHITE) ? acc.black.data() : acc.white.data();
+    const int16_t* stm = (turn == WHITE) ? acc.white : acc.black;
+    const int16_t* opp = (turn == WHITE) ? acc.black : acc.white;
 
     alignas(64) uint8_t h[NNUE_D1_IN_MAX];
     alignas(8) uint8_t nz_idx[NNUE_D1_IN_MAX / 4 + 8];
@@ -1079,7 +1086,8 @@ int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_cou
 
     const size_t pb = (s_num_phase_buckets == NNUE_PHASE_BUCKETS) ? phase_bucket(piece_count) : 0;
     const int16_t* psqt_w = &s_psqt_skip_weights_q[pb * (2 * NNUE_K)];
-    __m256i psqt_acc = zero256;
+    __m256i psqt_acc0 = zero256;
+    __m256i psqt_acc1 = zero256;
 
     for (size_t i = 0; i < K; i += 32) {
         __m256i v0 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i]));
@@ -1089,12 +1097,12 @@ int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_cou
         __m256i v0_sq = _mm256_mullo_epi16(v0, v0);
         __m256i v1_sq = _mm256_mullo_epi16(v1, v1);
         if constexpr (HasPsqtSkip) {
-            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v0_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i]))));
-            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v1_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i + 16]))));
+            psqt_acc0 = _mm256_add_epi32(psqt_acc0, _mm256_madd_epi16(v0_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i]))));
+            psqt_acc1 = _mm256_add_epi32(psqt_acc1, _mm256_madd_epi16(v1_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i + 16]))));
         }
         v0 = _mm256_srli_epi16(_mm256_add_epi16(v0_sq, v0), 7);
         v1 = _mm256_srli_epi16(_mm256_add_epi16(v1_sq, v1), 7);
-        __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(v0, v1), 0xD8);
+        __m256i packed = _mm256_packus_epi16(v0, v1);
         _mm256_store_si256(reinterpret_cast<__m256i*>(&h[i]), packed);
 
         uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
@@ -1111,12 +1119,12 @@ int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_cou
         __m256i v0_sq = _mm256_mullo_epi16(v0, v0);
         __m256i v1_sq = _mm256_mullo_epi16(v1, v1);
         if constexpr (HasPsqtSkip) {
-            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v0_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[K + i]))));
-            psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(v1_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[K + i + 16]))));
+            psqt_acc0 = _mm256_add_epi32(psqt_acc0, _mm256_madd_epi16(v0_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[K + i]))));
+            psqt_acc1 = _mm256_add_epi32(psqt_acc1, _mm256_madd_epi16(v1_sq, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[K + i + 16]))));
         }
         v0 = _mm256_srli_epi16(_mm256_add_epi16(v0_sq, v0), 7);
         v1 = _mm256_srli_epi16(_mm256_add_epi16(v1_sq, v1), 7);
-        __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(v0, v1), 0xD8);
+        __m256i packed = _mm256_packus_epi16(v0, v1);
         _mm256_store_si256(reinterpret_cast<__m256i*>(&h[K + i]), packed);
 
         uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
@@ -1127,7 +1135,7 @@ int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_cou
 
     int32_t psqt_lanes[8];
     if constexpr (HasPsqtSkip) {
-        _mm256_storeu_si256(reinterpret_cast<__m256i*>(psqt_lanes), psqt_acc);
+        _mm256_storeu_si256(reinterpret_cast<__m256i*>(psqt_lanes), _mm256_add_epi32(psqt_acc0, psqt_acc1));
     }
     return evaluate_dense_head_impl<HasPsqtSkip, HasHidden2, IsMnn8, true>(
         reinterpret_cast<const int32_t*>(h), nz_idx, nnz, pb, HasPsqtSkip ? psqt_lanes : nullptr
@@ -1136,8 +1144,8 @@ int NNUE::evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_cou
 
 template <size_t K>
 int NNUE::evaluate_wide_screlu_impl(const Accumulator& acc, Color turn, int piece_count) {
-    const int16_t* stm = (turn == WHITE) ? acc.white.data() : acc.black.data();
-    const int16_t* opp = (turn == WHITE) ? acc.black.data() : acc.white.data();
+    const int16_t* stm = (turn == WHITE) ? acc.white : acc.black;
+    const int16_t* opp = (turn == WHITE) ? acc.black : acc.white;
 
     const size_t pb = phase_bucket(piece_count);
     const int16_t* w_out = &s_psqt_skip_weights_q[pb * (2 * NNUE_K)];
@@ -1185,14 +1193,14 @@ int NNUE::evaluate_wide_screlu_impl(const Accumulator& acc, Color turn, int piec
     float out = _mm_cvtss_f32(fs) + s_dense2_bias[pb];
 
     float cp = std::max(-2000.0f, std::min(2000.0f, out * 173.71779276f));
-    return static_cast<int>(std::lround(cp));
+    return static_cast<int>(cp + (cp >= 0.0f ? 0.5f : -0.5f));
 }
 
 template <size_t K>
 int NNUE::evaluate_pairwise_impl(const Accumulator& acc, Color turn, int piece_count) {
     constexpr size_t KH = K / 2;
-    const int16_t* stm = (turn == WHITE) ? acc.white.data() : acc.black.data();
-    const int16_t* opp = (turn == WHITE) ? acc.black.data() : acc.white.data();
+    const int16_t* stm = (turn == WHITE) ? acc.white : acc.black;
+    const int16_t* opp = (turn == WHITE) ? acc.black : acc.white;
 
     alignas(64) uint8_t h[NNUE_D1_IN_MAX];
     alignas(8) uint8_t nz_idx[NNUE_D1_IN_MAX / 4 + 8];
@@ -1202,7 +1210,8 @@ int NNUE::evaluate_pairwise_impl(const Accumulator& acc, Color turn, int piece_c
 
     const size_t pb = phase_bucket(piece_count);
     const int16_t* psqt_w = &s_psqt_skip_weights_q[pb * (2 * NNUE_K)];
-    __m256i psqt_acc = zero256;
+    __m256i psqt_acc0 = zero256;
+    __m256i psqt_acc1 = zero256;
 
     for (size_t i = 0; i < KH; i += 32) {
         __m256i a0 = _mm256_max_epi16(zero256, _mm256_min_epi16(_mm256_srai_epi16(_mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i])), 2), max127));
@@ -1212,12 +1221,12 @@ int NNUE::evaluate_pairwise_impl(const Accumulator& acc, Color turn, int piece_c
 
         __m256i ab0 = _mm256_mullo_epi16(a0, b0);
         __m256i ab1 = _mm256_mullo_epi16(a1, b1);
-        psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(ab0, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i]))));
-        psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(ab1, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i + 16]))));
+        psqt_acc0 = _mm256_add_epi32(psqt_acc0, _mm256_madd_epi16(ab0, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i]))));
+        psqt_acc1 = _mm256_add_epi32(psqt_acc1, _mm256_madd_epi16(ab1, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[i + 16]))));
 
         __m256i p0 = _mm256_srli_epi16(ab0, 7);
         __m256i p1 = _mm256_srli_epi16(ab1, 7);
-        __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(p0, p1), 0xD8);
+        __m256i packed = _mm256_packus_epi16(p0, p1);
         _mm256_store_si256(reinterpret_cast<__m256i*>(&h[i]), packed);
 
         uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
@@ -1234,12 +1243,12 @@ int NNUE::evaluate_pairwise_impl(const Accumulator& acc, Color turn, int piece_c
 
         __m256i ab0 = _mm256_mullo_epi16(a0, b0);
         __m256i ab1 = _mm256_mullo_epi16(a1, b1);
-        psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(ab0, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[KH + i]))));
-        psqt_acc = _mm256_add_epi32(psqt_acc, _mm256_madd_epi16(ab1, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[KH + i + 16]))));
+        psqt_acc0 = _mm256_add_epi32(psqt_acc0, _mm256_madd_epi16(ab0, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[KH + i]))));
+        psqt_acc1 = _mm256_add_epi32(psqt_acc1, _mm256_madd_epi16(ab1, _mm256_load_si256(reinterpret_cast<const __m256i*>(&psqt_w[KH + i + 16]))));
 
         __m256i p0 = _mm256_srli_epi16(ab0, 7);
         __m256i p1 = _mm256_srli_epi16(ab1, 7);
-        __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(p0, p1), 0xD8);
+        __m256i packed = _mm256_packus_epi16(p0, p1);
         _mm256_store_si256(reinterpret_cast<__m256i*>(&h[KH + i]), packed);
 
         uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
@@ -1249,7 +1258,7 @@ int NNUE::evaluate_pairwise_impl(const Accumulator& acc, Color turn, int piece_c
     }
 
     int32_t psqt_lanes[8];
-    _mm256_storeu_si256(reinterpret_cast<__m256i*>(psqt_lanes), psqt_acc);
+    _mm256_storeu_si256(reinterpret_cast<__m256i*>(psqt_lanes), _mm256_add_epi32(psqt_acc0, psqt_acc1));
     return evaluate_dense_head_impl<true, true, false, true>(
         reinterpret_cast<const int32_t*>(h), nz_idx, nnz, pb, psqt_lanes
     );
@@ -1283,8 +1292,8 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
             : evaluate_screlu_impl<128, true, true, false>(acc, turn, piece_count);
     }
 
-    const int16_t* stm = (turn == WHITE) ? acc.white.data() : acc.black.data();
-    const int16_t* opp = (turn == WHITE) ? acc.black.data() : acc.white.data();
+    const int16_t* stm = (turn == WHITE) ? acc.white : acc.black;
+    const int16_t* opp = (turn == WHITE) ? acc.black : acc.white;
 
     alignas(64) uint8_t h[NNUE_D1_IN_MAX];
     alignas(8) uint8_t nz_idx[NNUE_D1_IN_MAX / 4 + 8];
@@ -1312,7 +1321,7 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
             }
             v0 = _mm256_srli_epi16(_mm256_add_epi16(v0_sq, v0), 7);
             v1 = _mm256_srli_epi16(_mm256_add_epi16(v1_sq, v1), 7);
-            __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(v0, v1), 0xD8);
+            __m256i packed = _mm256_packus_epi16(v0, v1);
             _mm256_store_si256(reinterpret_cast<__m256i*>(&h[i]), packed);
 
             uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
@@ -1334,7 +1343,7 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
             }
             v0 = _mm256_srli_epi16(_mm256_add_epi16(v0_sq, v0), 7);
             v1 = _mm256_srli_epi16(_mm256_add_epi16(v1_sq, v1), 7);
-            __m256i packed = _mm256_permute4x64_epi64(_mm256_packus_epi16(v0, v1), 0xD8);
+            __m256i packed = _mm256_packus_epi16(v0, v1);
             _mm256_store_si256(reinterpret_cast<__m256i*>(&h[k_dim + i]), packed);
 
             uint32_t mask = static_cast<uint32_t>(~_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(packed, zero256)))) & 0xFFu;
@@ -1356,7 +1365,7 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
             __m256i v1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&stm[i + 16]));
             v0 = _mm256_srai_epi16(v0, 2);
             v1 = _mm256_srai_epi16(v1, 2);
-            __m256i p = _mm256_permute4x64_epi64(_mm256_packus_epi16(v0, v1), 0xD8);
+            __m256i p = _mm256_packus_epi16(v0, v1);
             p = _mm256_min_epu8(p, clamp_max);
             _mm256_store_si256(reinterpret_cast<__m256i*>(&h[i]), p);
 
@@ -1371,7 +1380,7 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
             __m256i v1 = _mm256_load_si256(reinterpret_cast<const __m256i*>(&opp[i + 16]));
             v0 = _mm256_srai_epi16(v0, 2);
             v1 = _mm256_srai_epi16(v1, 2);
-            __m256i p = _mm256_permute4x64_epi64(_mm256_packus_epi16(v0, v1), 0xD8);
+            __m256i p = _mm256_packus_epi16(v0, v1);
             p = _mm256_min_epu8(p, clamp_max);
             _mm256_store_si256(reinterpret_cast<__m256i*>(&h[s_k + i]), p);
 
@@ -1389,7 +1398,10 @@ int NNUE::evaluate(const Accumulator& acc, Color turn, int piece_count) {
 
 int NNUE::evaluate(const Position& pos) {
     if (!s_loaded) return 0;
-    alignas(64) Accumulator acc;
+    alignas(64) std::array<int16_t, 2 * NNUE_K> local_buf;
+    Accumulator acc;
+    acc.white = local_buf.data();
+    acc.black = local_buf.data() + s_k;
     compute_accumulator(pos, acc);
     return evaluate(acc, pos.turn(), popcount(pos.all_pieces()));
 }

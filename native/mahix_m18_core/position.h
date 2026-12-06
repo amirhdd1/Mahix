@@ -18,6 +18,8 @@ struct UndoInfo {
     uint64_t zobrist_hash = 0;
     uint64_t pawn_key = 0;
     uint64_t nonpawn_key[2] = {0ULL, 0ULL};
+    uint64_t minor_key = 0;
+    uint64_t major_key = 0;
 };
 
 class Position {
@@ -35,6 +37,8 @@ public:
     uint64_t hash() const { return m_hash; }
     uint64_t pawn_key() const { return m_pawn_key; }
     uint64_t nonpawn_key(Color c) const { return m_nonpawn_key[c]; }
+    uint64_t minor_key() const { return m_minor_key; }
+    uint64_t major_key() const { return m_major_key; }
     Square ep_square() const { return m_ep_square; }
     uint8_t castling_rights() const { return m_castling_rights; }
     uint16_t halfmove_clock() const { return m_halfmove_clock; }
@@ -55,7 +59,7 @@ public:
     void generate_legal_moves(std::vector<Move>& out_moves, bool captures_only = false);
     int generate_legal_moves_buf(Move* out_buf, bool captures_only = false) const;
     int generate_quiet_moves_buf(Move* out_buf) const;
-    int generate_quiet_checks_buf(Move* out_buf) const;
+    int generate_quiet_checks_buf(Move* out_buf, bool known_not_in_check = false) const;
     bool is_pseudo_legal(Move m) const;
     bool is_legal_pseudo(Move m) const;
     bool is_legal(Move m) const;
@@ -82,6 +86,8 @@ private:
     void generate_pseudo_legal_moves(std::vector<Move>& out_moves, bool captures_only) const;
     void put_piece(Piece p, Square sq);
     void remove_piece(Square sq);
+    uint64_t put_piece_zk(Piece p, Square sq);
+    uint64_t remove_piece_zk(Piece p, Square sq);
     void put_piece_nohash(Piece p, Square sq);
     void remove_piece_nohash(Square sq);
     uint64_t compute_hash() const;
@@ -99,8 +105,12 @@ private:
     uint64_t m_hash = 0;
     uint64_t m_pawn_key = 0;
     std::array<uint64_t, 2> m_nonpawn_key = {0ULL, 0ULL};
+    uint64_t m_minor_key = 0;
+    uint64_t m_major_key = 0;
 
-    std::vector<uint64_t> m_history;
+    static constexpr int MAX_HISTORY = 1024;
+    std::array<uint64_t, MAX_HISTORY> m_history;
+    int m_history_ply = 0;
 };
 
 } // namespace mahix

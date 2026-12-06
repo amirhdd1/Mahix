@@ -19,28 +19,67 @@ constexpr size_t NNUE_MAX_BUCKETS = 8;
 constexpr size_t NNUE_PHASE_BUCKETS = 8;
 
 struct Accumulator {
-    alignas(64) std::array<int16_t, NNUE_K> white;
-    alignas(64) std::array<int16_t, NNUE_K> black;
+    int16_t* white = nullptr;
+    int16_t* black = nullptr;
+    Move dirty_move;
+    Piece dirty_moving = NO_PIECE;
+    Piece dirty_captured = NO_PIECE;
     uint8_t w_kb = 0;
     uint8_t b_kb = 0;
     uint8_t w_orient = 0;
     uint8_t b_orient = 56;
     bool computed[2] = {false, false};
-    Move dirty_move;
-    Piece dirty_moving = NO_PIECE;
-    Piece dirty_captured = NO_PIECE;
+};
+
+struct AccumulatorStack {
+    alignas(64) std::array<int16_t, MAX_PLY * 2 * NNUE_K> slab;
+    std::array<Accumulator, MAX_PLY> accs;
+    size_t bound_k = 0;
+
+    void bind(size_t k) {
+        if (k == 0) k = 256;
+        if (bound_k == k && accs[0].white != nullptr) return;
+        bound_k = k;
+        int16_t* base = slab.data();
+        for (size_t p = 0; p < MAX_PLY; ++p) {
+            accs[p].white = base + (2 * p) * k;
+            accs[p].black = base + (2 * p + 1) * k;
+        }
+    }
+
+    Accumulator& operator[](size_t ply) { return accs[ply]; }
+    const Accumulator& operator[](size_t ply) const { return accs[ply]; }
 };
 
 struct FinnyEntry {
-    alignas(64) std::array<int16_t, NNUE_K> acc;
+    int16_t* acc = nullptr;
     std::array<Bitboard, 2> color_bb = {0ULL, 0ULL};
     std::array<Bitboard, 7> piece_bb = {0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL};
     bool valid = false;
 };
 
 struct FinnyTable {
+    alignas(64) std::array<int16_t, 2 * NNUE_MAX_BUCKETS * 2 * NNUE_K> slab;
     FinnyEntry entries[2][NNUE_MAX_BUCKETS][2];
     uint32_t weights_gen = 0;
+    size_t bound_k = 0;
+
+    void bind(size_t k) {
+        if (k == 0) k = 256;
+        if (bound_k == k && entries[0][0][0].acc != nullptr) return;
+        bound_k = k;
+        int16_t* ptr = slab.data();
+        // Orientation outer-most so MNN7 (o==0) keeps all 8 active entries contiguous in 4 KB
+        for (int o = 0; o < 2; ++o) {
+            for (int s = 0; s < 2; ++s) {
+                for (size_t b = 0; b < NNUE_MAX_BUCKETS; ++b) {
+                    entries[s][b][o].acc = ptr;
+                    entries[s][b][o].valid = false;
+                    ptr += k;
+                }
+            }
+        }
+    }
 
     void clear() {
         for (int s = 0; s < 2; ++s) {
@@ -57,6 +96,7 @@ class NNUE {
 public:
     static bool load_weights(const std::string& path);
     static bool is_loaded() { return s_loaded; }
+    static size_t active_k() { return s_k; }
     static bool is_mnn8() { return s_is_mnn8; }
     static bool is_mnn9() { return s_is_mnn9; }
     static bool is_mnn10() { return s_is_mnn10; }

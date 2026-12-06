@@ -17,6 +17,9 @@ Position::Position(const std::string& fen) {
     set_fen(fen);
 }
 
+static constexpr uint64_t MINOR_KEY_MASK[7] = {0ULL, 0ULL, ~0ULL, ~0ULL, 0ULL, 0ULL, ~0ULL};
+static constexpr uint64_t MAJOR_KEY_MASK[7] = {0ULL, 0ULL, 0ULL, 0ULL, ~0ULL, ~0ULL, ~0ULL};
+
 void Position::put_piece(Piece p, Square sq) {
     m_board[sq] = p;
     PieceType pt = piece_type(p);
@@ -25,7 +28,11 @@ void Position::put_piece(Piece p, Square sq) {
     m_color_bb[c] |= square_bb(sq);
     uint64_t zk = Zobrist::piece(p, sq);
     if (pt == PAWN) m_pawn_key ^= zk;
-    else m_nonpawn_key[c] ^= zk;
+    else {
+        m_nonpawn_key[c] ^= zk;
+        m_minor_key ^= zk & MINOR_KEY_MASK[pt];
+        m_major_key ^= zk & MAJOR_KEY_MASK[pt];
+    }
 }
 
 void Position::remove_piece(Square sq) {
@@ -38,8 +45,46 @@ void Position::remove_piece(Square sq) {
         m_board[sq] = NO_PIECE;
         uint64_t zk = Zobrist::piece(p, sq);
         if (pt == PAWN) m_pawn_key ^= zk;
-        else m_nonpawn_key[c] ^= zk;
+        else {
+            m_nonpawn_key[c] ^= zk;
+            m_minor_key ^= zk & MINOR_KEY_MASK[pt];
+            m_major_key ^= zk & MAJOR_KEY_MASK[pt];
+        }
     }
+}
+
+inline uint64_t Position::put_piece_zk(Piece p, Square sq) {
+    m_board[sq] = p;
+    PieceType pt = piece_type(p);
+    Color c = piece_color(p);
+    Bitboard bb = square_bb(sq);
+    m_piece_bb[pt] |= bb;
+    m_color_bb[c] |= bb;
+    uint64_t zk = Zobrist::piece(p, sq);
+    if (pt == PAWN) m_pawn_key ^= zk;
+    else {
+        m_nonpawn_key[c] ^= zk;
+        m_minor_key ^= zk & MINOR_KEY_MASK[pt];
+        m_major_key ^= zk & MAJOR_KEY_MASK[pt];
+    }
+    return zk;
+}
+
+inline uint64_t Position::remove_piece_zk(Piece p, Square sq) {
+    PieceType pt = piece_type(p);
+    Color c = piece_color(p);
+    Bitboard mask = ~square_bb(sq);
+    m_piece_bb[pt] &= mask;
+    m_color_bb[c] &= mask;
+    m_board[sq] = NO_PIECE;
+    uint64_t zk = Zobrist::piece(p, sq);
+    if (pt == PAWN) m_pawn_key ^= zk;
+    else {
+        m_nonpawn_key[c] ^= zk;
+        m_minor_key ^= zk & MINOR_KEY_MASK[pt];
+        m_major_key ^= zk & MAJOR_KEY_MASK[pt];
+    }
+    return zk;
 }
 
 inline void Position::put_piece_nohash(Piece p, Square sq) {
@@ -78,10 +123,9 @@ bool Position::set_fen(const std::string& fen) {
     m_plies_from_null = 0;
     m_pawn_key = 0ULL;
     m_nonpawn_key = {0ULL, 0ULL};
-    m_history.clear();
-    if (m_history.capacity() < 512) {
-        m_history.reserve(512);
-    }
+    m_minor_key = 0ULL;
+    m_major_key = 0ULL;
+    m_history_ply = 0;
 
     std::istringstream ss(fen);
     std::string placement, active, castling, ep;
@@ -154,7 +198,7 @@ bool Position::set_fen(const std::string& fen) {
     m_halfmove_clock = static_cast<uint16_t>(std::max(0, std::min(65535, halfmove)));
     m_fullmove_number = static_cast<uint16_t>(std::max(1, std::min(65535, fullmove)));
     m_hash = compute_hash();
-    m_history.push_back(m_hash);
+    m_history[m_history_ply++] = m_hash;
     return true;
 }
 
@@ -837,7 +881,7 @@ void Position::generate_legal_moves(std::vector<Move>& out_moves, bool captures_
     out_moves.assign(buf, buf + cnt);
 }
 
-int Position::generate_quiet_checks_buf(Move* out_buf) const {
+int Position::generate_quiet_checks_buf(Move* out_buf, bool known_not_in_check) const {
     Color us = m_turn;
     Color them = ~us;
     Bitboard friendly = m_color_bb[us];
@@ -935,7 +979,7 @@ int Position::generate_quiet_checks_buf(Move* out_buf) const {
     Bitboard enemy_bq = pieces(BISHOP, them) | pieces(QUEEN, them);
     Bitboard enemy_knights = pieces(KNIGHT, them);
     Bitboard enemy_pawns = pieces(PAWN, them);
-    bool currently_in_check = is_attacked(ksq, them);
+    bool currently_in_check = known_not_in_check ? false : is_attacked(ksq, them);
     Bitboard king_slider_rays = (enemy_rq ? Bitboards::rook_attacks(ksq, 0ULL) : 0ULL) |
                                 (enemy_bq ? Bitboards::bishop_attacks(ksq, 0ULL) : 0ULL);
 
@@ -1135,6 +1179,8 @@ void Position::make_move(Move m, UndoInfo& undo) {
     undo.pawn_key = m_pawn_key;
     undo.nonpawn_key[0] = m_nonpawn_key[0];
     undo.nonpawn_key[1] = m_nonpawn_key[1];
+    undo.minor_key = m_minor_key;
+    undo.major_key = m_major_key;
 
     // Clear old EP square from Zobrist if an en-passant capture was possible (E3)
     if (m_ep_square != -1) {
@@ -1158,49 +1204,37 @@ void Position::make_move(Move m, UndoInfo& undo) {
         m_fullmove_number++;
     }
 
-    // Incremental Zobrist update:
-    // Remove old piece at `from`
-    m_hash ^= Zobrist::piece(moved_piece, from);
-    remove_piece(from);
+    // Incremental Zobrist update (single Zobrist table lookup per piece):
+    m_hash ^= remove_piece_zk(moved_piece, from);
 
     // If regular capture, remove captured piece
     if (undo.captured_piece != NO_PIECE && type != EN_PASSANT) {
-        m_hash ^= Zobrist::piece(undo.captured_piece, to);
-        remove_piece(to);
+        m_hash ^= remove_piece_zk(undo.captured_piece, to);
     }
 
     // Handle special moves
     if (type == NORMAL) {
-        put_piece(moved_piece, to);
-        m_hash ^= Zobrist::piece(moved_piece, to);
+        m_hash ^= put_piece_zk(moved_piece, to);
     } else if (type == PROMOTION) {
         Piece promo_piece = make_piece(m.promotion(), us);
-        put_piece(promo_piece, to);
-        m_hash ^= Zobrist::piece(promo_piece, to);
+        m_hash ^= put_piece_zk(promo_piece, to);
     } else if (type == EN_PASSANT) {
-        put_piece(moved_piece, to);
-        m_hash ^= Zobrist::piece(moved_piece, to);
+        m_hash ^= put_piece_zk(moved_piece, to);
         // Captured pawn is on the same file as `to`, but rank of `from`
         Square cap_sq = make_square(file_of(to), rank_of(from));
         undo.captured_piece = m_board[cap_sq];
-        m_hash ^= Zobrist::piece(undo.captured_piece, cap_sq);
-        remove_piece(cap_sq);
+        m_hash ^= remove_piece_zk(undo.captured_piece, cap_sq);
     } else if (type == CASTLING) {
-        put_piece(moved_piece, to);
-        m_hash ^= Zobrist::piece(moved_piece, to);
+        m_hash ^= put_piece_zk(moved_piece, to);
         // Move the rook
         if (to == 6) { // White OO: F1 rook
-            remove_piece(7); put_piece(W_ROOK, 5);
-            m_hash ^= Zobrist::piece(W_ROOK, 7) ^ Zobrist::piece(W_ROOK, 5);
+            m_hash ^= remove_piece_zk(W_ROOK, 7) ^ put_piece_zk(W_ROOK, 5);
         } else if (to == 2) { // White OOO: D1 rook
-            remove_piece(0); put_piece(W_ROOK, 3);
-            m_hash ^= Zobrist::piece(W_ROOK, 0) ^ Zobrist::piece(W_ROOK, 3);
+            m_hash ^= remove_piece_zk(W_ROOK, 0) ^ put_piece_zk(W_ROOK, 3);
         } else if (to == 62) { // Black OO: F8 rook
-            remove_piece(63); put_piece(B_ROOK, 61);
-            m_hash ^= Zobrist::piece(B_ROOK, 63) ^ Zobrist::piece(B_ROOK, 61);
+            m_hash ^= remove_piece_zk(B_ROOK, 63) ^ put_piece_zk(B_ROOK, 61);
         } else if (to == 58) { // Black OOO: D8 rook
-            remove_piece(56); put_piece(B_ROOK, 59);
-            m_hash ^= Zobrist::piece(B_ROOK, 56) ^ Zobrist::piece(B_ROOK, 59);
+            m_hash ^= remove_piece_zk(B_ROOK, 56) ^ put_piece_zk(B_ROOK, 59);
         }
     }
 
@@ -1235,11 +1269,15 @@ void Position::make_move(Move m, UndoInfo& undo) {
     m_turn = them;
     m_hash ^= Zobrist::side_to_move();
 
-    m_history.push_back(m_hash);
+    if (m_history_ply < MAX_HISTORY) {
+        m_history[m_history_ply++] = m_hash;
+    } else {
+        m_history_ply++;
+    }
 }
 
 void Position::unmake_move(Move m, const UndoInfo& undo) {
-    m_history.pop_back();
+    m_history_ply--;
 
     Square from = m.from();
     Square to = m.to();
@@ -1281,6 +1319,8 @@ void Position::unmake_move(Move m, const UndoInfo& undo) {
     m_pawn_key = undo.pawn_key;
     m_nonpawn_key[0] = undo.nonpawn_key[0];
     m_nonpawn_key[1] = undo.nonpawn_key[1];
+    m_minor_key = undo.minor_key;
+    m_major_key = undo.major_key;
 }
 
 void Position::make_null_move(UndoInfo& undo) {
@@ -1293,6 +1333,8 @@ void Position::make_null_move(UndoInfo& undo) {
     undo.pawn_key = m_pawn_key;
     undo.nonpawn_key[0] = m_nonpawn_key[0];
     undo.nonpawn_key[1] = m_nonpawn_key[1];
+    undo.minor_key = m_minor_key;
+    undo.major_key = m_major_key;
 
     if (m_ep_square != -1) {
         if (Bitboards::pawn_attacks(~m_turn, m_ep_square) & pieces(PAWN, m_turn)) {
@@ -1304,11 +1346,15 @@ void Position::make_null_move(UndoInfo& undo) {
     m_plies_from_null = 0;
     m_turn = ~m_turn;
     m_hash ^= Zobrist::side_to_move();
-    m_history.push_back(m_hash);
+    if (m_history_ply < MAX_HISTORY) {
+        m_history[m_history_ply++] = m_hash;
+    } else {
+        m_history_ply++;
+    }
 }
 
 void Position::unmake_null_move(const UndoInfo& undo) {
-    m_history.pop_back();
+    m_history_ply--;
     m_turn = ~m_turn;
     m_ep_square = undo.ep_square;
     m_plies_from_null = undo.plies_from_null;
@@ -1316,13 +1362,13 @@ void Position::unmake_null_move(const UndoInfo& undo) {
 }
 
 bool Position::is_repetition(int count) const {
-    int occurrences = 0;
+    int n = std::min(m_history_ply, MAX_HISTORY);
     int limit = std::min({
-        static_cast<int>(m_history.size()),
+        n,
         static_cast<int>(m_halfmove_clock) + 1,
         static_cast<int>(m_plies_from_null) + 1
     });
-    int n = static_cast<int>(m_history.size());
+    int occurrences = 0;
     for (int i = 0; i < limit; i += 2) {
         if (m_history[n - 1 - i] == m_hash) {
             occurrences++;
@@ -1333,20 +1379,17 @@ bool Position::is_repetition(int count) const {
 }
 
 bool Position::is_repetition_draw(int ply) const {
+    if (m_halfmove_clock < 4 || m_plies_from_null < 4) return false;
+    int n = std::min(m_history_ply, MAX_HISTORY);
     int limit = std::min({
-        static_cast<int>(m_history.size()),
+        n,
         static_cast<int>(m_halfmove_clock) + 1,
         static_cast<int>(m_plies_from_null) + 1
     });
-    int n = static_cast<int>(m_history.size());
     int cnt = 1; // current position at m_history[n - 1]
     for (int i = 4; i < limit; i += 2) {
         if (m_history[n - 1 - i] == m_hash) {
-            // If the prior occurrence was at or after the search root (i <= ply),
-            // a 2-fold repetition within the search tree is a cycle draw.
             if (i <= ply) return true;
-            // If the prior occurrence was before the root (i > ply),
-            // require a true 3-fold repetition (2 prior occurrences + current = 3).
             cnt++;
             if (cnt >= 3) return true;
         }
@@ -1355,9 +1398,7 @@ bool Position::is_repetition_draw(int ply) const {
 }
 
 bool Position::is_insufficient_material() const {
-    if (pieces(PAWN, WHITE) || pieces(PAWN, BLACK) ||
-        pieces(ROOK, WHITE) || pieces(ROOK, BLACK) ||
-        pieces(QUEEN, WHITE) || pieces(QUEEN, BLACK)) {
+    if (m_piece_bb[PAWN] | m_piece_bb[ROOK] | m_piece_bb[QUEEN]) {
         return false;
     }
 

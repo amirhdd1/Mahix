@@ -123,7 +123,7 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
         }
     }
 
-    // 2. All 4 slots occupied by distinct keys: find lowest-priority victim
+    // 2. All 4 slots occupied by distinct keys: find lowest-priority victim using graduated age
     int victim_idx = 0;
     int min_pri = 1000000;
     for (int i = 0; i < 4; ++i) {
@@ -133,28 +133,27 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
         bool s_pv      = ((d >> 57) & 1ULL) != 0;
         uint8_t s_gen  = static_cast<uint8_t>((d >> 58) & 0x3FULL);
 
-        int pri = s_depth - ((s_gen != m_generation) ? 256 : 0) + ((s_flag == FLAG_EXACT && s_depth > 0) ? 2 : 0) + (s_pv ? 2 : 0);
+        int rel_age = (static_cast<int>(m_generation) - static_cast<int>(s_gen)) & 63;
+        int pri = s_depth - 8 * rel_age + ((s_flag == FLAG_EXACT && s_depth > 0) ? 2 : 0) + (s_pv ? 2 : 0);
         if (pri < min_pri) {
             min_pri = pri;
             victim_idx = i;
         }
     }
 
-    int new_pri = depth + ((flag == FLAG_EXACT && depth > 0) ? 2 : 0) + (is_pv ? 2 : 0);
-    if (new_pri >= min_pri) {
-        TTSlot& victim = cluster.slots[victim_idx];
-        uint64_t new_d = pack_tt_data(
-            static_cast<int16_t>(tt_score),
-            se16,
-            clamped_depth,
-            flag,
-            m_generation,
-            best_move,
-            is_pv
-        );
-        __atomic_store_n(&victim.key_xor_data, key ^ new_d, __ATOMIC_RELAXED);
-        __atomic_store_n(&victim.data, new_d, __ATOMIC_RELAXED);
-    }
+    // Always replace the lowest-priority slot in the 4-way cluster (deep/fresh entries remain protected in the other 3 slots)
+    TTSlot& victim = cluster.slots[victim_idx];
+    uint64_t new_d = pack_tt_data(
+        static_cast<int16_t>(tt_score),
+        se16,
+        clamped_depth,
+        flag,
+        m_generation,
+        best_move,
+        is_pv
+    );
+    __atomic_store_n(&victim.key_xor_data, key ^ new_d, __ATOMIC_RELAXED);
+    __atomic_store_n(&victim.data, new_d, __ATOMIC_RELAXED);
 }
 
 bool TranspositionTable::probe_entry(uint64_t key, TTEntry& out_entry, int& out_restored_score, int ply) {
