@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Amirhossein Haddadi
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "search.h"
 #include "classical_eval.h"
 #include "nnue.h"

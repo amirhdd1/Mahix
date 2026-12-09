@@ -1,0 +1,650 @@
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 6)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "1"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill6"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Bd7 9. g4 Rc8 10. h4 Nxd4 11. Bxd4 O-O 12. O-O-O Qa5 13. h5 b5 14. Kb1 b4 15. Ne2 Rfd8 16. hxg6 fxg6 17. g5 Nh5 18. Bxg7 Kxg7 19. f4 d5 20. e5 d4 21. Nxd4 Kg8 22. Qh2 Bg4 23. Rd3 Qc7 24. Rg1 Bd7 25. f5 Qc5 26. Bh3 gxf5 27. Nxf5 Kh8 28. Rgd1 Qa5 29. Nxe7 b3 30. axb3 Bb5 31. Bxc8 Bxd3 32. cxd3 Qb4 33. Qxh5 Qxe7 34. Bf5 Rb8 35. g6 Rb7 36. Rc1 Qd8 37. Rc8 Qxc8 38. Bxc8 Rg7 39. Qf3 hxg6 40. Be6 Rd7 41. Qf8+ Kh7 42. Bg8+ Kh8 43. Bf7+ Kh7 44. Qg8+ Kh6 45. Qxg6# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 6)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "2"]
+[White "Stockfish-Skill6"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. g4 d5 10. g5 Nh5 11. exd5 Bxd4 12. Bxd4 Nxd4 13. Qxd4 e6 14. Qe3 exd5 15. O-O-O Be6 16. Rd4 Qb6 17. a3 Rac8 18. Be2 Ng7 19. Qe5 Bf5 20. Bd1 Rfe8 21. Qxd5 Red8 22. f4 Rxd5 23. Rxd5 Rxc3 24. Rd8+ Qxd8 25. bxc3 Qa5 26. Kb2 Qb5+ 27. Kc1 Qc6 28. Rf1 Qxc3 29. Rf3 Qa1+ 30. Kd2 Qd4+ 31. Kc1 Ne6 32. h4 Bg4 33. Rf1 Nxf4 34. Rf3 Bxf3 35. Kb1 Bxd1 36. Kc1 Ne2+ 37. Kb1 Qb6+ 38. Ka1 Bxc2 39. Ka2 Qb1# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 6)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "3"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill6"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 d5 9. exd5 Nxd5 10. Nxd5 Bxd5 11. Qd2 Nc6 12. O-O-O Bxb3 13. axb3 Qc7 14. Bb6 Qc8 15. Qg5 h6 16. Qg3 g6 17. Kb1 Bg7 18. Bc4 Ne7 19. Rd8+ Qxd8 20. Bxd8 Rxd8 21. h4 O-O 22. h5 b5 23. Bd3 g5 24. Qf2 Rd7 25. Qb6 Ra8 26. Be4 Nd5 27. Qc6 Rad8 28. Bxd5 Rxd5 29. Qxa6 b4 30. Rc1 Rd2 31. g3 Bf8 32. Qf6 Bg7 33. Qb6 Bf8 34. f4 exf4 35. gxf4 R8d5 36. fxg5 Rxg5 37. Rf1 Rd7 38. Rg1 Rd5 39. Qf2 Rf5 40. Rxg5+ Rxg5 41. Qe2 Rg1+ 42. Ka2 Rg3 43. Qe4 Rg1 44. c3 Rg5 45. cxb4 Rxh5 46. Qe8 Rg5 47. b5 Rg4 48. b6 Kg7 49. Qe5+ Kh7 50. b7 f6 51. Qf5+ Kg7 52. Qxg4+ Kh7 53. b8=Q Kh8 54. Qxf8+ Kh7 55. Qfg8# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 6)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "4"]
+[White "Stockfish-Skill6"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. a3 b5 12. Kb1 Nb6 13. g4 Nc4 14. Qf2 Nxe3 15. Qxe3 Rb8 16. Qd2 Rb7 17. Nd5 Nxd5 18. Na5 Ne3 19. Nxb7 Qb6 20. Na5 Nxd1 21. Qxd1 Qxa5 22. Bh3 Rb8 23. Bf1 b4 24. Qd2 Ba2+ 25. Ka1 bxa3 26. b4 Rxb4 27. Kxa2 Rb2+ 28. Ka1 Qxd2 29. Bc4 Qxc2 30. Re1 Ra2+ 31. Bxa2 Qb2# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 6)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "7"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill6"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qa5+ 10. Bd2 Qc7 11. Rc1 Qb8 12. Bc3 b5 13. g4 Bd7 14. gxf5 bxa4 15. fxe6 Bxe6 16. Ng5 Bd7 17. Bh5 g6 18. Qf3 Nd8 19. Qf6 Rg8 20. Bf3 Be7 21. Qf4 Qb5 22. Nxh7 Bf5 23. Be2 Qb8 24. Qe3 a5 25. Nf6+ Bxf6 26. exf6+ Ne6 27. h4 Rh8 28. h5 Kd7 29. Rh4 a3 30. bxa3 Ke8 31. Qe5 g5 32. Qxf5 gxh4 33. Qxd5 h3 34. Bb5+ Kf8 35. Bd7 h2 36. Bxe6 Ra6 37. Bb4+ axb4 38. Qc5+ Ke8 39. Qe7# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 6)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "8"]
+[White "Stockfish-Skill6"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Kf1 Bd7 10. Na4 Qa5 11. b3 b5 12. Bd2 Qc7 13. Nb2 Nfxd4 14. Nxd4 Nxd4 15. Bf4 Nxe2 16. Kxe2 Be7 17. h4 O-O 18. Rc1 Qb7 19. Rh3 Rac8 20. Kf1 b4 21. Kg1 a5 22. Nd3 Rxc1 23. Bxc1 Rc8 24. Qg4 f5 25. exf6 Bxf6 26. Rf3 Bc3 27. Bh6 Qc7 28. Nf4 Be5 29. Nd3 Rf8 30. Nxe5 Qxe5 31. Rg3 Rf7 32. h5 Qf6 33. Qg5 Qxg5 34. Bxg5 d4 35. Bd8 Rf5 36. Rd3 Rd5 37. Rd2 e5 38. f3 Be8 39. Bb6 Bxh5 40. Rc2 Bg6 41. Rc7 d3 42. Rc8+ Kf7 43. Be3 d2 44. Bxd2 Rxd2 45. Kh2 Rxa2 46. Kg3 Bc2 47. Ra8 Bxb3 48. Ra7+ Kf6 49. Ra6+ Be6 50. Rc6 b3 51. f4 exf4+ 52. Kf3 b2 53. Rd6 b1=Q 54. Kxf4 Qf5+ 55. Kg3 Qg4+ 56. Kh2 Qxg2# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 6)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "5"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill6"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 c4 9. Be2 f6 10. f4 Nbc6 11. Nf3 Qa5 12. Bd2 f5 13. Qg3 h6 14. h4 Bd7 15. h5 Rf7 16. O-O Kh7 17. Kh2 Qa4 18. Bd1 Kg8 19. Bc1 b6 20. Rb1 Rc8 21. Nh4 Rc7 22. Rf2 Kf8 23. Qe3 Ke8 24. g4 Kd8 25. gxf5 Nxf5 26. Nxf5 exf5 27. Rg2 Rb7 28. Bd2 Rb8 29. Rg6 Be8 30. Bc1 Kc7 31. Qg1 Rd8 32. Rxg7 Kb8 33. Rg6 Rc8 34. Rxh6 Kb7 35. Qg3 Ka6 36. e6 Rf8 37. Qg7 Ne7 38. Qxe7 Bc6 39. Rb4 Rce8 40. Rxa4+ Bxa4 41. Qd6 Rd8 42. e7 Rxd6 43. exf8=Q Rd7 44. Qb4 Bc6 45. Rxc6 Kb7 46. Qb5 Rd8 47. Rxc4 Rd6 48. Bf3 a5 49. Bxd5+ Ka7 50. Rc7+ Kb8 51. Rb7+ Ka8 52. Qa6# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 6)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "6"]
+[White "Stockfish-Skill6"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Qh5 g6 10. Qg5 cxd4 11. h4 dxc3 12. Bf4 Nf5 13. Qxd8 Rxd8 14. h5 Nfd4 15. Rh3 Bd7 16. Rb1 b6 17. Ne2 Nxe2 18. Kxe2 Be8 19. Ba6 d4 20. hxg6 fxg6 21. Bd3 h5 22. Rg1 Rd5 23. Be4 Rad8 24. g4 d3+ 25. Rxd3 Nd4+ 26. Kf1 Bb5 27. Bxd5 Rxd5 28. a4 Bxd3+ 29. cxd3 Nf3 30. Rg3 Nh2+ 31. Ke1 Nxg4 32. Bc1 Rxe5+ 33. Be3 Nxe3 34. d4 c2 35. Ke2 c1=Q 36. dxe5 Ng4 37. Rf3 Qc4+ 38. Kd2 Qd4+ 39. Rd3 Qb2+ 40. Ke1 Qxf2+ 41. Kd1 Ne3+ 42. Rxe3 Qxe3 43. Kc2 Qxe5 44. Kb3 Qd5+ 45. Kb2 Qd4+ 46. Kb3 Qd3+ 47. Kb2 Qd2+ 48. Kb3 Qd1+ 49. Kc3 Qc1+ 50. Kd4 Qf4+ 51. Kc3 Qf3+ 52. Kd2 Qg2+ 53. Ke3 Qh3+ 54. Kf4 Qg4+ 55. Ke5 Qxa4 56. Kd6 Qb4+ 57. Kc7 Qc3+ 58. Kb8 Qg7 59. Kc8 Kf8 60. Kb8 Ke8 61. Ka8 Qe7 62. Kb8 Kd8 63. Ka8 Kc7 64. Kxa7 Qa3# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 6)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "9"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill6"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 Ba5 7. O-O-O Ng6 8. Bg3 O-O 9. h4 f6 10. h5 Bxc3 11. Qxc3 Nh8 12. h6 Rf7 13. hxg7 Rxg7 14. Ne2 b6 15. Qe1 a5 16. Nf4 Ng6 17. Nh5 Rf7 18. Nf4 Nxf4 19. Bxf4 dxe4 20. Bxb8 Ba6 21. Bxa6 Qxb8 22. Bc4 Raa7 23. Bxe6 exf3 24. Bxf7+ Kh8 25. Rxh7+ Kxh7 26. Qe4+ Kg7 27. Qg6+ Kh8 28. Qh6# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 6)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "10"]
+[White "Stockfish-Skill6"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. a3 Ba5 7. Qd3 O-O 8. h4 Ng6 9. Be3 Nxh4 10. Nh3 Ng6 11. Nf4 Nd7 12. O-O-O b5 13. g4 b4 14. Na2 Nxf4 15. Bxf4 bxa3 16. exd5 axb2+ 17. Kb1 g6 18. Qe2 exd5 19. Qh2 Nf6 20. Bg5 Re8 21. Be2 Qe7 22. Bd3 Bd8 23. Bf4 a5 24. Rdg1 Ba6 25. Rd1 Bxd3 26. cxd3 Qe2 27. Qh6 Qxf3 28. g5 Qxf4 29. Rdf1 Qxd4 30. Nc3 Qxd3+ 31. Ka2 Qxc3 32. Rf2 Qc4+ 33. Kb1 Qd3+ 34. Ka2 Rb8 35. Rxb2 Rxb2+ 36. Kxb2 Re2+ 37. Kc1 Qc2# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 8)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "11"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill8"]
+[Result "1-0"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 Nxd4 9. Bxd4 a6 10. g4 Qa5 11. g5 Nh5 12. Bxg7 Nxg7 13. O-O-O Qc5 14. h4 Be6 15. Kb1 Nh5 16. f4 Ng3 17. Rg1 Nxf1 18. Rgxf1 h6 19. gxh6 O-O-O 20. f5 gxf5 21. exf5 Bxf5 22. Nd5 Be4 23. Nxe7+ Kb8 24. Rf4 Qc4 25. Re1 f5 26. Nxf5 Bxc2+ 27. Ka1 Qd3 28. Qf2 Rde8 29. Ne7 Ba4 30. Rd4 Qc2 31. Qxc2 Bxc2 32. Rxd6 Ref8 33. Rde6 Rf3 34. Rh1 Rd8 35. h5 Rh8 36. Nd5 Bd3 37. Ne3 Bb5 38. Nd1 Rf4 39. Ne3 Bc6 40. Rh2 Rf3 41. a3 Rg3 42. Nc4 Bd5 43. Rg6 Rf3 44. Nd2 Rd3 45. b3 Bxb3 46. Nxb3 Rxb3 47. Ka2 Rd3 48. a4 Ka7 49. Rf6 Rg3 50. Rg6 Rc3 51. Kb2 Rc4 52. Rh3 Rf4 53. Rh1 Rh7 54. a5 Rf5 55. Kc3 Rd5 56. Kc4 Rf5 57. Kd4 Rh8 58. Rd6 Rb5 59. Ke3 Rf5 60. Re6 Rb5 61. Kf4 Rh7 62. Kg4 Rd7 63. Rf6 Rxa5 64. Rhf1 Rc5 65. Rf7 Rd4+ 66. R7f4 Rd7 67. Rf8 Rb5 68. R8f5 Rxf5 69. Rxf5 b5 70. Rg5 Kb6 71. Rg7 Rd4+ 72. Kg5 Rd5+ 73. Kh4 Rd4+ 74. Rg4 Rd7 75. Rg8 a5 76. Rg6+ Kc5 77. Rg7 Rd4+ 78. Kg5 Rd5+ 79. Kg4 Rd4+ 80. Kf5 Rd5+ 81. Kf4 Rd4+ 82. Ke3 Rd8 83. h7 Rh8 84. h6 a4 85. Kd2 Rd8+ 86. Kc1 Rh8 87. Rc7+ Kd4 88. Kb2 Ke4 89. Ka3 Kd5 90. Kb4 Ke5 91. Re7+ Kd6 92. Rg7 Kc6 93. Ra7 Kd5 94. Kxb5 a3 95. Kb4 a2 96. Rxa2 Rxh7 97. Ra5+ Kd4 98. Rh5 Ke3 99. Rh4 Kf3 100. Kc3 Kf2 101. Kd3 Rh8 102. h7 Kf3 103. Kc4 Kg3 104. Rh1 Kg4 105. Kb5 Kg3 106. Kc6 Kf4 107. Kd7 Kf5 108. Rf1+ Ke4 109. Rf7 Ke5 110. Kc7 Re8 111. Kb6 Kd6 112. Rf4 Rc8 113. Rh4 Rb8+ 114. Ka5 Rh8 115. Rh1 Ke7 116. Rh6 Ke8 117. Kb4 Kd7 118. Kc3 Rc8+ 119. Kd4 Rh8 120. Ke4 Ke8 121. Kf5 Kf7 122. Rh1 Kg7 123. Ke6 Re8+ 124. Kf5 Rh8 125. Ra1 Kf7 126. Ra7+ Ke8 127. Ra8+ Kf7 128. Rxh8 Ke7 129. Rg8 Kd7 130. Rf8 Ke7 131. h8=Q Kd7 132. Qh6 Kc7 133. Qc6+ Kxc6 134. Ke6 Kc7 135. Rf5 Kc6 136. Ke7 Kb6 137. Kd7 Ka6 138. Kc7 Ka7 139. Ra5# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 8)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "12"]
+[White "Stockfish-Skill8"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Threefold Repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. O-O-O d5 10. h4 dxe4 11. Nxc6 Qxd2+ 12. Rxd2 bxc6 13. h5 exf3 14. h6 Bh8 15. gxf3 Be6 16. Na4 Nd5 17. Bd4 Nf4 18. Nc5 Bd5 19. Bxh8 Kxh8 20. Ba6 g5 21. Rf1 Rad8 22. b4 Kg8 23. c4 Be6 24. Re1 Rd6 25. Re5 f6 26. Rxd6 exd6 27. Rxe6 dxc5 28. Re7 Rf7 29. Re8+ Rf8 30. Re7 Rf7 31. Re8+ Rf8 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 8)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "13"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill8"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 h5 9. Qd2 Be7 10. O-O-O Nbd7 11. f4 Rc8 12. f5 Bc4 13. Kb1 b5 14. h3 d5 15. exd5 Bb4 16. Bg5 Bxc3 17. Bxf6 Bxd2 18. Bxd8 Bxb3 19. axb3 f6 20. Bxf6 Nxf6 21. Rxd2 Ke7 22. d6+ Kd7 23. c4 b4 24. Be2 h4 25. Rg1 Rc5 26. Rdd1 Ne4 27. Bf3 Ng3 28. Bg4 Kc6 29. Rd2 e4 30. d7 Rd8 31. Rgd1 Nxf5 32. Bxf5 Rxf5 33. Rd6+ Kc7 34. Rxa6 e3 35. Re6 Rxd7 36. Rxd7+ Kxd7 37. Rxe3 g5 38. Re4 Kc7 39. Rd4 Rf1+ 40. Ka2 Rf5 41. Rg4 Kd7 42. g3 Ra5+ 43. Kb1 hxg3 44. Rxg3 Kc6 45. Rg4 Rf5 46. h4 Rf1+ 47. Ka2 gxh4 48. Rxh4 Rf7 49. Rh6+ Kc7 50. Rh5 Kc8 51. Rc5+ Kb8 52. Rb5+ Ka7 53. Rxb4 Rf6 54. Ra4+ Kb7 55. Ra5 Rc6 56. Ka3 Rc8 57. Rb5+ Kc7 58. Rc5+ Kb8 59. Rxc8+ Kxc8 60. Kb4 Kd8 61. Kc5 Ke7 62. Kd5 Kf6 63. c5 Kf5 64. c6 Kf4 65. c7 Kg4 66. c8=Q+ Kg5 67. Ke5 Kh4 68. Kf4 Kh5 69. Qe6 Kh4 70. Qh6# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 8)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "14"]
+[White "Stockfish-Skill8"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. a3 b5 11. a4 b4 12. Nd5 Bxd5 13. exd5 Nbd7 14. a5 Qc7 15. O-O-O Rfb8 16. g4 Ne8 17. Bd3 Nc5 18. Kb1 Nxd3 19. Bb6 Rxb6 20. axb6 Qxb6 21. Qxd3 a5 22. Qc4 a4 23. Nd2 a3 24. b3 a2+ 25. Kb2 Bg5 26. Ka1 Be3 27. Ne4 h6 28. Rd3 Bf4 29. Qc6 Qd8 30. Qb7 Rb8 31. Qc6 Rc8 32. Qb5 Rxc2 33. Re1 Nf6 34. Qxb4 Nxe4 35. Rxe4 Qh4 36. Rd1 Qxh2 37. Rc4 e4 38. Rxe4 Be5+ 39. Rxe5 Qxe5+ 40. Qd4 Qe2 41. b4 Rc4 42. Qd2 Qxf3 43. g5 Rxb4 44. gxh6 Qxd1+ 45. Qxd1 Rb1+ 46. Qxb1 axb1=R+ 47. Kxb1 gxh6 48. Kc1 Kg7 49. Kc2 Kf6 50. Kc3 Kf5 51. Kc4 Ke5 52. Kd3 Kxd5 53. Ke2 Ke4 54. Kd1 f5 55. Kc2 f4 56. Kb2 f3 57. Kb1 f2 58. Ka2 f1=Q 59. Kb2 Qb5+ 60. Kc2 Qb4 61. Kd1 Kd3 62. Kc1 d5 63. Kd1 Qb1# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 8)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "17"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill8"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qb4+ 10. Bd2 Qe7 11. Bc3 Qc7 12. O-O Rb8 13. Bd3 b5 14. Bxf5 bxa4 15. Bd3 Bd7 16. Ng5 Qd8 17. Qg4 Be7 18. Nxh7 Bf8 19. a3 Ne7 20. Rac1 Bb5 21. Bxb5+ Rxb5 22. Nxf8 Nf5 23. Bb4 Rxb4 24. Nxe6 fxe6 25. axb4 Qh4 26. Rc8+ Kd7 27. Qxh4 Rf8 28. Rxf8 Nxh4 29. Rc1 a3 30. Rfc8 g6 31. R1c7# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 8)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "18"]
+[White "Stockfish-Skill8"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1/2-1/2"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Bxh6 Qxb2 9. Bxg7 Bxg7 10. Nbd2 Nxd4 11. O-O Nc6 12. Re1 O-O 13. Rb1 Qa3 14. Bb5 Qe7 15. Nf1 Qc7 16. Rc1 f6 17. Nd4 Qf7 18. Nxc6 bxc6 19. Bxc6 Rb8 20. exf6 Qxf6 21. Qe2 Rb2 22. Rc2 Ba6 23. Qd1 Rxc2 24. Qxc2 Bd3 25. Qd2 Bh6 26. Ne3 d4 27. Ng4 Bxd2 28. Nxf6+ Kf7 29. Rd1 Kxf6 30. Rxd2 Rc8 31. Rxd3 Rxc6 32. g3 e5 33. Ra3 e4 34. Rxa7 d3 35. Rd7 Rc1+ 36. Kg2 Ke6 37. Rd8 Rc2 38. a4 Ra2 39. Kf1 Ra1+ 40. Kg2 Rxa4 41. f3 Ra2+ 42. Kf1 Ke5 43. fxe4 Kxe4 44. Re8+ Kf3 45. Ke1 Re2+ 46. Rxe2 dxe2 47. h3 Kxg3 48. Kxe2 Kh4 49. Ke3 Kh5 50. Ke4 Kh6 51. Ke3 Kg7 52. Kf2 Kh8 53. Ke3 Kg8 54. Ke4 Kh8 55. Kf3 Kg8 56. Kg2 Kh8 57. Kh2 Kg8 58. Kg2 Kh8 59. Kf3 Kg8 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 8)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "15"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill8"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 f5 9. exf6 Rxf6 10. Bg5 e5 11. Qh5 g6 12. Qh4 Re6 13. dxe5 Qa5 14. Ne2 c4 15. Bxe7 cxd3 16. cxd3 Rxe5 17. O-O Nc6 18. Bb4 Qa6 19. Nf4 Bd7 20. Bd6 Rf5 21. Rfe1 Qa5 22. c4 g5 23. Qg3 Nd4 24. Nxd5 Rxd5 25. Bb4 Qd8 26. cxd5 Qf6 27. Rac1 Kf7 28. Rc7 Re8 29. Rxd7+ Kg6 30. Rxe8 Nf3+ 31. Qxf3 Qxf3 32. gxf3 h6 33. Re6+ Kf5 34. Rf7# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 8)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "16"]
+[White "Stockfish-Skill8"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Nf3 f5 10. exf6 Rxf6 11. Qh4 h6 12. Ne5 Nf5 13. Bxf5 exf5 14. Bd2 Nxe5 15. dxe5 Qe8 16. O-O Rg6 17. f3 b6 18. Qf4 Qf7 19. h4 Ba6 20. e6 Rxe6 21. Rfd1 Rae8 22. Re1 Be2 23. Rac1 Kh7 24. Rb1 Re5 25. Kf2 R5e7 26. a4 Qg6 27. a5 b5 28. Rbc1 Re6 29. a6 Bc4 30. Re3 Rxa6 31. Rce1 Rxe3 32. Bxe3 Ra2 33. Rc1 b4 34. cxb4 cxb4 35. Kg1 a5 36. Bd4 a4 37. Be5 b3 38. Bd4 Rxc2 39. Rxc2 bxc2 40. Bc5 Qf6 41. Kh2 d4 42. Ba3 d3 43. Bc1 Bb3 44. Kg3 Qe6 45. Kh3 Qd5 46. g4 fxg4+ 47. fxg4 a3 48. Kg3 a2 49. Kf2 a1=Q 50. g5 Qa7+ 51. Qe3 Qf5+ 52. Kg1 Qxe3+ 53. Bxe3 Qg4+ 54. Kh2 Qe2+ 55. Kg3 Qxe3+ 56. Kg4 Be6+ 57. Kh5 Qf3# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 8)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "19"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill8"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O a5 8. h4 b5 9. h5 f6 10. a3 Bd6 11. e5 Bc7 12. h6 fxe5 13. Bxe5 Bxe5 14. dxe5 g6 15. Ne4 Nd7 16. Ng5 Nb6 17. Bd3 c5 18. Bxb5 Qc7 19. N1h3 Nf5 20. Bd3 Rb8 21. Rhe1 Nd4 22. Nf4 Qa7 23. Bxg6 Rb7 24. Bd3 Na4 25. b3 Qb6 26. Bxh7+ Rxh7 27. Nxh7 Kxh7 28. Nh5 Nf5 29. g4 c4 30. gxf5 cxb3 31. cxb3 Nc5 32. Qg2 Nxb3+ 33. Kc2 Na1+ 34. Rxa1 Qc5+ 35. Kb1 Qb5+ 36. Kc1 Qc5+ 37. Qc2 Qa7 38. f6+ Kh8 39. Nf4 Qh7 40. Ng6+ Kg8 41. Nxf8 Qxh6+ 42. Kb1 Bb7 43. Rg1+ Kf7 44. Qc7+ Ke8 45. Qe7# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 8)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "20"]
+[White "Stockfish-Skill8"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. h4 c5 7. Qd2 Nbc6 8. Nge2 dxe4 9. a3 exf3 10. gxf3 Bxc3 11. bxc3 O-O 12. h5 cxd4 13. Nxd4 e5 14. Nxc6 Nxc6 15. Be3 Qe7 16. Bd3 Rd8 17. Qf2 h6 18. Qh4 Be6 19. a4 Qxh4+ 20. Rxh4 f5 21. f4 e4 22. Bb5 Na5 23. Rh2 a6 24. Bf1 Rac8 25. Bb6 Rd5 26. Rd1 Nc4 27. Rxd5 Bxd5 28. Bxc4 Rxc4 29. Rd2 Bc6 30. a5 Rxc3 31. Bd4 Rg3 32. c4 Kf7 33. Ra2 Rg4 34. Re2 Rxf4 35. Rg2 Rg4 36. Rxg4 fxg4 37. Ke2 g6 38. Ke3 gxh5 39. Kf4 Bd7 40. Bg1 Be6 41. c5 h4 42. Kxe4 g3 43. Kf4 Bd7 44. Kf3 h5 45. Be3 Bc6+ 46. Kf4 Ke6 47. Bd2 Kd5 48. Be1 Kxc5 49. Ke3 Kc4 50. Kf4 Kb5 51. Ke3 Kc5 52. Kd3 g2 53. Bf2+ Kb5 54. Ke2 Kxa5 55. Be1+ Ka4 56. Bg3 hxg3 57. Ke3 g1=Q+ 58. Ke2 Qd4 59. Ke1 Bf3 60. Kf1 Qf2# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 10)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "21"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill10"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Threefold Repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Qa5 10. O-O-O Ne5 11. Bb3 Bd7 12. Kb1 Rac8 13. Nd5 Qd8 14. Nxf6+ Bxf6 15. h4 a5 16. a4 Nc4 17. Bxc4 Rxc4 18. b3 Rb4 19. c3 Rb6 20. Ka2 Qc7 21. h5 Bxa4 22. hxg6 fxg6 23. bxa4 Qc4+ 24. Ka1 Rb3 25. Rhe1 Ra3+ 26. Kb1 Bxd4 27. Bxd4 Qb3+ 28. Qb2 Qxa4 29. Bg7 Kxg7 30. Rd4 Qb3 31. Qxb3 Rxb3+ 32. Kc2 Rb5 33. Rc4 h5 34. Rc7 Kf7 35. c4 Rc5 36. Rxc5 dxc5 37. Rd1 a4 38. Rd5 b6 39. Kb2 Rb8 40. Ka3 b5 41. Rxc5 bxc4 42. Rxc4 Rb3+ 43. Kxa4 Rb2 44. g4 h4 45. g5 Rg2 46. e5 h3 47. Rh4 Ke6 48. Rxh3 Kxe5 49. Rh7 Rxg5 50. Rxe7+ Kf4 51. Kb4 Rf5 52. Kc3 g5 53. Re1 Ra5 54. Rd1 Ra3+ 55. Kd2 Re3 56. Rg1 Re5 57. Rh1 Re3 58. Rh7 Rxf3 59. Rb7 g4 60. Rb1 Rh3 61. Rb8 Kg3 62. Ke2 Rh6 63. Rf8 Ra6 64. Rf1 Ra2+ 65. Ke3 Ra4 66. Rb1 Ra3+ 67. Ke2 Kh2 68. Rb8 Rc3 69. Rh8+ Kg2 70. Ra8 Rh3 71. Rg8 Rg3 72. Rg7 Kg1 73. Rg8 Kh2 74. Rg5 Rg2+ 75. Ke3 Kg3 76. Rg8 Rb2 77. Rg5 Kh3 78. Rg7 Ra2 79. Kf4 Rf2+ 80. Kg5 Ra2 81. Kf4 Ra4+ 82. Ke3 Kg3 83. Rg5 Rf4 84. Rg8 Ra4 85. Ke2 Kg2 86. Ke3 Rb4 87. Ra8 g3 88. Ra2+ Kh3 89. Ra8 g2 90. Rh8+ Kg3 91. Rg8+ Kh2 92. Rh8+ Kg1 93. Ke2 Rb2+ 94. Ke1 Rb7 95. Ke2 Rb2+ 96. Ke1 Rb3 97. Ke2 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 10)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "22"]
+[White "Stockfish-Skill10"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "50-Move Rule"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. g4 d5 10. g5 Nh5 11. O-O-O Bxd4 12. Bxd4 dxe4 13. fxe4 Nxd4 14. Qxd4 Bg4 15. Rd2 Qxd4 16. Rxd4 Rad8 17. Ra4 a6 18. Rb4 Rd7 19. a4 Nf4 20. Rg1 Be6 21. e5 Nd5 22. Nxd5 Bxd5 23. c3 Rc8 24. Bh3 e6 25. Bg2 Rcc7 26. Kc2 Kg7 27. h3 Bc4 28. Be4 Rc5 29. Rxb7 Rxb7 30. Bxb7 Rxe5 31. Rd1 Re2+ 32. Rd2 Bb3+ 33. Kxb3 Rxd2 34. c4 Kf8 35. c5 Ke7 36. a5 Kd7 37. Bxa6 Kc6 38. Kc3 Rh2 39. b4 Rxh3+ 40. Kc2 Rg3 41. Bd3 Rxg5 42. Kb3 Rg3 43. Kc4 Rg4+ 44. Kb3 Rd4 45. Be2 Rd2 46. a6 Rxe2 47. b5+ Kc7 48. b6+ Kb8 49. c6 Re1 50. c7+ Kc8 51. Kb2 Re5 52. a7 Rb5+ 53. Ka2 Ra5+ 54. Kb3 e5 55. Kc3 Kb7 56. Kb4 Ra2 57. Kc5 e4 58. Kd6 e3 59. Kd7 Rd2+ 60. Ke8 Rc2 61. Kd7 e2 62. a8=Q+ Kxa8 63. c8=Q+ Rxc8 64. Kxc8 e1=Q 65. b7+ Ka7 66. b8=Q+ Ka6 67. Qb7+ Ka5 68. Qd5+ Kb4 69. Qd6+ Kb3 70. Qd5+ Kc2 71. Qa2+ Kd3 72. Qd5+ Ke3 73. Qb3+ Kf2 74. Qxf7+ Kg1 75. Qxh7 g5 76. Qd3 Qe6+ 77. Kd8 g4 78. Qg3+ Kf1 79. Qf4+ Kg2 80. Kc7 g3 81. Qd4 Qf7+ 82. Kc8 Qg8+ 83. Kb7 Qh7+ 84. Kb8 Kh3 85. Qe3 Qg8+ 86. Ka7 Qc4 87. Qe5 g2 88. Qf5+ Qg4 89. Qh7+ Qh4 90. Qd7+ Kh2 91. Qd6+ Kh1 92. Qd5 Qh7+ 93. Ka8 Qg6 94. Ka7 Qe8 95. Ka6 Qe2+ 96. Ka7 Kg1 97. Qg5 Kf1 98. Qc1+ Qe1 99. Qc4+ Kg1 100. Ka8 Qe8+ 101. Ka7 Qe7+ 102. Kb6 Kh1 103. Qc6 Qe3+ 104. Kb7 Qe7+ 105. Kb8 Qf8+ 106. Kb7 Qf7+ 107. Ka8 Qf4 108. Qd5 Qf8+ 109. Ka7 Qa3+ 110. Kb6 Qg3 111. Ka6 Qg4 112. Kb7 Qg7+ 113. Ka8 Qh8+ 114. Kb7 Qe8 115. Ka7 Qe7+ 116. Kb8 Qh7 117. Qc6 Qg8+ 118. Kb7 Qf7+ 119. Kb8 Kh2 120. Qd6+ Kh3 121. Qd3+ Kg4 122. Qd1+ Kg3 123. Qd3+ Qf3 124. Qg6+ Qg4 125. Qd3+ Kh2 126. Qc2 Kh3 127. Qh7+ Qh4 128. Qf5+ Kh2 129. Qc2 Qe1 130. Ka8 Kh3 131. Qb3+ Kh4 132. Qa4+ Kg5 133. Qb5+ Kh4 134. Qa4+ Kg3 135. Qb3+ Kh2 136. Qa2 Qe5 137. Qd2 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 10)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "23"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill10"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 h6 10. O-O-O h5 11. h3 Nbd7 12. Rg1 h4 13. f4 exf4 14. Bxf4 Nh5 15. Be3 Ng3 16. Nd5 Nxe4 17. Qd4 Ndf6 18. Nb6 Rb8 19. Bd3 Bxb3 20. Bxe4 Nxe4 21. axb3 Nc5 22. Nd5 Kf8 23. Rge1 Bg5 24. Kb1 Bxe3 25. Nxe3 Ne6 26. Qb4 Rh5 27. Rxd6 Qe7 28. Red1 Kg8 29. Qe4 Kh8 30. Rd7 Qf6 31. Rxb7 Re8 32. Qc6 Rf8 33. Rbd7 Rg5 34. Rf1 Qg6 35. Qxa6 Qe4 36. Qd3 Qxd3 37. Rxd3 Rg3 38. Nf5 Rxd3 39. cxd3 g5 40. d4 Rd8 41. Kc2 Rc8+ 42. Kd2 f6 43. Nd6 Rf8 44. b4 Nf4 45. b5 Rb8 46. Rc1 Rb6 47. Rc6 Nd5 48. Rxb6 Nxb6 49. Kd3 Kg8 50. Nc4 Nd5 51. b6 f5 52. b7 Nb4+ 53. Kc3 Nc6 54. Ne5 Nb8 55. b4 Kg7 56. b5 Kf6 57. Nc6 Nd7 58. d5 f4 59. Kd4 Kf5 60. b8=Q Nxb8 61. Nxb8 g4 62. hxg4+ Kxg4 63. d6 h3 64. gxh3+ Kg3 65. d7 f3 66. d8=Q f2 67. Qg5+ Kh2 68. Qf4+ Kg2 69. Qxf2+ Kxh3 70. Qf1+ Kh2 71. Nd7 Kg3 72. b6 Kh4 73. Qg2 Kh5 74. Ne5 Kh4 75. Qg4# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 10)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "24"]
+[White "Stockfish-Skill10"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Stockfish-Skill10 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Nd5 Bxd5 10. exd5 O-O 11. Qd2 Nbd7 12. g4 Nb6 13. c4 Qc7 14. Na5 Bd8 15. b4 Re8 16. Rc1 Qe7 17. g5 Nh5 18. Bd3 Nf4 19. O-O Qxg5+ 20. Kh1 Rb8 21. Be4 Nd7 22. Rg1 Qh5 23. Nb3 f5 24. Bxf4 exf4 25. Bc2 Qxf3+ 26. Rg2 Bf6 27. Bxf5 Nf8 28. c5 Re5 29. Bd3 Rg5 30. Bf1 Rd8 31. Qd3 Qxd3 32. Bxd3 Re5 33. c6 Rxd5 34. Bc4 bxc6 35. Na5 Kh8 36. Nxc6 Rf5 37. Nxd8 Bxd8 38. Rd2 f3 39. Rcd1 a5 40. bxa5 Rc5 41. Bd5 Rxa5 42. Bxf3 Bh4 43. Bc6 g6 44. a4 Ne6 45. Rxd6 Nc5 46. R1d5 Kg7 47. Re6 Bd8 48. Re1 Bb6 49. Re7+ Kh6 50. Rf7 Ra6 51. Bb5 Ra8 52. Rd6 Rb8 53. Kg2 Ba5 54. h3 Bb6 55. Rc6 Nb3 56. Re6 Nd2 57. Ree7 Rh8 58. Re2 Nb3 59. Re6 Bd8 60. Re4 Bg5 61. h4 Bd2 62. Re2 Ba5 63. Re5 Rc8 64. Re8 Rxe8 65. Bxe8 Nd4 66. Ra7 Bb6 67. Ra6 Bc7 68. Ra7 Bb6 69. Rd7 Nf5 70. Bf7 Nxh4+ 71. Kg3 Nf5+ 72. Kg4 Ne3+ 73. Kf3 Nf5 74. Kf4 Ng7 75. Rb7 Bd8 76. Rd7 Ba5 77. Rd5 Bc7+ 78. Kg4 Nf5 79. Kh3 Nd6 80. Rc5 Bb8 81. Bb3 Ne4 82. Rc6 Kg5 83. a5 h5 84. Rc8 Ba7 85. Kg2 Nd6 86. Rc7 Be3 87. Rd7 Nc8 88. Kf3 Bg1 89. Ba2 Na7 90. Kg2 Be3 91. a6 h4 92. Rd8 Kg4 93. Be6+ Kf4 94. Bc4 Bc5 95. Re8 Kf5 96. Bd3+ Kf6 97. Bf1 g5 98. Be2 Bd4 99. Kh3 Kf5 100. Rf8+ Ke6 101. Rf3 Kd6 102. Kg4 Nc6 103. Kxg5 Ba7 104. Rb3 h3 105. Rxh3 Nb4 106. Kf5 Nxa6 107. Ra3 Bf2 108. Rf3 Bg1 109. Rf1 Bh2 110. Bxa6 Bg3 111. Rd1+ Kc5 112. Rb1 Kd4 113. Kg4 Bd6 114. Kf5 Ke3 115. Rb3+ Kf2 116. Bc8 Bc5 117. Ke5 Ke2 118. Bf5 Kf2 119. Ke4 Kg2 120. Rc3 Be7 121. Rf3 Bc5 122. Bh3+ Kh2 123. Rf5 Bb4 124. Kf3 Be1 125. Bf1 Kg1 126. Rh5 Bf2 127. Bg2 Bh4 128. Rh6 Kh2 129. Bf1 Kh1 130. Rxh4+ Kg1 131. Rh8 Kxf1 132. Re8 Kg1 133. Re5 Kh2 134. Kf2 Kh3 135. Kf3 Kh4 136. Ra5 Kh3 137. Rb5 Kh4 138. Re5 Kh3 139. Rh5# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 10)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "25"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill10"]
+[Result "1/2-1/2"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Nf3 f5 10. exf6 Rxf6 11. Bg5 Rf7 12. Qh5 g6 13. Qh4 Qc7 14. Qg3 Qa5 15. Bd2 Bd7 16. Qd6 Rd8 17. Ng5 Rg7 18. O-O c4 19. Be2 Nf5 20. Qf4 e5 21. dxe5 h6 22. Nf3 g5 23. Qg4 Rf8 24. Rfe1 Be8 25. Bxc4 dxc4 26. Qxc4+ Bf7 27. e6 Be8 28. Rad1 Re7 29. Nd4 Ne5 30. Qe2 Ng6 31. Qe4 Qc5 32. Bc1 Nd6 33. Qd3 Nh4 34. Qg3 Ndf5 35. Qe5 b6 36. f3 Ng7 37. c4 Qxe5 38. Rxe5 Nhf5 39. c3 Rf6 40. Kf2 Nxd4 41. cxd4 Rfxe6 42. Rxe6 Rxe6 43. d5 Rg6 44. g4 Ba4 45. Rd4 Bb3 46. f4 gxf4 47. d6 Rxg4 48. d7 Ne6 49. d8=Q+ Nxd8 50. Rxd8+ Kh7 51. Rd4 Rg7 52. Bxf4 h5 53. Ke3 Rg1 54. Kd3 Rg4 55. Ke4 Rg1 56. Kf5 Bc2+ 57. Kf6 Rg6+ 58. Ke7 Rc6 59. Rd5 Kg7 60. Rxh5 Rxc4 61. Rg5+ Kh6 62. Rf5+ Kh7 63. Rh5+ Kg7 64. Rg5+ Bg6 65. Be5+ Kh6 66. Rg3 Rc6 67. Bd6 Kh5 68. Bb4 Bc2 69. Bd6 Bg6 70. Ke6 Rc1 71. Be7 Ra1 72. Bf6 Ra2 73. h3 Kh6 74. Bg5+ Kh7 75. h4 Rc2 76. Kd6 a5 77. Rb3 Bf7 78. Rxb6 a4 79. Kd7 Rf2 80. Rh6+ Kg7 81. Rc6 Rf5 82. Bh6+ Kh7 83. Bf8 Ba2 84. Rh6+ Kg8 85. Bb4 Bb3 86. Bc3 Kf7 87. h5 Rd5+ 88. Kc6 Rg5 89. Bf6 Rg2 90. Be5 Rc2+ 91. Kb5 Rc1 92. Bb2 Rc2 93. Rf6+ Ke7 94. Be5 Rd2 95. Rc6 Kf7 96. Rc7+ Ke6 97. Rc5 Rd5 98. Rxd5 Bxd5 99. h6 Be4 100. Bc3 Bc2 101. Kb4 Kd7 102. Bh8 Kc7 103. Kc3 Be4 104. Kd4 Bf5 105. Ke5 Bc2 106. Kf6 Kd7 107. Kf7 Bh7 108. Bc3 Bc2 109. Kg8 Kc6 110. h7 Bxh7+ 111. Kxh7 Kd6 112. Kg6 Kd7 113. Kf5 Kd6 114. Ke4 Kc6 115. Kd4 Kd6 116. Bb4+ Kc6 117. Kc4 Kb6 118. Bc5+ Kb7 119. Kb5 Kb8 120. Kxa4 Kc7 121. Bf8 Kb6 122. Bg7 Kc6 123. Bh8 Kb6 124. Bg7 Ka7 125. Bh8 Ka8 126. Bg7 Ka7 127. Bh8 Ka8 128. Bg7 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 10)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "26"]
+[White "Stockfish-Skill10"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1/2-1/2"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Qh3 Ng6 10. Qe3 cxd4 11. cxd4 Nh4 12. Kd1 f6 13. f4 Nf5 14. Bxf5 exf5 15. Nf3 fxe5 16. dxe5 Be6 17. Bb2 d4 18. Nxd4 Nxd4 19. Bxd4 Qd5 20. Qd2 Rad8 21. c3 Qc6 22. Ke1 Bd5 23. Kf1 b6 24. Re1 Bc4+ 25. Kg1 Rfe8 26. h3 Qa4 27. Qc1 Re6 28. Kh2 Rg6 29. Rd1 Bd5 30. Rhg1 Be4 31. Rde1 h6 32. Rxe4 fxe4 33. Re1 Rf8 34. Qe3 Qc6 35. g4 Re6 36. f5 Re7 37. h4 Kh7 38. Qxe4 Qxe4 39. Rxe4 h5 40. Rf4 hxg4 41. Kg3 Rfe8 42. Re4 Rf8 43. Kxg4 g6 44. f6 Rxf6 45. Be3 Rf1 46. c4 Re6 47. c5 bxc5 48. Bxc5 a6 49. Bd6 Kh6 50. Rb4 Rg1+ 51. Kh3 Kh5 52. Kh2 Rg4 53. Kh3 Rxb4 54. axb4 g5 55. hxg5 Kxg5 56. Kg2 Kf4 57. Kf2 Ke4 58. Ke1 Rxe5 59. Bxe5 Kxe5 60. Ke2 Kf6 61. Kd2 Kg7 62. Kd3 Kf8 63. Kc3 Ke8 64. Kc4 Kd8 65. Kc3 Ke8 66. Kc2 Kd8 67. Kd2 Ke8 68. Kc2 Kd8 69. Kb2 Ke8 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 10)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "27"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill10"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qc7 10. O-O f6 11. exf6 Qf7 12. g4 Nd6 13. Ne5 Qxf6 14. f4 g6 15. b4 Qd8 16. b5 Nxe5 17. dxe5 Nf7 18. b6 Bd7 19. Be3 Bc6 20. Qb3 axb6 21. Bxb6 Qd7 22. Nc5 Qe7 23. g5 Nd8 24. Rac1 Kf7 25. a4 h6 26. Qg3 Qe8 27. a5 Kg8 28. Bd3 h5 29. Qf2 Bxc5 30. Rxc5 Bd7 31. Qc2 Kh7 32. Rc7 Rg8 33. Rf3 Nc6 34. a6 Rc8 35. axb7 Rxc7 36. Bxc7 Rg7 37. Qc5 Qh8 38. Rh3 Qe8 39. Rxh5+ Kg8 40. Bb5 Qe7 41. Qxe7 Rxe7 42. Bxc6 Kg7 43. b8=Q Re8 44. Qb6 d4 45. Bxd7 gxh5 46. Bxe8 Kg8 47. Qxe6+ Kh7 48. g6+ Kg7 49. Qf7+ Kh6 50. Qf8# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 10)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "28"]
+[White "Stockfish-Skill10"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1/2-1/2"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Move Limit Adjudication (150 moves)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Bxh6 Qxb2 9. Nbd2 gxh6 10. O-O Bg7 11. Nb3 O-O 12. a3 f6 13. exf6 Rxf6 14. h4 a5 15. a4 b6 16. Re1 Kh8 17. Bb5 Ne7 18. Qd3 e5 19. Rab1 Qa3 20. dxe5 Rf8 21. Nbd4 Qxd3 22. Bxd3 Rb8 23. Rb3 Bd7 24. Rc3 Rfc8 25. Ra3 Rc7 26. Kh2 Ng6 27. Nb5 Bxb5 28. Bxb5 Bf8 29. Rd3 Bb4 30. Rf1 Nf4 31. Rdd1 Rc5 32. Nd4 Bc3 33. Nb3 Rc7 34. g3 Ng6 35. Rxd5 Nxe5 36. Kh3 Rg8 37. Rc1 Ng4 38. Rf5 Be5 39. Rxc7 Bxc7 40. Kg2 Bd6 41. Be2 Ne5 42. Nd4 Ng6 43. Kh3 Re8 44. Bb5 Re4 45. Nc6 Ne7 46. Rf7 Nxc6 47. Rf6 Bc5 48. Rxc6 Bxf2 49. h5 Re5 50. Rc8+ Kg7 51. Kg4 Rg5+ 52. Kh4 Bxg3+ 53. Kh3 Bd6 54. Kh4 Be7 55. Kh3 Rxh5+ 56. Kg2 Rg5+ 57. Kh1 Bc5 58. Rc6 h5 59. Rc7+ Kh6 60. Bd3 Rg1+ 61. Kh2 Bd6+ 62. Kxg1 Bxc7 63. Bb5 Kg5 64. Kf2 Kg4 65. Bd7+ Kh4 66. Kg2 Bb8 67. Bb5 Kg4 68. Be8 Bd6 69. Bf7 Bf8 70. Be6+ Kg5 71. Bd5 Bg7 72. Bc4 Bh8 73. Kh3 Kh6 74. Kh4 Bf6+ 75. Kg3 Kg5 76. Be6 h4+ 77. Kh2 Be7 78. Kh3 h6 79. Bd5 Bf6 80. Bb3 Bd8 81. Kg2 Kg4 82. Kh1 Kg3 83. Bc4 Bc7 84. Bb5 Bb8 85. Be8 Bd6 86. Bd7 Bc5 87. Bb5 Bd4 88. Bd7 Bb2 89. Bc6 Bh8 90. Bd7 Be5 91. Bb5 Bb8 92. Bd7 Bd6 93. Be8 Be7 94. Bb5 Bd8 95. Be8 Bf6 96. Bd7 h3 97. Be8 Kh4 98. Bc6 Bd4 99. Kh2 Be3 100. Bd7 Bf4+ 101. Kh1 Kg3 102. Kg1 Be3+ 103. Kh1 Bc5 104. Bb5 Ba3 105. Be8 Bc1 106. Bb5 Bf4 107. Be2 Bc1 108. Bf1 Kh4 109. Kh2 Bf4+ 110. Kg1 Be5 111. Ba6 Bd4+ 112. Kh1 Be3 113. Bd3 Bc1 114. Be2 Bf4 115. Bd3 Kg3 116. Bb5 h5 117. Bf1 h4 118. Ba6 Bb8 119. Be2 Be5 120. Bf1 Bb8 121. Bd3 Bf4 122. Ba6 Bc1 123. Bb5 Bh6 124. Bf1 Bg7 125. Bc4 Bf6 126. Be2 Bb2 127. Bc4 Bg7 128. Ba6 Bb2 129. Bb5 Bf6 130. Bf1 Be5 131. Bd3 h2 132. Be2 Kf2 133. Bf1 Bc7 134. Ba6 Ke3 135. Bb5 Kd4 136. Be8 Kc5 137. Bb5 Kd5 138. Bd3 Kd4 139. Bb5 Bd6 140. Bf1 Kc5 141. Bd3 Kd5 142. Bf1 Ke4 143. Bb5 Bc7 144. Bc4 Kd4 145. Be2 Kc3 146. Bb5 Kb3 147. Be8 Bd6 148. Bd7 Kc3 149. Kg2 Kc4 150. Kh1 Kd3 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 10)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "29"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill10"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O Nd7 8. a3 Ba5 9. Nge2 b5 10. Qd3 Nb6 11. b4 Bxb4 12. axb4 a5 13. Nb1 axb4 14. Bd2 c5 15. dxc5 Na4 16. Bxb4 h6 17. Qa3 Re8 18. Rg1 Bd7 19. Qb3 Nc6 20. exd5 exd5 21. Nf4 d4 22. Bxb5 Re3 23. Qc4 Nxb4 24. Bxd7 Na2+ 25. Qxa2 Nc3 26. Qc4 Na2+ 27. Kb2 Qb8+ 28. Bb5 Ra5 29. Nd3 Re7 30. Na3 Nc3 31. Rde1 Rd7 32. Qb4 Rxa3 33. Bxd7 Qa7 34. Re8+ Kh7 35. Bf5+ g6 36. Qxa3 Na4+ 37. Kb3 Nxc5+ 38. Qxc5 Qxc5 39. Bxg6+ Kxg6 40. Nxc5 f6 41. Kc4 Kg7 42. Rge1 Kg6 43. Kxd4 h5 44. h4 Kf5 45. Rg8 Kf4 46. Re4+ Kf5 47. g4+ hxg4 48. fxg4# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 10)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "30"]
+[White "Stockfish-Skill10"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. a3 Bxc3+ 7. bxc3 O-O 8. e5 c5 9. h4 Nbc6 10. h5 cxd4 11. cxd4 f6 12. exf6 Rxf6 13. Qd2 Qb6 14. Ne2 h6 15. c3 Na5 16. Qd1 Qd8 17. Be5 Rf7 18. Nf4 Nac6 19. Ng6 Nxg6 20. hxg6 Rf8 21. Qd2 Nxe5 22. dxe5 Bd7 23. Bd3 Qc7 24. Rh5 Qc5 25. Kf1 Rac8 26. Rb1 Qxc3 27. Ke2 b6 28. Qxc3 Rxc3 29. Rh4 Rxa3 30. Rc1 Ra2+ 31. Kd1 Rxg2 32. Rc7 Be8 33. Rg4 Rf2 34. Re7 a5 35. Be2 a4 36. Ke1 Rh2 37. Rg1 b5 38. f4 a3 39. Ra7 b4 40. Ra5 Rxf4 41. Bg4 Bxg6 42. Bxe6+ Bf7 43. Ra8+ Kh7 44. Rg4 Rh1+ 45. Ke2 Rxg4 46. Bf5+ Rg6 47. Ke3 Rh4 48. Kd3 Rf4 49. Bc8 Rg3+ 50. Kd2 Rd4+ 51. Ke2 Bh5+ 52. Kf2 Rf3+ 53. Kg2 Re3 54. Bf5+ Bg6 55. Bxg6+ Kxg6 56. Ra6+ Kh7 57. Kf2 Rxe5 58. Kg3 Rd2 59. Kg4 Rd3 60. Re6 Rxe6 61. Kf4 Re4+ 62. Kf5 Rf3# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 12)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "31"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill12"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Threefold Repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 h5 9. O-O-O Qc7 10. Kb1 a6 11. h3 Bd7 12. Rg1 h4 13. f4 Nxd4 14. Bxd4 Rc8 15. e5 Nh5 16. Nd5 Qc6 17. Nb6 Rd8 18. g4 hxg3 19. Bg2 Qc7 20. Nd5 Qb8 21. Bb6 Bf5 22. Bc7 Qc8 23. exd6 exd6 24. Rge1+ Kf8 25. Bxd8 Qxd8 26. Qb4 Be6 27. Qxb7 Kg8 28. Bf3 Qh4 29. Qxa6 Nxf4 30. Qxd6 Nxd5 31. Bxd5 Bxd5 32. Re8+ Kh7 33. Rxh8+ Bxh8 34. Qxd5 f5 35. Qb7+ Kh6 36. a4 Qf4 37. a5 Bd4 38. Qd5 Be3 39. a6 Qf2 40. Qd8 Kh5 41. Qh8+ Kg5 42. Qd8+ Kh5 43. Qh8+ Bh6 44. Qh7 Qe2 45. Rd6 Qe1+ 46. Ka2 Qa5+ 47. Kb1 Qe1+ 48. Ka2 Qa5+ 49. Kb1 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 12)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "32"]
+[White "Stockfish-Skill12"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. O-O-O d5 10. exd5 Nxd5 11. Nxd5 Qxd5 12. Nxc6 Qxc6 13. Qd5 Qf6 14. Qb5 Bf5 15. Bc4 Rac8 16. c3 a6 17. Qb4 Qe5 18. Rhe1 Qxh2 19. Re2 Rfd8 20. Bd2 Qc7 21. Bb3 e6 22. Qh4 Qa5 23. Be1 Bd3 24. Rf2 Qe5 25. f4 Qe3+ 26. Bd2 Qc5 27. Be1 Rd6 28. Qh3 Rcd8 29. g4 a5 30. Qf3 b5 31. Bc2 Bxc2 32. Rxd6 Rxd6 33. Kxc2 b4 34. Rd2 bxc3 35. Qa8+ Bf8 36. Rxd6 cxb2+ 37. Bc3 Qxd6 38. Qxa5 b1=Q+ 39. Kxb1 Qxf4 40. Qe5 Qxe5 41. Bxe5 f5 42. a4 fxg4 43. Bd4 Bb4 44. Bb6 Kf7 45. a5 Bxa5 46. Bxa5 Kf6 47. Kc1 Kf5 48. Kd2 g3 49. Ke2 Kg4 50. Bc7 h5 51. Kf1 Kf3 52. Kg1 h4 53. Bd6 g5 54. Kf1 Ke4 55. Kg1 e5 56. Kg2 Kf4 57. Kh3 g4+ 58. Kxh4 g2 59. Bc5 e4 60. Ba7 e3 61. Bxe3+ Kxe3 62. Kxg4 g1=Q+ 63. Kh4 Kf4 64. Kh3 Qg3# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 12)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "35"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill12"]
+[Result "1/2-1/2"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 f5 9. exf6 Rxf6 10. Bg5 Rf7 11. Qh5 h6 12. Nf3 Qe8 13. Ne5 Rf8 14. Ng6 Nec6 15. Bxh6 c4 16. Bg5 cxd3 17. Qh8+ Kf7 18. Qh5 e5 19. Nxf8+ Kxf8 20. Qh8+ Kf7 21. Qh5+ Kf8 22. Qh8+ Kf7 23. Qh5+ 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 12)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "36"]
+[White "Stockfish-Skill12"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Checkmate (Stockfish-Skill12 Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Bg5 Qa5 10. Ne2 cxd4 11. f4 dxc3 12. Qh5 Ng6 13. O-O Bd7 14. Rf3 Nb4 15. Rh3 h6 16. axb4 Qxa1+ 17. Kf2 Kh7 18. Bxh6 Rh8 19. Bxg6+ fxg6 20. Qg5 Kg8 21. Qxg6 Rxh6 22. Rxh6 Re8 23. Rh7 Re7 24. Qh5 Qe1+ 25. Kxe1 g6 26. Qxg6+ Rg7 27. Qxg7# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 12)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "33"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill12"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Threefold Repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 h6 10. O-O-O h5 11. Kb1 Nbd7 12. f4 Rc8 13. f5 Bc4 14. Bxc4 Rxc4 15. Qd3 b5 16. h3 h4 17. Nd2 Rc8 18. Rhg1 b4 19. Nd5 Nxd5 20. Qxd5 Kf8 21. Nc4 Nf6 22. Qd3 Qc7 23. Nb6 Rb8 24. Qxa6 Qc6 25. Qa7 Qb7 26. Qxb7 Rxb7 27. Rd3 Nxe4 28. a3 g6 29. fxg6 Bd8 30. Nd5 bxa3 31. Rxa3 f6 32. Ra4 f5 33. Rf1 Ng3 34. Rd1 Kg7 35. Ra8 Ne4 36. b4 f4 37. Bd2 Bg5 38. Rxh8 Nxd2+ 39. Rxd2 Kxh8 40. c4 Kg7 41. b5 Kxg6 42. Nc3 Be7 43. Kc2 Kf5 44. Rd5 Ke6 45. Kd3 Rd7 46. Kc2 Rc7 47. Kb3 Ra7 48. Rd2 Bg5 49. Nd5 Rf7 50. b6 Rf8 51. Re2 Kd7 52. Ra2 Kc6 53. Ra7 Rc8 54. Rf7 Bd8 55. Rf8 Ra8 56. Kc3 Kb7 57. Kc2 Kc6 58. Kb3 Kb7 59. Re8 Kc8 60. c5 Kd7 61. Nf6+ Kc6 62. cxd6 Kxd6 63. Kc4 Rc8+ 64. Kd3 Rb8 65. Ke4 Ra8 66. Kf5 Kc6 67. Re6+ Kb7 68. Nd7 Ra5 69. Kg4 Rb5 70. Re8 Bxb6 71. Rb8+ Kc7 72. Rxb6 Ra5 73. Nxe5 Rxe5 74. Kxf4 Rh5 75. Rb2 Rh7 76. Kg5 Kc6 77. Kg6 Rh8 78. Kg7 Rh5 79. Ra2 Kd6 80. Ra6+ Kd7 81. Rh6 Rg5+ 82. Rg6 Rc5 83. Kf6 Kd6 84. Rg4 Rh5 85. Rd4+ Kc6 86. Rd8 Ra5 87. Rd4 Rh5 88. Re4 Kd7 89. Re5 Rh6+ 90. Kg7 Rc6 91. Rg5 Rc7 92. Kf6 Rc8 93. Rg4 Rh8 94. Kg7 Rh5 95. Kg6 Rh8 96. Kf7 Kd6 97. Rg8 Rh7+ 98. Kg6 Rb7 99. Kf6 Rb5 100. Rd8+ Kc6 101. Rh8 Rb2 102. Rxh4 Rxg2 103. Re4 Kd6 104. Rd4+ Kc5 105. Rf4 Kd6 106. h4 Rh2 107. Rd4+ Kc5 108. Ke5 Re2+ 109. Re4 Rxe4+ 110. Kxe4 Kd6 111. Kf5 Ke7 112. Kg6 Kf8 113. Kh7 Kf7 114. Kh8 Kg6 115. Kg8 Kh6 116. Kh8 Kg6 117. Kg8 Kf6 118. Kh8 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 12)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "34"]
+[White "Stockfish-Skill12"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Mahix-TA_V4 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. a3 O-O 10. Be2 b5 11. a4 b4 12. Nd5 Bxd5 13. exd5 Qc7 14. Qd3 Rc8 15. Rc1 Nbd7 16. c4 bxc3 17. Rxc3 Qd8 18. Rxc8 Rxc8 19. a5 Nc5 20. Nxc5 dxc5 21. d6 Bxd6 22. O-O c4 23. Qc2 Qxa5 24. Kh1 Nd5 25. Bg1 c3 26. Rd1 Rc6 27. bxc3 Nxc3 28. Rc1 g6 29. Bd3 Qa3 30. Bf1 a5 31. Be3 a4 32. h3 Qb3 33. Qd3 a3 34. Bd2 e4 35. Qd4 Nb5 36. Bxb5 Rxc1+ 37. Bxc1 Qxb5 38. Qxd6 Qf1+ 39. Kh2 Qxc1 40. Qd8+ Kg7 41. Qd4+ Kh6 42. fxe4 Qb2 43. Qd6 a2 44. Qf8+ Kh5 45. Qc5+ f5 46. Qe7 a1=Q 47. Qxh7+ Kg5 48. Qe7+ Qf6 49. Qxf6+ Qxf6 50. g3 fxe4 51. Kg2 Qf3+ 52. Kg1 Qxg3+ 53. Kf1 Qf3+ 54. Ke1 Qc3+ 55. Kd1 Qf3+ 56. Kc2 Qd3+ 57. Kc1 Qc3+ 58. Kb1 Qb3+ 59. Kc1 Qxh3 60. Kd2 Qd7+ 61. Kc3 Qd3+ 62. Kb2 e3 63. Ka1 e2 64. Ka2 e1=Q 65. Kb2 Qeb1# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 12)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "37"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill12"]
+[Result "1/2-1/2"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qa5+ 10. Bd2 Bb4 11. Bc3 b5 12. a3 Bxc3+ 13. Nxc3 b4 14. axb4 Qb6 15. b5 Ncxd4 16. Bd3 O-O 17. O-O Bd7 18. Nxd4 Nxd4 19. Na4 Qc7 20. Bxh7+ Kxh7 21. Qxd4 Bxb5 22. Rfc1 Qd8 23. Nc5 Be2 24. Rc3 Rh8 25. Nb7 Qb6 26. Rh3+ Kg6 27. Rg3+ Kh7 28. Rh3+ Kg6 29. Rg3+ Kh7 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 12)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "38"]
+[White "Stockfish-Skill12"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1/2-1/2"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Insufficient Material"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Bxh6 Qxb2 9. O-O Qxa1 10. Qb3 Nxd4 11. Nxd4 Qxd4 12. Bb5+ Kd8 13. Bg5+ f6 14. exf6 gxf6 15. Rd1 Qxd1+ 16. Qxd1 fxg5 17. Nd2 h6 18. Qf3 Be7 19. Qc3 Rh7 20. Bd3 Rf7 21. Nb3 Bf6 22. Qc1 Re7 23. h4 Ke8 24. Qe3 Kd8 25. a4 b6 26. a5 Bd7 27. axb6 axb6 28. f4 gxf4 29. Qxb6+ Ke8 30. Qc7 Ra4 31. Nc5 Bd4+ 32. Kh1 Ra1+ 33. Kh2 Bg1+ 34. Kh3 Bxc5 35. Bg6+ Kf8 36. Qxc5 Be8 37. Bxe8 Kxe8 38. Qd6 Rf1 39. Qb8+ Kf7 40. Kg4 Kg7 41. Kh5 Kf7 42. Qd6 Kf6 43. Qb8 Kf7 44. Qb4 Rf2 45. Kxh6 e5 46. Qc5 Rxg2 47. Qxd5+ Re6+ 48. Kh5 Rg7 49. Qd7+ Kf6 50. Qc8 e4 51. Qd8+ Ree7 52. Qf8+ Ke5 53. Qb8+ Kd5 54. Qxf4 e3 55. Qa4 Rh7+ 56. Kg6 Ke5 57. Qa1+ Kf4 58. h5 e2 59. Qd4+ Kg3 60. Qd6+ Kg4 61. Qd4+ Kh3 62. Qd3+ Kg2 63. Qd5+ Kf1 64. Qf5+ Ke1 65. h6 Ref7 66. Qh5 Rfg7+ 67. hxg7 Rxh5 68. Kxh5 Kf2 69. Kg6 e1=Q 70. g8=Q Kg3 71. Kf5+ Kh3 72. Qg4+ Kh2 73. Qe4 Qa5+ 74. Kg6 Qd8 75. Qe2+ Kh3 76. Qf1+ Kh4 77. Qf6+ Qxf6+ 78. Kxf6 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 12)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "39"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill12"]
+[Result "1/2-1/2"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Threefold Repetition"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 O-O 7. O-O-O Nd7 8. a3 Ba5 9. Nge2 b5 10. Qd3 Bc7 11. h4 a5 12. Qe3 Ba6 13. h5 b4 14. Na4 Bxf4 15. Nxf4 Bxf1 16. Rhxf1 Nc8 17. h6 g6 18. Nc5 Nd6 19. Nfxe6 fxe6 20. exd5 Re8 21. dxe6 Nf5 22. Qf4 Nxc5 23. dxc5 Qh4 24. Qxh4 Nxh4 25. Rfe1 bxa3 26. bxa3 Kh8 27. Rd6 Nf5 28. Rxc6 Re7 29. Rd1 Nxh6 30. Rd7 Rae8 31. Rcc7 Ng8 32. Rb7 Kg7 33. c6 Kf6 34. c7 Rc8 35. Rb8 Rxc7 36. Rxc7 Rxc7 37. Rxg8 Kxe6 38. Re8+ Kd6 39. Kd2 Rc5 40. Ra8 Rg5 41. g4 Rd5+ 42. Ke3 Re5+ 43. Kf4 g5+ 44. Kg3 Ke6 45. Rc8 Kd7 46. Rg8 Ke7 47. Rc8 Re2 48. c4 Ra2 49. Rc5 Rxa3 50. Rxg5 Kf8 51. Kf4 Rc3 52. Rxa5 Rxc4+ 53. Kg5 Rc6 54. f4 Rc1 55. Ra8+ Kg7 56. Ra7+ Kg8 57. f5 Rc8 58. f6 Rc6 59. Kf5 Rc1 60. g5 Rf1+ 61. Ke6 Re1+ 62. Kd6 Rd1+ 63. Ke7 Re1+ 64. Kd8 Rb1 65. Rg7+ Kh8 66. Rd7 Kg8 67. Ke8 Rb8+ 68. Ke7 Rf8 69. Ke6 Rb8 70. Rg7+ Kh8 71. Ra7 Kg8 72. Ke7 Rc8 73. Ra5 Rc7+ 74. Ke6 Rc6+ 75. Ke5 Rc1 76. Ra8+ Kf7 77. Ra7+ Kg8 78. Rg7+ Kh8 79. g6 hxg6 80. Rxg6 Kh7 81. Rg7+ Kh6 82. Rg4 Kh7 83. f7 Rc8 84. Kf6 Rc6+ 85. Kf5 Rc5+ 86. Ke6 Rc8 87. Kd6 Rb8 88. Rb4 Ra8 89. Ra4 Rb8 90. Ra7 Kg6 91. Rb7 Rf8 92. Ke6 Kg7 93. Rd7 Ra8 94. Rb7 Ra4 95. Ke5 Ra1 96. Ke4 Rc1 97. f8=Q+ Kxf8 98. Rb8+ Kf7 99. Rh8 Rc4+ 100. Kf5 Rc5+ 101. Kg4 Ke6 102. Rg8 Rc4+ 103. Kh5 Ra4 104. Rh8 Ra5+ 105. Kh6 Kf5 106. Rg8 Ra2 107. Rh8 Rh2+ 108. Kg7 Ra2 109. Rg8 Ra1 110. Rh8 Ra3 111. Rg8 Ra2 112. Rh8 Ra3 113. Rg8 Rg3+ 114. Kh8 Ra3 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 12)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "40"]
+[White "Stockfish-Skill12"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1/2-1/2"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Threefold Repetition"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. a3 Bxc3+ 7. bxc3 O-O 8. Bd3 c5 9. Rb1 Ng6 10. Be3 c4 11. Bf1 dxe4 12. h4 exf3 13. gxf3 Ne7 14. Qd2 Nbc6 15. Kf2 e5 16. dxe5 Qa5 17. Ne2 Rd8 18. Nd4 Qxe5 19. Bxc4 Nf5 20. Rbg1 Be6 21. Bxe6 fxe6 22. Rg4 Rac8 23. Qe2 Ncxd4 24. Bxd4 Qxe2+ 25. Kxe2 Nxd4+ 26. Rxd4 Rxd4 27. cxd4 Rxc2+ 28. Kd3 Ra2 29. Ke4 Rxa3 30. Rc1 b5 31. Rc8+ Kf7 32. Rc7+ Kf6 33. Rb7 Ra5 34. Rb8 a6 35. Rb6 Ra1 36. d5 Re1+ 37. Kf4 Re5 38. d6 a5 39. d7 Rd5 40. Rxb5 Ke7 41. Rb8 Rxd7 42. Ra8 Rd5 43. Kg3 Kf6 44. f4 Rc5 45. Rf8+ Kg6 46. Re8 Rc3+ 47. Kg2 Kf5 48. Ra8 Kxf4 49. Rxa5 Rg3+ 50. Kf2 Rg4 51. Ra6 Kf5 52. h5 Kf6 53. Ke3 Rg5 54. h6 gxh6 55. Kf4 h5 56. Rxe6+ Kxe6 57. Kxg5 Kf7 58. Kh4 Kg8 59. Kg5 Kh8 60. Kf4 Kg8 61. Kf5 Kh8 62. Ke5 Kg8 63. Kf5 Kh8 64. Ke5 Kg8 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 14)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "41"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill14"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Threefold Repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 h5 12. Nxc6 bxc6 13. Bg5 c5 14. e5 Nh7 15. exd6 Nxg5 16. dxe7 Qxe7 17. Qxd7 Qe5 18. Qd6 c4 19. Qxe5 Bxe5 20. Ba4 Rc5 21. Rd5 Rxd5 22. Nxd5 Ne6 23. Bb5 Rb8 24. a4 a6 25. Bxc4 Bxb2+ 26. Kd2 Nc5 27. a5 Be5 28. f4 Bd6 29. Kc3 Kg7 30. Ra1 Re8 31. Rb1 Ne4+ 32. Kd3 Nc5+ 33. Kc3 h4 34. g3 hxg3 35. hxg3 Ne4+ 36. Kd3 g5 37. Rb6 Nc5+ 38. Kd2 Ne4+ 39. Kd1 Ba3 40. fxg5 Nf2+ 41. Kd2 Ne4+ 42. Kd3 Nc5+ 43. Kc3 Na4+ 44. Kb3 Nxb6 45. axb6 Bc5 46. b7 Ba7 47. Bxa6 Kg6 48. c4 Kxg5 49. Ka4 Re1 50. Bb5 Ra1+ 51. Kb3 Bb8 52. c5 Kf5 53. c6 Rb1+ 54. Ka4 Rc1 55. g4+ Ke5 56. c7 Rxc7 57. Nxc7 Bxc7 58. Kb4 Kd6 59. Ba4 Ke7 60. Bb3 f6 61. Kb5 Kd6 62. Ka6 f5 63. gxf5 Ke5 64. Bc2 Bb8 65. Kb6 Kf6 66. Kc6 Ke7 67. Bb3 Bg3 68. Kb5 Bh2 69. Bg8 Bg3 70. Kb6 Kf6 71. Bh7 Bb8 72. Bg6 Ke7 73. Ka6 Kf6 74. Ka5 Kg5 75. Kb5 Kf6 76. Kb6 Ke7 77. Ka6 Kf6 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 14)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "42"]
+[White "Stockfish-Skill14"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1/2-1/2"]
+[Opening "Sicilian: Yugoslav Dragon"]
+[ECO "B75"]
+[Termination "Move Limit Adjudication (150 moves)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. O-O-O d5 10. exd5 Nxd5 11. Bf2 Nxc3 12. Qxc3 Qb6 13. Be3 Rd8 14. Nxc6 Rxd1+ 15. Kxd1 bxc6 16. Bxb6 Bxc3 17. Bc5 Bxb2 18. Bd3 Bf6 19. Kd2 Rb8 20. Bxa7 Ra8 21. Rb1 Rxa7 22. Rb8 Bg5+ 23. Ke2 Rxa2 24. h3 Bf4 25. Rxc8+ Kg7 26. Kf2 Ra1 27. g3 Be5 28. Rxc6 Bd4+ 29. Kg2 Rg1+ 30. Kh2 Rd1 31. h4 Rg1 32. g4 e6 33. g5 h6 34. h5 gxh5 35. gxh6+ Kxh6 36. Rc4 Be3 37. Kh3 Kg5 38. Rc7 Kf6 39. Kh2 Kg7 40. Rd7 Rg5 41. Kh3 Kf6 42. Rd8 Bf2 43. Be4 Rg1 44. Rh8 Ke5 45. Rxh5+ f5 46. Kh2 Kf4 47. Bc6 Rc1 48. Bb7 Rxc2 49. Kg2 Bd4+ 50. Kf1 Rf2+ 51. Ke1 Ke3 52. Rh6 e5 53. Rh7 Bc3+ 54. Kd1 Rd2+ 55. Kc1 Bb4 56. Rc7 Ba3+ 57. Kb1 Rb2+ 58. Ka1 Rb5 59. Bc8 Bb2+ 60. Ka2 f4 61. Rb7 Rc5 62. Rb3+ Bc3 63. Bb7 Ke2 64. Be4 Rc4 65. Bb7 Ra4+ 66. Ra3 Rb4 67. Ba6+ Kd2 68. Rb3 Rd4 69. Rb6 Ra4+ 70. Kb3 Ra1 71. Rh6 Bd4 72. Bc4 Rb1+ 73. Ka4 Ke3 74. Bd5 Rb2 75. Rh7 Bc3 76. Ka3 Rb5 77. Be4 Rb4 78. Ba8 Kd3 79. Rc7 Kd2 80. Rb7 Rc4 81. Kb3 Rc5 82. Ra7 Ke3 83. Ra4 Bd4 84. Ra2 Rc1 85. Kb4 Bc5+ 86. Kb5 Be7 87. Rb2 Rc5+ 88. Kb6 Rc1 89. Kb5 Rc8 90. Rb3+ Ke2 91. Bb7 Rd8 92. Rb2+ Ke3 93. Rb3+ Kf2 94. Kc6 Ke2 95. Kc7 Rd4 96. Rb2+ Kf1 97. Kb6 Rb4+ 98. Rxb4 Bxb4 99. Be4 Kf2 100. Bb7 Be7 101. Be4 Ke3 102. Bc6 Kd4 103. Ba8 Bd8+ 104. Ka7 Kc5 105. Be4 Bb6+ 106. Ka6 Bc7 107. Bb1 Bd6 108. Bh7 Kd5 109. Ka5 Kc6 110. Bb1 Kc5 111. Ka6 Kd4 112. Be4 Be7 113. Bb1 Ba3 114. Bh7 Ke3 115. Be4 Be7 116. Ka5 Kf2 117. Ka6 Bb4 118. Bc6 Ba3 119. Kb6 Kg2 120. Be4 Bb2 121. Ka5 Bc3+ 122. Ka4 Bd4 123. Kb4 Ba1 124. Kc5 Kg3 125. Kc4 Bd4 126. Ba8 Bb6 127. Bb7 Kh3 128. Kd3 Kg2 129. Bd5 Bd4 130. Ke4 Bb2 131. Bc6 Bd4 132. Ba8 Ba1 133. Bb7 Bb2 134. Bc6 Kh1 135. Bd5 Bd4 136. Kf5 Kg2 137. Kg5 Kf2 138. Kg6 Ke3 139. Be4 Kf2 140. Kf5 Kg1 141. Bc6 Bf2 142. Kg5 Be1 143. Kf5 e4 144. Bxe4 Bd2 145. Bc6 Kg2 146. Be4 Kg3 147. Bd5 Be3 148. Be4 Ba7 149. Bc6 Be3 150. Ke5 Kg2 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 14)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "43"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill14"]
+[Result "0-1"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Stockfish-Skill14 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Nh5 14. Ng3 Nxg3 15. hxg3 Qc7 16. Qh2 h6 17. gxh6 g6 18. Kb1 a5 19. Bh3 Bxh3 20. Qxh3 Kh7 21. Nc1 Rfc8 22. Qg2 a4 23. Qd2 Nf6 24. g4 d5 25. exd5 a3 26. Qe2 axb2 27. Kxb2 Qd6 28. Bg5 Ra7 29. Rhe1 e4 30. f4 b3 31. cxb3 Rac7 32. Kb1 Nxd5 33. Qb2 f6 34. Rd2 e3 35. Rdd1 Qe6 36. Rd3 Bb4 37. Rf1 Qe4 38. Qd4 e2 39. Nxe2 Qxe2 40. f5 Qxf1+ 41. Rd1 Nc3+ 42. Ka1 Qxd1+ 43. Qxd1 Nxd1 44. a3 fxg5 45. fxg6+ Kg8 46. h7+ Kg7 47. h8=Q+ Rxh8 48. Kb1 Rh2 49. a4 Nc3+ 50. Ka1 Rd7 51. a5 Rd1# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 14)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "44"]
+[White "Stockfish-Skill14"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1-0"]
+[Opening "Sicilian: Najdorf English"]
+[ECO "B90"]
+[Termination "Checkmate (Stockfish-Skill14 Won)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. a3 b5 11. a4 b4 12. Nd5 Bxd5 13. exd5 Nbd7 14. a5 Qc7 15. O-O-O Rfc8 16. Kb1 e4 17. h4 Qb7 18. h5 h6 19. Bg1 Ne5 20. Rh3 Nc4 21. Qd4 Qb5 22. Rh4 Rc7 23. Rxe4 Rac8 24. Ree1 Bf8 25. g4 Qa4 26. Bd3 Kh8 27. Bf5 Rb8 28. Qd3 Kg8 29. Bb6 Nxb6 30. axb6 Rxb6 31. f4 Rb8 32. Qf3 Kh8 33. Bd3 Qd7 34. Bf5 Qd8 35. g5 hxg5 36. fxg5 Nd7 37. Bd3 Qxg5 38. Qxf7 Qf6 39. Qg6 Qxg6 40. hxg6 Ne5 41. Rh1+ Kg8 42. Rh7 Be7 43. Bf5 Bd8 44. Be6+ Kf8 45. Rf1+ Ke8 46. Rh8+ Ke7 47. Rh7 a5 48. Rxg7+ Ke8 49. Rg8+ Ke7 50. Rf7+ Nxf7 51. gxf7 Kf6 52. f8=Q+ Rf7 53. Qxf7+ Ke5 54. Qf5# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 14)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "45"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill14"]
+[Result "1/2-1/2"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Threefold Repetition"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 f5 9. exf6 Rxf6 10. Bg5 Rf7 11. Qh5 h6 12. Bxe7 Qxe7 13. Qg6 Kf8 14. Qh7 Qf6 15. Qh8+ Ke7 16. Qxc8 Qxf2+ 17. Kd1 c4 18. Bg6 Qf1+ 19. Kd2 Qf4+ 20. Ke1 Nd7 21. Qxa8 Qf1+ 22. Kd2 Qf4+ 23. Ke2 Rf8 24. Qxb7 Qg4+ 25. Kd2 Qg5+ 26. Ke1 Qxg2 27. Qb4+ Kd8 28. Qa5+ Ke7 29. Qb4+ Kd8 30. Qa5+ Kc8 31. Qa6+ Kc7 32. Bd3 cxd3 33. Qxd3 Qf2+ 34. Kd1 Qf1+ 35. Kd2 Qxa1 36. Qg3+ Kd8 37. Qe1 Rf1 38. Qxa1 Rxa1 39. Ke2 Rc1 40. Kd2 Ra1 41. c4 dxc4 42. Kc3 Nb6 43. Kb4 g5 44. h3 Kd7 45. Kc5 c3 46. a4 Nd5 47. Kb5 Kc7 48. a5 Kd6 49. Kc4 Rc1 50. Kb5 Ra1 51. Kc4 Rf1 52. Kd3 Re1 53. Kc4 Rc1 54. Kd3 Re1 55. Kc4 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 14)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "46"]
+[White "Stockfish-Skill14"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1-0"]
+[Opening "French: Winawer Poisoned"]
+[ECO "C18"]
+[Termination "Checkmate (Stockfish-Skill14 Won)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 O-O 8. Bd3 Nbc6 9. Qh5 g6 10. Qh3 cxd4 11. cxd4 Nxd4 12. Bg5 Qc7 13. Kf1 Qc3 14. Re1 Re8 15. g4 Nxc2 16. Rd1 Qb3 17. Rc1 Nd4 18. Bf6 Qxa3 19. Rc7 b6 20. Kg2 Qb4 21. Rxe7 Qxe7 22. Bxe7 Rxe7 23. Qe3 Nb3 24. Qg5 Re8 25. Bb1 Bb7 26. f3 d4 27. Nh3 d3 28. Qh6 Nd4 29. Ng5 Bxf3+ 30. Kg1 Ne2+ 31. Kf2 d2 32. Rd1 Re7 33. Qxh7+ Kf8 34. Qh8# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 14)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "47"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill14"]
+[Result "0-1"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Checkmate (Stockfish-Skill14 Won)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Nc3 Nf5 9. Na4 Qa5+ 10. Bd2 Qd8 11. Bc3 a6 12. Bd3 h6 13. O-O b5 14. Bxf5 exf5 15. Nc5 Be7 16. a3 O-O 17. Qe2 Re8 18. b4 Qc7 19. a4 bxa4 20. Rxa4 Bxc5 21. dxc5 Bb7 22. Qb2 Re6 23. Rfa1 Rae8 24. R4a3 d4 25. Bxd4 Na7 26. Nh4 f4 27. Rd3 Nb5 28. Rdd1 Qd8 29. g3 Qd5 30. f3 g5 31. c6 Ba8 32. Ng2 fxg3 33. hxg3 Qxf3 34. c7 Qxg3 35. Qf2 Qg4 36. Rd3 Bxg2 37. Qxg2 Qxg2+ 38. Kxg2 Nxc7 39. Kf3 Rd8 40. Raa3 Kg7 41. Bb2 Rd5 42. Ke4 Rb5 43. Bc3 Ne8 44. Kf3 Rb8 45. Kg2 Kg6 46. Rd7 Rc8 47. Rd5 h5 48. Rc5 Rd8 49. Be1 Rd1 50. Bf2 Rb1 51. Ra4 h4 52. Rca5 Nc7 53. Rc5 Re7 54. Rc6+ Ne6 55. Bc5 Rb2+ 56. Kh1 Rb1+ 57. Kg2 Rc7 58. Rd6 g4 59. Rdxa6 Rb2+ 60. Kh1 Kf5 61. Ra1 g3 62. Ra8 Ng5 63. R8a2 Rxa2 64. Rxa2 Kg4 65. Be3 Nf3 66. e6 fxe6 67. Rg2 Rd7 68. Rd2 Kh3 69. Bd4 Nxd2 70. b5 Rxd4 71. Kg1 Re4 72. b6 Re1# 0-1
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 14)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "48"]
+[White "Stockfish-Skill14"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1-0"]
+[Opening "French: Advance"]
+[ECO "C02"]
+[Termination "Checkmate (Stockfish-Skill14 Won)"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 8. Bd3 Bd7 9. O-O Nxd4 10. Nc3 Ndf5 11. Bf4 Be7 12. h3 O-O 13. Qd2 d4 14. Ne4 Bb5 15. Bxb5 Qxb5 16. Rac1 Bb4 17. Qc2 Be7 18. Rfd1 Rad8 19. g4 Nh4 20. Nxh4 Bxh4 21. Qd2 Qd5 22. Re1 Be7 23. Rc7 Rfe8 24. Rxe7 Rxe7 25. Bxh6 Qxe5 26. Bf4 Qd5 27. Bg5 Ree8 28. Nf6+ gxf6 29. Bxf6 Qa5 30. b4 h6 31. Qxh6 d3 32. Qh8# 1-0
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 14)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "49"]
+[White "Mahix-TA_V4 (NNUE)"]
+[Black "Stockfish-Skill14"]
+[Result "1/2-1/2"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Threefold Repetition"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd2 Nd7 7. a3 Qa5 8. Rb1 Bxc3 9. Qxc3 Qxc3+ 10. bxc3 c5 11. Bd6 b6 12. Nh3 dxe4 13. fxe4 Bb7 14. Nf2 cxd4 15. cxd4 Nc8 16. Bg3 Ne7 17. Bb5 Nc6 18. O-O a6 19. Bxc6 Bxc6 20. Bd6 Bb5 21. Rfc1 Rc8 22. Ng4 Bc4 23. Ne3 Rc6 24. Rb4 Be2 25. e5 a5 26. Rb3 f6 27. c4 fxe5 28. dxe5 Kf7 29. Rc2 Bh5 30. Rf2+ Kg8 31. c5 h6 32. cxb6 Nxb6 33. Rc2 Rxc2 34. Nxc2 Nd5 35. Nd4 Kh7 36. Nxe6 Re8 37. Nc5 Kg8 38. Kf2 Rc8 39. e6 Be8 40. Rb7 a4 41. Ke2 Bc6 42. Rf7 Nb6 43. Be5 Bb5+ 44. Nd3 Rc6 45. Rxg7+ Kf8 46. Rg6 Ke7 47. Bf6+ Kxe6 48. Bd4+ Kd5 49. Rxc6 Kxc6 50. Bxb6 Kxb6 51. Ke3 Kc6 52. Kd4 Kd6 53. Nc5 Bc6 54. g3 Be8 55. g4 Ke7 56. Ke5 Kf7 57. h3 Kg6 58. Ne6 Bc6 59. h4 Bb5 60. Nf4+ Kf7 61. Ng2 Kg7 62. Ne3 Bd7 63. Kf4 Kg6 64. h5+ Kh7 65. Nf5 Bb5 66. Ke4 Bc4 67. Ke5 Bf7 68. Ne3 Bb3 69. Nd5 Kg7 70. Ne7 Bd1 71. Kf4 Kh8 72. Nd5 Kh7 73. Ne3 Be2 74. Ke4 Kg8 75. Kf4 Kh8 76. Nd5 Bd1 77. Kf5 Kh7 78. Ke5 Bb3 79. Nc3 Kg7 80. Kf5 Bc2+ 81. Kf4 Kf6 82. Nd5+ Kg7 83. Ne3 Bd3 84. Nf5+ Kh7 85. Nd4 Bb1 86. Ke5 Kh8 87. Kd6 Kg7 88. Ke5 Kh7 89. Kd6 Ba2 90. Ke7 Bb1 91. Kf6 Bd3 92. Ke7 Kg7 93. Ne6+ Kh8 94. Nf4 Bb5 95. Kf6 Bc6 96. Ng6+ Kh7 97. Nf8+ Kg8 98. Ne6 Kh7 99. g5 hxg5 100. Kxg5 Be4 101. Nf8+ Kg7 102. Ne6+ Kg8 103. Kf6 Bb1 104. Ng5 Bc2 105. h6 Bb1 106. Ke5 Bd3 107. Kd4 Bc2 108. Kd5 Bb3+ 109. Kc5 Ba2 110. Kb4 Bb3 111. Kb5 Kh8 112. Kc5 Kg8 113. Kb5 Bd1 114. Ka5 Bc2 115. Kb4 Kh8 116. Kc3 Bd1 117. Kd4 Bb3 118. Kc3 Kg8 119. Kb4 Kh8 120. Kc5 Bc2 121. Kc6 Bf5 122. Kd6 Bg6 123. Ke5 Bd3 124. Kd4 Bf5 125. Kc3 Bb1 126. Kb4 Bc2 127. Kc5 Bd3 128. Kd4 Be2 129. Ke5 Bd3 1/2-1/2
+
+[Event "Mahix-TA_V4 vs Stockfish Ladder (Skill 14)"]
+[Site "Local Parallel Benchmark Cluster"]
+[Date "2026.11.10"]
+[Round "50"]
+[White "Stockfish-Skill14"]
+[Black "Mahix-TA_V4 (NNUE)"]
+[Result "1-0"]
+[Opening "Caro-Kann: Fantasy"]
+[ECO "B12"]
+[Termination "Checkmate (Stockfish-Skill14 Won)"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Ne2 Nd7 7. h4 dxe4 8. fxe4 e5 9. dxe5 Ng6 10. e6 fxe6 11. Bd6 Qb6 12. Qd2 Bxd6 13. Qxd6 Nde5 14. h5 Qxb2 15. Rb1 Qxc2 16. Rd1 Nf7 17. Qg3 Ne7 18. Rd2 Nf5 19. Qc7 Qxd2+ 20. Kxd2 N5h6 21. Nd4 O-O 22. Kc1 e5 23. Nf3 Be6 24. Qe7 Rfe8 25. Qh4 b5 26. Nd1 Rf8 27. Kb1 Rae8 28. Ka1 Bc8 29. Ne3 Nd6 30. Qe1 Nxe4 31. Bd3 Nc5 32. Bc2 e4 33. Nd4 Nd3 34. Qa5 a6 35. Nxc6 Bd7 36. Nd4 Bc8 37. Qd2 Re5 38. Bxd3 exd3 39. Nf3 Ree8 40. Qxd3 Rd8 41. Qb1 Nf7 42. Rc1 Rfe8 43. Nc2 Bg4 44. Qb3 Bxh5 45. Ncd4 Rd7 46. Qb4 Bg6 47. Re1 Rxe1+ 48. Qxe1 Nd8 49. Qe5 b4 50. Nf5 Kf8 51. Qc5+ Kg8 52. Ng5 Rd1+ 53. Kb2 Bxf5 54. Qxf5 g6 55. Qe4 Rd2+ 56. Kb1 Rf2 57. Qd5+ Nf7 58. Ne6 Rf1+ 59. Kc2 b3+ 60. Kxb3 Nh8 61. Qd7 Rb1+ 62. Ka4 Rb4+ 63. Ka3 Ra4+ 64. Kb2 Rb4+ 65. Ka1 Rb1+ 66. Kxb1 a5 67. Qe8# 1-0
+

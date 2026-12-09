@@ -40,7 +40,7 @@
         "peak_latency_ms": 226.0999999998603
       },
       "elapsed_seconds": 696.5914335999987,
-      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_d_see_on_vs_see_off.pgn"
+      "pgn_file": "experiments/E018_release_candidate_certification/pgn/matchup_d_see_on_vs_see_off.pgn"
     },
     "tactical_adaptive": {
       "policy": "tactical_adaptive",
@@ -72,7 +72,7 @@
         "overshoots_250": 0,
         "peak_latency_ms": 183.75039999955334
       },
-      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_tactical_adaptive_see_on_vs_see_off.pgn"
+      "pgn_file": "experiments/E018_release_candidate_certification/pgn/matchup_tactical_adaptive_see_on_vs_see_off.pgn"
     },
     "egs": {
       "policy": "egs",
@@ -104,7 +104,7 @@
         "overshoots_250": 0,
         "peak_latency_ms": 183.25539998477325
       },
-      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_egs_see_on_vs_see_off.pgn"
+      "pgn_file": "experiments/E018_release_candidate_certification/pgn/matchup_egs_see_on_vs_see_off.pgn"
     }
   }
 }

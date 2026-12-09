@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Tactical Verifier for EvilTwin (Mahix).
 A lightweight, exact tactical falsification engine that calculates

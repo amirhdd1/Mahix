@@ -11,6 +11,7 @@ venv/
 # Native build outputs & temporary backups
 mahix_uci.exe
 native/mahix_uci.exe
+native/*.dll
 native/*.old.dll
 native/*.old.exe
 native/mahix_m18_core_*.dll
@@ -25,11 +26,18 @@ tools/fastchess/
 tools/stockfish/
 tools/stockfish.zip
 
-# Large datasets, opening books & archives
+# Large datasets, opening books, models & archives
 *.zip
+*.tar.gz
 *.parquet
-data/openings/UHO*.epd
+models/*.bin
+dist/*_manifest.json
+data/openings/*.epd
 data/selfplay/
+
+# Local private infrastructure config & release staging
+configs/local_infra.json
+releases/
 
 # Runtime logs, fastchess state & scratch directories
 logs/

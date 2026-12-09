@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 training/build_1m_dataset.py — Pipeline to build the 1M+ Position Training Corpus for NNUE v3.
 Merges existing 125k Depth-16 labeled positions with 125k fresh tournament positions labeled

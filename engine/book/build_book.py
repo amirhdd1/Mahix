@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Compiles standard Polyglot opening book (master_book.bin) for Mahix.
 Extracts classical master lines across all major ECO branches (A00-E99).

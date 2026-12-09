@@ -1,9 +1,12 @@
+// Copyright (C) 2026 Amirhossein Haddadi
+// SPDX-License-Identifier: GPL-3.0-only
+
 #pragma once
 
 #include "position.h"
 #include <string>
 #include <memory>
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(MAHIX_UWP)
 #include <windows.h>
 #else
 using HMODULE = void*;

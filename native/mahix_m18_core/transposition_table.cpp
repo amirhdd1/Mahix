@@ -1,8 +1,30 @@
+// Copyright (C) 2026 Amirhossein Haddadi
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "transposition_table.h"
 #include <algorithm>
+#include <atomic>
+#if defined(__x86_64__) || defined(_M_X64) || defined(__i386__)
 #include <immintrin.h>
+#endif
 
 namespace mahix {
+
+static inline uint64_t tt_load_relaxed(const uint64_t* ptr) {
+#ifdef _MSC_VER
+    return std::atomic_ref<uint64_t>(*const_cast<uint64_t*>(ptr)).load(std::memory_order_relaxed);
+#else
+    return __atomic_load_n(ptr, __ATOMIC_RELAXED);
+#endif
+}
+
+static inline void tt_store_relaxed(uint64_t* ptr, uint64_t val) {
+#ifdef _MSC_VER
+    std::atomic_ref<uint64_t>(*ptr).store(val, std::memory_order_relaxed);
+#else
+    __atomic_store_n(ptr, val, __ATOMIC_RELAXED);
+#endif
+}
 
 static inline uint64_t pack_tt_data(int16_t score, int16_t static_eval, uint8_t depth, uint8_t flag, uint8_t gen, Move best_move, bool tt_pv) {
     uint64_t m  = static_cast<uint64_t>(best_move.data & 0xFFFFU);
@@ -49,9 +71,17 @@ void TranspositionTable::new_search() {
 }
 
 void TranspositionTable::prefetch(uint64_t key) const {
+#if defined(__x86_64__) || defined(_M_X64) || defined(__i386__)
     if (!m_clusters.empty()) {
         _mm_prefetch(reinterpret_cast<const char*>(&m_clusters[key & m_mask]), _MM_HINT_T0);
     }
+#elif defined(__GNUC__) || defined(__clang__)
+    if (!m_clusters.empty()) {
+        __builtin_prefetch(&m_clusters[key & m_mask], 0, 3);
+    }
+#else
+    (void)key;
+#endif
 }
 
 void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score, Move best_move, int ply, bool is_pv, int static_eval) {
@@ -68,8 +98,8 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
     // 1. Check for same-key hit or empty slot in the 4-way cache-line cluster
     for (int i = 0; i < 4; ++i) {
         TTSlot& slot = cluster.slots[i];
-        uint64_t old_kd = __atomic_load_n(&slot.key_xor_data, __ATOMIC_RELAXED);
-        uint64_t old_d  = __atomic_load_n(&slot.data, __ATOMIC_RELAXED);
+        uint64_t old_kd = tt_load_relaxed(&slot.key_xor_data);
+        uint64_t old_d  = tt_load_relaxed(&slot.data);
 
         if (old_d == 0) {
             uint64_t new_d = pack_tt_data(
@@ -81,8 +111,8 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
                 best_move,
                 is_pv
             );
-            __atomic_store_n(&slot.key_xor_data, key ^ new_d, __ATOMIC_RELAXED);
-            __atomic_store_n(&slot.data, new_d, __ATOMIC_RELAXED);
+            tt_store_relaxed(&slot.key_xor_data, key ^ new_d);
+            tt_store_relaxed(&slot.data, new_d);
             return;
         }
 
@@ -116,8 +146,8 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
                     move_to_store,
                     is_pv || old_pv
                 );
-                __atomic_store_n(&slot.key_xor_data, key ^ new_d, __ATOMIC_RELAXED);
-                __atomic_store_n(&slot.data, new_d, __ATOMIC_RELAXED);
+                tt_store_relaxed(&slot.key_xor_data, key ^ new_d);
+                tt_store_relaxed(&slot.data, new_d);
             }
             return;
         }
@@ -127,7 +157,7 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
     int victim_idx = 0;
     int min_pri = 1000000;
     for (int i = 0; i < 4; ++i) {
-        uint64_t d = __atomic_load_n(&cluster.slots[i].data, __ATOMIC_RELAXED);
+        uint64_t d = tt_load_relaxed(&cluster.slots[i].data);
         int s_depth = static_cast<int>((d >> 48) & 0x7FULL);
         uint8_t s_flag = static_cast<uint8_t>((d >> 55) & 0x3ULL);
         bool s_pv      = ((d >> 57) & 1ULL) != 0;
@@ -152,8 +182,8 @@ void TranspositionTable::store(uint64_t key, int depth, uint8_t flag, int score,
         best_move,
         is_pv
     );
-    __atomic_store_n(&victim.key_xor_data, key ^ new_d, __ATOMIC_RELAXED);
-    __atomic_store_n(&victim.data, new_d, __ATOMIC_RELAXED);
+    tt_store_relaxed(&victim.key_xor_data, key ^ new_d);
+    tt_store_relaxed(&victim.data, new_d);
 }
 
 bool TranspositionTable::probe_entry(uint64_t key, TTEntry& out_entry, int& out_restored_score, int ply) {
@@ -163,8 +193,8 @@ bool TranspositionTable::probe_entry(uint64_t key, TTEntry& out_entry, int& out_
     const TTCluster& cluster = m_clusters[key & m_mask];
 
     for (int i = 0; i < 4; ++i) {
-        uint64_t kd = __atomic_load_n(&cluster.slots[i].key_xor_data, __ATOMIC_RELAXED);
-        uint64_t d  = __atomic_load_n(&cluster.slots[i].data, __ATOMIC_RELAXED);
+        uint64_t kd = tt_load_relaxed(&cluster.slots[i].key_xor_data);
+        uint64_t d  = tt_load_relaxed(&cluster.slots[i].data);
 
         if (d != 0 && (kd ^ d) == key) {
             unpack_tt_data(key, d, out_entry);
@@ -209,8 +239,8 @@ bool TranspositionTable::probe(uint64_t key, int depth, int alpha, int beta, int
 bool TranspositionTable::get_best_move(uint64_t key, Move& out_move) {
     const TTCluster& cluster = m_clusters[key & m_mask];
     for (int i = 0; i < 4; ++i) {
-        uint64_t kd = __atomic_load_n(&cluster.slots[i].key_xor_data, __ATOMIC_RELAXED);
-        uint64_t d  = __atomic_load_n(&cluster.slots[i].data, __ATOMIC_RELAXED);
+        uint64_t kd = tt_load_relaxed(&cluster.slots[i].key_xor_data);
+        uint64_t d  = tt_load_relaxed(&cluster.slots[i].data);
         if (d != 0 && (kd ^ d) == key) {
             Move m;
             m.data = static_cast<uint32_t>(d & 0xFFFFULL);
@@ -229,7 +259,7 @@ int TranspositionTable::hashfull() const {
     int used = 0;
     for (size_t i = 0; i < sample_clusters; ++i) {
         for (int s = 0; s < 4; ++s) {
-            uint64_t d = __atomic_load_n(&m_clusters[i].slots[s].data, __ATOMIC_RELAXED);
+            uint64_t d = tt_load_relaxed(&m_clusters[i].slots[s].data);
             if (d != 0 && static_cast<uint8_t>((d >> 58) & 0x3FULL) == m_generation) {
                 used++;
             }

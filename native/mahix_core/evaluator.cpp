@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Amirhossein Haddadi
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "evaluator.h"
 #include <cmath>
 #include <iostream>
@@ -13,14 +16,13 @@ inline float win_prob_to_cp(float p) {
 
 Evaluator::Evaluator() {
     // Dynamic runtime loading of onnxruntime.dll
-    const char* dll_paths[] = {
-        "onnxruntime.dll",
-        "onnxruntime.dll"
-    };
-
-    for (const char* p : dll_paths) {
-        m_hMod = LoadLibraryA(p);
-        if (m_hMod) break;
+    char env_dll_path[MAX_PATH] = {0};
+    DWORD env_len = GetEnvironmentVariableA("MAHIX_ONNXRUNTIME_DLL", env_dll_path, MAX_PATH);
+    if (env_len > 0 && env_len < MAX_PATH) {
+        m_hMod = LoadLibraryA(env_dll_path);
+    }
+    if (!m_hMod) {
+        m_hMod = LoadLibraryA("onnxruntime.dll");
     }
 
     if (!m_hMod) {

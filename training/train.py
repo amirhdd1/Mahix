@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Training loop for EvilTwin (Mahix) Value Networks.
 """

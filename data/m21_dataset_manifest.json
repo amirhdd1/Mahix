@@ -6,8 +6,8 @@
   "test_positions": 10017,
   "unique_games": 1308,
   "teacher": "Stockfish 19 Depth 16 + Syzygy 5-man",
-  "train_file": "data\\m21_train.parquet",
-  "val_file": "data\\m21_val.parquet",
-  "test_file": "data\\m21_test.parquet",
+  "train_file": "data/m21_train.parquet",
+  "val_file": "data/m21_val.parquet",
+  "test_file": "data/m21_test.parquet",
   "timestamp": "2026-10-12 11:52:34"
 }

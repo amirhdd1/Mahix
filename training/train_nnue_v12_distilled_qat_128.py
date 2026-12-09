@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 training/train_nnue_v12_distilled_qat_128.py — Option 1: Teacher-Student Knowledge Distillation + QAT NNUE v12 (k=128)
 

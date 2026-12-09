@@ -1,24 +1,22 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Split `data/selfplay/gen5_vps.jsonl` into `data/selfplay/gen5_vps_tactical.jsonl` (w=1.00)
 and `data/selfplay/gen5_vps_diversity.jsonl` (w=0.75) by matching exact chunk boundaries
 (unique `chunk_start_ms` prefix in the `"game":"<ms>-<id>"` field) against the sync logs.
 """
+import argparse
 import re
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-LOG_PATHS = [
-    Path(r"logs\task-4781.log"),
-    Path(r"logs\task-4817.log"),
-    Path(r"logs\task-4874.log"),
-]
 
 
-def parse_appended_chunks() -> list[tuple[str, str, float]]:
+def parse_appended_chunks(log_paths: list[Path]) -> list[tuple[str, str, float]]:
     appended = []
     current_pull = None
-    for lp in LOG_PATHS:
+    for lp in log_paths:
         if not lp.exists():
             continue
         for line in lp.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -41,7 +39,16 @@ def parse_appended_chunks() -> list[tuple[str, str, float]]:
 
 
 def main() -> None:
-    appended = parse_appended_chunks()
+    parser = argparse.ArgumentParser(description="Split gen5_vps.jsonl into tactical and diversity subsets using sync logs.")
+    parser.add_argument(
+        "--logs",
+        nargs="+",
+        type=Path,
+        required=True,
+        help="Paths to sync task log files containing chunk pull/merge records",
+    )
+    args = parser.parse_args()
+    appended = parse_appended_chunks(args.logs)
     print(f"Parsed {len(appended)} appended chunks from sync logs.")
 
     src_path = PROJECT_ROOT / "data" / "selfplay" / "gen5_vps.jsonl"

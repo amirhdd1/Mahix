@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Amirhossein Haddadi
+// SPDX-License-Identifier: GPL-3.0-only
+
 #pragma once
 
 #include "types.h"
@@ -8,7 +11,29 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+#if defined(__x86_64__) || defined(_M_X64) || defined(__i386__)
 #include <immintrin.h>
+#endif
+#ifdef __wasm_simd128__
+#include <wasm_simd128.h>
+#endif
+#ifdef _MSC_VER
+#include <intrin.h>
+#endif
+
+#if defined(__GNUC__) || defined(__clang__)
+#define MAHIX_HOT __attribute__((hot))
+#define MAHIX_FORCE_INLINE __attribute__((always_inline))
+#define MAHIX_HOT_INLINE __attribute__((hot, always_inline))
+#elif defined(_MSC_VER)
+#define MAHIX_HOT
+#define MAHIX_FORCE_INLINE __forceinline
+#define MAHIX_HOT_INLINE __forceinline
+#else
+#define MAHIX_HOT
+#define MAHIX_FORCE_INLINE
+#define MAHIX_HOT_INLINE
+#endif
 
 namespace mahix {
 
@@ -207,18 +232,25 @@ private:
     }
 
     template <size_t K>
+    MAHIX_HOT
     static void refresh_side_finny_impl(const Position& pos, Accumulator& acc, Color side, FinnyTable& finny);
     template <size_t K>
+    MAHIX_HOT
     static void apply_lazy_move_impl(Accumulator& next, const Accumulator& curr, Move m, Piece moving, Piece captured);
     template <size_t K>
+    MAHIX_HOT
     static void apply_lazy_move_side_impl(Accumulator& next, const Accumulator& curr, Color side, Move m, Piece moving, Piece captured);
     template <size_t K, bool HasPsqtSkip, bool HasHidden2, bool IsMnn8>
+    MAHIX_HOT
     static int evaluate_screlu_impl(const Accumulator& acc, Color turn, int piece_count);
     template <bool HasPsqtSkip, bool HasHidden2, bool IsMnn8, bool UseSCReLU>
-    static int evaluate_dense_head_impl(const int32_t* h32, const uint8_t* nz_idx, size_t nnz, size_t pb, const int32_t* psqt_lanes);
+    MAHIX_HOT_INLINE
+    static inline int evaluate_dense_head_impl(const int32_t* h32, const uint8_t* nz_idx, size_t nnz, size_t pb, const int32_t* psqt_lanes);
     template <size_t K>
+    MAHIX_HOT
     static int evaluate_wide_screlu_impl(const Accumulator& acc, Color turn, int piece_count);
     template <size_t K>
+    MAHIX_HOT
     static int evaluate_pairwise_impl(const Accumulator& acc, Color turn, int piece_count);
 };
 

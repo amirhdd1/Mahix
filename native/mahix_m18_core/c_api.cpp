@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Amirhossein Haddadi
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "c_api.h"
 #include "position.h"
 #include "evaluator.h"

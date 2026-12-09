@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Board Encoder for EvilTwin (Mahix).
 Converts chess.Board or FEN into PyTorch tensors for neural networks.

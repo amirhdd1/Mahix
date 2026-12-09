@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 deploy_and_sync_vps.py — Deploy resource-capped Gen-4 worker (`mahix_nnue_scratch_gen3.bin` + MNN8/rescore)
-to Linux VPS nodes (`YOUR_VPS_IP` and `YOUR_SINGLE_CORE_VPS_IP`), coordinate distributed depth-7 re-scoring
+to Linux VPS nodes (configured via `configs/local_infra.json` or `--host`), coordinate distributed depth-7 re-scoring
 of `data/selfplay/gen2.jsonl` -> `data/selfplay/gen2_rescored_by_gen3.jsonl`, and continuously pull + delete
 completed `gen4_vps_*.jsonl` self-play chunks so VPS disk usage stays ~0 MB.
 
@@ -30,6 +32,10 @@ import time
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from infra_config import get_primary_vps, is_primary_vps, is_single_core_host  # noqa: E402
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 if hasattr(sys.stderr, "reconfigure"):
@@ -207,7 +213,7 @@ def download_tar_batch_paced(host: str, remote_paths: list[str]) -> dict[str, by
     """Archive a batch of remote chunks in-memory (.tar.gz) and stream MTU-safe 1 KB slices over SSH."""
     if not remote_paths:
         return {}
-    prefix_cmd = "taskset -c 1,2,3 ionice -c 3 nice -n 19" if "YOUR_VPS_IP" in host else "ionice -c 3 nice -n 19"
+    prefix_cmd = "taskset -c 1,2,3 ionice -c 3 nice -n 19" if is_primary_vps(host) else "ionice -c 3 nice -n 19"
     paths_literal = "[" + ",".join(repr(p) for p in remote_paths) + "]"
     remote_py = (
         "import io, os, sys, tarfile, time; "
@@ -310,7 +316,7 @@ def stage_sprt_assets(
                     tar.add(p, arcname=f"models/{p.name}")
         upload_tar_paced(host, bundle_path)
 
-    is_single_core = "YOUR_SINGLE_CORE_VPS_IP" in host
+    is_single_core = is_single_core_host(host)
     cpu_affinity = "0" if is_single_core else "1 2 3"
     concurrency = 1 if is_single_core else 3
     tc_arg = tc_override if tc_override else ("inf nodes=15000" if is_single_core else "8+0.08")
@@ -512,9 +518,10 @@ def drain_all_parallel(hosts: list[str], local_out: Path, gdrive_dir: Path | Non
             f"[VPS Drain] Fetching batch of {len(batch)}/{len(files)} chunks from {host}...",
             flush=True,
         )
-        extracted = None if "YOUR_SINGLE_CORE_VPS_IP" in host else download_tar_batch_paced(host, batch)
+        is_single = is_single_core_host(host)
+        extracted = None if is_single else download_tar_batch_paced(host, batch)
         if extracted is None:
-            if "YOUR_SINGLE_CORE_VPS_IP" not in host:
+            if not is_single:
                 print(
                     f"[VPS Drain] Batch timeout/fail on {host} ({len(batch)} files); falling back to single-file gzip...",
                     flush=True,
@@ -571,7 +578,7 @@ def drain_all_parallel(hosts: list[str], local_out: Path, gdrive_dir: Path | Non
                 print(f"[VPS Drain] Giving up on {host} after 10 consecutive empty/failed batches.", flush=True)
                 done[host] = True
 
-    vps1_hosts = [h for h in hosts if "YOUR_VPS_IP" in h]
+    vps1_hosts = [h for h in hosts if is_primary_vps(h)]
     other_hosts = [h for h in hosts if h not in vps1_hosts]
 
     # Phase 1: Pull 1 fast 3-file batch from VPS 2 (~45s) for immediate proof of life
@@ -721,7 +728,7 @@ class DistributedRescoreCoordinator:
 
         # Check queue depth per host and feed new chunks if needed
         for host in hosts:
-            max_q = 4 if "YOUR_SINGLE_CORE_VPS_IP" in host else 12
+            max_q = 4 if is_single_core_host(host) else 12
             try:
                 res = run_ssh(
                     host,
@@ -773,8 +780,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Deploy and sync resource-capped Mahix Gen-4 & Rescore VPS workers.")
     parser.add_argument(
         "--host",
-        default="root@YOUR_VPS_IP",
-        help="Comma-separated SSH user@host list for VPS nodes",
+        default=get_primary_vps(),
+        help="Comma-separated SSH user@host list for VPS nodes (defaults to vps_primary in configs/local_infra.json)",
     )
     parser.add_argument("--deploy", action="store_true", help="Deploy C++ source, Gen-3 weights, compile, and start worker on VPS")
     parser.add_argument("--code-only", action="store_true", help="Only upload C++ code & worker script (weights/book already on VPS)")
@@ -808,6 +815,10 @@ def main() -> None:
     args = parser.parse_args()
 
     hosts = [h.strip() for h in args.host.split(",") if h.strip()]
+    if not hosts:
+        raise SystemExit(
+            "Error: no VPS host specified. Pass --host user@host or set vps_primary in configs/local_infra.json."
+        )
     local_out = Path(args.out)
     gdrive_dir = Path(args.gdrive_local_dir) if args.gdrive_local_dir else None
     rescorer = (

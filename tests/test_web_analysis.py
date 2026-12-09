@@ -1,6 +1,10 @@
 import json
 import os
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import threading
 import time
 import unittest
@@ -48,16 +52,23 @@ class TestWebAnalysis(unittest.TestCase):
     def test_full_web_flow(self):
         base_url = self.base_url
 
-        # 1. Test GET / includes dual SF + Mahix eval bars & controls
+        # 1. Test GET / includes Mahix eval bar, Coach card at top of sidebar, and NO Stockfish UI
         with urllib.request.urlopen(f"{base_url}/") as resp:
             html = resp.read().decode("utf-8")
             self.assertIn("Mahix Chess Arena", html)
             self.assertIn("arrowOverlay", html)
             self.assertIn("evalContainer", html)
-            self.assertIn("sfEvalContainer", html)
-            self.assertIn("sfEval", html)
-            self.assertIn("evalDeltaBar", html)
-            self.assertIn("showSfArrowCheck", html)
+            self.assertNotIn("sfEvalContainer", html)
+            self.assertNotIn("sfEval", html)
+            self.assertNotIn("evalDeltaBar", html)
+            self.assertNotIn("showSfArrowCheck", html)
+            self.assertIn("coachCard", html)
+            self.assertIn("coachExplainText", html)
+            self.assertIn("coachAutoExplainCheck", html)
+            self.assertIn("onEvalGraphClick", html)
+            self.assertIn("coachSettingsDetails", html)
+            self.assertLess(html.index('id="coachCard"'), html.index('class="card hud-card"'))
+            self.assertLess(html.index('id="coachExplainText"'), html.index('id="coachSettingsDetails"'))
             self.assertIn("pillAnalysis", html)
             self.assertIn("nav-bar", html)
             self.assertIn("dragGhost", html)
@@ -67,19 +78,33 @@ class TestWebAnalysis(unittest.TestCase):
             self.assertIn("hud-card", html)
             self.assertIn("frontier_nnue", html)
             self.assertIn("engineBadge", html)
+            node_bin = shutil.which("node")
+            if node_bin:
+                scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+                self.assertTrue(scripts)
+                with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tmp:
+                    tmp.write(scripts[-1])
+                    tmp_path = tmp.name
+                try:
+                    chk = subprocess.run([node_bin, "--check", tmp_path], capture_output=True, text=True)
+                    self.assertEqual(chk.returncode, 0, f"Served inline JS syntax error: {chk.stderr}")
+                finally:
+                    os.remove(tmp_path)
 
-        # 2. Verify GET /api/state exposes both Mahix 2.0 and Stockfish 19 telemetry
+        # 2. Verify GET /api/state exposes Mahix 2.0 telemetry and NO Stockfish fields
         st = self._get_state()
         self.assertIn("fen", st)
         self.assertEqual(st["game_mode"], "analysis")
         self.assertIn("telemetry", st)
-        self.assertIn("sf_telemetry", st)
-        self.assertTrue(st["sf_available"])
-        self.assertTrue(st["sf_enabled"])
+        self.assertNotIn("sf_telemetry", st)
+        self.assertNotIn("sf_available", st)
+        self.assertNotIn("sf_enabled", st)
+        self.assertNotIn("eval_diff", st)
+        self.assertIn(f'const CLIENT_UI_VERSION = "{st["ui_version"]}";', html)
         self.assertIn("Gen-", st.get("model_label", ""))
 
-        # Wait up to 3.0s for BOTH Mahix 2.0 and Stockfish 19 to reach depth >= 1
-        both_ready = False
+        # Wait up to 3.5s for Mahix 2.0 to reach depth >= 1
+        mahix_ready = False
         start_wait = time.time()
         while time.time() - start_wait < 3.5:
             st = self._get_state()
@@ -88,26 +113,12 @@ class TestWebAnalysis(unittest.TestCase):
                 and st["telemetry"].get("depth", 0) >= 1
                 and bool(st["telemetry"].get("best_move_uci"))
             )
-            s_ok = (
-                st["sf_telemetry"].get("fen") == st["fen"]
-                and st["sf_telemetry"].get("depth", 0) >= 1
-                and bool(st["sf_telemetry"].get("best_move_uci"))
-            )
-            if m_ok and s_ok:
-                both_ready = True
+            if m_ok:
+                mahix_ready = True
                 break
             time.sleep(0.15)
-        self.assertTrue(both_ready, f"Expected both engines to analyze startpos; got telemetry={st.get('telemetry')}, sf={st.get('sf_telemetry')}")
+        self.assertTrue(mahix_ready, f"Expected Mahix to analyze startpos; got telemetry={st.get('telemetry')}")
         self.assertEqual(st["telemetry"].get("continuation_uci"), "")
-        self.assertEqual(st["sf_telemetry"].get("continuation_uci"), "")
-
-        # 3. Test POST /api/toggle_sf off and back on
-        res = self._post("/api/toggle_sf", {})
-        self.assertTrue(res["success"])
-        self.assertFalse(res["sf_enabled"])
-        res = self._post("/api/toggle_sf", {"enabled": True})
-        self.assertTrue(res["success"])
-        self.assertTrue(res["sf_enabled"])
 
         # 4. Test POST /api/move (e2e4 in Analysis mode)
         res = self._post("/api/move", {"from": "e2", "to": "e4"})

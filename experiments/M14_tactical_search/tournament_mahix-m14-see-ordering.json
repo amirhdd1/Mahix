@@ -25,5 +25,5 @@
     "p95_ms": 154.88444001675816
   },
   "elapsed_seconds": 146.63720999998623,
-  "pgn_path": "experiments\\M14_tactical_search\\pgn\\matchup_m14-see-ord_vs_ta-v2.pgn"
+  "pgn_path": "experiments/M14_tactical_search/pgn/matchup_m14-see-ord_vs_ta-v2.pgn"
 }

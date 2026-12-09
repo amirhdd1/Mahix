@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Transposition Table for EvilTwin (Mahix).
 Supports Zobrist hashing, replacement schemes, exact/lower/upper bound flags,

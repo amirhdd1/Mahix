@@ -1,6 +1,8 @@
 # Mahix — Native C++20 MNN7 NNUE Chess Engine
 
-**Mahix** (UCI ID `Mahix 2.0 (MNN7 Native)`) is a hybrid C++20 / Python chess engine combining an AVX2-accelerated **MNN7 4-King-Bucket x 8-Phase-Bucket SCReLU NNUE** and native alpha-beta search core (`mahix_uci.exe` / `mahix_m18_core.dll`) with **native multi-threaded self-play data generation**, **Quantization-Aware Training (QAT)**, and a zero-dependency **Web Chess Arena & Analysis Board** (`play.py`).
+**Mahix** (UCI ID `Mahix 2.0 (MNN7 Native)`) is an independent, from-scratch C++20 / Python chess engine combining an AVX2-accelerated **MNN7 4-King-Bucket x 8-Phase-Bucket SCReLU NNUE** and native alpha-beta search core (`mahix_uci.exe` / `mahix_m18_core.dll`) with **native multi-threaded self-play data generation**, **Quantization-Aware Training (QAT)**, a zero-dependency **Web Chess Arena & Analysis Board** (`play.py`, Bauhaus Light/Dark UI), an **organic white-box Local-LLM Chess Coach** (`coach/`), and an interactive **3D Engine Visualizer** (`visualize_3d.py`).
+
+> **Support Mahix:** Training a from-scratch NNUE engine requires continuous CPU/VPS self-play, GPU training, and SPRT testing compute. See [Support & Donations](#support--donations) if you'd like to help fund future generations.
 
 ---
 
@@ -15,7 +17,7 @@
     - Per-phase skip readout `d2_weight[pb]` (`32 -> 1`) + `d2_bias[pb]`.
     - Per-phase second hidden layer `h2_weight[pb]` (`32 -> 32` SCReLU in transposed AVX2 FMA layout) + `d3_weight[pb]` (`32 -> 1`).
     - Per-phase direct full-precision SCReLU accumulator skip-PSQT head `psqt_skip_weight[pb]` (`512 -> 1`) computed via `_mm256_madd_epi16` over `v^2` with `x65536` `int16` weight quantization.
-  - Automatically loads `models/mahix_nnue_scratch_gen10.bin` by default (with fallback to `models/mahix_nnue_scratch_gen9.bin`, `models/mahix_nnue_scratch_gen8.bin`, `models/mahix_nnue_scratch_gen7.bin`, `models/mahix_nnue_scratch_gen6.bin`, `models/mahix_nnue_scratch_gen5.bin`, `models/mahix_nnue_scratch_gen4.bin`, `models/mahix_nnue_scratch_gen3.bin`, `models/mahix_nnue_scratch_gen2.bin`, `models/mahix_nnue_scratch_gen1.bin`, `models/mahix_nnue_v18_mnn7_frozen_backbone.bin`, or classical evaluation).
+  - Automatically loads `models/mahix_nnue_scratch_gen11_mnn11_k512.bin` by default (`MN11` 4-King-Bucket Pairwise `k=512`, with fallback to `MNN7` / earlier generation `.bin` files or classical evaluation if no NNUE weight file is present; pre-trained weights are distributed via GitHub Releases or trained locally from scratch).
 * **Bitboard Move Generation & Position State (`bitboard.h`, `bitboard.cpp`, `position.cpp`, `zobrist.cpp`)**:
   - Built with `-march=x86-64-v3`, using BMI2 `PEXT` slider lookups on Intel / AMD Zen 3+ and an automatic runtime Fancy Magic-Bitboard fallback on AMD Zen 1/2 (`family <= 0x17`) or when compiled with `-DMAHIX_USE_MAGIC=1`.
   - Incremental Zobrist hashing across board keys, pawn keys, per-color non-pawn keys, and minor/major piece keys (`m_minor_key`, `m_major_key`), with strict Polyglot/FIDE en-passant hashing (XORing the en-passant file only when a legal enemy pawn capture of the EP target square is possible).
@@ -36,17 +38,48 @@
 * **Continual Self-Play RL & Stockfish Teacher Distillation (`training/train_nnue_v12_selfplay_rl.py`, `scripts/distributed_nnue_v12_selfplay_coordinator.py`)**:
   - Distributed self-play data generation, Stockfish teacher labeling, and QAT fine-tuning across generations (`v12`–`v19`).
 
+### Organic Engine-Native Explainability & Local-LLM Coach (`coach/`)
+Unlike conventional chess "LLM wrappers" that pass a bare FEN or generic eval score to a chatbot and invite hallucinated variations, Mahix treats explainability as an **engine-native, white-box synthesis pipeline** built directly on top of its own search core and NNUE internals:
+* **White-Box MN11/MNN7 NNUE Piece-Level Attribution**: Inspects Mahix's own internal NNUE accumulator (`MN11` pairwise / `MNN7`), per-phase Skip-PSQT head, and deep `h2` layer activations before and after a move—identifying *which specific pieces* drove the evaluation shift and distinguishing static piece-placement gains from deeper tactical coordination.
+* **Native C++ Structural Feature Deltas**: Calls `mahix_extract_classical_features` directly inside `mahix_m18_core.dll` to measure 24 concrete structural changes (king safety, pawn structure, passed pawns, mobility, and center control).
+* **Active Counterfactual Search Probing**: Instead of narrating only one principal variation, Mahix runs targeted secondary searches—null-move threat probes (what happens if a side ignores threats) and sacrifice-acceptance probes with general trapped-piece detection (showing why an apparently hanging piece cannot safely be captured).
+* **Strategic Opening & Book Knowledge (`coach/openings.py`)**: Pairs a transposition-aware, GPL-3.0 curated ECO opening database with multi-entry Polyglot book probing (`probe_book_options`) and general opening principles so opening/book moves explain strategic plans, pawn breaks, and sound alternatives rather than isolated single moves.
+* **Grounded Narrative Prose & SAN Verification**: Condenses engine evidence into a jargon-free JSON Chess Brief narrated as flowing instructional prose (with no centipawn or depth clutter) via any external local open-weight model (`llama.cpp` server, Ollama, or LM Studio), checks every cited SAN move against legal root/PV/counterfactual/book lines (`verify_san_mentions`), and provides a 100% offline deterministic prose fallback—with zero cloud APIs or external engine dependencies.
+
 ---
 
 ## 2. Quick Start
 
-### Launch the Web Chess Arena & Analysis Board
+### Launch the Web Chess Arena & 3D Engine Visualizer
 Start the zero-dependency browser interface with vector SVG pieces, smooth 60 FPS evaluation bar, engine telemetry HUD, suggestion arrows, and move history navigation:
 ```powershell
 python play.py
 # Optional flags: python play.py --port 8080 --no-browser
+# Enable optional Local-LLM Coach & Game Review on startup:
+python play.py --coach --coach-model qwen3:8b
 # Or on Windows:
 .\play.bat
+```
+
+#### Optional Local-LLM Chess Coach & PGN Game Review (`coach/`)
+The Web Arena includes built-in **FEN / PGN import** (`Import FEN / PGN`) and an **opt-in Coach & Game Review module** (toggle **`Coach`** in the header or pass `--coach`), placing the **Move Explainer** directly at the top of the right sidebar for visibility. See [Organic Engine-Native Explainability & Local-LLM Coach](#organic-engine-native-explainability--local-llm-coach-coach) above for the full white-box pipeline.
+* **Full-Game Review & Move Feedback**: Classifies every move (`!!`, `!`, `★`, `✓`, `○`, `?!`, `?`, `??`, `📖`), computes White/Black accuracy % and ACPL, renders an interactive SVG advantage graph, and highlights critical moments without interrupting live analysis.
+* **Grounded Prose Narration (Offline or Local Open-Weight LLM)**: Explains moves in natural coaching paragraphs using Mahix's white-box NNUE attributions, C++ structural deltas, counterfactual threat/sacrifice probes, and ECO opening plans—either **100% offline** or narrated via an external local open-weight LLM over `localhost` HTTP.
+* **Recommended Open-Weight Local Models (Apache-2.0 / MIT)**:
+  ```powershell
+  # Option 1: Ollama (MIT, default endpoint http://127.0.0.1:11434/v1)
+  ollama pull qwen3:8b       # or qwen3:4b / phi4-mini
+
+  # Option 2: llama.cpp server (MIT, default port 8081 to avoid colliding with play.py on 8080)
+  llama-server -m qwen3-8b-q4_k_m.gguf --port 8081
+  ```
+  *(Note: Local LLM servers and model weights are external, user-managed tools communicating strictly over localhost OpenAI-compatible HTTP APIs—none are bundled with or linked into Mahix.)*
+
+Launch the interactive **3D Engine Visualizer** (`visualizer/`) to inspect search trees, live evaluations, and NNUE activations:
+```powershell
+python visualize_3d.py
+# Or on Windows:
+.\visualize_3d.bat
 ```
 
 ### Build the Native C++20 Engine
@@ -61,13 +94,14 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 # Interactive UCI mode (or via Python wrapper: python mahix_uci.py):
 .\mahix_uci.exe
 
-# Run standard 25-position search benchmark (reference at depth 11: 2,223,063 nodes with gen10 k=256 + Phase 13 search [+31.4 Elo PGO SPRT, 2729.3 MLE SF19 ladder]; 2,692,804 nodes with gen10 k=256 baseline; 3,518,201 nodes with gen5 k=256+search_v1; 3,355,562 nodes with gen5 k=128+search_v1; 3,582,050 nodes with gen5 k=128; 3,908,378 nodes with gen4; 3,808,780 nodes with gen3; 4,618,303 nodes with gen2; 4,382,389 nodes with gen1; 4,751,936 nodes with v18):
+# Run standard 25-position search benchmark (reference at depth 11: 2,294,672 nodes with gen11 MN11 k=512 [+54 Elo vs gen10 MNN7, 2828.8 MLE 6-tier / 2776.1 MLE 5-tier SF19 ladder]; 2,223,063 nodes with gen10 k=256 + Phase 13 search [+31.4 Elo PGO SPRT, 2729.3 MLE SF19 ladder]; 2,692,804 nodes with gen10 k=256 baseline; 3,518,201 nodes with gen5 k=256+search_v1; 3,355,562 nodes with gen5 k=128+search_v1; 3,582,050 nodes with gen5 k=128; 3,908,378 nodes with gen4; 3,808,780 nodes with gen3; 4,618,303 nodes with gen2; 4,382,389 nodes with gen1; 4,751,936 nodes with v18):
 .\mahix_uci.exe bench 11
 
 # Run native Perft verification suite:
 .\mahix_uci.exe perft
 
 # Generate self-play training data: datagen [games] [nodes_per_move] [threads] [out_jsonl] [epd_book]
+# (Place a CC0 opening book such as UHO_Lichess_4852_v1.epd or 8moves_v3.epd from https://github.com/official-stockfish/books into data/openings/ before running datagen or SPRT)
 .\mahix_uci.exe datagen 25000 5000 3 data/selfplay/gen1.jsonl data/openings/datagen_balanced.epd
 ```
 
@@ -77,7 +111,7 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 | `Hash` | `spin` | `64` (`1`–`4096`) | Transposition table size in MB |
 | `Threads` | `spin` | `1` (`1`–`16`) | Number of Lazy SMP search threads |
 | `MoveOverhead` | `spin` | `15` (`0`–`500`) | Clock safety overhead per move in ms |
-| `EvalFile` | `string` | `models/mahix_nnue_scratch_gen10.bin` | Path to `.bin` NNUE weights |
+| `EvalFile` | `string` | `models/mahix_nnue_scratch_gen11_mnn11_k512.bin` | Path to `.bin` NNUE weights |
 | `OwnBook` | `check` | `false` | Enable native Polyglot opening book probing |
 | `BookFile` | `string` | `data/master_book.bin` | Path to Polyglot `.bin` opening book |
 | `SyzygyPath` | `string` | `<empty>` | Path to Syzygy `.rtbw`/`.rtbz` endgame tablebases |
@@ -114,21 +148,65 @@ python scripts/run_stockfish_benchmark.py
 python -m unittest discover -s tests
 ```
 
+*(Optional)* For distributed VPS self-play or remote SPRT runs, copy `configs/local_infra.example.json` to `configs/local_infra.json` (gitignored) and fill in your own hosts or folder IDs.
+
 ---
 
 ## 3. Repository Structure
 
-* `configs/` — Certified engine and candidate configuration manifests.
-* `data/` — Opening books (`master_book.bin`, `openings/UHO.epd`, `openings/datagen_balanced.epd`), Syzygy 3-4 piece tablebases (`syzygy/`), self-play JSONL/Parquet datasets, and validation suites.
+* `coach/` — Optional, GPL-3.0-only white-box Chess Coach & async PGN Game Review module (NNUE piece-level attribution, C++ structural feature deltas, counterfactual threat/sacrifice probing, curated ECO opening knowledge base in `openings.py`, SAN verification, and local open-weight LLM narrator).
+* `configs/` — Certified engine manifests and infrastructure config template (`local_infra.example.json`).
+* `data/` — Self-generated Polyglot opening book (`master_book.bin`, built via `engine/book/build_master_book.py`), Syzygy 3–4 piece tablebases (`syzygy/`), validation suites, and local/gitignored `.epd` opening suites and self-play datasets.
 * `dist/` — Distributed self-play and Stockfish evaluation worker (`worker.py`).
 * `engine/` — Python board representation, Polyglot book, Syzygy tablebase manager, evaluators, and native C++ search bridge (`native_search.py`).
 * `evaluation/` — Fixed-node, parallel, and distributed tournament match runners.
 * `experiments/` — Milestone benchmark results, PGN archives, and Stockfish rating ladder benchmarks (`stockfish_benchmark`).
 * `gui/` — Threaded game and analysis controller (`engine_controller.py`) backing `play.py`.
-* `models/` — Certified MNN7/MNN6/MNN5 NNUE binary weights (`.bin`).
+* `models/` — Local directory for MNN7/MNN10/MNN11 NNUE binary weights (`.bin`, distributed via Releases or trained locally).
 * `native/` — C++20 search & MNN7 NNUE engine core (`mahix_m18_core/`), baseline core (`mahix_core/`), build script (`build_m18_native.py`), and native C++ tests (`tests/`).
 * `neural/` — Board feature encoders (`encoder/`), move mapping (`policy/`), and baseline value networks (`value/`).
 * `scripts/` — CLI utilities for SPRT testing (`run_sprt.py`), Stockfish benchmarking (`run_stockfish_benchmark.py`), Texel tuning (`texel_tune.py`), and distributed self-play RL (`distributed_nnue_v12_selfplay_coordinator.py`).
-* `tests/` — Unit and integration test suite for engine search, encoder parity, differential perft, and Web GUI analysis.
+* `tests/` — Unit and integration test suite for engine search, encoder parity, differential perft, 3D visualizer, and Web GUI analysis.
 * `tools/` — Analysis utilities, Stockfish reference binary, bundled MinGW-w64 toolchain, and fastchess tournament runner.
 * `training/` — PyTorch training pipelines for from-scratch self-play MNN7 NNUE (`train_nnue_selfplay_scratch.py`) and continual QAT/self-play RL (`train_nnue_v12_selfplay_rl.py`).
+* `visualizer/` — Interactive 3D board, search-tree, and NNUE activation visualizer (`visualize_3d.py`).
+
+---
+
+## Support & Donations
+
+### Why Donations Are Necessary
+
+Unlike engines backed by corporate clusters or huge volunteer grids, **Mahix** is developed independently and its modern NNUE weights are trained **from scratch on pure self-play**. Pushing playing strength forward every generation has real, recurring infrastructure costs:
+
+* **Self-Play Data Generation (CPU / VPS Compute):** Generating tens of millions of clean, diverse, non-trivial self-play positions requires multi-core VPS and worker machines running continuously for days per generation.
+* **Neural Network Training (Cloud GPU Compute):** Training wider NNUE architectures (`k = 256` to `k = 768+`), running Quantization-Aware Training (QAT) sweeps, and testing new feature sets (`MNN7` / `MNN10` / `MNN11`) requires dedicated GPU instances.
+* **Statistical Validation (SPRT & SPSA Testing):** Every search heuristic or network candidate must pass thousands of automated `fastchess` games to verify real Elo gains—meaning continuous match compute before any change is promoted.
+* **Open-Source Sustainability:** Community donations directly fund server/GPU bills and active development time, keeping Mahix free, independent, and open for everyone to study, run, and build upon.
+
+### Donation Routes
+
+If you find Mahix useful, enjoy analyzing games with it, or want to help fund the next training generation, you can donate directly using any of the addresses below:
+
+| Asset | Network | Address |
+| :--- | :--- | :--- |
+| **BTC** | Bitcoin | `bc1qwdw6h6pryjxfmrvkztep5ncs9cweudxeld5pk2` |
+| **USDT** | Ethereum (ERC-20) | `0x695E73083Cb0Ab032d4AdF2868241413E2260591` |
+| **TRX** | TRON | `TXAeLcw7GWb2G4gaKYUdRDN5kuYz5AfTfa` |
+
+> **Important:** Please double-check that you select the matching network before sending (Bitcoin mainnet for **BTC**, Ethereum / ERC-20 for **USDT**, and TRON for **TRX**). Thank you for supporting independent computer chess research!
+
+---
+
+## License & Third-Party Notices
+
+Copyright (c) 2026 Amirhossein Haddadi
+
+Mahix is free software licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for the full text.
+
+### Third-Party Notices
+
+* **Pyrrhic** (`native/mahix_m18_core/pyrrhic/`): Syzygy endgame tablebase probing code by Ronald de Man, Basil, Jon Dart, and Andrew Grant — **MIT License** ([pyrrhic/LICENSE](native/mahix_m18_core/pyrrhic/LICENSE)).
+* **ONNX Runtime C/C++ Headers** (`native/include/onnxruntime/`): Microsoft Corporation — **MIT License**.
+* **Three.js & OrbitControls** (`visualizer/static/vendor/`): Three.js Authors — **MIT License**.
+* **python-chess**: Python chess library used by the training, evaluation, and GUI tooling — **GPL-3.0-or-later**.

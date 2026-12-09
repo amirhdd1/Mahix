@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # vps_datagen_worker.sh — Resource-capped Gen-4 self-play & batch re-scoring worker for Linux VPS nodes
 # Auto-adapts to:
-#   - 4-core VPS (YOUR_VPS_IP): 2 threads pinned to cores 2-3 (taskset -c 2,3 nice -n 19)
-#   - 1-core VPS (YOUR_SINGLE_CORE_VPS_IP):   1 thread at lowest OS priority (nice -n 19), 2500-game chunks
+#   - 4-core VPS: 2 threads pinned to cores 2-3 (taskset -c 2,3 nice -n 19)
+#   - 1-core VPS: 1 thread at lowest OS priority (nice -n 19), 2500-game chunks
 
 set -euo pipefail
 
@@ -81,14 +81,13 @@ fi
 CHUNK_IDX=0
 
 while true; do
-    # Coexistence guard (VPS 1 only): never interfere with host-service-a / host-service-b; ensure they stay active
-    if [ "${NPROC}" -ge 4 ]; then
-        if systemctl list-unit-files host-service-a.service >/dev/null 2>&1; then
-            systemctl is-active --quiet host-service-a.service || systemctl start host-service-a.service 2>/dev/null || true
-        fi
-        if systemctl list-unit-files host-service-b.service >/dev/null 2>&1; then
-            systemctl is-active --quiet host-service-b.service || systemctl start host-service-b.service 2>/dev/null || true
-        fi
+    # Coexistence guard (optional): keep any user-configured host services active
+    if [ "${NPROC}" -ge 4 ] && [ -n "${PROTECTED_SERVICES:-}" ]; then
+        for svc in ${PROTECTED_SERVICES}; do
+            if systemctl list-unit-files "${svc}" >/dev/null 2>&1; then
+                systemctl is-active --quiet "${svc}" || systemctl start "${svc}" 2>/dev/null || true
+            fi
+        done
     fi
     # Priority 1: Process any queued FEN re-scoring chunks at depth 7 with Gen-6 k=256 master
     NEXT_RESCORE=$(ls -1 "${WORKDIR}/rescore_in"/chunk_*.jsonl 2>/dev/null | sort | head -n 1 || true)

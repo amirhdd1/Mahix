@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 scripts/run_sprt.py — Official fastchess SPRT Testing Harness for Mahix
 with Multi-Node (Local + VPS) Pentanomial Aggregation & Statistical Early Stopping.
 
 Features:
-  1. Single-node or Multi-node (`--remote-hosts root@YOUR_VPS_IP`) execution with `option.MoveOverhead=50` hardcoded on VPS workers.
+  1. Single-node or Multi-node (`--remote-hosts root@<vps-host>`) execution with `option.MoveOverhead=50` hardcoded on VPS workers.
   2. Streams local `fastchess` output and polls remote VPS `mahix-sprt.service` logs to
      aggregate Pentanomial `[LL, LD, DD+WL, WD, WW]`, W/L/D, and LLR across all nodes in real time.
   3. Automatically breaks and stops all local + remote workers strictly when combined Pentanomial
@@ -23,6 +25,10 @@ import time
 from typing import Dict, List, Optional, Tuple
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from infra_config import is_single_core_host  # noqa: E402
+
 FASTCHESS_EXE = os.path.join(PROJECT_ROOT, "tools", "fastchess", "fastchess.exe")
 DEFAULT_BOOK = os.path.join(PROJECT_ROOT, "data", "openings", "UHO.epd")
 
@@ -211,7 +217,7 @@ def start_remote_sprt(
     remote_log: str = "/root/mahix_vps_worker/sprt_gen3_vs_gen2.log",
 ) -> None:
     """Writes /etc/systemd/system/mahix-sprt.service with MoveOverhead=50 hardcoded and starts it."""
-    is_single_core = "YOUR_SINGLE_CORE_VPS_IP" in host
+    is_single_core = is_single_core_host(host)
     cpu_affinity = "0" if is_single_core else "2 3"
     concurrency = 1 if is_single_core else 2
     tc_arg = f"inf nodes={nodes}" if (nodes is not None and nodes > 0) else tc

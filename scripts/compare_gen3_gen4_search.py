@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """Compare Gen-3 vs Gen-4 (scale=1.0 and scale=0.6204) search depth, eval scale, and validation accuracy."""
 import math
 import os

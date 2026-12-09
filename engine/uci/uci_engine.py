@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Standard Universal Chess Interface (UCI) Protocol Engine for EvilTwin (Mahix).
 Supports standard chess GUIs (Cutechess, Arena, Banksia, Lichess bot)
@@ -110,7 +112,7 @@ class UCIEngine:
 
         if cmd == "uci":
             sys.stdout.write("id name Mahix 2.0 (NNUE)\n")
-            sys.stdout.write("id author Mahix Team\n")
+            sys.stdout.write("id author Amirhossein Haddadi\n")
             sys.stdout.write("option name Hash type spin default 64 min 1 max 1024\n")
             sys.stdout.write("option name Backend type combo default native var native var pytorch\n")
             sys.stdout.write(f"option name ModelPath type string default {self.model_path}\n")

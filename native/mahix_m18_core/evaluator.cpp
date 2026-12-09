@@ -1,10 +1,13 @@
+// Copyright (C) 2026 Amirhossein Haddadi
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "evaluator.h"
 #include "classical_eval.h"
 #include <cmath>
 #include <iostream>
 #include <algorithm>
 #include <cstring>
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(MAHIX_UWP)
 #include "../include/onnxruntime/onnxruntime_c_api.h"
 #endif
 
@@ -16,16 +19,15 @@ inline float win_prob_to_cp(float p) {
 }
 
 Evaluator::Evaluator() {
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(MAHIX_UWP)
     // Dynamic runtime loading of onnxruntime.dll
-    const char* dll_paths[] = {
-        "onnxruntime.dll",
-        "onnxruntime.dll"
-    };
-
-    for (const char* p : dll_paths) {
-        m_hMod = LoadLibraryA(p);
-        if (m_hMod) break;
+    char env_dll_path[MAX_PATH] = {0};
+    DWORD env_len = GetEnvironmentVariableA("MAHIX_ONNXRUNTIME_DLL", env_dll_path, MAX_PATH);
+    if (env_len > 0 && env_len < MAX_PATH) {
+        m_hMod = LoadLibraryA(env_dll_path);
+    }
+    if (!m_hMod) {
+        m_hMod = LoadLibraryA("onnxruntime.dll");
     }
 
     if (!m_hMod) {
@@ -82,7 +84,7 @@ void Evaluator::clear_cache() {
 }
 
 Evaluator::~Evaluator() {
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(MAHIX_UWP)
     if (m_api) {
         if (m_input_tensor) m_api->ReleaseValue(m_input_tensor);
         if (m_session) m_api->ReleaseSession(m_session);
@@ -97,7 +99,7 @@ Evaluator::~Evaluator() {
 }
 
 bool Evaluator::load_model(const std::string& model_path) {
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(MAHIX_UWP)
     if (!m_api || !m_env || !m_session_options) return false;
 
     if (m_session) {
@@ -134,7 +136,7 @@ float Evaluator::evaluate_raw(const Position& pos) {
 
 float Evaluator::evaluate_raw_with_uncertainty(const Position& pos, float& out_uncertainty) {
     out_uncertainty = 0.0f;
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(MAHIX_UWP)
     if (!m_session || !m_api) {
         // Fallback heuristic if no model loaded
         return 0.5f;

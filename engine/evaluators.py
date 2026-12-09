@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Oracle Evaluators for EvilTwin (Mahix).
 Provides high-throughput Depth-6 and Depth-16 evaluation via UCI engine.

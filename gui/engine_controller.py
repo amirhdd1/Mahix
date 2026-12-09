@@ -1,15 +1,15 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Engine Game Controller for Mahix 2.0.
-Manages chess board state, move history, and dual asynchronous UCI runners:
-- Latest native Mahix 2.0 C++ engine (mahix_uci.exe + auto-discovered latest NNUE)
-- Stockfish 19 reference analyzer for live dual evaluation bars & telemetry comparison
+Manages chess board state, move history, and the asynchronous native Mahix 2.0 C++ UCI engine.
 """
 
 import atexit
+import io
 import logging
 import os
 import re
-import shutil
 import subprocess
 import sys
 import threading
@@ -27,7 +27,7 @@ if PROJECT_ROOT not in sys.path:
 
 from engine.book.opening_book import OpeningBookManager
 
-# Suppress transient python-chess UCI info warnings (e.g. Stockfish thread banners)
+# Suppress transient python-chess UCI info warnings
 logging.getLogger("chess.engine").setLevel(logging.ERROR)
 
 VALID_NNUE_MAGICS = (
@@ -83,92 +83,88 @@ def _is_valid_nnue_file(path: str) -> bool:
         return False
 
 
+def _read_nnue_magic(path: str) -> str:
+    try:
+        with open(path, "rb") as fp:
+            hdr = fp.read(4)
+            if hdr in VALID_NNUE_MAGICS:
+                return hdr.decode("ascii", errors="ignore")
+    except Exception:
+        pass
+    return "NNUE"
+
+
 def _extract_gen_number(path: str) -> Optional[int]:
     m = re.search(r"gen(\d+)", os.path.basename(path).lower())
     return int(m.group(1)) if m else None
 
 
+REFERENCE_NNUE_MODELS = [
+    ("frontier_nnue", "Gen-11 MN11 k=512 (Latest • 2829 Elo SF19)", "Gen-11 MN11", "models/mahix_nnue_scratch_gen11_mnn11_k512.bin"),
+    ("gen10", "Gen-10 MNN7 (2729 Elo SF19)", "Gen-10 MNN7", "models/mahix_nnue_scratch_gen10.bin"),
+    ("gen9", "Gen-9 MNN7 (2792 Elo)", "Gen-9 MNN7", "models/mahix_nnue_scratch_gen9.bin"),
+]
+
+
 def discover_available_nnue_models() -> List[str]:
-    """Discovers all NNUE weight binaries in models/, sorted newest generation first."""
+    """Returns up to the last 3 valid reference NNUE weight binaries in models/."""
+    selected: List[str] = []
+    seen = set()
+    for _, _, _, rel in REFERENCE_NNUE_MODELS:
+        full = os.path.join(PROJECT_ROOT, rel)
+        if _is_valid_nnue_file(full) and rel not in seen:
+            selected.append(rel)
+            seen.add(rel)
+    if len(selected) >= len(REFERENCE_NNUE_MODELS):
+        return selected
+
     models_dir = os.path.join(PROJECT_ROOT, "models")
-    candidates: List[str] = []
+    fallbacks: List[str] = []
     if os.path.isdir(models_dir):
         for fname in os.listdir(models_dir):
             if fname.startswith("mahix_nnue") and fname.endswith(".bin"):
                 rel = os.path.join("models", fname).replace("\\", "/")
-                candidates.append(rel)
-    candidates.sort(key=_gen_sort_key)
-    return candidates
+                full = os.path.join(PROJECT_ROOT, rel)
+                if rel not in seen and _is_valid_nnue_file(full):
+                    fallbacks.append(rel)
+    fallbacks.sort(key=_gen_sort_key)
+    for rel in fallbacks:
+        if len(selected) >= 3:
+            break
+        selected.append(rel)
+        seen.add(rel)
+    return selected
 
 
 def discover_latest_nnue() -> str:
-    """Returns absolute path to the highest-generation scratch NNUE model (or best fallback)."""
-    models_dir = os.path.join(PROJECT_ROOT, "models")
-    best_gen = -1
-    best_path: Optional[str] = None
-    if os.path.isdir(models_dir):
-        for fname in os.listdir(models_dir):
-            m = re.match(r"^mahix_nnue_scratch_gen(\d+)\.bin$", fname, re.IGNORECASE)
-            if m:
-                gen_num = int(m.group(1))
-                full = os.path.join(models_dir, fname)
-                if gen_num > best_gen and _is_valid_nnue_file(full):
-                    best_gen = gen_num
-                    best_path = full
-    if best_path:
-        return best_path
-
+    """Returns absolute path to the primary promoted NNUE model (or best fallback)."""
     for rel in discover_available_nnue_models():
         full = os.path.join(PROJECT_ROOT, rel)
         if _is_valid_nnue_file(full):
             return full
-    return os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen10.bin")
+    return os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen11_mnn11_k512.bin")
 
 
 def build_model_presets() -> List[Dict[str, str]]:
-    """Builds curated NNUE model presets for the Web UI dropdown."""
-    latest_path = discover_latest_nnue()
-    latest_rel = os.path.relpath(latest_path, PROJECT_ROOT).replace("\\", "/")
-    latest_gen = _extract_gen_number(latest_path)
-
+    """Builds the curated last-3 reference NNUE model presets for the Web UI dropdown."""
     presets: List[Dict[str, str]] = []
     seen_paths = set()
 
-    if latest_gen is not None:
-        elo_tag = " • 2792 Elo" if latest_gen == 9 else ""
-        presets.append({
-            "id": "frontier_nnue",
-            "label": f"Gen-{latest_gen} MNN7 (Latest{elo_tag})",
-            "short": f"Gen-{latest_gen} MNN7",
-            "path": latest_rel,
-        })
-        seen_paths.add(latest_rel)
-    elif os.path.exists(latest_path):
-        presets.append({
-            "id": "frontier_nnue",
-            "label": f"Latest NNUE ({os.path.basename(latest_path)})",
-            "short": os.path.basename(latest_path),
-            "path": latest_rel,
-        })
-        seen_paths.add(latest_rel)
-
-    known = [
-        ("gen10_mn11", "Gen-10 MN11 (Pairwise k=512)", "Gen-10 MN11", "models/mahix_nnue_scratch_gen10_mnn11_ep9.bin"),
-        ("gen10_mn10", "Gen-10 MN10 (Wide k=768)", "Gen-10 MN10", "models/mahix_nnue_scratch_gen10_mnn10.bin"),
-        ("gen9", "Gen-9 MNN7 (2792 Elo)", "Gen-9 MNN7", "models/mahix_nnue_scratch_gen9.bin"),
-        ("gen9_mnn9", "Gen-9 MNN9 (8-Bucket)", "Gen-9 MNN9", "models/mahix_nnue_scratch_gen9_mnn9.bin"),
-        ("gen8", "Gen-8 MNN7 (2714 Elo)", "Gen-8 MNN7", "models/mahix_nnue_scratch_gen8.bin"),
-        ("gen7", "Gen-7 MNN7 (2683 Elo)", "Gen-7 MNN7", "models/mahix_nnue_scratch_gen7.bin"),
-        ("gen6", "Gen-6 MNN7", "Gen-6 MNN7", "models/mahix_nnue_scratch_gen6.bin"),
-        ("gen5", "Gen-5 k=256 MNN7", "Gen-5 MNN7", "models/mahix_nnue_scratch_gen5.bin"),
-    ]
-    for pid, label, short, rel in known:
-        if rel in seen_paths:
-            continue
+    for pid, label, short, rel in REFERENCE_NNUE_MODELS:
         full = os.path.join(PROJECT_ROOT, rel)
-        if _is_valid_nnue_file(full):
+        if _is_valid_nnue_file(full) and rel not in seen_paths:
             presets.append({"id": pid, "label": label, "short": short, "path": rel})
             seen_paths.add(rel)
+
+    if not presets:
+        for idx, rel in enumerate(discover_available_nnue_models()):
+            full = os.path.join(PROJECT_ROOT, rel)
+            gen = _extract_gen_number(full)
+            arch = _read_nnue_magic(full)
+            short = f"Gen-{gen} {arch}" if gen is not None else os.path.basename(rel)
+            pid = "frontier_nnue" if idx == 0 else f"ref_{idx}"
+            label = f"{short} (Latest)" if idx == 0 else short
+            presets.append({"id": pid, "label": label, "short": short, "path": rel})
 
     return presets
 
@@ -186,26 +182,6 @@ def find_mahix_binary() -> Optional[str]:
         return None
     existing.sort(key=lambda p: os.path.getmtime(p), reverse=True)
     return existing[0]
-
-
-def find_stockfish_binary() -> Optional[str]:
-    """Locates the Stockfish UCI binary under tools/stockfish or PATH."""
-    preferred = os.path.join(
-        PROJECT_ROOT, "tools", "stockfish", "stockfish-windows-x86-64-universal.exe"
-    )
-    if os.path.isfile(preferred):
-        return preferred
-
-    sf_dir = os.path.join(PROJECT_ROOT, "tools", "stockfish")
-    if os.path.isdir(sf_dir):
-        for fname in sorted(os.listdir(sf_dir)):
-            lower = fname.lower()
-            if lower.startswith("stockfish") and (lower.endswith(".exe") or "." not in lower):
-                full = os.path.join(sf_dir, fname)
-                if os.path.isfile(full):
-                    return full
-
-    return shutil.which("stockfish")
 
 
 def _format_uci_telemetry(
@@ -670,12 +646,13 @@ def _cleanup_controller(ref: "weakref.ref[EngineGameController]") -> None:
 
 
 class EngineGameController:
-    """Controls game flow, opening book lookup, and dual Mahix + Stockfish UCI workers."""
+    """Controls game flow, opening book lookup, and the Mahix 2.0 UCI worker."""
 
     def __init__(self):
         self.board = chess.Board()
         self.root_fen = chess.STARTING_FEN
         self.history: List[MoveRecord] = []
+        self.pgn_headers: Dict[str, str] = {}
         self.view_ply: Optional[int] = None
 
         # Game mode: "analysis", "human_vs_engine", "engine_vs_human", "human_vs_human", "engine_vs_engine"
@@ -696,15 +673,8 @@ class EngineGameController:
         self.analysis_depth: int = 26       # bounded analysis depth unless infinite_analysis=True
         self.analysis_time_limit: float = 3.5
 
-        self.sf_enabled: bool = True
-        self.sf_analysis_depth: int = 24
-        self.sf_analysis_time_limit: float = 3.5
-
-        # Allocate 2 threads to Mahix and 2 threads to Stockfish (4 of 8 cores total)
         self.threads: int = 2
-        self.sf_threads: int = 2
         self.hash_size_mb: int = 128
-        self.sf_hash_size_mb: int = 128
 
         self.state_lock = threading.RLock()
         self._game_token = object()
@@ -712,7 +682,6 @@ class EngineGameController:
         self._engines_started: bool = False
         self._mahix_playing: bool = False
         self.is_searching: bool = False
-        self.is_sf_searching: bool = False
         self.is_evaluator_loaded: bool = False
 
         # Polyglot opening book (loaded safely and quickly in <1ms)
@@ -731,24 +700,13 @@ class EngineGameController:
             "EvalFile": self.model_path,
             "OwnBook": False,
         }
-        sf_opts: Dict[str, Any] = {
-            "Threads": self.sf_threads,
-            "Hash": self.sf_hash_size_mb,
-            "UCI_ShowWDL": True,
-        }
         if syzygy_opt:
             mahix_opts["SyzygyPath"] = syzygy_opt
-            sf_opts["SyzygyPath"] = syzygy_opt
 
         self.mahix_runner = UCIProcessRunner("Mahix", find_mahix_binary(), mahix_opts)
-        self.sf_runner = UCIProcessRunner("Stockfish", find_stockfish_binary(), sf_opts)
-        self.sf_available = bool(
-            self.sf_runner.binary_path and os.path.isfile(self.sf_runner.binary_path)
-        )
 
-        # Latest telemetry dicts (atomically swapped on update)
+        # Latest telemetry dict (atomically swapped on update)
         self.last_telemetry: Dict[str, Any] = _empty_telemetry(self.board.fen())
-        self.sf_telemetry: Dict[str, Any] = _empty_telemetry(self.board.fen())
 
         # Event callbacks
         self.on_move_callback: Optional[Callable[[chess.Move, str], None]] = None
@@ -796,13 +754,11 @@ class EngineGameController:
     # ----------------- Lifecycle & Configuration -----------------
 
     def load_evaluator_async(self, on_complete: Optional[Callable[[], None]] = None):
-        """Starts both UCI processes asynchronously without blocking server startup."""
+        """Starts the Mahix UCI process asynchronously without blocking server startup."""
         self._engines_started = True
 
         def loader():
             mahix_started = self.mahix_runner.ensure_started()
-            if self.sf_enabled and self.sf_available:
-                self.sf_runner.ensure_started()
 
             deadline = time.time() + 4.0
             while mahix_started and not self.mahix_runner.is_ready and time.time() < deadline:
@@ -811,7 +767,7 @@ class EngineGameController:
                 time.sleep(0.02)
 
             self.is_evaluator_loaded = True
-            self._sync_evaluators(force_mahix=True, force_sf=True)
+            self._sync_evaluators(force_mahix=True)
             if on_complete:
                 try:
                     on_complete()
@@ -838,25 +794,14 @@ class EngineGameController:
 
         if self._engines_started:
             self.mahix_runner.reconfigure({"EvalFile": resolved})
-            self._sync_evaluators(force_mahix=True, force_sf=False)
-
-    def set_sf_enabled(self, enabled: bool):
-        """Enables or disables live Stockfish 19 dual analysis."""
-        with self.state_lock:
-            self.sf_enabled = bool(enabled) and self.sf_available
-            if not self.sf_enabled:
-                self.is_sf_searching = False
-                self.sf_runner.cancel()
-                return
-        if self._engines_started:
-            self._sync_evaluators(force_mahix=False, force_sf=True)
+            self._sync_evaluators(force_mahix=True)
 
     def set_infinite_analysis(self, enabled: bool):
         """Switches between bounded fast analysis and unlimited infinite analysis."""
         with self.state_lock:
             self.infinite_analysis = bool(enabled)
         if self._engines_started:
-            self._sync_evaluators(force_mahix=True, force_sf=True)
+            self._sync_evaluators(force_mahix=True)
 
     def stop_search(self):
         """Immediately halts any active Mahix search without blocking."""
@@ -869,13 +814,8 @@ class EngineGameController:
     def shutdown(self):
         """Terminates all managed UCI engine subprocesses."""
         self.stop_search()
-        self.is_sf_searching = False
         try:
             self.mahix_runner.shutdown()
-        except Exception:
-            pass
-        try:
-            self.sf_runner.shutdown()
         except Exception:
             pass
         if self.book is not None:
@@ -893,8 +833,6 @@ class EngineGameController:
             self._mahix_playing = False
             self.is_searching = False
             self.mahix_runner.cancel()
-            if self.sf_enabled:
-                self.sf_runner.cancel()
             self._game_token = object()
             if fen:
                 self.board = chess.Board(fen)
@@ -903,12 +841,12 @@ class EngineGameController:
                 self.board = chess.Board()
                 self.root_fen = chess.STARTING_FEN
             self.history.clear()
+            self.pgn_headers = {}
             self.view_ply = None
             cur_fen = self.board.fen()
             self.last_telemetry = _empty_telemetry(cur_fen)
-            self.sf_telemetry = _empty_telemetry(cur_fen)
 
-        self._sync_evaluators(force_mahix=True, force_sf=True)
+        self._sync_evaluators(force_mahix=True)
 
     def set_fen(self, fen: str) -> bool:
         """Sets a custom FEN position."""
@@ -922,19 +860,102 @@ class EngineGameController:
             self._mahix_playing = False
             self.is_searching = False
             self.mahix_runner.cancel()
-            if self.sf_enabled:
-                self.sf_runner.cancel()
             self._game_token = object()
             self.board = b
             self.root_fen = fen
             self.history.clear()
+            self.pgn_headers = {}
             self.view_ply = None
             cur_fen = self.board.fen()
             self.last_telemetry = _empty_telemetry(cur_fen)
-            self.sf_telemetry = _empty_telemetry(cur_fen)
 
-        self._sync_evaluators(force_mahix=True, force_sf=True)
+        self._sync_evaluators(force_mahix=True)
         return True
+
+    def load_pgn(self, pgn_text: str) -> Dict[str, Any]:
+        """Parses and loads a PGN string (including bare move lists or custom-FEN PGNs)."""
+        text = (pgn_text or "").strip()
+        if not text:
+            return {"success": False, "error": "Empty PGN text."}
+
+        try:
+            game = chess.pgn.read_game(io.StringIO(text))
+        except Exception as exc:
+            return {"success": False, "error": f"Failed to parse PGN: {exc}"}
+
+        if game is None:
+            return {"success": False, "error": "No valid PGN game found."}
+
+        try:
+            start_board = game.board()
+        except Exception as exc:
+            return {"success": False, "error": f"Invalid starting FEN in PGN: {exc}"}
+
+        start_fen = start_board.fen()
+        walk_board = start_board.copy(stack=False)
+        records: List[MoveRecord] = []
+        try:
+            for move in game.mainline_moves():
+                if move not in walk_board.legal_moves:
+                    return {
+                        "success": False,
+                        "error": f"Illegal move in PGN: {move.uci()} at ply {len(records) + 1}",
+                    }
+                san = walk_board.san(move)
+                fen_before = walk_board.fen()
+                records.append(MoveRecord(move=move, san=san, fen_before=fen_before))
+                walk_board.push(move)
+        except Exception as exc:
+            return {"success": False, "error": f"Error reading PGN moves: {exc}"}
+
+        if not records and "FEN" not in game.headers:
+            detail = f": {game.errors[0]}" if game.errors else ""
+            return {"success": False, "error": f"No valid moves found in PGN{detail}"}
+
+        headers = {
+            str(k): str(v)
+            for k, v in game.headers.items()
+            if v and str(v).strip() not in ("", "?")
+        }
+
+        with self.state_lock:
+            self._play_gen += 1
+            self._mahix_playing = False
+            self.is_searching = False
+            self.mahix_runner.cancel()
+            self._game_token = object()
+            self.root_fen = start_fen
+            self.board = walk_board
+            self.history = records
+            self.pgn_headers = headers
+            self.game_mode = "analysis"
+            self.view_ply = 0 if records else None
+            view_fen = self.get_view_board().fen()
+            self.last_telemetry = _empty_telemetry(view_fen)
+
+        self._sync_evaluators(force_mahix=True)
+        return {
+            "success": True,
+            "moves_count": len(records),
+            "headers": dict(headers),
+            "root_fen": start_fen,
+            "warnings": [str(e) for e in game.errors[:3]],
+        }
+
+    def get_game_snapshot(self) -> Dict[str, Any]:
+        """Returns a thread-safe snapshot of the active game for review/coaching."""
+        with self.state_lock:
+            total = len(self.history)
+            cur_ply = total if self.view_ply is None else max(0, min(total, self.view_ply))
+            return {
+                "root_fen": self.root_fen,
+                "moves_uci": [r.move.uci() for r in self.history],
+                "moves_san": [r.san for r in self.history],
+                "headers": dict(self.pgn_headers),
+                "model_path": self.model_path,
+                "view_ply": cur_ply,
+                "game_token": id(self._game_token),
+            }
 
     def set_mode(self, mode: str):
         """Switches between analysis and play modes cleanly."""
@@ -949,7 +970,7 @@ class EngineGameController:
             elif mode == "engine_vs_human":
                 self.human_color = chess.BLACK
 
-        self._sync_evaluators(force_mahix=True, force_sf=True)
+        self._sync_evaluators(force_mahix=True)
 
     # ----------------- Move History Navigation -----------------
 
@@ -1009,7 +1030,7 @@ class EngineGameController:
         return self.get_view_board()
 
     def _on_view_changed(self):
-        self._sync_evaluators(force_mahix=True, force_sf=True)
+        self._sync_evaluators(force_mahix=True)
 
     # ----------------- Game Control & Movement -----------------
 
@@ -1063,7 +1084,7 @@ class EngineGameController:
             except Exception:
                 pass
 
-        self._sync_evaluators(force_mahix=True, force_sf=True)
+        self._sync_evaluators(force_mahix=True)
         return True
 
     def undo_move(self) -> bool:
@@ -1090,12 +1111,13 @@ class EngineGameController:
 
             self._reset_telemetry_for_position(self.board.fen(), reset_eval=False)
 
-        self._sync_evaluators(force_mahix=True, force_sf=True)
+        self._sync_evaluators(force_mahix=True)
         return True
 
     def apply_best_move(self, engine: str = "mahix") -> Optional[chess.Move]:
-        """Applies the current best move from either Mahix or Stockfish onto the board."""
-        telem = self.sf_telemetry if engine == "sf" else self.last_telemetry
+        """Applies Mahix's current best move onto the board."""
+        del engine
+        telem = self.last_telemetry
         board = self.get_view_board()
         best_uci = telem.get("best_move_uci") or telem.get("best_move")
         if not best_uci and telem.get("pv"):
@@ -1125,40 +1147,37 @@ class EngineGameController:
         self._start_engine_move_search()
 
     def start_analysis(self, target_board: Optional[chess.Board] = None):
-        """Starts or refreshes dual analysis on the current view board."""
+        """Starts or refreshes Mahix analysis on the current view board."""
         self._engines_started = True
         with self.state_lock:
             self.is_analyzing = True
-        self._sync_evaluators(force_mahix=True, force_sf=True)
+        self._sync_evaluators(force_mahix=True)
 
-    # ----------------- Dual Search Coordination -----------------
+    # ----------------- Search Coordination -----------------
 
     def _reset_telemetry_for_position(self, fen: str, reset_eval: bool = False):
-        for attr in ("last_telemetry", "sf_telemetry"):
-            cur = getattr(self, attr)
-            nxt = _empty_telemetry(fen)
-            if not reset_eval and cur:
-                nxt["eval_white"] = cur.get("eval_white", 0.0)
-                nxt["cp_white"] = cur.get("cp_white", 0)
-                nxt["is_mate"] = cur.get("is_mate", False)
-                nxt["mate_moves"] = cur.get("mate_moves", 0)
-                nxt["wdl"] = cur.get("wdl")
-            setattr(self, attr, nxt)
+        cur = self.last_telemetry
+        nxt = _empty_telemetry(fen)
+        if not reset_eval and cur:
+            nxt["eval_white"] = cur.get("eval_white", 0.0)
+            nxt["cp_white"] = cur.get("cp_white", 0)
+            nxt["is_mate"] = cur.get("is_mate", False)
+            nxt["mate_moves"] = cur.get("mate_moves", 0)
+            nxt["wdl"] = cur.get("wdl")
+        self.last_telemetry = nxt
 
     def _check_engine_turn(self):
         if self.is_engine_turn() and not self._mahix_playing:
             self._engines_started = True
             self._start_engine_move_search()
 
-    def _analysis_limit(self, is_sf: bool) -> chess.engine.Limit:
+    def _analysis_limit(self) -> chess.engine.Limit:
         if self.infinite_analysis and self.game_mode == "analysis":
             return chess.engine.Limit()
-        if is_sf:
-            return chess.engine.Limit(time=self.sf_analysis_time_limit, depth=self.sf_analysis_depth)
         return chess.engine.Limit(time=self.analysis_time_limit, depth=self.analysis_depth)
 
-    def _sync_evaluators(self, force_mahix: bool = False, force_sf: bool = False):
-        """Synchronizes Stockfish 19 and Mahix 2.0 workers to the current board/view state."""
+    def _sync_evaluators(self, force_mahix: bool = False):
+        """Synchronizes the Mahix 2.0 worker to the current board/view state."""
         with self.state_lock:
             view_board = self.get_view_board()
             view_fen = view_board.fen()
@@ -1170,37 +1189,16 @@ class EngineGameController:
 
         if is_game_over:
             self.mahix_runner.cancel()
-            self.sf_runner.cancel()
             over_telem = _make_gameover_telemetry(view_board)
             with self.state_lock:
                 self._mahix_playing = False
                 self.is_searching = False
-                self.is_sf_searching = False
                 self.last_telemetry = dict(over_telem)
-                self.sf_telemetry = dict(over_telem)
             if self.on_status_callback:
                 self.on_status_callback(self.get_game_status_text())
             return
 
-        # 1. Stockfish 19 reference analysis (tracks view_board whenever enabled & started)
-        if self._engines_started and self.sf_enabled and self.sf_available:
-            sf_needs = (
-                force_sf
-                or self.sf_telemetry.get("fen") != view_fen
-                or (not self.is_sf_searching and self.sf_telemetry.get("depth", 0) == 0)
-            )
-            if sf_needs:
-                sf_limit = (
-                    self._analysis_limit(is_sf=True)
-                    if (mode == "analysis" or is_viewing_history)
-                    else chess.engine.Limit(time=min(self.sf_analysis_time_limit, 2.5), depth=22)
-                )
-                self._submit_sf_analysis(view_board, sf_limit, game_token)
-        elif not self.sf_enabled:
-            self.is_sf_searching = False
-            self.sf_runner.cancel()
-
-        # 2. Mahix 2.0 (plays move if engine turn on live board, else computes live eval/analysis)
+        # Mahix 2.0 (plays move if engine turn on live board, else computes live eval/analysis)
         if wants_move:
             if self._engines_started:
                 if not self._mahix_playing:
@@ -1223,33 +1221,10 @@ class EngineGameController:
         )
         if mahix_needs:
             if mode == "analysis" or is_viewing_history:
-                mhx_limit = self._analysis_limit(is_sf=False)
+                mhx_limit = self._analysis_limit()
             else:
                 mhx_limit = chess.engine.Limit(time=min(self.analysis_time_limit, 1.5), depth=22)
             self._submit_mahix_analysis(view_board, mhx_limit, game_token)
-
-    def _submit_sf_analysis(self, board: chess.Board, limit: chess.engine.Limit, game_token: Any):
-        target_fen = board.fen()
-        self.is_sf_searching = True
-
-        def on_info(_gen: int, b: chess.Board, info: Dict[str, Any]):
-            if self.get_view_board().fen() != target_fen:
-                return
-            self.sf_telemetry = _format_uci_telemetry(b, info)
-
-        def on_complete(_gen: int, b: chess.Board, _best_res: Any, last_info: Optional[Dict[str, Any]]):
-            self.is_sf_searching = False
-            if last_info is not None and self.get_view_board().fen() == target_fen:
-                self.sf_telemetry = _format_uci_telemetry(b, last_info)
-
-        self.sf_runner.submit(
-            board=board,
-            limit=limit,
-            game_token=game_token,
-            on_info=on_info,
-            on_complete=on_complete,
-            job_type="sf_analysis",
-        )
 
     def _submit_mahix_analysis(self, board: chess.Board, limit: chess.engine.Limit, game_token: Any):
         target_fen = board.fen()
@@ -1436,13 +1411,6 @@ class EngineGameController:
 
             self._sync_after_engine_move(next_mode, force_mahix_eval=need_eval_refresh)
 
-        if self._engines_started and self.sf_enabled and self.sf_available and self.sf_telemetry.get("fen") != search_fen:
-            self._submit_sf_analysis(
-                search_board,
-                chess.engine.Limit(time=min(self.sf_analysis_time_limit, 2.5), depth=22),
-                game_token,
-            )
-
         limit = chess.engine.Limit(time=self.time_limit, depth=self.max_depth)
         self.mahix_runner.submit(
             board=search_board,
@@ -1454,10 +1422,8 @@ class EngineGameController:
         )
 
     def _sync_after_engine_move(self, mode: str, force_mahix_eval: bool = True):
-        """Updates Stockfish and Mahix eval bars onto the post-move position and chains engine_vs_engine."""
+        """Updates the Mahix eval bar onto the post-move position and chains engine_vs_engine."""
         if mode == "engine_vs_engine" and not self.board.is_game_over():
-            self._sync_evaluators(force_mahix=False, force_sf=True)
-
             def schedule_next():
                 time.sleep(0.25)
                 if (
@@ -1469,26 +1435,9 @@ class EngineGameController:
 
             threading.Thread(target=schedule_next, daemon=True).start()
         else:
-            self._sync_evaluators(force_mahix=force_mahix_eval, force_sf=True)
+            self._sync_evaluators(force_mahix=force_mahix_eval)
 
     # ----------------- Helpers & PGN -----------------
-
-    def get_eval_diff(self) -> Optional[float]:
-        """Returns (Mahix eval - SF eval) in pawns when both evaluated the live view position."""
-        view_fen = self.get_view_board().fen()
-        m = self.last_telemetry
-        s = self.sf_telemetry
-        if (
-            not self.sf_enabled
-            or m.get("fen") != view_fen
-            or s.get("fen") != view_fen
-            or m.get("depth", 0) <= 0
-            or s.get("depth", 0) <= 0
-            or m.get("is_mate")
-            or s.get("is_mate")
-        ):
-            return None
-        return round(float(m.get("eval_white", 0.0)) - float(s.get("eval_white", 0.0)), 2)
 
     def get_game_status_text(self) -> str:
         """Returns human-readable game outcome or turn status."""
@@ -1509,35 +1458,55 @@ class EngineGameController:
         return f"{turn_name} to move"
 
     def export_pgn(self) -> str:
-        """Generates PGN text for the current game."""
+        """Generates PGN text for the current game, preserving custom FEN and imported headers."""
         game = chess.pgn.Game()
-        game.headers["Event"] = "Mahix 2.0 Web Arena"
-        game.headers["Site"] = "Local Web GUI"
-        game.headers["Date"] = time.strftime("%Y.%m.%d")
-        game.headers["Round"] = "1"
-        model_tag = self.get_model_label()
-        if self.game_mode == "analysis":
-            game.headers["White"] = "White"
-            game.headers["Black"] = "Black"
-        elif self.game_mode == "human_vs_human":
-            game.headers["White"] = "Human (White)"
-            game.headers["Black"] = "Human (Black)"
-        elif self.game_mode == "engine_vs_engine":
-            game.headers["White"] = f"Mahix 2.0 ({model_tag})"
-            game.headers["Black"] = f"Mahix 2.0 ({model_tag})"
-        else:
-            game.headers["White"] = "Human" if self.human_color == chess.WHITE else f"Mahix 2.0 ({model_tag})"
-            game.headers["Black"] = f"Mahix 2.0 ({model_tag})" if self.human_color == chess.WHITE else "Human"
+        with self.state_lock:
+            root_fen = self.root_fen
+            imported_headers = dict(self.pgn_headers)
+            history_copy = list(self.history)
+            board_copy = self.board.copy(stack=False)
+            game_mode = self.game_mode
+            human_color = self.human_color
 
-        if self.board.is_checkmate():
-            game.headers["Result"] = "1-0" if self.board.turn == chess.BLACK else "0-1"
-        elif self.board.is_game_over():
-            game.headers["Result"] = "1/2-1/2"
+        if root_fen != chess.STARTING_FEN:
+            try:
+                game.setup(chess.Board(root_fen))
+            except Exception:
+                pass
+
+        model_tag = self.get_model_label()
+        if game_mode == "analysis":
+            default_white, default_black = "White", "Black"
+        elif game_mode == "human_vs_human":
+            default_white, default_black = "Human (White)", "Human (Black)"
+        elif game_mode == "engine_vs_engine":
+            default_white = f"Mahix 2.0 ({model_tag})"
+            default_black = f"Mahix 2.0 ({model_tag})"
         else:
-            game.headers["Result"] = "*"
+            default_white = "Human" if human_color == chess.WHITE else f"Mahix 2.0 ({model_tag})"
+            default_black = f"Mahix 2.0 ({model_tag})" if human_color == chess.WHITE else "Human"
+
+        if board_copy.is_checkmate():
+            default_result = "1-0" if board_copy.turn == chess.BLACK else "0-1"
+        elif board_copy.is_game_over():
+            default_result = "1/2-1/2"
+        else:
+            default_result = "*"
+
+        game.headers["Event"] = imported_headers.get("Event", "Mahix 2.0 Web Arena")
+        game.headers["Site"] = imported_headers.get("Site", "Local Web GUI")
+        game.headers["Date"] = imported_headers.get("Date", time.strftime("%Y.%m.%d"))
+        game.headers["Round"] = imported_headers.get("Round", "1")
+        game.headers["White"] = imported_headers.get("White", default_white)
+        game.headers["Black"] = imported_headers.get("Black", default_black)
+        game.headers["Result"] = imported_headers.get("Result", default_result)
+
+        for key, val in imported_headers.items():
+            if key not in ("Event", "Site", "Date", "Round", "White", "Black", "Result", "SetUp", "FEN"):
+                game.headers[key] = val
 
         node = game
-        for rec in self.history:
+        for rec in history_copy:
             node = node.add_variation(rec.move)
 
         return str(game)

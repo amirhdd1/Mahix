@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Base Evaluator interface for EvilTwin (Mahix).
 All evaluators (classical, neural, ensemble) implement this contract.

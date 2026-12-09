@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 drain_gen11_all.py — Unified daily drain for all Gen-11 self-play workers:
-  1. VPS 1 (YOUR_VPS_IP) -> data/selfplay/gen11_vps.jsonl
-  2. UX305 (192.168.x.x)   -> data/selfplay/gen11_ux305.jsonl
-  3. Google Drive (YOUR_GDRIVE_FOLDER_ID) ->
+  1. Primary VPS -> data/selfplay/gen11_vps.jsonl
+  2. Secondary LAN worker (UX305) -> data/selfplay/gen11_ux305.jsonl
+  3. Google Drive folder ->
        gen11_remote_*  -> data/selfplay/gen11_remote.jsonl
        gen11_amireda_* -> data/selfplay/gen11_amireda.jsonl
        gen11_remote2_* -> data/selfplay/gen11_remote2.jsonl
@@ -25,16 +27,25 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SELFPLAY_DIR = PROJECT_ROOT / "data" / "selfplay"
 
-UX305_USER = "user@example.com"
-UX305_HOST = "192.168.x.x"
-GDRIVE_CHUNKS_ID = "YOUR_GDRIVE_FOLDER_ID"
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from infra_config import get_gdrive_folder_id, get_primary_vps, get_ux305_config  # noqa: E402
+
+VPS1_HOST = get_primary_vps()
+UX305_USER, UX305_HOST = get_ux305_config()
+GDRIVE_CHUNKS_ID = get_gdrive_folder_id("gen11")
 GDRIVE_CMD = Path.home() / ".gemini" / "config" / "plugins" / "gdrive" / "skills" / "gdrive" / "scripts" / "gdrive.cmd"
 
 DRIVE_PREFIX_ROUTES = (
     ("gen11_amireda_", "gen11_amireda_chunks", "gen11_amireda.jsonl"),
+    ("gen11_remote3_", "gen11_remote3_chunks", "gen11_remote3.jsonl"),
     ("gen11_remote2_", "gen11_remote2_chunks", "gen11_remote2.jsonl"),
+    ("gen10_remote2_", "gen11_remote2_chunks", "gen11_remote2.jsonl"),
     ("gen11_remote_", "gen11_remote_chunks", "gen11_remote.jsonl"),
 )
+
+CONTENT_DEDUP_PREFIXES = ("gen10_remote2_", "gen11_remote2_", "gen11_remote3_")
+GEN11_EXTRA_ARCHIVES = ("gen10_xbox.jsonl",)
 
 
 def count_lines(path: Path) -> int:
@@ -45,13 +56,16 @@ def count_lines(path: Path) -> int:
 
 
 def drain_vps1() -> None:
-    print("\n=== [1/3] Draining VPS 1 (YOUR_VPS_IP) ===", flush=True)
+    if not VPS1_HOST:
+        print("\n=== [1/3] Skipping VPS 1 (configure vps_primary in configs/local_infra.json) ===", flush=True)
+        return
+    print(f"\n=== [1/3] Draining VPS 1 ({VPS1_HOST}) ===", flush=True)
     res = subprocess.run(
         [
             sys.executable,
             str(PROJECT_ROOT / "scripts" / "deploy_and_sync_vps.py"),
             "--host",
-            "root@YOUR_VPS_IP",
+            VPS1_HOST,
             "--drain-all",
             "--out",
             str(SELFPLAY_DIR / "gen11_vps.jsonl"),
@@ -86,7 +100,10 @@ def _ssh_ux305_ps(ps_code: str) -> subprocess.CompletedProcess[str]:
 
 
 def drain_ux305() -> None:
-    print("\n=== [2/3] Draining UX305 (192.168.x.x) ===", flush=True)
+    if not UX305_USER or not UX305_HOST:
+        print("\n=== [2/3] Skipping UX305 (configure ux305_user/ux305_host in configs/local_infra.json) ===", flush=True)
+        return
+    print(f"\n=== [2/3] Draining UX305 ({UX305_HOST}) ===", flush=True)
     local_dir = SELFPLAY_DIR / "gen11_ux305_chunks"
     local_dir.mkdir(parents=True, exist_ok=True)
     existing = {p.name for p in local_dir.glob("gen11_ux305_*.jsonl")}
@@ -222,7 +239,46 @@ def _trash_drive_file(gdrive: str, fid: str, fname: str) -> bool:
     return False
 
 
+def _is_content_dedup(fname: str) -> bool:
+    return fname.startswith(CONTENT_DEDUP_PREFIXES)
+
+
+def _extract_chunk_sig(raw_line: bytes) -> tuple[str, str, str] | None:
+    try:
+        obj = json.loads(raw_line.decode("utf-8"))
+    except Exception:
+        return None
+    fen = obj.get("fen")
+    if not isinstance(fen, str) or not fen:
+        return None
+    game = str(obj.get("game") or "")
+    prefix = game.split("-", 1)[0] if "-" in game else ""
+    run_ms = prefix if prefix.isdigit() else ""
+    return run_ms, game, fen
+
+
+def _load_content_dedup_sigs(cache_dir: Path) -> set[tuple[str, str, str]]:
+    sigs: set[tuple[str, str, str]] = set()
+    if not cache_dir.exists():
+        return sigs
+    for p in cache_dir.glob("*.jsonl"):
+        try:
+            with open(p, "rb") as f:
+                for raw_ln in f:
+                    if raw_ln.strip():
+                        sig = _extract_chunk_sig(raw_ln)
+                        if sig is not None:
+                            sigs.add(sig)
+                        break
+        except Exception:
+            pass
+    return sigs
+
+
 def drain_gdrive() -> None:
+    if not GDRIVE_CHUNKS_ID:
+        print("\n=== [3/3] Skipping Google Drive (configure gdrive_folders.gen11 in configs/local_infra.json) ===", flush=True)
+        return
     print(f"\n=== [3/3] Draining Google Drive ({GDRIVE_CHUNKS_ID}) ===", flush=True)
     try:
         gdrive = _ensure_gdrive()
@@ -230,16 +286,24 @@ def drain_gdrive() -> None:
         print(f"[GDrive] Error: {e}", flush=True)
         return
 
-    r_ls = subprocess.run(
-        [gdrive, "readonly", "ls", GDRIVE_CHUNKS_ID, "--max", "0", "--json"],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    if r_ls.returncode != 0:
-        print(f"[GDrive] ls failed: {r_ls.stderr.strip()}", flush=True)
+    r_ls = None
+    for attempt in range(3):
+        r_ls = subprocess.run(
+            [gdrive, "readonly", "ls", GDRIVE_CHUNKS_ID, "--max", "0", "--json"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        if r_ls.returncode == 0:
+            break
+        err = r_ls.stderr.strip()
+        if attempt < 2 and _is_retryable_drive_err(err):
+            time.sleep(8.0 * (attempt + 1))
+            continue
+        print(f"[GDrive] ls failed: {err}", flush=True)
         return
+    assert r_ls is not None and r_ls.returncode == 0
 
     raw_items = json.loads(r_ls.stdout)
     routed_items: list[tuple[str, str, Path, Path]] = []
@@ -261,8 +325,14 @@ def drain_gdrive() -> None:
     to_download: list[tuple[str, str, Path, Path]] = []
     extra_fids_by_chunk: dict[Path, list[str]] = {}
     seen_targets: set[Path] = set()
+    seen_content_sigs: dict[Path, set[tuple[str, str, str]]] = {}
     for item in routed_items:
-        fid, _, dst_chunk, _ = item
+        fid, fname, dst_chunk, _ = item
+        if _is_content_dedup(fname):
+            if dst_chunk.parent not in seen_content_sigs:
+                seen_content_sigs[dst_chunk.parent] = _load_content_dedup_sigs(dst_chunk.parent)
+            to_download.append(item)
+            continue
         if dst_chunk.exists() and dst_chunk.stat().st_size > 0:
             already_cached.append(item)
         elif dst_chunk not in seen_targets:
@@ -288,7 +358,7 @@ def drain_gdrive() -> None:
 
     def _download_one(item: tuple[str, str, Path, Path]):
         fid, fname, dst_chunk, out_jsonl = item
-        tmp_part = dst_chunk.with_name(dst_chunk.name + ".part")
+        tmp_part = dst_chunk.with_name(f"{fname}.{fid}.part")
         last_err = ""
         for attempt in range(3):
             tmp_part.unlink(missing_ok=True)
@@ -310,6 +380,7 @@ def drain_gdrive() -> None:
         return fid, fname, tmp_part, dst_chunk, out_jsonl, False, last_err
 
     stats: dict[str, list[int]] = {}
+    skipped_content_dups = 0
     if to_download:
         with ThreadPoolExecutor(max_workers=2) as pool:
             futures = [pool.submit(_download_one, item) for item in to_download]
@@ -332,9 +403,25 @@ def drain_gdrive() -> None:
                     tmp_part.unlink(missing_ok=True)
                     continue
 
+                final_chunk = dst_chunk
+                if _is_content_dedup(fname):
+                    sig = _extract_chunk_sig(valid_lines[0])
+                    sigs = seen_content_sigs[dst_chunk.parent]
+                    if sig is not None and sig in sigs:
+                        tmp_part.unlink(missing_ok=True)
+                        _trash_drive_file(gdrive, fid, fname)
+                        skipped_content_dups += 1
+                        continue
+                    run_tag = sig[0] if (sig and sig[0]) else fid[:12]
+                    final_chunk = dst_chunk.parent / f"r{run_tag}_{fname}"
+                    if final_chunk.exists():
+                        final_chunk = dst_chunk.parent / f"r{run_tag}_{fid[:8]}_{fname}"
+                    if sig is not None:
+                        sigs.add(sig)
+
                 with open(out_jsonl, "ab") as dst:
                     dst.writelines(valid_lines)
-                tmp_part.replace(dst_chunk)
+                tmp_part.replace(final_chunk)
                 st = stats.setdefault(out_jsonl.name, [0, 0])
                 st[0] += 1
                 st[1] += len(valid_lines)
@@ -343,6 +430,8 @@ def drain_gdrive() -> None:
                 for dup_fid in extra_fids_by_chunk.get(dst_chunk, ()):
                     _trash_drive_file(gdrive, dup_fid, fname)
 
+    if skipped_content_dups:
+        print(f"[GDrive] Skipped {skipped_content_dups} content-duplicate remote2 chunk(s) (trashed from Drive).", flush=True)
     for target_name, (cnt, pos) in sorted(stats.items()):
         print(f"[GDrive] Merged {cnt} new chunks (+{pos:,d} pos) into {target_name}", flush=True)
     if not stats:
@@ -355,9 +444,12 @@ def main() -> None:
     drain_gdrive()
 
     print("\n=== Gen-11 Corpus Totals ===", flush=True)
+    gen11_paths = sorted(
+        {Path(p) for p in glob.glob(str(SELFPLAY_DIR / "gen11*.jsonl"))}
+        | {SELFPLAY_DIR / name for name in GEN11_EXTRA_ARCHIVES if (SELFPLAY_DIR / name).exists()}
+    )
     gen11_total = 0
-    for p_str in sorted(glob.glob(str(SELFPLAY_DIR / "gen11*.jsonl"))):
-        p = Path(p_str)
+    for p in gen11_paths:
         n = count_lines(p)
         gen11_total += n
         print(f"  {p.name:32s} | {p.stat().st_size / 1e6:7.2f} MB | {n:10,d} pos", flush=True)
@@ -365,7 +457,10 @@ def main() -> None:
 
     gen10_total = 0
     for p_str in sorted(glob.glob(str(SELFPLAY_DIR / "gen10*.jsonl"))):
-        gen10_total += count_lines(Path(p_str))
+        p = Path(p_str)
+        if p.name in GEN11_EXTRA_ARCHIVES:
+            continue
+        gen10_total += count_lines(p)
     print(f"TOTAL GEN-10 ON DISK: {gen10_total:,d} positions", flush=True)
     print(f"COMBINED GEN-11+10  : {gen11_total + gen10_total:,d} positions", flush=True)
 

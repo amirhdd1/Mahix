@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Extract quiet positions (16 <= ply <= 160, |cp| <= 2000) from archived SPRT,
 4-Way Round-Robin, and Stockfish Ladder PGNs into JSONL format for Gen-6 training:

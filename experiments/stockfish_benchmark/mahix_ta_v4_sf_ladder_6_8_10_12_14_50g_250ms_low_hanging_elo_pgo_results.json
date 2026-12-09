@@ -62,5 +62,5 @@
       "score": 5.0
     }
   },
-  "pgn_path": "experiments\\stockfish_benchmark\\mahix_ta_v4_sf_ladder_6_8_10_12_14_50g_250ms_low_hanging_elo_pgo.pgn"
+  "pgn_path": "experiments/stockfish_benchmark/mahix_ta_v4_sf_ladder_6_8_10_12_14_50g_250ms_low_hanging_elo_pgo.pgn"
 }

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 run_stockfish_benchmark.py — Standardized Stockfish Rating Ladder Benchmark for Mahix-TA_V4.
 Pits the neural C++ champion (Mahix-TA_V4 with Improvement 1 Fast Quiescence + RFP)
@@ -471,7 +473,7 @@ def main():
         "logistic_mle_rating": mle_rating,
         "logistic_mle_95ci": mle_ci95,
         "tier_breakdown": tier_stats,
-        "pgn_path": pgn_path,
+        "pgn_path": os.path.relpath(pgn_path, PROJECT_ROOT).replace("\\", "/"),
     }
 
     with open(json_path, "w", encoding="utf-8") as f:

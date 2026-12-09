@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """Deploy, monitor, and archive the 4-engine Gen-4 Specialist Round-Robin on VPS 1 and VPS 2."""
 import argparse
 import base64
@@ -16,6 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 from deploy_and_sync_vps import run_ssh, upload_tar_paced  # noqa: E402
+from infra_config import get_primary_vps, is_single_core_host  # noqa: E402
 
 ENGINES = [
     ("Mahix_Main", "mahix_nnue_scratch_gen4.bin"),
@@ -24,9 +27,8 @@ ENGINES = [
     ("Mahix_Endgame", "mahix_gen4_endgame.bin"),
 ]
 
-HOSTS = [
-    ("VPS 1 (tc=8+0.08, c=2)", "root@YOUR_VPS_IP"),
-]
+_PRIMARY_VPS = get_primary_vps()
+HOSTS = [("VPS 1 (tc=8+0.08, c=2)", _PRIMARY_VPS)] if _PRIMARY_VPS else []
 
 
 def archive_and_pull_pgns(host: str, tag: str) -> None:
@@ -51,9 +53,11 @@ def archive_and_pull_pgns(host: str, tag: str) -> None:
 
 
 def deploy_4way_rr(rounds: int = 100) -> None:
+    if not HOSTS:
+        raise SystemExit("No VPS host configured. Set vps_primary in configs/local_infra.json.")
     for label, host in HOSTS:
         archive_and_pull_pgns(host, "pre_rr_sprt")
-        is_vps2 = "YOUR_SINGLE_CORE_VPS_IP" in host
+        is_vps2 = is_single_core_host(host)
         # Only upload models not yet present on each host to minimize SSH transfer time
         needed = (
             ["models/mahix_gen4_tactical.bin", "models/mahix_gen4_endgame.bin"]
@@ -173,6 +177,9 @@ def print_table(title: str, total_games: int, stats: dict, h2h: dict) -> None:
 
 
 def check_status(pull_pgn: bool = False) -> None:
+    if not HOSTS:
+        print("No VPS host configured. Set vps_primary in configs/local_infra.json.")
+        return
     all_lines = []
     for label, host in HOSTS:
         cmd = [

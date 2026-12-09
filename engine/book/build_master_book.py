@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 engine/book/build_master_book.py
 Compiles an expanded, grandmaster-grade Polyglot opening book (master_book.bin) for Mahix.

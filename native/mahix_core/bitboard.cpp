@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Amirhossein Haddadi
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "bitboard.h"
 
 namespace mahix {

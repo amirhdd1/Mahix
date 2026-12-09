@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Classical Tapered Evaluator for EvilTwin (Mahix).
 Combines material, piece-square tables (MG and EG), pawn structure,

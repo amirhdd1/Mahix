@@ -284,6 +284,6 @@
       "peak_latency_ms": 226.0999999998603
     },
     "elapsed_seconds": 696.5914335999987,
-    "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_d_see_on_vs_see_off.pgn"
+    "pgn_file": "experiments/E018_release_candidate_certification/pgn/matchup_d_see_on_vs_see_off.pgn"
   }
 }

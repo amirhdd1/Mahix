@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 drain_gen10_all.py — Unified daily drain for all Gen-10 self-play workers:
-  1. VPS 1 (YOUR_VPS_IP) -> data/selfplay/gen10_vps.jsonl
-  2. UX305 (192.168.x.x)   -> data/selfplay/gen10_ux305.jsonl
-  3. Google Drive (YOUR_GDRIVE_FOLDER_ID) ->
+  1. Primary VPS -> data/selfplay/gen10_vps.jsonl
+  2. Secondary LAN worker (UX305) -> data/selfplay/gen10_ux305.jsonl
+  3. Google Drive folder ->
        gen10_remote_*  -> data/selfplay/gen10_remote.jsonl
        gen10_amireda_* -> data/selfplay/gen10_amireda.jsonl
        gen10_remote2_* -> data/selfplay/gen10_remote2.jsonl
@@ -25,9 +27,13 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SELFPLAY_DIR = PROJECT_ROOT / "data" / "selfplay"
 
-UX305_USER = "user@example.com"
-UX305_HOST = "192.168.x.x"
-GDRIVE_CHUNKS_ID = "YOUR_GDRIVE_FOLDER_ID"
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from infra_config import get_gdrive_folder_id, get_primary_vps, get_ux305_config  # noqa: E402
+
+VPS1_HOST = get_primary_vps()
+UX305_USER, UX305_HOST = get_ux305_config()
+GDRIVE_CHUNKS_ID = get_gdrive_folder_id("gen10")
 GDRIVE_CMD = Path.home() / ".gemini" / "config" / "plugins" / "gdrive" / "skills" / "gdrive" / "scripts" / "gdrive.cmd"
 
 DRIVE_PREFIX_ROUTES = (
@@ -45,13 +51,16 @@ def count_lines(path: Path) -> int:
 
 
 def drain_vps1() -> None:
-    print("\n=== [1/3] Draining VPS 1 (YOUR_VPS_IP) ===", flush=True)
+    if not VPS1_HOST:
+        print("\n=== [1/3] Skipping VPS 1 (configure vps_primary in configs/local_infra.json) ===", flush=True)
+        return
+    print(f"\n=== [1/3] Draining VPS 1 ({VPS1_HOST}) ===", flush=True)
     res = subprocess.run(
         [
             sys.executable,
             str(PROJECT_ROOT / "scripts" / "deploy_and_sync_vps.py"),
             "--host",
-            "root@YOUR_VPS_IP",
+            VPS1_HOST,
             "--drain-all",
             "--out",
             str(SELFPLAY_DIR / "gen10_vps.jsonl"),
@@ -86,7 +95,10 @@ def _ssh_ux305_ps(ps_code: str) -> subprocess.CompletedProcess[str]:
 
 
 def drain_ux305() -> None:
-    print("\n=== [2/3] Draining UX305 (192.168.x.x) ===", flush=True)
+    if not UX305_USER or not UX305_HOST:
+        print("\n=== [2/3] Skipping UX305 (configure ux305_user/ux305_host in configs/local_infra.json) ===", flush=True)
+        return
+    print(f"\n=== [2/3] Draining UX305 ({UX305_HOST}) ===", flush=True)
     local_dir = SELFPLAY_DIR / "gen10_ux305_chunks"
     local_dir.mkdir(parents=True, exist_ok=True)
     existing = {p.name for p in local_dir.glob("gen10_ux305_*.jsonl")}
@@ -223,6 +235,9 @@ def _trash_drive_file(gdrive: str, fid: str, fname: str) -> bool:
 
 
 def drain_gdrive() -> None:
+    if not GDRIVE_CHUNKS_ID:
+        print("\n=== [3/3] Skipping Google Drive (configure gdrive_folders.gen10 in configs/local_infra.json) ===", flush=True)
+        return
     print(f"\n=== [3/3] Draining Google Drive ({GDRIVE_CHUNKS_ID}) ===", flush=True)
     try:
         gdrive = _ensure_gdrive()

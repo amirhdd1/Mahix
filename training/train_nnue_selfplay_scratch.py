@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 training/train_nnue_selfplay_scratch.py — From-Scratch MNN8 / MNN7 NNUE Trainer for Native Self-Play JSONL Data
 
@@ -660,8 +662,8 @@ class ScratchMNN7NNUE(nn.Module):
         self.is_mnn9 = resolved_arch == "mnn9"
         self.is_mnn10 = resolved_arch == "mnn10"
         self.is_mnn11 = resolved_arch == "mnn11"
-        if self.is_mnn11 and (k % 2 != 0):
-            raise ValueError(f"MNN11 Pairwise requires even k, got k={k}")
+        if self.is_mnn11 and k not in (256, 384, 512):
+            raise ValueError(f"MNN11 Pairwise supports k in (256, 384, 512), got k={k}")
         self.num_buckets, self.total_features, self.padding_idx = arch_bucket_spec(resolved_arch)
         self.s_train = float(s_train)
 

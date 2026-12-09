@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Polyglot Opening Book Manager for Mahix.
 Provides instant, zero-compute book moves during the opening phase (moves 1-12).

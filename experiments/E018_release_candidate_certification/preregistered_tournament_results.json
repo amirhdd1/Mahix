@@ -69,7 +69,7 @@
       "compliance_rate_pct": 100.0,
       "peak_latency_ms": 198.5417999967467
     },
-    "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\prereg_ta_v2_vs_egs_v2.pgn"
+    "pgn_file": "experiments/E018_release_candidate_certification/pgn/prereg_ta_v2_vs_egs_v2.pgn"
   },
   "ta_v2_vs_d_baseline": {
     "candidate": "ta_v2",
@@ -141,7 +141,7 @@
       "compliance_rate_pct": 100.0,
       "peak_latency_ms": 199.77410000865348
     },
-    "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\prereg_ta_v2_vs_d_baseline.pgn"
+    "pgn_file": "experiments/E018_release_candidate_certification/pgn/prereg_ta_v2_vs_d_baseline.pgn"
   },
   "egs_v2_vs_d_baseline": {
     "candidate": "egs_v2",
@@ -213,6 +213,6 @@
       "compliance_rate_pct": 100.0,
       "peak_latency_ms": 190.89700002223253
     },
-    "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\prereg_egs_v2_vs_d_baseline.pgn"
+    "pgn_file": "experiments/E018_release_candidate_certification/pgn/prereg_egs_v2_vs_d_baseline.pgn"
   }
 }

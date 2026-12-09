@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 training/weight_space.py — Stage 3 Weight-Space Programming Module for Mahix NNUE
 

@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Legal chess board representation and board utilities for EvilTwin (Mahix).
 Builds on top of python-chess for 100% rule correctness.

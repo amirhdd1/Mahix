@@ -367,28 +367,28 @@ class TestEncoderParity(unittest.TestCase):
         from training.train_nnue_selfplay_scratch import ScratchMNN7NNUE
         from training.weight_space import ILLEGAL_PAWN_INDICES, clamp_illegal_pawn_weights
 
-        torch.manual_seed(512)
-        k_dim = 512
-        model = ScratchMNN7NNUE(k=k_dim, m=32, output_scale=1.0, arch="mnn11")
-        with torch.no_grad():
-            for p in [model.delta_buckets, model.psqt_skip_weight, model.dense1.weight, model.d2_bias]:
-                torch.nn.init.normal_(p, 0.0, 0.05)
-            model.delta_buckets[:, 0, :].fill_(1.0)
-            model.delta_buckets[:, 6 * 64 + 63, :].fill_(1.0)
-        clamp_illegal_pawn_weights(model)
-        for idx in ILLEGAL_PAWN_INDICES:
-            self.assertEqual(float(model.delta_buckets[:, idx, :].abs().max().item()), 0.0)
-
-        exp_bytes = (3 + k_dim + 4 * 768 * k_dim + 32 * k_dim + 32 + 8 * 32 + 8 + 8 * 32 * 32 + 8 * 32 + 8 * 32 + 8 * k_dim) * 4
         bucket_coverage_fens = [
             ("4HM Bucket 0 (Ka1)", "3r1k2/pp3ppp/2n5/8/2B5/8/PP3PPP/K2R4 w - - 0 20"),
             ("4HM Bucket 1 (Kc1)", "3r1k2/pp3ppp/2n5/8/2B5/8/PP3PPP/2KR4 w - - 0 20"),
             ("4HM Bucket 2 (Kb3)", "3r1k2/pp3ppp/2n5/8/2B5/1K6/PP3PPP/3R4 w - - 0 30"),
             ("4HM Bucket 3 (Kd5)", "8/pp3ppp/5k2/3K4/8/8/PP3PPP/3R4 w - - 0 35"),
         ]
-        self._verify_nnue_eval_parity_and_uci(
-            model, FROZEN_SUITE + bucket_coverage_fens, arch="mnn11", expected_size=exp_bytes
-        )
+        for seed, k_dim in [(512, 512), (384, 384)]:
+            torch.manual_seed(seed)
+            model = ScratchMNN7NNUE(k=k_dim, m=32, output_scale=1.0, arch="mnn11")
+            with torch.no_grad():
+                for p in [model.delta_buckets, model.psqt_skip_weight, model.dense1.weight, model.d2_bias]:
+                    torch.nn.init.normal_(p, 0.0, 0.05)
+                model.delta_buckets[:, 0, :].fill_(1.0)
+                model.delta_buckets[:, 6 * 64 + 63, :].fill_(1.0)
+            clamp_illegal_pawn_weights(model)
+            for idx in ILLEGAL_PAWN_INDICES:
+                self.assertEqual(float(model.delta_buckets[:, idx, :].abs().max().item()), 0.0)
+
+            exp_bytes = (3 + k_dim + 4 * 768 * k_dim + 32 * k_dim + 32 + 8 * 32 + 8 + 8 * 32 * 32 + 8 * 32 + 8 * 32 + 8 * k_dim) * 4
+            self._verify_nnue_eval_parity_and_uci(
+                model, FROZEN_SUITE + bucket_coverage_fens, arch="mnn11", expected_size=exp_bytes
+            )
 
     def test_cpp_dataset_encoder_and_encoded_dir_loader(self):
         import json
@@ -508,18 +508,19 @@ class TestEncoderParity(unittest.TestCase):
                 _assert_split_exact(w_val, b_val, t_val, sw_val, va_cps, va_ply_arr)
 
             train_script = os.path.join(PROJECT_ROOT, "training", "train_nnue_selfplay_scratch.py")
-            for train_arch, args_extra in [
-                ("mnn10", ["--no-irls-head-fit"]),
-                ("mnn11", ["--no-irls-head-fit"]),
+            for train_arch, hidden_k, args_extra in [
+                ("mnn10", "256", ["--no-irls-head-fit"]),
+                ("mnn11", "256", ["--no-irls-head-fit"]),
+                ("mnn11", "384", ["--no-irls-head-fit"]),
             ]:
-                out_bin = os.path.join(work_dir, f"smoke_{train_arch}.bin")
+                out_bin = os.path.join(work_dir, f"smoke_{train_arch}_k{hidden_k}.bin")
                 cmd = [
                     sys.executable,
                     train_script,
                     "--arch",
                     train_arch,
                     "--hidden-size",
-                    "256",
+                    hidden_k,
                     "--encoded-dir",
                     enc_dirs["mnn10"],
                     "--out",

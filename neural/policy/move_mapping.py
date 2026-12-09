@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 neural/policy/move_mapping.py — Universal UCI Move Vocabulary & Encoding.
 Maps all 4,544 possible chess moves (standard moves + underpromotions) to dense integer indices.

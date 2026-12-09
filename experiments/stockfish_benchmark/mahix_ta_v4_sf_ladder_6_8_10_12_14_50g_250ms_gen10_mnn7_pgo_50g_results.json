@@ -1,0 +1,66 @@
+{
+  "engine_under_test": "Mahix-TA_V4 (NNUE)",
+  "eval_mode": "nnue",
+  "use_nnue": true,
+  "opponent": "Stockfish 19 UCI",
+  "time_control_sec": 0.25,
+  "total_games": 50,
+  "total_elapsed_seconds": 380.9849421000108,
+  "total_score": 35.0,
+  "total_wins": 31,
+  "total_draws": 8,
+  "total_losses": 11,
+  "win_percentage": 70.0,
+  "weighted_opp_elo": 2390.0,
+  "estimated_performance_rating": 2537.1907141178376,
+  "logistic_mle_rating": 2698.6379651742354,
+  "logistic_mle_95ci": 142.78529815878258,
+  "tier_breakdown": {
+    "6": {
+      "skill": 6,
+      "nominal_elo": 1800,
+      "games": 10,
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score": 10.0
+    },
+    "8": {
+      "skill": 8,
+      "nominal_elo": 2100,
+      "games": 10,
+      "wins": 8,
+      "draws": 0,
+      "losses": 2,
+      "score": 8.0
+    },
+    "10": {
+      "skill": 10,
+      "nominal_elo": 2400,
+      "games": 10,
+      "wins": 6,
+      "draws": 2,
+      "losses": 2,
+      "score": 7.0
+    },
+    "12": {
+      "skill": 12,
+      "nominal_elo": 2700,
+      "games": 10,
+      "wins": 4,
+      "draws": 3,
+      "losses": 3,
+      "score": 5.5
+    },
+    "14": {
+      "skill": 14,
+      "nominal_elo": 2950,
+      "games": 10,
+      "wins": 3,
+      "draws": 3,
+      "losses": 4,
+      "score": 4.5
+    }
+  },
+  "pgn_path": "experiments/stockfish_benchmark/mahix_ta_v4_sf_ladder_6_8_10_12_14_50g_250ms_gen10_mnn7_pgo_50g.pgn"
+}

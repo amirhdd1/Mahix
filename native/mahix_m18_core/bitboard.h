@@ -1,17 +1,41 @@
+// Copyright (C) 2026 Amirhossein Haddadi
+// SPDX-License-Identifier: GPL-3.0-only
+
 #pragma once
 
 #include "types.h"
 #include <array>
+#if defined(__x86_64__) || defined(_M_X64) || defined(__i386__)
 #include <immintrin.h>
+#endif
+#ifdef _MSC_VER
+#include <intrin.h>
+#endif
 
 namespace mahix {
 
+#ifdef _MSC_VER
+#define MAHIX_LIKELY(x) (x)
+#else
+#define MAHIX_LIKELY(x) __builtin_expect((x), 1)
+#endif
+
 inline int popcount(Bitboard b) {
+#ifdef _MSC_VER
+    return static_cast<int>(__popcnt64(b));
+#else
     return __builtin_popcountll(b);
+#endif
 }
 
 inline Square lsb(Bitboard b) {
+#ifdef _MSC_VER
+    unsigned long idx = 0;
+    _BitScanForward64(&idx, b);
+    return static_cast<Square>(idx);
+#else
     return static_cast<Square>(__builtin_ctzll(b));
+#endif
 }
 
 inline Square pop_lsb(Bitboard& b) {
@@ -87,7 +111,7 @@ public:
     static inline Bitboard bishop_attacks(Square sq, Bitboard occ) {
 #if defined(__BMI2__) && !defined(MAHIX_USE_MAGIC)
 #if defined(MAHIX_DYNAMIC_PEXT)
-        if (__builtin_expect(s_use_pext, 1)) {
+        if (MAHIX_LIKELY(s_use_pext)) {
             const auto& slot = s_bishop_slots[sq];
             return slot.table[_pext_u64(occ, slot.mask)];
         }
@@ -102,7 +126,7 @@ public:
     static inline Bitboard rook_attacks(Square sq, Bitboard occ) {
 #if defined(__BMI2__) && !defined(MAHIX_USE_MAGIC)
 #if defined(MAHIX_DYNAMIC_PEXT)
-        if (__builtin_expect(s_use_pext, 1)) {
+        if (MAHIX_LIKELY(s_use_pext)) {
             const auto& slot = s_rook_slots[sq];
             return slot.table[_pext_u64(occ, slot.mask)];
         }

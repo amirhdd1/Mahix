@@ -14,5 +14,5 @@
   "performance_elo": 1699.3539634158715,
   "net_elo_delta": 449.3539634158714,
   "total_elapsed_seconds": 173.2132737999782,
-  "pgn_path": "experiments\\recreation_match\\recreation_match_pv_v5_sf2_50g.pgn"
+  "pgn_path": "experiments/recreation_match/recreation_match_pv_v5_sf2_50g.pgn"
 }

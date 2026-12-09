@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Small NNUE / Value Network for EvilTwin (Mahix).
 Compact architecture predicting win probability and position evaluation.

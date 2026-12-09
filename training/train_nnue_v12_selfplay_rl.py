@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 training/train_nnue_v12_selfplay_rl.py — Continual Self-Play RL + STE Quantization-Aware Training for MNN6 8-Phase NNUE (k=128)
 

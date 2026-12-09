@@ -38,7 +38,7 @@
         "p99_latency_ms": 155.3174459940055
       },
       "elapsed_seconds": 261.61507020000136,
-      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_ta_v2_vs_egs_v2_gate_c_50p.pgn"
+      "pgn_file": "experiments/E018_release_candidate_certification/pgn/matchup_ta_v2_vs_egs_v2_gate_c_50p.pgn"
     },
     "ta_v2_vs_d_gate_c_50p": {
       "candidate": "TA_V2",
@@ -78,7 +78,7 @@
         "p99_latency_ms": 155.33746299159247
       },
       "elapsed_seconds": 253.07926769999904,
-      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_ta_v2_vs_d_gate_c_50p.pgn"
+      "pgn_file": "experiments/E018_release_candidate_certification/pgn/matchup_ta_v2_vs_d_gate_c_50p.pgn"
     },
     "egs_v2_vs_d_gate_c_50p": {
       "candidate": "EGS_V2",
@@ -118,7 +118,7 @@
         "p99_latency_ms": 155.27760700148067
       },
       "elapsed_seconds": 281.3087516000087,
-      "pgn_file": "experiments\\E018_release_candidate_certification\\pgn\\matchup_egs_v2_vs_d_gate_c_50p.pgn"
+      "pgn_file": "experiments/E018_release_candidate_certification/pgn/matchup_egs_v2_vs_d_gate_c_50p.pgn"
     }
   }
 }

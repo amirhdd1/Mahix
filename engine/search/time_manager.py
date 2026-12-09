@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Dynamic Time Allocation and Clock Management for EvilTwin (Mahix).
 Optimized for fixed-time external tournament play and UCI clock controls.

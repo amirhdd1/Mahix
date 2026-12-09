@@ -1,0 +1,14 @@
+{
+  "vps_primary": "root@YOUR_VPS_IP",
+  "vps_single_core_hosts": [
+    "YOUR_SINGLE_CORE_VPS_IP"
+  ],
+  "ux305_user": "user@example.com",
+  "ux305_host": "192.168.x.x",
+  "gdrive_folders": {
+    "gen9": "YOUR_GDRIVE_FOLDER_ID",
+    "gen10": "YOUR_GDRIVE_FOLDER_ID",
+    "gen11": "YOUR_GDRIVE_FOLDER_ID",
+    "gen12": "YOUR_GDRIVE_FOLDER_ID"
+  }
+}

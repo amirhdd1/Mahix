@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Alpha-Beta Negamax Search Baseline for EvilTwin (Mahix).
 Includes:

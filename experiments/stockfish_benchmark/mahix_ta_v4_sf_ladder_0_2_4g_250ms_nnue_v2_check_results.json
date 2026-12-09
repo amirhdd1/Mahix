@@ -33,5 +33,5 @@
       "score": 2.0
     }
   },
-  "pgn_path": "experiments\\stockfish_benchmark\\mahix_ta_v4_sf_ladder_0_2_4g_250ms_nnue_v2_check.pgn"
+  "pgn_path": "experiments/stockfish_benchmark/mahix_ta_v4_sf_ladder_0_2_4g_250ms_nnue_v2_check.pgn"
 }

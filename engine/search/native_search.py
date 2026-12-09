@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 engine/search/native_search.py — Native C++ Search Engine Bridge for EvilTwin (Mahix).
 Integrates the compiled C++ search core via ctypes into Python, preserving the exact
@@ -149,8 +151,10 @@ class NativeSearchEngine:
         if nnue_path is not None:
             self.nnue_path = nnue_path
         else:
-            self.nnue_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen10.bin")
+            self.nnue_path = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen11_mnn11_k512.bin")
             for cand_name in [
+                "mahix_nnue_scratch_gen11_mnn11_k512.bin",
+                "mahix_nnue_scratch_gen11_mnn7.bin",
                 "mahix_nnue_scratch_gen10.bin",
                 "mahix_nnue_scratch_gen9.bin",
                 "mahix_nnue_scratch_gen8.bin",

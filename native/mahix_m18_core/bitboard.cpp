@@ -1,9 +1,16 @@
+// Copyright (C) 2026 Amirhossein Haddadi
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "bitboard.h"
 #include <cstdlib>
 #include <cstring>
 #include <vector>
 #if defined(__x86_64__) || defined(_M_X64)
+#ifdef _MSC_VER
+#include <intrin.h>
+#else
 #include <cpuid.h>
+#endif
 #endif
 
 namespace mahix {
@@ -49,16 +56,47 @@ namespace {
         }
     };
 
+    inline Square msb_sq(Bitboard b) {
+#ifdef _MSC_VER
+        unsigned long idx = 0;
+        _BitScanReverse64(&idx, b);
+        return static_cast<Square>(idx);
+#else
+        return static_cast<Square>(63 - __builtin_clzll(b));
+#endif
+    }
+
     bool detect_fast_pext() {
 #if !defined(__BMI2__) || defined(MAHIX_USE_MAGIC)
         return false;
 #else
+#ifndef MAHIX_UWP
         if (const char* env = std::getenv("MAHIX_USE_MAGIC")) {
             if (std::strcmp(env, "1") == 0 || std::strcmp(env, "true") == 0) {
                 return false;
             }
         }
+#endif
 #if defined(__x86_64__) || defined(_M_X64)
+#ifdef _MSC_VER
+        int regs[4] = {0, 0, 0, 0};
+        __cpuid(regs, 0);
+        if (regs[0] > 0) {
+            bool is_amd = (static_cast<unsigned int>(regs[1]) == 0x68747541U &&
+                           static_cast<unsigned int>(regs[3]) == 0x69746E65U &&
+                           static_cast<unsigned int>(regs[2]) == 0x444D4163U);
+            if (is_amd) {
+                __cpuid(regs, 1);
+                unsigned int eax = static_cast<unsigned int>(regs[0]);
+                unsigned int base_family = (eax >> 8) & 0xFU;
+                unsigned int ext_family  = (eax >> 20) & 0xFFU;
+                unsigned int family = (base_family == 0xFU) ? (base_family + ext_family) : base_family;
+                if (family <= 0x17U) {
+                    return false;
+                }
+            }
+        }
+#else
         unsigned int eax = 0, ebx = 0, ecx = 0, edx = 0;
         if (__get_cpuid(0, &eax, &ebx, &ecx, &edx)) {
             // Check for "AuthenticAMD": ebx="Auth", edx="enti", ecx="cAMD"
@@ -73,6 +111,7 @@ namespace {
                 }
             }
         }
+#endif
 #endif
         return true;
 #endif
@@ -95,7 +134,7 @@ Bitboard Bitboards::bishop_attacks_slow(Square sq, Bitboard occ) {
         Bitboard ray = s_ray_masks[dir][sq];
         Bitboard blockers = occ & ray;
         if (blockers) {
-            Square b_sq = static_cast<Square>(63 - __builtin_clzll(blockers));
+            Square b_sq = msb_sq(blockers);
             attacks |= ray ^ s_ray_masks[dir][b_sq];
         } else {
             attacks |= ray;
@@ -120,7 +159,7 @@ Bitboard Bitboards::rook_attacks_slow(Square sq, Bitboard occ) {
         Bitboard ray = s_ray_masks[dir][sq];
         Bitboard blockers = occ & ray;
         if (blockers) {
-            Square b_sq = static_cast<Square>(63 - __builtin_clzll(blockers));
+            Square b_sq = msb_sq(blockers);
             attacks |= ray ^ s_ray_masks[dir][b_sq];
         } else {
             attacks |= ray;

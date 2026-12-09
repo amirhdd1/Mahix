@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAHIX 3D • NNUE + Search Observatory</title>
+  <link rel="icon" href="data:," />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/static/vendor/three.module.min.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Full-Viewport 3D WebGL Canvas Container -->
+  <div id="viewport" aria-label="Mahix 3D Neural and Search Observatory"></div>
+
+  <!-- Top Control Bar -->
+  <header id="topBar" class="glass-panel top-bar">
+    <div class="brand-group">
+      <div class="bauhaus-mark" aria-hidden="true">
+        <span class="bm-circle"></span>
+        <span class="bm-tri"></span>
+        <span class="bm-sq"></span>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">MAHIX 3D</span>
+        <span class="brand-sub">NNUE + SEARCH OBSERVATORY</span>
+      </div>
+    </div>
+
+    <div class="controls-group">
+      <label class="ctrl-field" title="Select NNUE Model">
+        <span class="ctrl-label">Model</span>
+        <select id="modelSelect" class="glass-select"></select>
+      </label>
+
+      <label class="ctrl-field" title="Select Position Preset">
+        <span class="ctrl-label">Preset</span>
+        <select id="presetSelect" class="glass-select"></select>
+      </label>
+
+      <div class="fen-group">
+        <input id="fenInput" class="glass-input" type="text" spellcheck="false" placeholder="Paste FEN..." aria-label="FEN string" />
+        <button id="loadFenBtn" class="btn btn-accent" type="button" title="Load FEN">Load</button>
+      </div>
+
+      <label class="ctrl-field" title="Search Trace Depth">
+        <span class="ctrl-label">Depth</span>
+        <select id="depthSelect" class="glass-select compact">
+          <option value="1">D1</option>
+          <option value="2">D2</option>
+          <option value="3" selected>D3</option>
+          <option value="4">D4</option>
+          <option value="5">D5</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions-group">
+      <button id="playBestBtn" class="btn btn-gold" type="button" title="Play Engine Best Move">Play Best Move</button>
+      <button id="undoBtn" class="btn" type="button" title="Undo Move">Undo</button>
+      <button id="resetBtn" class="btn" type="button" title="Reset Position & Camera">Reset</button>
+    </div>
+
+    <nav class="camera-pills" aria-label="Camera Presets">
+      <button class="cam-pill active" data-cam="overview" type="button" title="Key 1">1 Overview</button>
+      <button class="cam-pill" data-cam="board" type="button" title="Key 2">2 Board</button>
+      <button class="cam-pill" data-cam="nnue" type="button" title="Key 3">3 NNUE</button>
+      <button class="cam-pill" data-cam="tree" type="button" title="Key 4">4 Tree</button>
+      <button class="cam-pill" data-cam="fusion" type="button" title="Key 5">5 Fusion</button>
+    </nav>
+  </header>
+
+  <!-- Left Compact Floating Legend & Layer Toggles -->
+  <aside id="leftPanel" class="glass-panel left-panel">
+    <div class="panel-header">
+      <span class="panel-title">LAYERS &amp; LEGEND</span>
+      <button id="leftToggle" class="icon-btn" type="button" title="Collapse/Expand Legend" aria-expanded="true">▾</button>
+    </div>
+    <div id="leftPanelBody" class="left-panel-body">
+      <div class="toggle-grid">
+        <button class="layer-pill active" data-layer="heatmap" type="button">Heatmap</button>
+        <button class="layer-pill active" data-layer="synapses" type="button">Synapses</button>
+        <button class="layer-pill active" data-layer="pruned" type="button">Pruned</button>
+        <button class="layer-pill active" data-layer="qsearch" type="button">QSearch</button>
+        <button class="layer-pill" data-layer="pulses" type="button">Pulses</button>
+      </div>
+
+      <div class="legend-section">
+        <div class="legend-heading">Search Tree</div>
+        <div class="legend-list">
+          <div class="legend-item"><span class="swatch swatch-yellow swatch-diamond"></span>PV / TT Hit</div>
+          <div class="legend-item"><span class="swatch swatch-blue swatch-circle"></span>Normal / LMR</div>
+          <div class="legend-item"><span class="swatch swatch-red"></span>Beta Cut / Pruned</div>
+          <div class="legend-item"><span class="swatch swatch-ink"></span>QSearch / Check Ext</div>
+        </div>
+      </div>
+
+      <div class="legend-section">
+        <div class="legend-heading">NNUE Signal</div>
+        <div class="legend-list">
+          <div class="legend-item"><span class="swatch swatch-blue"></span>Positive (+cp / +ΔW)</div>
+          <div class="legend-item"><span class="swatch swatch-red"></span>Negative (−cp / −ΔW)</div>
+          <div class="legend-item"><span class="swatch swatch-yellow"></span>PV Arc / Skip-PSQT</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Docked Collapsible Inspector Panel -->
+  <aside id="inspectorPanel" class="glass-panel inspector-panel">
+    <button id="inspectorToggle" class="inspector-collapse-btn" type="button" title="Toggle Inspector Panel" aria-expanded="true">❯</button>
+
+    <div class="inspector-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="decision" role="tab" aria-selected="true" type="button">Decision</button>
+      <button class="tab-btn" data-tab="nnue" role="tab" aria-selected="false" type="button">NNUE</button>
+      <button class="tab-btn" data-tab="search" role="tab" aria-selected="false" type="button">Search</button>
+    </div>
+
+    <div class="inspector-scroll">
+      <!-- TAB 1: DECISION -->
+      <section id="tab-decision" class="tab-pane active" role="tabpanel">
+        <div id="bestMoveCard" class="card hero-card"></div>
+        <div id="nativeVerdictCard" class="card verdict-card"></div>
+        <div class="card">
+          <div class="card-header">
+            <span>Root Candidates</span>
+            <span id="rootCandCount" class="badge-muted">0 moves</span>
+          </div>
+          <div class="table-wrap">
+            <table id="rootCandidatesTable" class="data-table">
+              <thead>
+                <tr>
+                  <th>Move</th>
+                  <th>Stage</th>
+                  <th class="num">NNUE</th>
+                  <th class="num">Score</th>
+                  <th class="num">Nodes</th>
+                  <th class="num">LMR</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span>Iterative Deepening Convergence</span>
+            <span class="badge-muted">cp vs depth</span>
+          </div>
+          <div id="idChartWrap" class="svg-chart-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: NNUE -->
+      <section id="tab-nnue" class="tab-pane" role="tabpanel">
+        <div id="nnueArchHeader" class="card"></div>
+        <div class="card">
+          <div class="card-header">
+            <span>8-Phase Bucket Scores</span>
+            <span id="activePhaseBadge" class="badge-cyan">Phase 0</span>
+          </div>
+          <div id="phaseChartWrap" class="svg-chart-wrap"></div>
+        </div>
+        <div id="headContribCard" class="card"></div>
+        <div class="card">
+          <div class="card-header">
+            <span>Top Piece Contributions</span>
+            <span class="badge-muted">Click to highlight</span>
+          </div>
+          <div id="pieceContribList" class="piece-contrib-list"></div>
+        </div>
+        <div id="accDeltaCard" class="card"></div>
+      </section>
+
+      <!-- TAB 3: SEARCH -->
+      <section id="tab-search" class="tab-pane" role="tabpanel">
+        <div id="selectedNodeCard" class="card"></div>
+        <div class="card">
+          <div class="card-header">
+            <span>Node Move-Ordering</span>
+            <span id="moveOrderCount" class="badge-muted">0</span>
+          </div>
+          <div class="table-wrap">
+            <table id="moveOrderTable" class="data-table">
+              <thead>
+                <tr>
+                  <th>Move</th>
+                  <th>PickStage</th>
+                  <th class="num">Score</th>
+                  <th class="num">SEE</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span>Pruning Telemetry</span>
+            <span id="totalNodesBadge" class="badge-muted">0 nodes</span>
+          </div>
+          <div id="pruningTelemetryGrid" class="telemetry-grid"></div>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Bottom Playback Timeline Bar -->
+  <footer id="timelineBar" class="glass-panel timeline-bar">
+    <div class="transport-controls">
+      <button id="jumpStartBtn" class="icon-btn" type="button" title="Jump to Start">|◀</button>
+      <button id="stepBackBtn" class="icon-btn" type="button" title="Step Back (Left Arrow)">◀</button>
+      <button id="playPauseBtn" class="btn btn-accent play-btn" type="button" title="Play / Pause (Space)">▶ Play</button>
+      <button id="stepFwdBtn" class="icon-btn" type="button" title="Step Forward (Right Arrow)">▶</button>
+      <button id="jumpEndBtn" class="icon-btn" type="button" title="Jump to End">▶|</button>
+    </div>
+
+    <div class="speed-pills" role="group" aria-label="Playback Speed">
+      <button class="speed-pill" data-speed="0.5" type="button">0.5x</button>
+      <button class="speed-pill active" data-speed="1" type="button">1x</button>
+      <button class="speed-pill" data-speed="2" type="button">2x</button>
+      <button class="speed-pill" data-speed="4" type="button">4x</button>
+    </div>
+
+    <div class="scrubber-wrap">
+      <div class="slider-track-wrap">
+        <input id="timelineSlider" type="range" min="0" max="0" value="0" aria-label="Search Timeline Scrubber" />
+        <div id="depthMarkers" class="depth-markers" aria-hidden="true"></div>
+      </div>
+      <div class="timeline-meta">
+        <span id="stepCounter" class="step-counter">0 / 0</span>
+        <span id="timelineCaption" class="timeline-caption">Initializing Mahix 3D Observatory...</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Loading / Status Toast -->
+  <div id="statusToast" class="glass-panel status-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Floating 3D Hover Tooltip -->
+  <div id="tooltip" class="glass-panel hover-tooltip hidden" role="tooltip"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

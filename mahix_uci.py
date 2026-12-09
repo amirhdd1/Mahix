@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 Mahix 2.0 (MNN7 Native) — Universal Chess Interface Entry Point.
 Delegates directly to the standalone native C++ UCI binary (mahix_uci.exe).

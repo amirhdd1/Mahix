@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Fetch and summarize live Fastchess SPRT logs from VPS 1 and VPS 2."""
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
+"""Fetch and summarize live Fastchess SPRT logs from configured VPS hosts."""
+import argparse
 import base64
 import gzip
 import math
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-HOSTS = [
-    ("VPS 1 (8+0.08, MNN7-256 vs Gen5-128)", "root@YOUR_VPS_IP"),
-]
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from infra_config import get_primary_vps  # noqa: E402
 
 
 def compute_los(ptn: list[int]) -> float:
@@ -105,9 +109,22 @@ print(w,d,l,to,*ptn)
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Check live Fastchess SPRT logs on remote VPS hosts.")
+    parser.add_argument(
+        "--host",
+        default=get_primary_vps(),
+        help="Comma-separated SSH user@host list (defaults to vps_primary in configs/local_infra.json)",
+    )
+    args = parser.parse_args()
+    raw_hosts = [h.strip() for h in args.host.split(",") if h.strip()]
+    if not raw_hosts:
+        print("No VPS host configured. Pass --host user@host or set vps_primary in configs/local_infra.json.")
+        return
+    hosts = [(f"VPS ({h})", h) for h in raw_hosts]
+
     tot_w = tot_d = tot_l = tot_to = 0
     tot_ptn = [0, 0, 0, 0, 0]
-    for label, host in HOSTS:
+    for label, host in hosts:
         cmd = [
             "ssh",
             "-o",

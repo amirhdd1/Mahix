@@ -25,5 +25,5 @@
     "p95_ms": 154.87585000519175
   },
   "elapsed_seconds": 259.1824551000027,
-  "pgn_path": "experiments\\M14_tactical_search\\pgn\\matchup_m14-synergy_vs_ta-v2.pgn"
+  "pgn_path": "experiments/M14_tactical_search/pgn/matchup_m14-synergy_vs_ta-v2.pgn"
 }

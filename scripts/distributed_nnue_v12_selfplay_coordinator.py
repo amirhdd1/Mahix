@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Amirhossein Haddadi
+# SPDX-License-Identifier: GPL-3.0-only
 """
 distributed_nnue_v12_selfplay_coordinator.py — Continual Self-Play RL + STE QAT Coordinator for NNUE v12
 Master Node: Laptop 1 (http://192.168.50.1:8000)

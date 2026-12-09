@@ -102,6 +102,11 @@ def main():
         action="store_true",
         help="Compile only the standalone UCI executable (skip shared library)",
     )
+    parser.add_argument(
+        "--pgo-extra-eval",
+        default=os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen11_mnn7.bin"),
+        help="Optional secondary NNUE weights path to also profile with `bench 9` during PGO Stage 2",
+    )
     args = parser.parse_args()
 
     env = os.environ.copy()
@@ -180,6 +185,22 @@ def main():
                 print("PGO `bench 10` run failed:\n", res_prof.stderr)
                 sys.exit(1)
 
+            if args.pgo_extra_eval:
+                extra_eval_path = (
+                    args.pgo_extra_eval
+                    if os.path.isabs(args.pgo_extra_eval)
+                    else os.path.join(PROJECT_ROOT, args.pgo_extra_eval)
+                )
+                if os.path.exists(extra_eval_path):
+                    print(f"  [PGO 2/3] Running secondary `bench 9` profile pass on {os.path.basename(extra_eval_path)}...")
+                    uci_script = f"setoption name EvalFile value {extra_eval_path}\nbench 9\nquit\n"
+                    res_extra = subprocess.run(
+                        [pgo_exe], input=uci_script, cwd=PROJECT_ROOT, env=env, capture_output=True, text=True
+                    )
+                    if res_extra.returncode != 0:
+                        print("PGO secondary `bench 9` run failed:\n", res_extra.stderr)
+                        sys.exit(1)
+
             gcda_files = [f for f in os.listdir(obj_dir_abs) if f.endswith(".gcda")]
             print(f"  [PGO 2/3] Collected {len(gcda_files)} profile (.gcda) files: {sorted(gcda_files)}")
             if len(gcda_files) == 0:
@@ -206,6 +227,7 @@ def main():
         old_dll = None
         if not args.exe_only:
             old_dll = safe_rotate_existing(dll_out)
+            dll_static = ["-static-libgcc", "-static-libstdc++"] if is_win else []
             cmd_dll = (
                 [gxx]
                 + base_opt_flags
@@ -214,6 +236,7 @@ def main():
                 + common_objs
                 + [compiled_map[c_api_src]]
                 + ["-o", dll_out]
+                + dll_static
                 + link_tail
             )
             print(f"Linking {dll_out}...")
@@ -224,6 +247,7 @@ def main():
             print(f"{os.path.basename(dll_out)} build succeeded!")
 
         old_exe = safe_rotate_existing(exe_out)
+        exe_static = ["-static"] if is_win else []
         cmd_exe = (
             [gxx]
             + base_opt_flags
@@ -231,6 +255,7 @@ def main():
             + common_objs
             + [compiled_map[uci_src]]
             + ["-o", exe_out]
+            + exe_static
             + link_tail
         )
         print(f"Linking {exe_out}...")
