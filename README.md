@@ -6,7 +6,40 @@
 
 ---
 
-## 1. Architecture Overview
+## 1. Interactive Learning & Visual Tools
+
+Beyond raw playing strength, Mahix is designed to help players and developers **study chess decisions and inspect neural search internals**:
+
+### Mahix Coach — Grounded Local-LLM Chess Learning Companion (`play.py` + `coach/`)
+Unlike generic "LLM chess wrappers" that prompt a chatbot with a bare FEN and hallucinate variations, Mahix treats chess coaching as an **engine-native, white-box evidence pipeline** built directly on top of its C++ search core and NNUE internals:
+
+1. **White-Box `MN11`/`MNN7` NNUE Piece-Level Attribution (`extract_nnue_delta`)**: Inspects Mahix's internal accumulator, 8-phase Skip-PSQT head, and deep `dense2`/`h2` layers before and after a move—identifying *which pieces* drove the evaluation shift and distinguishing static piece placement from deeper pairwise coordination.
+2. **24 Native C++ Structural Feature Deltas**: Calls `mahix_extract_classical_features` directly inside `mahix_m18_core.{dll,so}` to measure concrete changes across king safety, pawn structure, passed pawns, mobility, and center control.
+3. **Active Counterfactual Search Probing**: Runs targeted null-move threat probes (*what happens if a side ignores threats*) and sacrifice-acceptance probes with trapped-piece detection (*why an apparently hanging piece cannot safely be captured*).
+4. **Curated ECO Opening Plans & Multi-Entry Book Probing (`coach/openings.py`)**: Pairs a transposition-aware GPL-3.0 opening knowledge base with Polyglot book alternatives (`probe_book_options`) to teach strategic pawn breaks, piece plans, and opening principles.
+5. **Hallucination Guard & 100% Offline Fallback (`verify_san_mentions`)**: Condenses the brief into plain chess prose (with **no centipawn/depth clutter**) narrated either via an external local open-weight model over `localhost` HTTP (managed `llama-server` + `.gguf`, Ollama, or LM Studio with `qwen3:8b`, `qwen3:4b`, `phi4-mini`) or through the built-in **100% offline deterministic prose explainer**—zero cloud APIs required.
+
+In the **Web Chess Arena (`play.py`)**, toggle **Coach** (or pass `--coach`) to get live Move & Position explanations with board arrows, or import any FEN/PGN for full-game **Game Review** (`!!`, `!`, `★`, `✓`, `○`, `?!`, `?`, `??`, `📖` move tags, White/Black accuracy %, ACPL, and an interactive SVG advantage graph).
+
+### Mahix 3D — Interactive NNUE & Search Observatory (`visualize_3d.py` + `visualizer/`)
+A real-time Three.js WebGL observatory for visually exploring how NNUE evaluation and Alpha-Beta PVS search interact move by move:
+
+* **5 Camera Views & 5 Toggleable 3D Layers**: Switch across `1 Overview`, `2 Board`, `3 NNUE`, `4 Tree`, and `5 Fusion`, while toggling `Heatmap`, `Synapses`, `Pruned`, `QSearch`, and `Pulses`.
+* **Search Timeline Scrubber**: Step-by-step and `0.5x`–`4x` animated playback with depth markers color-coding **PV / TT Hits**, **Normal / LMR**, **Beta Cuts / Pruned nodes**, and **QSearch / Check Extensions**.
+* **3 Live Inspector Tabs**:
+  - **Decision**: Best move card, native C++ library parity check, root candidate table (`Stage`, `NNUE`, `Score`, `Nodes`, `LMR`), and Iterative Deepening `cp vs depth` convergence chart.
+  - **NNUE**: `MN11` pairwise / `MNN7` architecture telemetry, 8-phase bucket bar chart, Skip-PSQT/dense/deep head breakdown, clickable piece contributions highlighted directly on the 3D board, and incremental accumulator deltas.
+  - **Search**: Node-level move ordering (`PickStage`, `Score`, `SEE`) and live pruning telemetry across the traced tree.
+* **Built for Exploration**: Includes 6 curated tactical/endgame presets, custom FEN loading, interactive move play/undo, and a live model switcher across the last 3 reference generations (`Gen-11 MN11`, `Gen-10 MNN7`, `Gen-9 MNN7`).
+
+```powershell
+python play.py --coach --coach-model qwen3:8b   # Launch Web Chess Arena + Coach
+python visualize_3d.py                          # Launch 3D NNUE + Search Observatory
+```
+
+---
+
+## 2. Architecture Overview
 
 ### Native C++20 Engine (`native/mahix_m18_core/`)
 * **MN11-512 & MNN7-256 NNUE Evaluation (`nnue.h`, `nnue.cpp`)**:
@@ -33,17 +66,9 @@
 * **Continual Self-Play RL & Stockfish Teacher Distillation (`training/train_nnue_v12_selfplay_rl.py`, `scripts/distributed_nnue_v12_selfplay_coordinator.py`)**:
   - Distributed self-play data generation, Stockfish teacher labeling, and QAT fine-tuning across generations (`v12`–`v19`).
 
-### Organic Engine-Native Explainability & Local-LLM Coach (`coach/`)
-Unlike conventional chess "LLM wrappers" that pass a bare FEN or generic eval score to a chatbot and invite hallucinated variations, Mahix treats explainability as an **engine-native, white-box synthesis pipeline** built directly on top of its own search core and NNUE internals:
-* **White-Box MN11/MNN7 NNUE Piece-Level Attribution**: Inspects Mahix's own internal NNUE accumulator (`MN11` pairwise / `MNN7`), per-phase Skip-PSQT head, and deep `h2` layer activations before and after a move—identifying *which specific pieces* drove the evaluation shift and distinguishing static piece-placement gains from deeper tactical coordination.
-* **Native C++ Structural Feature Deltas**: Calls `mahix_extract_classical_features` directly inside `mahix_m18_core.dll` to measure 24 concrete structural changes (king safety, pawn structure, passed pawns, mobility, and center control).
-* **Active Counterfactual Search Probing**: Instead of narrating only one principal variation, Mahix runs targeted secondary searches—null-move threat probes (what happens if a side ignores threats) and sacrifice-acceptance probes with general trapped-piece detection (showing why an apparently hanging piece cannot safely be captured).
-* **Strategic Opening & Book Knowledge (`coach/openings.py`)**: Pairs a transposition-aware, GPL-3.0 curated ECO opening database with multi-entry Polyglot book probing (`probe_book_options`) and general opening principles so opening/book moves explain strategic plans, pawn breaks, and sound alternatives rather than isolated single moves.
-* **Grounded Narrative Prose & SAN Verification**: Condenses engine evidence into a jargon-free JSON Chess Brief narrated as flowing instructional prose (with no centipawn or depth clutter) via any external local open-weight model (`llama.cpp` server, Ollama, or LM Studio), checks every cited SAN move against legal root/PV/counterfactual/book lines (`verify_san_mentions`), and provides a 100% offline deterministic prose fallback—with zero cloud APIs or external engine dependencies.
-
 ---
 
-## 2. Quick Start
+## 3. Quick Start
 
 ### Fresh Clone & Pre-Trained Weights
 ```powershell
@@ -65,21 +90,18 @@ python play.py --coach --coach-model qwen3:8b
 .\play.bat
 ```
 
-#### Optional Local-LLM Chess Coach & PGN Game Review (`coach/`)
-The Web Arena includes built-in **FEN / PGN import** (`Import FEN / PGN`) and an **opt-in Coach & Game Review module** (toggle **`Coach`** in the header or pass `--coach`), placing the **Move Explainer** directly at the top of the right sidebar for visibility. See [Organic Engine-Native Explainability & Local-LLM Coach](#organic-engine-native-explainability--local-llm-coach-coach) above for the full white-box pipeline.
-* **Full-Game Review & Move Feedback**: Classifies every move (`!!`, `!`, `★`, `✓`, `○`, `?!`, `?`, `??`, `📖`), computes White/Black accuracy % and ACPL, renders an interactive SVG advantage graph, and highlights critical moments without interrupting live analysis.
-* **Grounded Prose Narration (Offline or Local Open-Weight LLM)**: Explains moves in natural coaching paragraphs using Mahix's white-box NNUE attributions, C++ structural deltas, counterfactual threat/sacrifice probes, and ECO opening plans—either **100% offline** or narrated via an external local open-weight LLM over `localhost` HTTP.
-* **Recommended Open-Weight Local Models (Apache-2.0 / MIT)**:
-  ```powershell
-  # Option 1: Ollama (MIT, default endpoint http://127.0.0.1:11434/v1)
-  ollama pull qwen3:8b       # or qwen3:4b / phi4-mini
+#### Local-LLM Coach & 3D Observatory Options
+See [Interactive Learning & Visual Tools](#1-interactive-learning--visual-tools) for full feature details:
+```powershell
+# Recommended OSI open-weight models via Ollama (default http://127.0.0.1:11434/v1):
+ollama pull qwen3:8b       # or qwen3:4b / phi4-mini
 
-  # Option 2: llama.cpp server (MIT, default port 8081 to avoid colliding with play.py on 8080)
-  llama-server -m qwen3-8b-q4_k_m.gguf --port 8081
-  ```
-  *(Note: Local LLM servers and model weights are external, user-managed tools communicating strictly over localhost OpenAI-compatible HTTP APIs—none are bundled with or linked into Mahix.)*
+# Or llama.cpp server (default port 8081 to avoid colliding with play.py on 8080):
+llama-server -m qwen3-8b-q4_k_m.gguf --port 8081
+```
+*(In the Coach header settings you can also point directly to a local folder containing `llama-server` + `.gguf` weights for managed startup; all LLM communication stays strictly on loopback HTTP.)*
 
-Launch the interactive **3D Engine Visualizer** (`visualizer/`) to inspect search trees, live evaluations, and NNUE activations:
+Launch the interactive **3D Engine Visualizer** (`visualizer/`):
 ```powershell
 python visualize_3d.py
 # Or on Windows:
@@ -156,7 +178,7 @@ python -m unittest discover -s tests
 
 ---
 
-## 3. Repository Structure
+## 4. Repository Structure
 
 * `coach/` — Optional, GPL-3.0-only white-box Chess Coach & async PGN Game Review module (NNUE piece-level attribution, C++ structural feature deltas, counterfactual threat/sacrifice probing, curated ECO opening knowledge base in `openings.py`, SAN verification, and local open-weight LLM narrator).
 * `configs/` — Certified engine manifests and infrastructure config template (`local_infra.example.json`).
