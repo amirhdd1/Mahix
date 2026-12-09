@@ -34,12 +34,13 @@ from coach.evidence import (
 )
 from coach.explainer import (
     CoachExplainer,
+    _build_move_brief,
     _extract_arrows,
     render_deterministic_move,
     verify_san_mentions,
 )
 from coach.llm_client import LocalLLMClient, strip_thinking_tags
-from coach.motifs import analyze_pv, detect_hanging_pieces, detect_move_motifs
+from coach.motifs import analyze_pv, detect_hanging_pieces, detect_move_motifs, detect_trapped_pieces
 from coach.openings import (
     OPENING_BOOK_KNOWLEDGE,
     describe_opening_move_purpose,
@@ -384,6 +385,33 @@ class TestEvidenceLlmAndReviewer(unittest.TestCase):
             self.assertIn("Nxb5", det_text)
             self.assertIn("a4", det_text)
 
+            # Sveshnikov 11. Nxf6+ straight-up hangs the knight on f6 to Qxf6
+            b_before_nxf6 = chess.Board("r1bqk2r/5pbp/p1np1p2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R w KQkq - 2 11")
+            mev_nxf6 = build_move_evidence(
+                worker,
+                b_before_nxf6,
+                chess.Move.from_uci("d5f6"),
+                ply=20,
+                model_path=gen11_bin if os.path.isfile(gen11_bin) else None,
+                include_nnue=False,
+            )
+            self.assertIn(mev_nxf6["played_move"]["classification"], ("mistake", "blunder"))
+            self.assertIsNotNone(mev_nxf6["played_move"].get("direct_blunder_summary"))
+            self.assertIn("f6", mev_nxf6["played_move"]["direct_blunder_summary"])
+            self.assertIn("Qxf6", mev_nxf6["played_move"]["direct_blunder_summary"])
+            nxf6_brief = _build_move_brief(mev_nxf6)
+            self.assertIn("primary_reason", nxf6_brief)
+            self.assertIn("f6", nxf6_brief["primary_reason"])
+            self.assertIn("Black", nxf6_brief["position_after_move"])
+            self.assertNotIn("assessment_before", nxf6_brief)
+            self.assertNotIn("neural_piece_focus", nxf6_brief)
+            self.assertNotIn("structural_effects", nxf6_brief)
+            self.assertNotIn("opening_knowledge", nxf6_brief)
+            nxf6_prose = render_deterministic_move(mev_nxf6)
+            self.assertIn("f6", nxf6_prose)
+            self.assertIn("Qxf6", nxf6_prose)
+            self.assertIn("Black", nxf6_prose)
+
             # Async GameReviewer on Fool's Mate (4 plies, g2g4 and e7e5 / f2f3 / d8h4#)
             moves_uci = ["f2f3", "e7e5", "g2g4", "d8h4"]
             reviewer.start_review(
@@ -706,6 +734,54 @@ class TestOpeningKnowledge(unittest.TestCase):
         self.assertEqual(len(arrows), 2)
         self.assertEqual(arrows[0]["kind"], "best")
         self.assertEqual(arrows[1]["kind"], "refutation")
+
+    def test_sveshnikov_bg7_motifs_traps_and_zero_prompt_leakage(self):
+        b_before = chess.Board("r1bqkb1r/5p1p/p1np1p2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R b KQkq - 1 10")
+        m_bg7 = detect_move_motifs(b_before, b_before.parse_san("Bg7"))
+        self.assertIn("prepares kingside castling", m_bg7["tags"])
+
+        # White playing Bxb5 where a6xb5 captures the bishop must NOT falsely report Nc6 as trapped
+        b_white_turn = chess.Board("r1bqkb1r/5p1p/p1np1p2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R w KQkq - 1 10")
+        mv_bxb5 = b_white_turn.parse_san("Bxb5")
+        b_after_bxb5 = b_white_turn.copy(stack=False)
+        b_after_bxb5.push(mv_bxb5)
+        self.assertEqual(detect_trapped_pieces(b_white_turn, b_after_bxb5, mv_bxb5), [])
+
+        # Middlegame Best move brief omits opening_knowledge & engine_top_choice, and prompt omits unused fields
+        mock_ev = {
+            "kind": "move",
+            "engine_available": True,
+            "side": "Black",
+            "phase": "middlegame",
+            "played_move": {
+                "uci": "f8g7",
+                "san": "Bg7",
+                "classification": "best",
+                "label": "Best",
+                "eval_before": "+0.05",
+                "eval_after": "+0.04",
+                "eval_before_cp_white": 5,
+                "eval_after_cp_white": 4,
+                "motifs": m_bg7["tags"],
+            },
+            "best_move": {"uci": "f6f5", "san": "f5", "pv_san": ["f5", "Bd3"], "motifs": []},
+            "refutation": {"top_reply": {"san": "Bd3", "motifs": []}, "pv_san": ["Bd3"]},
+            "opening_context": {
+                "eco": "B33",
+                "name": "Sicilian Defense: Sveshnikov Variation",
+                "white_plan": "Target d6.",
+                "black_plan": "Play f5.",
+                "themes": ["f5 counterplay"],
+            },
+        }
+        brief = _build_move_brief(mock_ev)
+        self.assertNotIn("opening_knowledge", brief)
+        self.assertNotIn("engine_top_choice", brief)
+        self.assertNotIn("better_move", brief)
+        self.assertNotIn("neural_piece_focus", brief)
+        prompt = CoachExplainer(LocalLLMClient(CoachConfig()))._build_move_prompt(mock_ev)
+        self.assertNotIn("if_sacrifice_accepted", prompt)
+        self.assertNotIn("book_alternatives", prompt)
 
 
 class TestLocalLLMRuntime(unittest.TestCase):

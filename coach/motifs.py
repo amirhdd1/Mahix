@@ -214,6 +214,26 @@ def detect_move_motifs(board_before: chess.Board, move: chess.Move) -> Dict[str,
             elif not our_pawns_on_file:
                 positional_cues.append(f"places the rook on half-open {file_name}-file")
 
+        # Vacating the final blocker between king and castling rook prepares castling
+        king_sq = board_before.king(mover_color)
+        if king_sq is not None:
+            rank = 0 if mover_color == chess.WHITE else 7
+            if king_sq == chess.square(4, rank):
+                ks_span = [chess.square(5, rank), chess.square(6, rank)]
+                qs_span = [chess.square(1, rank), chess.square(2, rank), chess.square(3, rank)]
+                if (
+                    board_before.has_kingside_castling_rights(mover_color)
+                    and move.from_square in ks_span
+                    and all(after.piece_at(s) is None for s in ks_span)
+                ):
+                    positional_cues.append("prepares kingside castling")
+                elif (
+                    board_before.has_queenside_castling_rights(mover_color)
+                    and move.from_square in qs_span
+                    and all(after.piece_at(s) is None for s in qs_span)
+                ):
+                    positional_cues.append("prepares queenside castling")
+
     # Assemble crisp, strictly verified human-readable tags
     tags: List[str] = []
     if is_checkmate:
@@ -277,6 +297,10 @@ def detect_trapped_pieces(
     if board_after.is_game_over():
         return []
 
+    # If the attacking moved piece can itself be safely/favorably captured right away, don't claim a trap
+    if _is_square_vulnerable(board_after, mover_color, move.to_square):
+        return []
+
     trapped: List[str] = []
     for sq, piece in board_after.piece_map().items():
         if piece.color != enemy_color or piece.piece_type not in (
@@ -285,6 +309,10 @@ def detect_trapped_pieces(
             chess.ROOK,
             chess.QUEEN,
         ):
+            continue
+
+        # Pinned pieces are reported as pins, not trapped-with-no-retreat
+        if board_after.is_pinned(enemy_color, sq):
             continue
 
         p_val = PIECE_VALUE[piece.piece_type]

@@ -13,14 +13,12 @@ import chess
 from .llm_client import LocalLLMClient
 
 SYSTEM_PROMPT = """You are Mahix 2.0's Chess Coach.
-Write clear, instructive, encouraging chess explanations as a single flowing narrative paragraph (no bullet points, no numbered lists, and no headings).
+Write clear, instructive chess explanations as a single flowing narrative paragraph (2-4 concise sentences, no bullet points, no numbered lists, and no headings).
 STRICT GROUNDING & STYLE RULES:
-1. Focus on chess ideas and causality: explain WHY the move works or fails, what threat it creates or stops, how pieces coordinate, and what the opponent's counterplay or refutation is.
-2. When `opening_knowledge` is present in the brief, explain the opening by name, the core strategic plans for both sides, typical pawn breaks or piece placements, and how the move fits general opening principles (center control, rapid development, king safety), mentioning main book alternatives if relevant.
-3. If `if_sacrifice_accepted` is present in the brief, explain why the seemingly hanging or offered piece cannot safely be taken—name the tempting capture, the punishment move, and how it traps the piece, forces checkmate, or restores material.
-4. Base EVERY tactical, positional, assessment, and neural-network claim strictly on the JSON Chess Brief provided. NEVER invent moves, squares, pins, forks, or piece locations that are not in the brief.
-5. Always refer to moves in Standard Algebraic Notation (e.g., g6, Nf3, Qxf7#), never coordinate strings like g7g6.
-6. Do NOT recite raw engine numbers—never output centipawns, "cp", win percentages, search depths, ACPL, or numeric NNUE deltas. Express advantages and piece activity in natural chess terms."""
+1. Prioritize the single most important tactical or strategic fact first—especially `primary_reason` when explaining a mistake or blunder (such as a hanging piece or mate threat).
+2. Base EVERY tactical, positional, assessment, and neural-network claim strictly on the JSON Chess Brief provided. NEVER invent moves, squares, pins, traps, or plans not explicitly stated in the brief, and NEVER assign `opponent_plan` to the moving side.
+3. Always refer to moves in Standard Algebraic Notation (e.g., g6, Nf3, Qxf7#), never coordinate strings like g7g6.
+4. Do NOT recite raw engine numbers—never output centipawns, "cp", win percentages, search depths, ACPL, or numeric NNUE deltas. Express advantages and piece activity in natural chess terms."""
 
 # Matches SAN move tokens while avoiding English words like "Be", "Re", "a", "b".
 _SAN_CANDIDATE_RE = re.compile(
@@ -239,19 +237,28 @@ def _describe_nnue_qualitatively(nnue: Optional[Dict[str, Any]]) -> Optional[str
     return ", ".join(parts) + "." if parts else None
 
 
-def _build_opening_brief(evidence: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def _build_opening_brief(evidence: Dict[str, Any], side: Optional[str] = None) -> Optional[Dict[str, Any]]:
     oc = evidence.get("opening_context")
     if not oc:
         return None
+    pov = side or evidence.get("side") or evidence.get("side_to_move") or "White"
     brief: Dict[str, Any] = {}
     if oc.get("eco"):
         brief["eco"] = oc["eco"]
     if oc.get("name"):
         brief["name"] = oc["name"]
-    if oc.get("white_plan"):
-        brief["white_plan"] = oc["white_plan"]
-    if oc.get("black_plan"):
-        brief["black_plan"] = oc["black_plan"]
+    w_plan = oc.get("white_plan")
+    b_plan = oc.get("black_plan")
+    if pov == "White":
+        if w_plan:
+            brief["your_plan"] = w_plan
+        if b_plan:
+            brief["opponent_plan"] = b_plan
+    else:
+        if b_plan:
+            brief["your_plan"] = b_plan
+        if w_plan:
+            brief["opponent_plan"] = w_plan
     if oc.get("themes"):
         brief["themes"] = list(oc["themes"])
     if oc.get("move_opening_purpose"):
@@ -320,9 +327,11 @@ def _build_position_brief(evidence: Dict[str, Any]) -> Dict[str, Any]:
     nnue_note = _describe_nnue_qualitatively(evidence.get("nnue_attribution"))
     if nnue_note:
         brief["neural_piece_focus"] = nnue_note
-    opening_brief = _build_opening_brief(evidence)
-    if opening_brief:
-        brief["opening_knowledge"] = opening_brief
+    oc = evidence.get("opening_context") or {}
+    if evidence.get("phase") == "opening" or oc.get("in_book"):
+        opening_brief = _build_opening_brief(evidence, side=side)
+        if opening_brief:
+            brief["opening_knowledge"] = opening_brief
     return brief
 
 
@@ -332,39 +341,75 @@ def _build_move_brief(evidence: Dict[str, Any]) -> Dict[str, Any]:
     ref = evidence.get("refutation") or {}
     side = evidence.get("side", "White")
     opp = "Black" if side == "White" else "White"
+    cls = str(pm.get("classification") or "").lower()
+    phase = str(evidence.get("phase") or "middlegame")
+    pos_after = _eval_text_to_prose(str(pm.get("eval_after", "")))
 
-    brief: Dict[str, Any] = {
+    rep = ref.get("top_reply") or {}
+    gain = int(ref.get("opponent_material_gain_pawns", 0) or 0)
+    outcome = _material_outcome_phrase(gain, opp)
+
+    # Focused Blunder / Mistake brief: highlight hung pieces / checkmate refutation first, without clutter
+    if cls in ("mistake", "blunder"):
+        primary_reason = pm.get("direct_blunder_summary")
+        if not primary_reason and rep.get("san"):
+            primary_reason = (
+                f"{pm.get('san') or 'This move'} runs into {rep['san']}, which {outcome}"
+                if outcome
+                else f"{pm.get('san') or 'This move'} runs into {rep['san']}"
+            )
+        brief: Dict[str, Any] = {
+            "side": side,
+            "game_phase": phase,
+            "played_move": pm.get("san"),
+            "verdict": pm.get("label"),
+            "position_after_move": pos_after,
+        }
+        if primary_reason:
+            brief["primary_reason"] = primary_reason
+        if rep.get("san"):
+            brief["opponent_refutation"] = {
+                "reply": rep.get("san"),
+                "line": " ".join((ref.get("pv_san") or [])[:3]),
+                "outcome": outcome,
+            }
+        if bm.get("san") and bm.get("san") != pm.get("san"):
+            better: Dict[str, Any] = {
+                "move": bm.get("san"),
+                "line": " ".join((bm.get("pv_san") or [])[:4]),
+            }
+            if bm.get("motifs"):
+                better["ideas"] = list(bm["motifs"])
+            brief["better_move"] = better
+        return brief
+
+    brief = {
         "side": side,
-        "game_phase": evidence.get("phase", "middlegame"),
+        "game_phase": phase,
         "played_move": pm.get("san"),
         "verdict": pm.get("label"),
-        "assessment_before": _eval_text_to_prose(str(pm.get("eval_before", ""))),
-        "assessment_after": _eval_text_to_prose(str(pm.get("eval_after", ""))),
+        "position_after_move": pos_after,
         "played_move_ideas": list(pm.get("motifs") or []),
     }
     if pm.get("left_hanging"):
         brief["left_vulnerable"] = pm["left_hanging"]
 
-    rep = ref.get("top_reply")
-    if rep and pm.get("classification") in ("inaccuracy", "mistake", "blunder"):
-        gain = int(ref.get("opponent_material_gain_pawns", 0) or 0)
+    if rep.get("san") and cls == "inaccuracy":
         brief["opponent_refutation"] = {
             "reply": rep.get("san"),
-            "line": " ".join((ref.get("pv_san") or [])[:5]),
+            "line": " ".join((ref.get("pv_san") or [])[:4]),
             "ideas": list(rep.get("motifs") or []),
-            "outcome": _material_outcome_phrase(gain, opp),
+            "outcome": outcome,
         }
 
-    if bm.get("san"):
-        top_choice: Dict[str, Any] = {
+    if cls == "inaccuracy" and bm.get("san") and bm.get("san") != pm.get("san"):
+        better = {
             "move": bm.get("san"),
-            "matches_played": bm.get("san") == pm.get("san"),
-            "line": " ".join((bm.get("pv_san") or [])[:5]),
-            "ideas": list(bm.get("motifs") or []),
+            "line": " ".join((bm.get("pv_san") or [])[:4]),
         }
-        if pm.get("classification") in ("best", "brilliant", "great", "book") and bm.get("san") != pm.get("san"):
-            top_choice["note"] = "played move is equally strong; this is just another equal option"
-        brief["engine_top_choice"] = top_choice
+        if bm.get("motifs"):
+            better["ideas"] = list(bm["motifs"])
+        brief["better_move"] = better
 
     sc = evidence.get("sacrifice_check")
     if sc:
@@ -379,20 +424,31 @@ def _build_move_brief(evidence: Dict[str, Any]) -> Dict[str, Any]:
 
     threat = evidence.get("opponent_threat_before_move")
     if threat:
-        brief["threat_before_move"] = {
+        brief["threat_prevented"] = {
             "move": threat.get("move_san"),
             "ideas": list(threat.get("tags") or []),
         }
 
-    structural = [_clean_structural_note(d) for d in (evidence.get("classical_deltas") or [])]
-    if structural:
-        brief["structural_effects"] = structural
-    nnue_note = _describe_nnue_qualitatively(evidence.get("nnue_attribution"))
-    if nnue_note:
-        brief["neural_piece_focus"] = nnue_note
-    opening_brief = _build_opening_brief(evidence)
-    if opening_brief:
-        brief["opening_knowledge"] = opening_brief
+    if cls != "book":
+        structural = [_clean_structural_note(d) for d in (evidence.get("classical_deltas") or [])]
+        if structural:
+            brief["structural_effects"] = structural
+
+        has_cp_pair = ("eval_before_cp_white" in pm) and ("eval_after_cp_white" in pm)
+        eval_shift = (
+            abs(int(pm["eval_after_cp_white"]) - int(pm["eval_before_cp_white"]))
+            if has_cp_pair
+            else 50
+        )
+        if eval_shift >= 35:
+            nnue_note = _describe_nnue_qualitatively(evidence.get("nnue_attribution"))
+            if nnue_note:
+                brief["neural_piece_focus"] = nnue_note
+
+    if cls == "book" or (phase == "opening" and cls != "inaccuracy"):
+        opening_brief = _build_opening_brief(evidence, side=side)
+        if opening_brief:
+            brief["opening_knowledge"] = opening_brief
     return brief
 
 
@@ -464,23 +520,17 @@ def _opening_label(ok: Dict[str, Any]) -> str:
 
 
 def _opening_plans_sentence(ok: Dict[str, Any], side: str, opening_label: str) -> Optional[str]:
-    w_plan = _lcfirst(ok.get("white_plan") or "")
-    b_plan = _lcfirst(ok.get("black_plan") or "")
-    if not w_plan and not b_plan:
+    opp = "Black" if side == "White" else "White"
+    own_plan = _lcfirst(ok.get("your_plan") or (ok.get("white_plan") if side == "White" else ok.get("black_plan")) or "")
+    opp_plan = _lcfirst(ok.get("opponent_plan") or (ok.get("black_plan") if side == "White" else ok.get("white_plan")) or "")
+    if not own_plan and not opp_plan:
         return None
     prefix = f"In the {opening_label}, " if opening_label else "In this opening, "
-    if side == "White":
-        if w_plan and b_plan:
-            return f"{prefix}White aims to {w_plan}, while Black looks to {b_plan}."
-        if w_plan:
-            return f"{prefix}White aims to {w_plan}."
-        return f"{prefix}Black looks to {b_plan}."
-    else:
-        if b_plan and w_plan:
-            return f"{prefix}Black aims to {b_plan}, while White looks to {w_plan}."
-        if b_plan:
-            return f"{prefix}Black aims to {b_plan}."
-        return f"{prefix}White looks to {w_plan}."
+    if own_plan and opp_plan:
+        return f"{prefix}{side} aims to {own_plan}, while {opp} looks to {opp_plan}."
+    if own_plan:
+        return f"{prefix}{side} aims to {own_plan}."
+    return f"{prefix}{opp} looks to {opp_plan}."
 
 
 def render_deterministic_position(evidence: Dict[str, Any]) -> str:
@@ -570,27 +620,52 @@ def render_deterministic_move(evidence: Dict[str, Any]) -> str:
     ok = brief.get("opening_knowledge") or {}
     opening_label = _opening_label(ok)
     purpose = (ok.get("move_opening_purpose") or "").strip()
+    pos_after = brief.get("position_after_move", "an unclear balance")
+    sentences: List[str] = []
+
+    if verdict in ("mistake", "blunder"):
+        reason = (brief.get("primary_reason") or "").strip().rstrip(".")
+        if reason:
+            if reason.startswith(san + " "):
+                why_phrase = reason[len(san):].strip()
+                sentences.append(f"{san} is a {verdict} because it {why_phrase}, leaving {pos_after}.")
+            else:
+                sentences.append(f"{san} is a {verdict} because {reason}, leaving {pos_after}.")
+        else:
+            sentences.append(f"{san} is assessed as a {verdict}, leaving {pos_after}.")
+
+        ref = brief.get("opponent_refutation") or {}
+        if ref.get("line") and ref["line"] != ref.get("reply"):
+            outcome = f" and {ref['outcome']}" if ref.get("outcome") else ""
+            sentences.append(f"Play can continue {ref['line']}{outcome}.")
+
+        alt = brief.get("better_move") or {}
+        if alt.get("move"):
+            alt_ideas = _join_ideas((alt.get("ideas") or [])[:2])
+            alt_why = f" because it {alt_ideas}" if alt_ideas else ""
+            alt_line = f" (continuing {alt['line']})" if alt.get("line") else ""
+            sentences.append(f"Instead, {alt['move']} was much stronger{alt_why}{alt_line}.")
+        return " ".join(sentences)
 
     raw_ideas = list((brief.get("played_move_ideas") or [])[:3])
     if purpose and purpose not in raw_ideas and len(raw_ideas) < 2:
         raw_ideas.append(purpose)
     ideas = _join_ideas(raw_ideas)
-    sentences: List[str] = []
 
     action_clause = f", as it {ideas}" if ideas else ""
     if verdict == "book":
         stage = f"In the {opening_label}, " if opening_label else ""
         sentences.append(
-            f"{stage}{san} is standard opening theory{action_clause}, maintaining {brief['assessment_after']}."
+            f"{stage}{san} is standard opening theory{action_clause}, maintaining {pos_after}."
         )
     else:
         stage = f"In the {opening_label}, " if opening_label else ""
         sentences.append(
-            f"{stage}{san} is assessed as a {verdict} move{action_clause}, leaving {brief['assessment_after']}."
+            f"{stage}{san} is assessed as a {verdict} move{action_clause}, leaving {pos_after}."
         )
 
     plan_sentence = _opening_plans_sentence(ok, side, opening_label="")
-    if plan_sentence and (verdict == "book" or brief.get("game_phase") == "opening"):
+    if plan_sentence:
         themes = list((ok.get("themes") or [])[:3])
         if themes:
             sentences.append(f"{plan_sentence[:-1]}, with recurring themes around {_join_ideas(themes)}.")
@@ -598,37 +673,26 @@ def render_deterministic_move(evidence: Dict[str, Any]) -> str:
             sentences.append(plan_sentence)
 
     ref = brief.get("opponent_refutation")
-    alt = brief.get("engine_top_choice") or {}
+    alt = brief.get("better_move") or {}
     if ref and ref.get("reply"):
         line = ref.get("line") or ref["reply"]
         outcome = f" and {ref['outcome']}" if ref.get("outcome") else ""
         sentences.append(
-            f"The drawback is that the opponent can punish it with {line}{outcome}."
+            f"The drawback is that the opponent can challenge it with {line}{outcome}."
         )
-        if alt.get("move") and not alt.get("matches_played"):
+        if alt.get("move"):
             alt_ideas = _join_ideas((alt.get("ideas") or [])[:2])
             alt_why = f" because it {alt_ideas}" if alt_ideas else ""
             alt_line = f" (continuing {alt['line']})" if alt.get("line") else ""
-            sentences.append(f"Instead, {alt['move']} was stronger{alt_why}{alt_line}.")
+            sentences.append(f"Instead, {alt['move']} was more accurate{alt_why}{alt_line}.")
     elif verdict == "book":
         book_alts = [a for a in (ok.get("book_alternatives") or []) if a != san][:3]
         if book_alts:
             sentences.append(f"Established theory in this position also explores {_join_ideas(book_alts)}.")
-    elif alt.get("matches_played"):
-        threat = brief.get("threat_before_move")
+    else:
+        threat = brief.get("threat_prevented")
         if threat and threat.get("move"):
-            sentences.append(
-                f"It matches Mahix's top choice and cleanly neutralizes the opponent's threat of {threat['move']}."
-            )
-        else:
-            sentences.append("It matches Mahix's top choice and maintains full control of the position.")
-    elif alt.get("move"):
-        if alt.get("note"):
-            sentences.append(f"It matches Mahix's top evaluation, alongside {alt['move']}.")
-        else:
-            alt_ideas = _join_ideas((alt.get("ideas") or [])[:2])
-            alt_why = f" since it {alt_ideas}" if alt_ideas else ""
-            sentences.append(f"While playable, Mahix slightly preferred {alt['move']}{alt_why}.")
+            sentences.append(f"It also cleanly prevents the opponent's threat of {threat['move']}.")
 
     sc = brief.get("if_sacrifice_accepted")
     if sc and sc.get("tempting_capture") and sc.get("punishment_move"):
@@ -704,17 +768,24 @@ class CoachExplainer:
     def _build_position_prompt(self, evidence: Dict[str, Any]) -> str:
         brief = _build_position_brief(evidence)
         best_san = brief.get("recommended_move") or "the recommended move"
-        opening_hint = (
-            "Because `opening_knowledge` is present, identify the opening/ECO if known, explain how the move serves general opening principles and both sides' strategic plans/pawn breaks, and mention established book alternatives if relevant. "
-            if brief.get("opening_knowledge")
-            else ""
-        )
+        side = brief.get("side_to_move", "White")
+        opp = "Black" if side == "White" else "White"
+        clauses: List[str] = ["Explain the chess purpose behind the move and how the expected continuation unfolds."]
+        if brief.get("opponent_threat_if_ignored"):
+            clauses.append("Mention the opponent threat it prevents.")
+        if brief.get("if_sacrifice_accepted"):
+            clauses.append("Explain why capturing the offered piece fails.")
+        ok = brief.get("opening_knowledge") or {}
+        if ok:
+            plan_part = f"Identify the opening and explain {side}'s `your_plan` vs {opp}'s `opponent_plan`"
+            if ok.get("book_alternatives"):
+                plan_part += ", plus listed `book_alternatives`"
+            clauses.append(plan_part + ".")
+        sent_range = "3-4" if (ok or brief.get("if_sacrifice_accepted")) else "2-3"
         return (
-            f"Write a single, clear coaching paragraph (4-5 sentences, no bullet points) explaining why {best_san} "
-            f"is Mahix's top recommendation. {opening_hint}Explain the chess purpose behind the move, what opponent threat it "
-            "prevents or creates, why any offered piece cannot be safely captured if `if_sacrifice_accepted` is present, "
-            "how the expected continuation unfolds, and which pieces or structural factors matter most. "
-            "Avoid raw numbers and engine jargon.\n\n"
+            f"Write a single, clear coaching paragraph ({sent_range} concise sentences, no bullet points) explaining why {best_san} "
+            f"is Mahix's top recommendation. {' '.join(clauses)} "
+            "State only facts directly present in the JSON below without inventing extra threats or variations.\n\n"
             f"Chess Brief JSON:\n{json.dumps(brief, ensure_ascii=False)}"
         )
 
@@ -733,18 +804,37 @@ class CoachExplainer:
         brief = _build_move_brief(evidence)
         played_san = brief.get("played_move") or "this move"
         verdict = brief.get("verdict") or "evaluated"
-        opening_hint = (
-            "Because `opening_knowledge` is present, ground the explanation in the opening's identity/ECO, strategic plans and pawn breaks for both sides, general opening principles (center control, piece development, king safety), and main book alternatives rather than relying on a single thin move description. "
-            if brief.get("opening_knowledge")
-            else ""
-        )
+        side = brief.get("side", "White")
+        opp = "Black" if side == "White" else "White"
+        clauses: List[str] = []
+
+        if brief.get("primary_reason"):
+            clauses.append(
+                f"Lead immediately with the main tactical flaw from `primary_reason` and why {opp}'s refutation works, "
+                "using `position_after_move` for the resulting balance."
+            )
+            if brief.get("better_move"):
+                clauses.append("Conclude by recommending `better_move` and what it achieves.")
+        else:
+            clauses.append("Explain concisely why the move works based on `played_move_ideas` and `position_after_move`.")
+            if brief.get("threat_prevented"):
+                clauses.append("Mention the opponent threat (`threat_prevented`) that this move stops.")
+            if brief.get("if_sacrifice_accepted"):
+                clauses.append("Explain why taking the offered piece fails (`if_sacrifice_accepted`).")
+            if brief.get("better_move"):
+                clauses.append("Note the opponent reply (`opponent_refutation`) and recommend `better_move`.")
+            ok = brief.get("opening_knowledge") or {}
+            if ok:
+                plan_part = f"Frame this in the named opening using {side}'s `your_plan` (and {opp}'s `opponent_plan`)"
+                if ok.get("book_alternatives"):
+                    plan_part += " plus listed `book_alternatives`"
+                clauses.append(plan_part + ".")
+
+        sent_range = "3-4" if (brief.get("if_sacrifice_accepted") or brief.get("opening_knowledge")) else "2-3"
         return (
-            f"Write a single, clear coaching paragraph (4-5 sentences, no bullet points) explaining why {played_san} "
-            f"is rated {verdict}. {opening_hint}Describe what the move does in the position, explain why any seemingly offered "
-            "piece cannot safely be taken if `if_sacrifice_accepted` is present, and explain the opponent's "
-            "refutation if the move is flawed. Only recommend an alternative move as better if the played move "
-            "was an inaccuracy, mistake, or blunder; if it was already Best, Great, Excellent, or Book, focus on why the "
-            "played move works. Avoid raw numbers and engine jargon.\n\n"
+            f"Write a single, clear coaching paragraph ({sent_range} concise sentences, no bullet points) explaining why {played_san} "
+            f"is rated {verdict}. {' '.join(clauses)} "
+            "State only facts directly present in the JSON below without inventing extra threats, pins, or variations.\n\n"
             f"Chess Brief JSON:\n{json.dumps(brief, ensure_ascii=False)}"
         )
 

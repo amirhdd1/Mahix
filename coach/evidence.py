@@ -785,22 +785,50 @@ def build_move_evidence(
             best_after_board = None
 
     refutation_move = None
+    direct_blunder_summary: Optional[str] = None
     if refutation_pv_info["uci_moves"]:
         try:
             rmv = chess.Move.from_uci(refutation_pv_info["uci_moves"][0])
+            ref_san = refutation_pv_info["san_moves"][0]
             refutation_move = {
                 "uci": rmv.uci(),
-                "san": refutation_pv_info["san_moves"][0],
+                "san": ref_san,
                 "from_sq": chess.square_name(rmv.from_square),
                 "to_sq": chess.square_name(rmv.to_square),
                 "motifs": (refutation_pv_info.get("first_move_motifs") or {}).get("tags", []),
             }
+            if feedback.get("classification") in ("mistake", "blunder"):
+                played_san = feedback["san"]
+                opp_has_mate = bool(after_res.get("is_mate")) and (
+                    (int(after_res.get("mate_moves", 0)) < 0)
+                    if mover_is_white
+                    else (int(after_res.get("mate_moves", 0)) > 0)
+                )
+                if opp_has_mate or refutation_pv_info.get("ends_in_checkmate"):
+                    direct_blunder_summary = f"{played_san} allows a forced checkmate starting with {ref_san}"
+                elif board_after.is_capture(rmv):
+                    if rmv.to_square == played_move.to_square:
+                        moved_p = board_after.piece_at(played_move.to_square)
+                        if moved_p is not None and PIECE_VALUE.get(moved_p.piece_type, 0) >= 3:
+                            if not board_after.attackers(board_before.turn, played_move.to_square) or int(refutation_pv_info.get("material_delta", 0) or 0) >= 2:
+                                direct_blunder_summary = (
+                                    f"{played_san} directly hangs the {side_str} "
+                                    f"{PIECE_LABEL[moved_p.piece_type]} on {chess.square_name(played_move.to_square)} to {ref_san}"
+                                )
+                    else:
+                        cap_p = board_after.piece_at(rmv.to_square)
+                        if cap_p is not None and PIECE_VALUE.get(cap_p.piece_type, 0) >= 3 and int(refutation_pv_info.get("material_delta", 0) or 0) >= 2:
+                            direct_blunder_summary = (
+                                f"{played_san} leaves the {side_str} "
+                                f"{PIECE_LABEL[cap_p.piece_type]} on {chess.square_name(rmv.to_square)} hanging to {ref_san}"
+                            )
         except Exception:
             refutation_move = None
 
+    skip_threat = is_book or feedback.get("classification") in ("mistake", "blunder")
     threat_before = (
         None
-        if is_book
+        if skip_threat
         else _probe_null_move_threat(
             worker,
             board_before,
@@ -809,6 +837,15 @@ def build_move_evidence(
             baseline_is_mate=bool(before_res["is_mate"]),
         )
     )
+    if threat_before is not None:
+        try:
+            tmv = chess.Move.from_uci(threat_before["move_uci"])
+            still_legal = tmv in board_after.legal_moves
+            if still_legal and (after_res.get("best_move_uci") == threat_before["move_uci"] or int(threat_before.get("swing_cp", 0)) < 150):
+                threat_before = None
+        except Exception:
+            threat_before = None
+
     sacrifice_check = (
         None
         if is_book or feedback.get("classification") in ("mistake", "blunder")
@@ -853,6 +890,9 @@ def build_move_evidence(
             "accuracy": feedback["accuracy"],
             "eval_before": before_res["eval_text"],
             "eval_after": after_res["eval_text"],
+            "eval_before_cp_white": int(before_res["cp_white"]),
+            "eval_after_cp_white": int(after_res["cp_white"]),
+            "direct_blunder_summary": direct_blunder_summary,
             "motifs": played_motifs.get("tags", []),
             "left_hanging": detect_hanging_pieces(board_after, board_before.turn)[:3],
         },

@@ -114,7 +114,7 @@ class CoachConfig:
     model: str = "qwen3:8b"
     api_key: str = ""
     temperature: float = 0.3
-    max_tokens: int = 240
+    max_tokens: int = 300
     timeout_sec: float = 45.0
     review_preset: str = "balanced"
     include_nnue_attribution: bool = True
