@@ -2007,7 +2007,8 @@ class NativeVerdictBridge:
             return False
         cls._init_attempted = True
 
-        dll_path = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(__file__)), "native", "mahix_m18_core.dll"))
+        lib_name = "mahix_m18_core.dll" if os.name == "nt" else "mahix_m18_core.so"
+        dll_path = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(__file__)), "native", lib_name))
         if not os.path.exists(dll_path):
             return False
         try:

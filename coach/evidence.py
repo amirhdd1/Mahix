@@ -47,7 +47,7 @@ def _get_native_dll() -> Any:
             dll = None
 
         if dll is None:
-            for name in ("mahix_m18_core.dll", "mahix_core.dll", "libmahix_m18_core.so"):
+            for name in ("mahix_m18_core.dll", "mahix_core.dll", "mahix_m18_core.so", "libmahix_m18_core.so"):
                 cand = os.path.join(PROJECT_ROOT, "native", name)
                 if os.path.isfile(cand):
                     try:

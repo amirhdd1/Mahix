@@ -33,15 +33,16 @@ try:
 except Exception:
     pass
 
+_LIB_EXT = ".dll" if sys.platform == "win32" else ".so"
 DLL_PATH = None
-for cand in ["mahix_m18_core.dll", "mahix_core.dll"]:
+for cand in [f"mahix_m18_core{_LIB_EXT}", f"mahix_core{_LIB_EXT}"]:
     cand_path = os.path.join(PROJECT_ROOT, "native", cand)
     if os.path.exists(cand_path):
         DLL_PATH = cand_path
         break
 
 if DLL_PATH is None:
-    DLL_PATH = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
+    DLL_PATH = os.path.join(PROJECT_ROOT, "native", f"mahix_m18_core{_LIB_EXT}")
 
 _dll = None
 if os.path.exists(DLL_PATH):
@@ -212,7 +213,7 @@ class NativeSearchEngine:
 
         target_dll_path = dll_path if (dll_path and os.path.exists(dll_path)) else None
         if target_dll_path is None:
-            for cand in ["mahix_m18_core.dll", "mahix_core.dll"]:
+            for cand in [f"mahix_m18_core{_LIB_EXT}", f"mahix_core{_LIB_EXT}"]:
                 p = os.path.join(PROJECT_ROOT, "native", cand)
                 if os.path.exists(p):
                     target_dll_path = p

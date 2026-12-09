@@ -8,9 +8,10 @@ import unittest
 import chess
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DLL_PATH = os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
+_LIB_EXT = ".dll" if sys.platform == "win32" else ".so"
+DLL_PATH = os.path.join(PROJECT_ROOT, "native", f"mahix_m18_core{_LIB_EXT}")
 if not os.path.exists(DLL_PATH):
-    DLL_PATH = os.path.join(PROJECT_ROOT, "native", "mahix_core.dll")
+    DLL_PATH = os.path.join(PROJECT_ROOT, "native", f"mahix_core{_LIB_EXT}")
 
 dll = ctypes.CDLL(DLL_PATH)
 dll.mahix_get_legal_moves.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]

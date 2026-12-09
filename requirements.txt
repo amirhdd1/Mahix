@@ -1,0 +1,10 @@
+# Runtime dependencies for Mahix UCI, Web Arena (play.py), Coach (coach/), and 3D Visualizer (visualizer/)
+python-chess>=1.10.0
+numpy>=1.24.0
+
+# Optional: PyTorch training & weight-space tools (training/, scripts/)
+# torch>=2.1.0
+# pandas>=2.0.0
+
+# Optional: legacy ONNX evaluator fallback (engine/)
+# onnxruntime>=1.16.0

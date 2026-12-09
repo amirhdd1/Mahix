@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: ["master", "main"]
+  pull_request:
+    branches: ["master", "main"]
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Ubuntu x86_64
+            os: ubuntu-latest
+            built_bin: mahix_uci
+          - label: Windows x86_64
+            os: windows-latest
+            built_bin: mahix_uci.exe
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Set up MSYS2 UCRT64 toolchain (Windows)
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc
+
+      - name: Build C++20 engine & shared library
+        shell: bash
+        run: |
+          python native/build_m18_native.py --no-pgo --arch x86-64-v3
+
+      - name: Verify native perft & bench
+        shell: bash
+        run: |
+          ./${{ matrix.built_bin }} perft
+          ./${{ matrix.built_bin }} bench 6
+
+      - name: Verify UCI handshake
+        shell: bash
+        run: |
+          printf "uci\nisready\nquit\n" | ./${{ matrix.built_bin }}
+
+      - name: Run Python unit tests
+        shell: bash
+        run: |
+          python -m unittest tests.test_uci tests.test_differential_100k tests.test_coach tests.test_web_analysis tests.test_analysis_board tests.test_repetition_history tests.test_warmup -v

@@ -1,6 +1,6 @@
-# Mahix — Native C++20 MNN7 NNUE Chess Engine
+# Mahix — Native C++20 NNUE Chess Engine
 
-**Mahix** (UCI ID `Mahix 2.0 (MNN7 Native)`) is an independent, from-scratch C++20 / Python chess engine combining an AVX2-accelerated **MNN7 4-King-Bucket x 8-Phase-Bucket SCReLU NNUE** and native alpha-beta search core (`mahix_uci.exe` / `mahix_m18_core.dll`) with **native multi-threaded self-play data generation**, **Quantization-Aware Training (QAT)**, a zero-dependency **Web Chess Arena & Analysis Board** (`play.py`, Bauhaus Light/Dark UI), an **organic white-box Local-LLM Chess Coach** (`coach/`), and an interactive **3D Engine Visualizer** (`visualize_3d.py`).
+**Mahix** (UCI ID `Mahix 2.0 (MNN7 Native)`) is an independent, from-scratch C++20 / Python chess engine combining an AVX2-accelerated **MN11 4-King-Bucket Pairwise (`k = 512`) & MNN7 SCReLU NNUE** evaluation (`+54` combined Elo over Gen-10 `MNN7` via timed SPRTs; **2828.8 Elo** 6-tier / **2776.1 Elo** 5-tier Logistic MLE on the Stockfish 19 ladder) and native alpha-beta search core (`mahix_uci.exe` / `mahix_m18_core.dll`) with **native multi-threaded self-play data generation**, **Quantization-Aware Training (QAT)**, a zero-dependency **Web Chess Arena & Analysis Board** (`play.py`, Bauhaus Light/Dark UI), an **organic white-box Local-LLM Chess Coach** (`coach/`), and an interactive **3D Engine Visualizer** (`visualize_3d.py`).
 
 > **Support Mahix:** Training a from-scratch NNUE engine requires continuous CPU/VPS self-play, GPU training, and SPRT testing compute. See [Support & Donations](#support--donations) if you'd like to help fund future generations.
 
@@ -9,14 +9,9 @@
 ## 1. Architecture Overview
 
 ### Native C++20 Engine (`native/mahix_m18_core/`)
-* **MNN7-256 NNUE Evaluation (`nnue.h`, `nnue.cpp`)**:
-  - **4 File-Based King Buckets** (`a–b`, `c–d`, `e–f`, `g–h`) mapping `4 x 768 -> 2 x 256` (`k = 256` per perspective; also supports `k = 128` and backward compatibility with `MNN1`/`MNN3`/`MNN4`/`MNN5`/`MNN6`/`MNN7` weight files).
-  - **Compact Dynamic-Stride Accumulator Stack (`AccumulatorStack`, 1 KB/ply at `k = 256`)** with lazy incremental updates along the search tree, orientation-outermost `FinnyTable` single-side refresh on king-bucket transitions, and load-time 4-byte chunk permutation eliminating cross-lane AVX2 permutes in hot eval loops.
-  - **Sparse Chunk-Transposed AVX2 SIMD SCReLU Inference** into **8 material-phase output buckets** (`pb = clamp((piece_count - 2) >> 2, 0, 7)`):
-    - First hidden layer `dense1` (`512 -> 32`) evaluated via sparse non-zero 4-byte chunk `maddubs` over `(v^2 + v) >> 7` SCReLU activations (`int8` weights `x64`, `int32` biases `x8128`).
-    - Per-phase skip readout `d2_weight[pb]` (`32 -> 1`) + `d2_bias[pb]`.
-    - Per-phase second hidden layer `h2_weight[pb]` (`32 -> 32` SCReLU in transposed AVX2 FMA layout) + `d3_weight[pb]` (`32 -> 1`).
-    - Per-phase direct full-precision SCReLU accumulator skip-PSQT head `psqt_skip_weight[pb]` (`512 -> 1`) computed via `_mm256_madd_epi16` over `v^2` with `x65536` `int16` weight quantization.
+* **MN11-512 & MNN7-256 NNUE Evaluation (`nnue.h`, `nnue.cpp`)**:
+  - **MN11 4-HM Pairwise (`k = 512` per perspective)**: 4 symmetry-folded home/active king buckets (`768 -> 2 x 512`), AVX2 bitwise-interleaved pairwise `v_a * v_b` SCReLU interactions (`512` -> `256` pairwise products per perspective), sparse chunk-transposed `dense1`, hidden `h2`, and 8-phase Skip-PSQT heads. Trained from scratch on 102.2M Pure Gen-11 self-play positions (`+14.81 ± 9.63` Elo over Gen-11 `MNN7`, which itself gained `+39.48 ± 17.64` Elo over Gen-10 `MNN7` in clean `8+0.08` fastchess SPRTs).
+  - Backward-compatible with **MNN7** (`4 x 768 -> 2 x 256` SCReLU) and earlier formats (`MNN1`–`MNN9`, `MN10`, `MN11`) with compact dynamic-stride `AccumulatorStack` and orientation-outermost `FinnyTable` refreshes.
   - Automatically loads `models/mahix_nnue_scratch_gen11_mnn11_k512.bin` by default (`MN11` 4-King-Bucket Pairwise `k=512`, with fallback to `MNN7` / earlier generation `.bin` files or classical evaluation if no NNUE weight file is present; pre-trained weights are distributed via GitHub Releases or trained locally from scratch).
 * **Bitboard Move Generation & Position State (`bitboard.h`, `bitboard.cpp`, `position.cpp`, `zobrist.cpp`)**:
   - Built with `-march=x86-64-v3`, using BMI2 `PEXT` slider lookups on Intel / AMD Zen 3+ and an automatic runtime Fancy Magic-Bitboard fallback on AMD Zen 1/2 (`family <= 0x17`) or when compiled with `-DMAHIX_USE_MAGIC=1`.
@@ -49,6 +44,15 @@ Unlike conventional chess "LLM wrappers" that pass a bare FEN or generic eval sc
 ---
 
 ## 2. Quick Start
+
+### Fresh Clone & Pre-Trained Weights
+```powershell
+git clone https://github.com/amirhdd1/Mahix.git
+cd Mahix
+pip install -r requirements.txt
+python native/build_m18_native.py   # builds native/mahix_m18_core.{dll,so} & mahix_uci(.exe)
+```
+Download `mahix_nnue_scratch_gen11_mnn11_k512.bin` from **GitHub Releases** into `models/` (if omitted, `mahix_uci` automatically falls back to built-in classical evaluation).
 
 ### Launch the Web Chess Arena & 3D Engine Visualizer
 Start the zero-dependency browser interface with vector SVG pieces, smooth 60 FPS evaluation bar, engine telemetry HUD, suggestion arrows, and move history navigation:
@@ -202,7 +206,9 @@ If you find Mahix useful, enjoy analyzing games with it, or want to help fund th
 
 Copyright (c) 2026 Amirhossein Haddadi
 
-Mahix is free software licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for the full text.
+Mahix is free software licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for the full text. Our self-generated Polyglot opening book (`data/master_book.bin`, built via `engine/book/build_master_book.py`) is likewise released under **GPL-3.0-only**.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contributor guidelines and [SECURITY.md](SECURITY.md) for local network scope and vulnerability reporting.
 
 ### Third-Party Notices
 

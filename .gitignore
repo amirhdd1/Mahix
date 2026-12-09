@@ -9,14 +9,20 @@ venv/
 *.egg-info/
 
 # Native build outputs & temporary backups
+mahix_uci
 mahix_uci.exe
+native/mahix_uci
 native/mahix_uci.exe
 native/*.dll
+native/*.so
 native/*.old.dll
+native/*.old.so
 native/*.old.exe
 native/mahix_m18_core_*.dll
+native/mahix_m18_core_*.so
 native/build/
 native/tests/*.exe
+dist-release/
 *.o
 *.obj
 
