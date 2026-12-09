@@ -19,7 +19,7 @@ Unlike generic "LLM chess wrappers" that prompt a chatbot with a bare FEN and ha
 4. **Curated ECO Opening Plans & Multi-Entry Book Probing (`coach/openings.py`)**: Pairs a transposition-aware GPL-3.0 opening knowledge base with Polyglot book alternatives (`probe_book_options`) to teach strategic pawn breaks, piece plans, and opening principles.
 5. **Hallucination Guard & 100% Offline Fallback (`verify_san_mentions`)**: Condenses the brief into plain chess prose (with **no centipawn/depth clutter**) narrated either via an external local open-weight model over `localhost` HTTP (managed `llama-server` + `.gguf`, Ollama, or LM Studio with `qwen3:8b`, `qwen3:4b`, `phi4-mini`) or through the built-in **100% offline deterministic prose explainer**—zero cloud APIs required.
 
-In the **Web Chess Arena (`play.py`)**, toggle **Coach** (or pass `--coach`) to get live Move & Position explanations with board arrows, or import any FEN/PGN for full-game **Game Review** (`!!`, `!`, `★`, `✓`, `○`, `?!`, `?`, `??`, `📖` move tags, White/Black accuracy %, ACPL, and an interactive SVG advantage graph).
+In the **Web Chess Arena (`play.py`)**, toggle **Coach** (or pass `--coach`) to get live Move & Position explanations with board arrows, or import any FEN/PGN for full-game **Game Review** (`!!`, `!`, `★`, `✓`, `○`, `?!`, `?`, `??`, `📖` move tags, White/Black accuracy %, ACPL, and an interactive SVG advantage graph). See [docs/LLM_COACH_GUIDE.md](docs/LLM_COACH_GUIDE.md) for local model sizing, Ollama/managed `llama-server`/LM Studio setup, CLI flags, and study tips.
 
 ### Mahix 3D — Interactive NNUE & Search Observatory (`visualize_3d.py` + `visualizer/`)
 A real-time Three.js WebGL observatory for visually exploring how NNUE evaluation and Alpha-Beta PVS search interact move by move:
@@ -91,7 +91,7 @@ python play.py --coach --coach-model qwen3:8b
 ```
 
 #### Local-LLM Coach & 3D Observatory Options
-See [Interactive Learning & Visual Tools](#1-interactive-learning--visual-tools) for full feature details:
+See [Interactive Learning & Visual Tools](#1-interactive-learning--visual-tools) and the step-by-step [LLM Coach Guide](docs/LLM_COACH_GUIDE.md):
 ```powershell
 # Recommended OSI open-weight models via Ollama (default http://127.0.0.1:11434/v1):
 ollama pull qwen3:8b       # or qwen3:4b / phi4-mini
