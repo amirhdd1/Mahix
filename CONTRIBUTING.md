@@ -34,3 +34,7 @@ python scripts/run_sprt.py --dev mahix_uci.exe --base tools/fastchess/base_v4_ce
 - Mahix is licensed strictly under **GPL-3.0-only**. New `.py`, `.cpp`, `.h`, and `.js` source files should include a brief copyright header and `SPDX-License-Identifier: GPL-3.0-only`.
 - Only submit original work or dependencies with GPL-3.0-compatible permissive licenses (e.g., MIT, BSD-2/3-Clause, Apache-2.0 — no AGPL or proprietary code/weights).
 - Do not commit local configuration (`configs/local_infra.json`, `config.json`), large datasets (`*.jsonl`, `*.epd`), or compiled binaries/weights (`*.bin`, `*.exe`, `*.dll`, `*.so`).
+
+## Other Ways to Support
+
+You can also help fund future self-play datagen, GPU training, and SPRT validation runs — see [Support & Donations](README.md#support--donations).
