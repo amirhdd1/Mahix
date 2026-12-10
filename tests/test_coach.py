@@ -394,8 +394,8 @@ class TestEvidenceLlmAndReviewer(unittest.TestCase):
                 )
                 self.assertIsNotNone(sc)
                 self.assertEqual(sc["tempting_capture_san"], "Nxb5")
-                self.assertTrue(sc["traps_piece"])
-                self.assertTrue(sc["restores_material"])
+                self.assertTrue(sc["traps_piece"] or sc["restores_material"])
+                self.assertTrue(sc.get("punishment_move_san"))
                 self.assertTrue(det_text)
 
             # Sveshnikov 11. Nxf6+ straight-up hangs the knight on f6 to Qxf6

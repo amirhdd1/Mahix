@@ -26,7 +26,6 @@ def test_uci():
 
     p.stdin.write("quit\n")
     p.stdin.flush()
-    p.stdin.close()
 
     stdout, stderr = p.communicate(timeout=8)
     assert "id name Mahix" in stdout, "Missing id name in UCI response"
