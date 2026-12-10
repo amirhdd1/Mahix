@@ -881,6 +881,29 @@ class CoachExplainer:
             f"Game Brief JSON:\n{json.dumps(brief, ensure_ascii=False)}"
         )
 
+    def _verify_game_text(self, text: str, review: Dict[str, Any]) -> Dict[str, Any]:
+        """Verifies SAN mentions against moves present in the completed game review."""
+        allowed: List[str] = []
+        for item in review.get("moves") or []:
+            for key in ("san", "best_move_san"):
+                san = item.get(key)
+                if san:
+                    allowed.append(str(san))
+                    allowed.append(_strip_san_suffix(str(san)))
+            for san in item.get("pv_before_san") or []:
+                allowed.append(str(san))
+                allowed.append(_strip_san_suffix(str(san)))
+            for san in item.get("pv_after_san") or []:
+                allowed.append(str(san))
+                allowed.append(_strip_san_suffix(str(san)))
+        # Use a dummy starting board; allowed SANs come entirely from the review packet.
+        return verify_san_mentions(
+            text,
+            chess.Board(),
+            [],
+            extra_allowed_sans=allowed,
+        )
+
     def explain_position(
         self,
         evidence: Dict[str, Any],
@@ -904,17 +927,20 @@ class CoachExplainer:
             res = self.llm_client.generate(SYSTEM_PROMPT, prompt)
             if res.get("ok") and res.get("text"):
                 ver = self._verify_position_text(res["text"], evidence, board)
-                return {
-                    "ok": True,
-                    "source": "local_llm",
-                    "model": res.get("model"),
-                    "latency_ms": res.get("latency_ms"),
-                    "text": res["text"],
-                    "verification": ver,
-                    "evidence": evidence,
-                    "arrows": arrows,
-                }
-            llm_error = res.get("error")
+                if ver.get("verified"):
+                    return {
+                        "ok": True,
+                        "source": "local_llm",
+                        "model": res.get("model"),
+                        "latency_ms": res.get("latency_ms"),
+                        "text": res["text"],
+                        "verification": ver,
+                        "evidence": evidence,
+                        "arrows": arrows,
+                    }
+                llm_error = "SAN verification failed; using offline engine facts."
+            else:
+                llm_error = res.get("error")
 
         return {
             "ok": True,
@@ -958,18 +984,21 @@ class CoachExplainer:
                     yield ev
                 elif ev.get("event") == "done" and ev.get("ok") and ev.get("text"):
                     ver = self._verify_position_text(ev["text"], evidence, board)
-                    yield {
-                        "event": "done",
-                        "ok": True,
-                        "source": "local_llm",
-                        "model": ev.get("model"),
-                        "latency_ms": ev.get("latency_ms"),
-                        "text": ev["text"],
-                        "verification": ver,
-                        "evidence": evidence,
-                        "arrows": arrows,
-                    }
-                    return
+                    if ver.get("verified"):
+                        yield {
+                            "event": "done",
+                            "ok": True,
+                            "source": "local_llm",
+                            "model": ev.get("model"),
+                            "latency_ms": ev.get("latency_ms"),
+                            "text": ev["text"],
+                            "verification": ver,
+                            "evidence": evidence,
+                            "arrows": arrows,
+                        }
+                        return
+                    llm_error = "SAN verification failed; using offline engine facts."
+                    break
                 elif ev.get("event") == "error":
                     llm_error = ev.get("error")
 
@@ -1011,17 +1040,20 @@ class CoachExplainer:
             res = self.llm_client.generate(SYSTEM_PROMPT, prompt)
             if res.get("ok") and res.get("text"):
                 ver = self._verify_move_text(res["text"], evidence, board_before, pv_before_uci, pv_after_uci)
-                return {
-                    "ok": True,
-                    "source": "local_llm",
-                    "model": res.get("model"),
-                    "latency_ms": res.get("latency_ms"),
-                    "text": res["text"],
-                    "verification": ver,
-                    "evidence": evidence,
-                    "arrows": arrows,
-                }
-            llm_error = res.get("error")
+                if ver.get("verified"):
+                    return {
+                        "ok": True,
+                        "source": "local_llm",
+                        "model": res.get("model"),
+                        "latency_ms": res.get("latency_ms"),
+                        "text": res["text"],
+                        "verification": ver,
+                        "evidence": evidence,
+                        "arrows": arrows,
+                    }
+                llm_error = "SAN verification failed; using offline engine facts."
+            else:
+                llm_error = res.get("error")
 
         return {
             "ok": True,
@@ -1067,18 +1099,21 @@ class CoachExplainer:
                     yield ev
                 elif ev.get("event") == "done" and ev.get("ok") and ev.get("text"):
                     ver = self._verify_move_text(ev["text"], evidence, board_before, pv_before_uci, pv_after_uci)
-                    yield {
-                        "event": "done",
-                        "ok": True,
-                        "source": "local_llm",
-                        "model": ev.get("model"),
-                        "latency_ms": ev.get("latency_ms"),
-                        "text": ev["text"],
-                        "verification": ver,
-                        "evidence": evidence,
-                        "arrows": arrows,
-                    }
-                    return
+                    if ver.get("verified"):
+                        yield {
+                            "event": "done",
+                            "ok": True,
+                            "source": "local_llm",
+                            "model": ev.get("model"),
+                            "latency_ms": ev.get("latency_ms"),
+                            "text": ev["text"],
+                            "verification": ver,
+                            "evidence": evidence,
+                            "arrows": arrows,
+                        }
+                        return
+                    llm_error = "SAN verification failed; using offline engine facts."
+                    break
                 elif ev.get("event") == "error":
                     llm_error = ev.get("error")
 
@@ -1115,17 +1150,21 @@ class CoachExplainer:
             prompt = self._build_game_prompt(review, headers)
             res = self.llm_client.generate(SYSTEM_PROMPT, prompt)
             if res.get("ok") and res.get("text"):
-                return {
-                    "ok": True,
-                    "source": "local_llm",
-                    "model": res.get("model"),
-                    "latency_ms": res.get("latency_ms"),
-                    "text": res["text"],
-                    "verification": {"verified": True, "cited_moves": [], "unverified_moves": []},
-                    "evidence": summary,
-                    "arrows": [],
-                }
-            llm_error = res.get("error")
+                ver = self._verify_game_text(res["text"], review)
+                if ver.get("verified"):
+                    return {
+                        "ok": True,
+                        "source": "local_llm",
+                        "model": res.get("model"),
+                        "latency_ms": res.get("latency_ms"),
+                        "text": res["text"],
+                        "verification": ver,
+                        "evidence": summary,
+                        "arrows": [],
+                    }
+                llm_error = "SAN verification failed; using offline engine facts."
+            else:
+                llm_error = res.get("error")
 
         return {
             "ok": True,
@@ -1164,18 +1203,22 @@ class CoachExplainer:
                 if ev.get("event") == "delta":
                     yield ev
                 elif ev.get("event") == "done" and ev.get("ok") and ev.get("text"):
-                    yield {
-                        "event": "done",
-                        "ok": True,
-                        "source": "local_llm",
-                        "model": ev.get("model"),
-                        "latency_ms": ev.get("latency_ms"),
-                        "text": ev["text"],
-                        "verification": {"verified": True, "cited_moves": [], "unverified_moves": []},
-                        "evidence": summary,
-                        "arrows": [],
-                    }
-                    return
+                    ver = self._verify_game_text(ev["text"], review)
+                    if ver.get("verified"):
+                        yield {
+                            "event": "done",
+                            "ok": True,
+                            "source": "local_llm",
+                            "model": ev.get("model"),
+                            "latency_ms": ev.get("latency_ms"),
+                            "text": ev["text"],
+                            "verification": ver,
+                            "evidence": summary,
+                            "arrows": [],
+                        }
+                        return
+                    llm_error = "SAN verification failed; using offline engine facts."
+                    break
                 elif ev.get("event") == "error":
                     llm_error = ev.get("error")
 

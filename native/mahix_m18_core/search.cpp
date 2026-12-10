@@ -128,10 +128,9 @@ SearchEngine::SearchEngine(Evaluator* evaluator, TranspositionTable* tt)
 }
 
 void SearchEngine::stop() {
+    // Helpers already observe the master's stop flag via m_master_stop.
+    // Do not iterate m_helpers here — Lazy SMP may still be growing that vector.
     m_stop_search.store(true, std::memory_order_relaxed);
-    for (auto& h : m_helpers) {
-        if (h) h->stop();
-    }
 }
 
 void SearchEngine::set_tuning_params(const SearchTuningParams& params) {

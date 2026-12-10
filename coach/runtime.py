@@ -70,7 +70,31 @@ def scan_llm_folder(folder: str) -> Dict[str, Any]:
             "error": "No LLM folder specified.",
         }
 
+    # Block UNC/network paths before any filesystem walk or process launch.
+    if (
+        "\x00" in raw
+        or raw.startswith("\\\\")
+        or raw.startswith("//")
+        or raw.lower().startswith("\\\\?\\unc\\")
+        or "://" in raw
+    ):
+        return {
+            "ok": False,
+            "folder": raw,
+            "server_path": None,
+            "models": [],
+            "error": "UNC/network paths are not allowed for managed LLM folders.",
+        }
+
     abs_folder = os.path.abspath(os.path.expanduser(raw))
+    if abs_folder.startswith("\\\\") or abs_folder.startswith("//"):
+        return {
+            "ok": False,
+            "folder": abs_folder,
+            "server_path": None,
+            "models": [],
+            "error": "UNC/network paths are not allowed for managed LLM folders.",
+        }
     if not os.path.isdir(abs_folder):
         return {
             "ok": False,

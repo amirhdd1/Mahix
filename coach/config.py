@@ -106,6 +106,39 @@ def save_user_coach_settings(data: Dict[str, Any]) -> None:
         pass
 
 
+def is_loopback_base_url(url: str) -> bool:
+    """Returns True when URL host is loopback-only (127.0.0.1 / localhost / ::1)."""
+    from urllib.parse import urlparse
+
+    raw = (url or "").strip()
+    if not raw:
+        return False
+    try:
+        parsed = urlparse(raw if "://" in raw else f"http://{raw}")
+    except Exception:
+        return False
+    if parsed.scheme not in ("http", "https"):
+        return False
+    host = (parsed.hostname or "").lower()
+    return host in ("127.0.0.1", "localhost", "::1")
+
+
+def is_safe_local_folder(folder: str) -> bool:
+    """Rejects empty/UNC/remote-looking paths before managed llama-server launch."""
+    raw = (folder or "").strip().strip('"').strip("'")
+    if not raw or "\x00" in raw:
+        return False
+    # Windows UNC / extended UNC and URL-like paths are never allowed.
+    if raw.startswith("\\\\") or raw.startswith("//") or raw.lower().startswith("\\\\?\\unc\\"):
+        return False
+    if "://" in raw:
+        return False
+    abs_folder = os.path.abspath(os.path.expanduser(raw))
+    if abs_folder.startswith("\\\\") or abs_folder.startswith("//"):
+        return False
+    return os.path.isdir(abs_folder)
+
+
 @dataclass
 class CoachConfig:
     enabled: bool = False
@@ -127,22 +160,22 @@ class CoachConfig:
 
         cfg = cls()
         saved = load_user_coach_settings()
-        if isinstance(saved.get("llm_folder"), str) and os.path.isdir(saved["llm_folder"]):
-            cfg.llm_folder = saved["llm_folder"]
+        if isinstance(saved.get("llm_folder"), str) and is_safe_local_folder(saved["llm_folder"]):
+            cfg.llm_folder = os.path.abspath(os.path.expanduser(saved["llm_folder"]))
         if isinstance(saved.get("llm_model_file"), str):
             cfg.llm_model_file = saved["llm_model_file"]
 
         cfg.enabled = _parse_bool_env(os.environ.get("MAHIX_COACH_ENABLED"), default=False)
         env_folder = os.environ.get("MAHIX_COACH_LLM_FOLDER")
-        if env_folder and env_folder.strip():
-            cfg.llm_folder = env_folder.strip()
+        if env_folder and env_folder.strip() and is_safe_local_folder(env_folder):
+            cfg.llm_folder = os.path.abspath(os.path.expanduser(env_folder.strip()))
         if not cfg.llm_folder:
             cands = default_llm_folder_candidates()
             if cands:
                 cfg.llm_folder = cands[0]
 
         env_url = os.environ.get("MAHIX_COACH_URL")
-        if env_url and env_url.strip():
+        if env_url and env_url.strip() and is_loopback_base_url(env_url):
             cfg.base_url = env_url.strip()
         env_model = os.environ.get("MAHIX_COACH_MODEL")
         if env_model and env_model.strip():

@@ -364,6 +364,8 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                 int draw_adj_count = 0;
                 bool discarded = false;
                 game_result_white = 0.5;
+                int last_score_white = 0;
+                bool had_score = false;
 
                 while (ply < 320) {
                     Move legals[256];
@@ -395,6 +397,8 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                     if (best_m.is_null()) best_m = legals[0];
 
                     int score_white = (pos.turn() == WHITE) ? res.score : -res.score;
+                    last_score_white = score_white;
+                    had_score = true;
 
                     // Discard the game if the exit search after random plies (or before the first quiet sample) has |eval| > 300 (§4)
                     if (game_samples.empty() && std::abs(score_white) > 300) {
@@ -440,6 +444,13 @@ int run_datagen(int num_games, uint64_t nodes_per_move, int num_threads, const s
                         game_samples.push_back(PendingSample{std::move(candidate_fen), score_white, ply});
                     }
                     ply++;
+                }
+
+                // Ply-cap games must not inherit the default draw WDL when one side is clearly better.
+                if (!discarded && ply >= 320 && had_score && game_result_white == 0.5) {
+                    if (std::abs(last_score_white) >= 200) {
+                        game_result_white = (last_score_white > 0) ? 1.0 : 0.0;
+                    }
                 }
 
                 if (!discarded && game_samples.size() >= 4) {
@@ -568,6 +579,7 @@ int run_rescore(const std::string& in_path, const std::string& out_path, int dep
         int ply = 0;
         std::string game_str;
         int new_cp_white = 0;
+        bool skipped = false;
     };
 
     int actual_threads = std::max(1, std::min(16, num_threads));
@@ -624,12 +636,20 @@ int run_rescore(const std::string& in_path, const std::string& out_path, int dep
                     w.last_game = item.game_str;
                 }
                 if (!pos.set_fen(item.fen)) {
-                    pos.set_startpos();
+                    // Never silently label an unparseable FEN with startpos eval.
+                    item.skipped = true;
+                    continue;
                 }
                 w.search->prepare_search();
                 SearchResult res = w.search->search(pos, limits);
                 total_nodes.fetch_add(res.nodes, std::memory_order_relaxed);
-                item.new_cp_white = (pos.turn() == WHITE) ? res.score : -res.score;
+                int sc = (pos.turn() == WHITE) ? res.score : -res.score;
+                // Keep training labels in the same cp band as datagen (drop mate/TB extremes).
+                if (std::abs(sc) >= TB_WIN_IN_MAX_PLY) {
+                    item.skipped = true;
+                    continue;
+                }
+                item.new_cp_white = sc;
             }
         };
 
@@ -643,6 +663,7 @@ int run_rescore(const std::string& in_path, const std::string& out_path, int dep
 
         std::ostringstream oss;
         for (const auto& item : batch) {
+            if (item.skipped) continue;
             oss << "{\"fen\":\"" << item.fen << "\",\"cp\":" << item.new_cp_white
                 << ",\"wdl\":" << item.wdl_str << ",\"ply\":" << item.ply
                 << ",\"game\":\"" << item.game_str << "\"}\n";
