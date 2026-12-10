@@ -832,6 +832,19 @@ body.inspector-collapsed .timeline-bar {
   font-size: 10.5px;
 }
 
+.rec-btn {
+  flex-shrink: 0;
+  color: var(--bauhaus-red);
+  border-color: var(--bauhaus-red);
+  font-weight: 700;
+}
+
+.rec-btn.recording {
+  background: var(--bauhaus-red);
+  border-color: var(--ink);
+  color: var(--panel-bg);
+}
+
 .scrubber-wrap {
   flex: 1;
   min-width: 0;

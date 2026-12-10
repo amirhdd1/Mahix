@@ -19,8 +19,8 @@ export const CAMERA_PRESETS = {
         target: [3.0, 4.8, -10.8],
     },
     fusion: {
-        pos: [16.5, 11.2, 14.0],
-        target: [3.5, 4.2, -2.0],
+        pos: [20.0, 12.6, 18.2],
+        target: [5.8, 4.1, -2.0],
     },
 };
 

@@ -1289,7 +1289,7 @@ int main(int argc, char* argv[]) {
         iss >> token;
 
         if (token == "uci") {
-            std::cout << "id name Mahix 2.0 (MNN7 Native)\n";
+            std::cout << "id name Mahix 2.4 (MN11 Native)\n";
             std::cout << "id author Amirhossein Haddadi\n";
             std::cout << "option name Hash type spin default 64 min 1 max 4096\n";
             std::cout << "option name Threads type spin default 1 min 1 max 16\n";

@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Amirhossein Haddadi
 # SPDX-License-Identifier: GPL-3.0-only
 """
-Mahix 2.0 (MNN7 Native) — Universal Chess Interface Entry Point.
+Mahix 2.4 (MN11 Native) — Universal Chess Interface Entry Point.
 Delegates directly to the standalone native C++ UCI binary (mahix_uci / mahix_uci.exe).
 Pass --legacy-python to run the historical Python/ONNX engine.
 """

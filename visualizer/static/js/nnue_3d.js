@@ -312,7 +312,7 @@ export class NNUE3D {
             borderRadius: 0,
             scale: 0.008,
         });
-        oppLabel.position.set(2.0, 0.72, 2.0);
+        oppLabel.position.set(2.0, 3.42, 2.15);
         this.accGroup.add(oppLabel);
     }
 

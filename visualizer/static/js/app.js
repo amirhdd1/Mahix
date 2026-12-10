@@ -44,6 +44,9 @@ class MahixObservatoryApp {
     this._analyzeSeq = 0;
     this._inspectSeq = 0;
     this._playAccum = 0;
+    this._mediaRecorder = null;
+    this._recChunks = [];
+    this._recAutoStartedPlay = false;
 
     this._initScene();
     this._bindUi();
@@ -229,6 +232,11 @@ class MahixObservatoryApp {
         document.querySelectorAll('.speed-pill').forEach((b) => b.classList.toggle('active', b === btn));
       });
     });
+
+    const recordClipBtn = document.getElementById('recordClipBtn');
+    if (recordClipBtn) {
+      recordClipBtn.addEventListener('click', () => this.toggleRecording());
+    }
 
     const slider = document.getElementById('timelineSlider');
     slider.addEventListener('input', (e) => {
@@ -692,9 +700,108 @@ class MahixObservatoryApp {
       this._playAccum -= interval;
       if (this.state.stepIndex >= events.length - 1) {
         this.pause();
+        if (this._mediaRecorder && this._mediaRecorder.state === 'recording' && this._recAutoStartedPlay) {
+          this.stopRecording();
+        }
         return;
       }
       this.setStep(this.state.stepIndex + 1);
+    }
+  }
+
+  toggleRecording() {
+    if (this._mediaRecorder && this._mediaRecorder.state === 'recording') {
+      this.stopRecording();
+    } else {
+      this.startRecording();
+    }
+  }
+
+  startRecording() {
+    const canvas = this.sceneCore?.renderer?.domElement;
+    if (!canvas || typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+      this.hud.showToast('WebGL MediaRecorder is not supported in this browser.', 4000);
+      return;
+    }
+
+    const candidates = [
+      'video/mp4;codecs=avc1.42E01E',
+      'video/mp4',
+      'video/webm;codecs=vp9',
+      'video/webm;codecs=vp8',
+      'video/webm',
+    ];
+    let mimeType = '';
+    for (const cand of candidates) {
+      if (MediaRecorder.isTypeSupported(cand)) {
+        mimeType = cand;
+        break;
+      }
+    }
+
+    const stream = canvas.captureStream(30);
+    const opts = mimeType ? { mimeType, videoBitsPerSecond: 3500000 } : { videoBitsPerSecond: 3500000 };
+    this._recChunks = [];
+    const recorder = new MediaRecorder(stream, opts);
+    const chosenMime = recorder.mimeType || mimeType || 'video/webm';
+
+    recorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) this._recChunks.push(ev.data);
+    };
+    recorder.onstop = () => {
+      const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
+      const filename = `visualizer_3d_demo.${ext}`;
+      const blob = new Blob(this._recChunks, { type: chosenMime });
+      this._recChunks = [];
+      this._mediaRecorder = null;
+      this._recAutoStartedPlay = false;
+
+      const btn = document.getElementById('recordClipBtn');
+      if (btn) {
+        btn.textContent = '● Rec';
+        btn.classList.remove('recording');
+      }
+
+      if (blob.size > 0) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        this.hud.showToast(`Saved ${filename} (${(blob.size / (1024 * 1024)).toFixed(2)} MB)`, 4000);
+      } else {
+        this.hud.showToast('Recording produced an empty file.', 4000);
+      }
+    };
+
+    this._mediaRecorder = recorder;
+    recorder.start(250);
+
+    const btn = document.getElementById('recordClipBtn');
+    if (btn) {
+      btn.textContent = '■ Stop';
+      btn.classList.add('recording');
+    }
+
+    if (!this.state.isPlaying) {
+      const events = this.state.analysis?.search?.events || [];
+      if (events.length > 1) {
+        if (this.state.stepIndex >= events.length - 1) {
+          this.setStep(0);
+        }
+        this._recAutoStartedPlay = true;
+        this.play();
+      }
+    }
+    this.hud.showToast('Recording WebGL clip...', 2500);
+  }
+
+  stopRecording() {
+    if (this._mediaRecorder && this._mediaRecorder.state === 'recording') {
+      this._mediaRecorder.stop();
     }
   }
 

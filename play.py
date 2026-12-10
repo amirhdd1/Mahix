@@ -2,8 +2,8 @@
 # Copyright (C) 2026 Amirhossein Haddadi
 # SPDX-License-Identifier: GPL-3.0-only
 """
-Mahix 2.0 — Web Chess Arena & Analysis Board.
-Single-entry browser GUI powered by native C++20 Mahix 2.0 NNUE with
+Mahix 2.4 — Web Chess Arena & Analysis Board.
+Single-entry browser GUI powered by native C++20 Mahix 2.4 NNUE with
 real-time evaluation bar, PV arrows, and optional local-LLM Coach.
 Usage:
   python play.py [--port 8080] [--no-browser]
@@ -1066,7 +1066,7 @@ HTML_PAGE = """<!DOCTYPE html>
       </svg>
       <div class="brand-title-col">
         <h1>Mahix Chess Arena</h1>
-        <span class="brand-tag" id="headerModelBadge">Mahix 2.0 / Latest NNUE</span>
+        <span class="brand-tag" id="headerModelBadge">Mahix 2.4 / Latest NNUE</span>
       </div>
     </div>
     <div class="header-modes">
@@ -1094,12 +1094,12 @@ HTML_PAGE = """<!DOCTYPE html>
       <!-- Mahix Eval Bar -->
       <div class="dual-eval-col">
         <div class="dual-eval-row dual-eval-headers">
-          <div class="eval-col-label eval-label-mhx" title="Mahix 2.0 Evaluation">MHX</div>
+          <div class="eval-col-label eval-label-mhx" title="Mahix 2.4 Evaluation">MHX</div>
         </div>
 
         <div class="dual-eval-row">
-          <!-- Mahix 2.0 Eval Bar -->
-          <div class="eval-container mhx-bar" id="evalContainer" title="Mahix 2.0 Evaluation">
+          <!-- Mahix 2.4 Eval Bar -->
+          <div class="eval-container mhx-bar" id="evalContainer" title="Mahix 2.4 Evaluation">
             <div class="eval-midline"></div>
             <div class="eval-score-text eval-text-top" id="evalScoreTop"></div>
             <div class="eval-fill-black" id="evalBlack"></div>
@@ -1308,7 +1308,7 @@ HTML_PAGE = """<!DOCTYPE html>
         </details>
       </div>
 
-      <!-- 2. Mahix 2.0 Engine Analysis HUD -->
+      <!-- 2. Mahix 2.4 Engine Analysis HUD -->
       <div class="card hud-card">
         <div class="engine-panel mahix-panel">
           <div class="hud-header">
@@ -1320,7 +1320,7 @@ HTML_PAGE = """<!DOCTYPE html>
                 <rect x="11" y="3" width="4" height="4" fill="#141414"/>
                 <rect x="3" y="9" width="12" height="6" fill="#D9381E"/>
               </svg>
-              <span>Mahix 2.0</span>
+              <span>Mahix 2.4</span>
             </div>
             <span class="engine-badge" id="engineBadge">Gen-9 MNN7</span>
           </div>
@@ -1930,13 +1930,13 @@ HTML_PAGE = """<!DOCTYPE html>
       let blackName = "Black";
       if (data.game_mode === "human_vs_engine") {
         whiteName = "You (White)";
-        blackName = `Mahix 2.0 (${modelTag})`;
+        blackName = `Mahix 2.4 (${modelTag})`;
       } else if (data.game_mode === "engine_vs_human") {
-        whiteName = `Mahix 2.0 (${modelTag})`;
+        whiteName = `Mahix 2.4 (${modelTag})`;
         blackName = "You (Black)";
       } else if (data.game_mode === "engine_vs_engine") {
-        whiteName = `Mahix 2.0 (${modelTag})`;
-        blackName = `Mahix 2.0 (${modelTag})`;
+        whiteName = `Mahix 2.4 (${modelTag})`;
+        blackName = `Mahix 2.4 (${modelTag})`;
       } else if (data.game_mode === "human_vs_human") {
         whiteName = "Player White";
         blackName = "Player Black";
@@ -2052,7 +2052,7 @@ HTML_PAGE = """<!DOCTYPE html>
       const modelTag = data.model_label || "Gen-9 MNN7";
       const headerTag = document.getElementById("headerModelBadge");
       if (headerTag) {
-        headerTag.innerText = `Mahix 2.0 / ${modelTag}`;
+        headerTag.innerText = `Mahix 2.4 / ${modelTag}`;
       }
 
       updateModeUI(data.game_mode);
@@ -2118,7 +2118,7 @@ HTML_PAGE = """<!DOCTYPE html>
 
       document.getElementById("mhxDot").className = "engine-dot active-mhx" + (isSearching ? " busy" : "");
 
-      // Render Mahix 2.0 HUD & Eval Bar
+      // Render Mahix 2.4 HUD & Eval Bar
       const mhx = formatEvalPanel(lastTelemetry);
       document.getElementById("telemEval").innerText = mhx.evalText;
       document.getElementById("telemWinProb").innerText = `${mhx.winProb.toFixed(1)}% W`;
@@ -3144,11 +3144,25 @@ HTML_PAGE = """<!DOCTYPE html>
         chips.push(`Opening: ${ecoTag}${ev.opening_context.name}`);
       }
       if (ev.opponent_threat && ev.opponent_threat.move_san) chips.push(`Threat: ${ev.opponent_threat.move_san}`);
-      if (ev.refutation && ev.refutation.top_reply && ev.refutation.top_reply.san) chips.push(`Refutation: ${ev.refutation.top_reply.san}`);
+      const cls = ((ev.played_move && ev.played_move.classification) || "").toLowerCase();
+      if (ev.refutation && ev.refutation.top_reply && ev.refutation.top_reply.san) {
+        const isMistake = cls === "blunder" || cls === "mistake" || cls === "inaccuracy";
+        chips.push(`${isMistake ? "Refutation" : "Best reply"}: ${ev.refutation.top_reply.san}`);
+      }
       if (Array.isArray(ev.classical_deltas)) ev.classical_deltas.slice(0, 2).forEach(d => chips.push(d));
       if (ev.nnue_attribution && Array.isArray(ev.nnue_attribution.top_piece_drivers) && ev.nnue_attribution.top_piece_drivers.length) {
-        const t = ev.nnue_attribution.top_piece_drivers[0];
-        chips.push(`NNUE ${t.piece} ${t.square}: ${t.contrib_cp >= 0 ? "+" : ""}${t.contrib_cp} cp`);
+        const drivers = ev.nnue_attribution.top_piece_drivers;
+        if (ev.kind === "move") {
+          const best = drivers.reduce((acc, cur) =>
+            Math.abs(cur.delta_cp || 0) > Math.abs(acc.delta_cp || 0) ? cur : acc, drivers[0]);
+          const deltaVal = best.delta_cp || 0;
+          if (Math.abs(deltaVal) >= 15) {
+            chips.push(`NNUE Δ ${best.piece} ${best.square}: ${deltaVal >= 0 ? "+" : ""}${deltaVal} cp`);
+          }
+        } else {
+          const t = drivers[0];
+          chips.push(`NNUE ${t.piece} ${t.square}: ${t.contrib_cp >= 0 ? "+" : ""}${t.contrib_cp} cp`);
+        }
       }
       chipsEl.innerHTML = chips.map(c => `<span class="ev-chip">${c}</span>`).join("");
     }
@@ -3489,7 +3503,7 @@ class ChessWebHandler(BaseHTTPRequestHandler):
                     "game_mode": controller.game_mode,
                     "human_color": "white" if controller.human_color == chess.WHITE else "black",
                     "evaluator": controller.evaluator_type,
-                    "engine_name": controller.mahix_runner.engine_id_name or "Mahix 2.0 (MNN7 Native)",
+                    "engine_name": controller.mahix_runner.engine_id_name or "Mahix 2.4 (MN11 Native)",
                     "model_label": controller.get_model_label(),
                     "available_presets": controller.get_available_presets(),
                     "time_limit": controller.time_limit,
@@ -3774,7 +3788,7 @@ def find_available_port(start_port=8080, max_attempts=20):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Mahix 2.0 Web Chess Arena & Analysis Board")
+    parser = argparse.ArgumentParser(description="Mahix 2.4 Web Chess Arena & Analysis Board")
     parser.add_argument("--web", action="store_true", help="Launch Web GUI (default)")
     parser.add_argument("--port", type=int, default=8080, help="Local HTTP server port")
     parser.add_argument("--no-browser", action="store_true", help="Don't automatically open web browser")
@@ -3803,11 +3817,11 @@ def main():
 
     url = f"http://127.0.0.1:{port}"
     print("=" * 68)
-    print(" Mahix 2.0 - Web Chess Arena & Analysis Board")
+    print(" Mahix 2.4 - Web Chess Arena & Analysis Board")
     print(f" -> {url}")
     print("=" * 68)
     print(f" * Engine : {os.path.basename(controller.mahix_runner.binary_path or 'mahix_uci.exe')} ({controller.get_model_label()})")
-    print(" * Eval Bar: Mahix 2.0 (MHX) live 60 FPS")
+    print(" * Eval Bar: Mahix 2.4 (MHX) live 60 FPS")
     if coach_service is not None:
         print(f" * Coach  : Optional module ready (enabled={coach_service.config.enabled}, model={coach_service.config.model})")
     print("Press Ctrl+C to stop the server.")

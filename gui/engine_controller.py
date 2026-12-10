@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Amirhossein Haddadi
 # SPDX-License-Identifier: GPL-3.0-only
 """
-Engine Game Controller for Mahix 2.0.
-Manages chess board state, move history, and the asynchronous native Mahix 2.0 C++ UCI engine.
+Engine Game Controller for Mahix 2.4.
+Manages chess board state, move history, and the asynchronous native Mahix 2.4 C++ UCI engine.
 """
 
 import atexit
@@ -646,7 +646,7 @@ def _cleanup_controller(ref: "weakref.ref[EngineGameController]") -> None:
 
 
 class EngineGameController:
-    """Controls game flow, opening book lookup, and the Mahix 2.0 UCI worker."""
+    """Controls game flow, opening book lookup, and the Mahix 2.4 UCI worker."""
 
     def __init__(self):
         self.board = chess.Board()
@@ -1177,7 +1177,7 @@ class EngineGameController:
         return chess.engine.Limit(time=self.analysis_time_limit, depth=self.analysis_depth)
 
     def _sync_evaluators(self, force_mahix: bool = False):
-        """Synchronizes the Mahix 2.0 worker to the current board/view state."""
+        """Synchronizes the Mahix 2.4 worker to the current board/view state."""
         with self.state_lock:
             view_board = self.get_view_board()
             view_fen = view_board.fen()
@@ -1198,7 +1198,7 @@ class EngineGameController:
                 self.on_status_callback(self.get_game_status_text())
             return
 
-        # Mahix 2.0 (plays move if engine turn on live board, else computes live eval/analysis)
+        # Mahix 2.4 (plays move if engine turn on live board, else computes live eval/analysis)
         if wants_move:
             if self._engines_started:
                 if not self._mahix_playing:
@@ -1480,11 +1480,11 @@ class EngineGameController:
         elif game_mode == "human_vs_human":
             default_white, default_black = "Human (White)", "Human (Black)"
         elif game_mode == "engine_vs_engine":
-            default_white = f"Mahix 2.0 ({model_tag})"
-            default_black = f"Mahix 2.0 ({model_tag})"
+            default_white = f"Mahix 2.4 ({model_tag})"
+            default_black = f"Mahix 2.4 ({model_tag})"
         else:
-            default_white = "Human" if human_color == chess.WHITE else f"Mahix 2.0 ({model_tag})"
-            default_black = f"Mahix 2.0 ({model_tag})" if human_color == chess.WHITE else "Human"
+            default_white = "Human" if human_color == chess.WHITE else f"Mahix 2.4 ({model_tag})"
+            default_black = f"Mahix 2.4 ({model_tag})" if human_color == chess.WHITE else "Human"
 
         if board_copy.is_checkmate():
             default_result = "1-0" if board_copy.turn == chess.BLACK else "0-1"
@@ -1493,7 +1493,7 @@ class EngineGameController:
         else:
             default_result = "*"
 
-        game.headers["Event"] = imported_headers.get("Event", "Mahix 2.0 Web Arena")
+        game.headers["Event"] = imported_headers.get("Event", "Mahix 2.4 Web Arena")
         game.headers["Site"] = imported_headers.get("Site", "Local Web GUI")
         game.headers["Date"] = imported_headers.get("Date", time.strftime("%Y.%m.%d"))
         game.headers["Round"] = imported_headers.get("Round", "1")
