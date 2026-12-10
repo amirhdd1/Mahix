@@ -1500,12 +1500,70 @@ int main(int argc, char* argv[]) {
                             time_limit_ms = std::min(5, max_safe_hard);
                             soft_limit_ms = 1;
                         } else {
-                            int mtg = (movestogo > 0) ? std::min(movestogo, 40) : 26;
-                            int soft_alloc = (usable / mtg) + (my_inc * 3) / 4;
-                            int max_soft = (usable < 1000) ? (usable / 5) : (usable / 4);
-                            int hard_cap = (usable < 1000) ? (usable / 3) : (usable / 2);
+                            int fullmove = std::max(1, static_cast<int>(pos.fullmove_number()));
+                            double phase_scale = 1.0;
+                            if (movestogo <= 0) {
+                                if (fullmove <= 18) {
+                                    phase_scale = 0.62 + static_cast<double>(fullmove - 1) * (0.44 / 17.0);
+                                } else if (fullmove <= 32) {
+                                    phase_scale = 1.06;
+                                } else {
+                                    phase_scale = std::max(0.84, 1.06 - static_cast<double>(fullmove - 32) * 0.008);
+                                }
+                            }
+
+                            double mtg = 34.0;
+                            int max_soft = usable / 5;
+                            int hard_cap = usable / 5;
+                            double hard_mult = 2.20;
+                            int hard_inc_bonus = (my_inc * 3) / 10;
+
+                            if (movestogo > 0) {
+                                mtg = std::min(static_cast<double>(movestogo), 40.0) + 1.5;
+                                max_soft = (usable < 1000) ? (usable / 5) : (usable / 4);
+                                hard_cap = (usable < 1000) ? (usable / 3) : ((usable * 2) / 5);
+                                hard_mult = 2.25;
+                            } else if (my_inc == 0) {
+                                // Sudden death (+0): conservative horizon & tighter scramble caps to survive 80+ move games
+                                if (usable < 1000) {
+                                    mtg = 52.0;
+                                    max_soft = std::max(2, usable / 12);
+                                    hard_cap = std::max(4, usable / 8);
+                                } else if (usable < 5000) {
+                                    mtg = 46.0;
+                                    max_soft = usable / 9;
+                                    hard_cap = usable / 7;
+                                } else {
+                                    mtg = 42.0;
+                                    max_soft = usable / 7;
+                                    hard_cap = usable / 6;
+                                }
+                                hard_mult = 2.15;
+                                hard_inc_bonus = 0;
+                            } else {
+                                // Increment (> 0): balanced base-time usage without draining to 1-2s by move 35
+                                mtg = 34.0;
+                                if (usable < 1000) {
+                                    max_soft = std::max(2, usable / 5);
+                                    hard_cap = std::max(4, usable / 3);
+                                } else if (usable < 5000) {
+                                    max_soft = usable / 4;
+                                    hard_cap = (usable * 2) / 5;
+                                } else {
+                                    max_soft = usable / 5;
+                                    hard_cap = usable / 5;
+                                }
+                                hard_mult = 2.20;
+                                hard_inc_bonus = (my_inc * 3) / 10;
+                            }
+
+                            int base_share = static_cast<int>((static_cast<double>(usable) / mtg) * phase_scale);
+                            int inc_share  = (my_inc * 3) / 4;
+                            int soft_alloc = base_share + inc_share;
                             soft_limit_ms = std::max(2, std::min(soft_alloc, max_soft));
-                            time_limit_ms = std::max(soft_limit_ms, std::min(hard_cap, soft_limit_ms * 3 + my_inc));
+
+                            int target_hard = static_cast<int>(static_cast<double>(soft_limit_ms) * hard_mult) + hard_inc_bonus;
+                            time_limit_ms = std::max(soft_limit_ms, std::min(hard_cap, target_hard));
                             time_limit_ms = std::min(time_limit_ms, max_safe_hard);
                             soft_limit_ms = std::min(soft_limit_ms, time_limit_ms);
                         }

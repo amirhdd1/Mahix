@@ -2450,13 +2450,14 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
                 if (base_soft_ms > 0) {
                     double opt_soft_ms = static_cast<double>(base_soft_ms);
                     if (depth >= 6) {
-                        static constexpr double stab_scale[5] = {1.35, 1.15, 1.00, 0.90, 0.82};
+                        static constexpr double stab_scale[5] = {1.22, 1.10, 1.00, 0.90, 0.80};
                         double stab_factor = stab_scale[std::min(4, bm_stability)];
-                        double node_scale = std::clamp((1.40 - bm_frac) * 1.15, 0.45, 1.50);
-                        double drop_factor = (score_drop >= 45) ? 1.45 : ((score_drop >= 20) ? 1.25 : 1.00);
-                        opt_soft_ms *= stab_factor * node_scale * drop_factor;
+                        double node_scale = std::clamp((1.35 - bm_frac) * 1.10, 0.48, 1.35);
+                        double drop_factor = (score_drop >= 50) ? 1.35 : ((score_drop >= 22) ? 1.18 : 1.00);
+                        double combined_scale = std::clamp(stab_factor * node_scale * drop_factor, 0.42, 1.85);
+                        opt_soft_ms *= combined_scale;
                     }
-                    opt_soft_ms = std::min(static_cast<double>(hard_limit_ms) * 0.88, opt_soft_ms);
+                    opt_soft_ms = std::min(static_cast<double>(hard_limit_ms) * 0.85, opt_soft_ms);
                     if (el_ms >= opt_soft_ms) {
                         break;
                     }
