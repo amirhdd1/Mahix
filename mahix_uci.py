@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """
 Mahix 2.0 (MNN7 Native) — Universal Chess Interface Entry Point.
-Delegates directly to the standalone native C++ UCI binary (mahix_uci.exe).
+Delegates directly to the standalone native C++ UCI binary (mahix_uci / mahix_uci.exe).
 Pass --legacy-python to run the historical Python/ONNX engine.
 """
 
@@ -15,11 +15,20 @@ PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 
 def main():
     if "--legacy-python" not in sys.argv:
-        for cand in [
-            os.path.join(PROJECT_ROOT, "mahix_uci.exe"),
-            os.path.join(PROJECT_ROOT, "native", "mahix_uci.exe"),
-        ]:
-            if os.path.exists(cand):
+        exe_names = (
+            ["mahix_uci.exe", "mahix_uci"]
+            if sys.platform == "win32"
+            else ["mahix_uci", "mahix_uci.exe"]
+        )
+        candidates = [
+            os.path.join(PROJECT_ROOT, name)
+            for name in exe_names
+        ] + [
+            os.path.join(PROJECT_ROOT, "native", name)
+            for name in exe_names
+        ]
+        for cand in candidates:
+            if os.path.isfile(cand):
                 res = subprocess.run([cand] + sys.argv[1:])
                 sys.exit(res.returncode)
 

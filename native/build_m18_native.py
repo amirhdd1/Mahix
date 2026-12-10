@@ -227,7 +227,7 @@ def main():
         old_dll = None
         if not args.exe_only:
             old_dll = safe_rotate_existing(dll_out)
-            dll_static = ["-static-libgcc", "-static-libstdc++"] if is_win else []
+            dll_static = ["-static", "-static-libgcc", "-static-libstdc++"] if is_win else []
             cmd_dll = (
                 [gxx]
                 + base_opt_flags

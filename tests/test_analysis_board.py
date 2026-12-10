@@ -2,6 +2,8 @@
 Unit tests for Analysis Board, History Navigation, and Controller Logic.
 """
 
+import os
+import sys
 import unittest
 import chess
 from gui.engine_controller import EngineGameController
@@ -79,7 +81,8 @@ class TestAnalysisBoardSuite(unittest.TestCase):
         """Verify that opening book evaluation does not artificially collapse to 0."""
         from engine.search.native_search import NativeSearchEngine
         model_path = self.controller.default_model_path
-        dll_path = "native/mahix_m18_core.dll"
+        lib_ext = ".dll" if sys.platform == "win32" else ".so"
+        dll_path = os.path.join("native", f"mahix_m18_core{lib_ext}")
         try:
             engine = NativeSearchEngine(
                 model_path="",

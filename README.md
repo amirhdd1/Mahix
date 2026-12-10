@@ -11,6 +11,9 @@
 Beyond raw playing strength, Mahix is designed to help players and developers **study chess decisions and inspect neural search internals**:
 
 ### Mahix Coach — Grounded Local-LLM Chess Learning Companion (`play.py` + `coach/`)
+
+![Mahix Web Chess Arena and Grounded Chess Coach](docs/images/web_arena_coach.png)
+
 Unlike generic "LLM chess wrappers" that prompt a chatbot with a bare FEN and hallucinate variations, Mahix treats chess coaching as an **engine-native, white-box evidence pipeline** built directly on top of its C++ search core and NNUE internals:
 
 1. **White-Box `MN11`/`MNN7` NNUE Piece-Level Attribution (`extract_nnue_delta`)**: Inspects Mahix's internal accumulator, 8-phase Skip-PSQT head, and deep `dense2`/`h2` layers before and after a move—identifying *which pieces* drove the evaluation shift and distinguishing static piece placement from deeper pairwise coordination.
@@ -22,6 +25,9 @@ Unlike generic "LLM chess wrappers" that prompt a chatbot with a bare FEN and ha
 In the **Web Chess Arena (`play.py`)**, toggle **Coach** (or pass `--coach`) to get live Move & Position explanations with board arrows, or import any FEN/PGN for full-game **Game Review** (`!!`, `!`, `★`, `✓`, `○`, `?!`, `?`, `??`, `📖` move tags, White/Black accuracy %, ACPL, and an interactive SVG advantage graph). See [docs/LLM_COACH_GUIDE.md](docs/LLM_COACH_GUIDE.md) for local model sizing, Ollama/managed `llama-server`/LM Studio setup, CLI flags, and study tips.
 
 ### Mahix 3D — Interactive NNUE & Search Observatory (`visualize_3d.py` + `visualizer/`)
+
+![Mahix 3D Interactive NNUE and Search Observatory](docs/images/visualizer_3d.png)
+
 A real-time Three.js WebGL observatory for visually exploring how NNUE evaluation and Alpha-Beta PVS search interact move by move:
 
 * **5 Camera Views & 5 Toggleable 3D Layers**: Switch across `1 Overview`, `2 Board`, `3 NNUE`, `4 Tree`, and `5 Fusion`, while toggling `Heatmap`, `Synapses`, `Pruned`, `QSearch`, and `Pulses`.
