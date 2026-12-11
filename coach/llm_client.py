@@ -72,11 +72,24 @@ class LocalLLMClient:
             return json.loads(raw) if raw.strip() else {}
 
     def check_health(self, timeout_sec: float = 2.5) -> Dict[str, Any]:
+        from .config import is_loopback_base_url
+
         base = (self.config.base_url or "http://127.0.0.1:11434/v1").rstrip("/")
         model = (self.config.model or "").strip()
         available_models: List[str] = []
         connected = False
         err_msg: Optional[str] = None
+
+        if not is_loopback_base_url(base):
+            return {
+                "connected": False,
+                "base_url": base,
+                "model": model,
+                "model_found": False,
+                "available_models": [],
+                "error": "Coach LLM URL must target loopback (127.0.0.1 / localhost / ::1).",
+                "setup_hint": "Set a local OpenAI-compatible endpoint such as http://127.0.0.1:11434/v1.",
+            }
 
         # 1. Try OpenAI-compatible GET /models
         try:
@@ -150,7 +163,17 @@ class LocalLLMClient:
         temperature: Optional[float] = None,
         max_tokens: Optional[int] = None,
     ) -> Dict[str, Any]:
+        from .config import is_loopback_base_url
+
         base = (self.config.base_url or "http://127.0.0.1:11434/v1").rstrip("/")
+        if not is_loopback_base_url(base):
+            return {
+                "ok": False,
+                "error": "Coach LLM URL must target loopback (127.0.0.1 / localhost / ::1).",
+                "text": "",
+                "model": self.config.model,
+                "latency_ms": 0,
+            }
         url = f"{base}/chat/completions"
         payload = {
             "model": self.config.model,
@@ -242,7 +265,15 @@ class LocalLLMClient:
         max_tokens: Optional[int] = None,
     ) -> Iterator[Dict[str, Any]]:
         """Streams OpenAI-compatible SSE token chunks while stripping <think>...</think> blocks."""
+        from .config import is_loopback_base_url
+
         base = (self.config.base_url or "http://127.0.0.1:11434/v1").rstrip("/")
+        if not is_loopback_base_url(base):
+            yield {
+                "event": "error",
+                "error": "Coach LLM URL must target loopback (127.0.0.1 / localhost / ::1).",
+            }
+            return
         url = f"{base}/chat/completions"
         payload = {
             "model": self.config.model,

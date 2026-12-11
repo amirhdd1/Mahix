@@ -677,7 +677,8 @@ class EngineGameController:
         self.hash_size_mb: int = 128
 
         self.state_lock = threading.RLock()
-        self._game_token = object()
+        self._game_token_counter: int = 0
+        self._game_token: int = 0
         self._play_gen: int = 0
         self._engines_started: bool = False
         self._mahix_playing: bool = False
@@ -826,6 +827,12 @@ class EngineGameController:
 
     # ----------------- Game & Board State Operations -----------------
 
+    def _bump_game_token(self) -> int:
+        """Monotonic game identity used to invalidate stale coach reviews / analysis jobs."""
+        self._game_token_counter += 1
+        self._game_token = self._game_token_counter
+        return self._game_token
+
     def new_game(self, fen: Optional[str] = None):
         """Starts a fresh game from starting position or custom FEN."""
         with self.state_lock:
@@ -833,7 +840,7 @@ class EngineGameController:
             self._mahix_playing = False
             self.is_searching = False
             self.mahix_runner.cancel()
-            self._game_token = object()
+            self._bump_game_token()
             if fen:
                 self.board = chess.Board(fen)
                 self.root_fen = fen
@@ -860,7 +867,7 @@ class EngineGameController:
             self._mahix_playing = False
             self.is_searching = False
             self.mahix_runner.cancel()
-            self._game_token = object()
+            self._bump_game_token()
             self.board = b
             self.root_fen = fen
             self.history.clear()
@@ -923,7 +930,7 @@ class EngineGameController:
             self._mahix_playing = False
             self.is_searching = False
             self.mahix_runner.cancel()
-            self._game_token = object()
+            self._bump_game_token()
             self.root_fen = start_fen
             self.board = walk_board
             self.history = records
@@ -954,7 +961,7 @@ class EngineGameController:
                 "headers": dict(self.pgn_headers),
                 "model_path": self.model_path,
                 "view_ply": cur_ply,
-                "game_token": id(self._game_token),
+                "game_token": self._game_token,
             }
 
     def set_mode(self, mode: str):
@@ -1066,9 +1073,11 @@ class EngineGameController:
             self.mahix_runner.cancel()
 
             if not is_live_view and self.view_ply is not None:
+                # Branching truncates history — invalidate ply-indexed coach reviews.
                 self.board = target_board
                 self.history = self.history[:self.view_ply]
                 self.view_ply = None
+                self._bump_game_token()
 
             fen_before = self.board.fen()
             san = self.board.san(move)
@@ -1109,6 +1118,7 @@ class EngineGameController:
                     self.board.pop()
                     self.history.pop()
 
+            self._bump_game_token()
             self._reset_telemetry_for_position(self.board.fen(), reset_eval=False)
 
         self._sync_evaluators(force_mahix=True)

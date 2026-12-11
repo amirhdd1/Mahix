@@ -8,6 +8,7 @@ import tempfile
 import threading
 import time
 import unittest
+import urllib.error
 import urllib.request
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -40,7 +41,10 @@ class TestWebAnalysis(unittest.TestCase):
         req = urllib.request.Request(
             f"{self.base_url}{path}",
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers={
+                "Content-Type": "application/json",
+                play.CSRF_HEADER: play.MAHIX_CSRF_TOKEN,
+            },
         )
         with urllib.request.urlopen(req) as resp:
             return json.loads(resp.read().decode("utf-8"))
@@ -181,6 +185,58 @@ class TestWebAnalysis(unittest.TestCase):
         time.sleep(0.3)
         st = self._get_state()
         self.assertEqual(st.get("evaluator"), "frontier_nnue")
+
+    def test_localhost_csrf_host_origin_and_content_type_guards(self):
+        # 1. POST without CSRF token -> HTTP 403
+        req_no_csrf = urllib.request.Request(
+            f"{self.base_url}/api/new_game",
+            data=b"{}",
+            headers={"Content-Type": "application/json"},
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx1:
+            urllib.request.urlopen(req_no_csrf)
+        self.assertEqual(ctx1.exception.code, 403)
+        ctx1.exception.close()
+
+        # 2. POST with cross-origin Origin -> HTTP 403
+        req_bad_origin = urllib.request.Request(
+            f"{self.base_url}/api/new_game",
+            data=b"{}",
+            headers={
+                "Content-Type": "application/json",
+                play.CSRF_HEADER: play.MAHIX_CSRF_TOKEN,
+                "Origin": "https://evil.example",
+            },
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx2:
+            urllib.request.urlopen(req_bad_origin)
+        self.assertEqual(ctx2.exception.code, 403)
+        ctx2.exception.close()
+
+        # 3. GET with spoofed Host and malformed IPv6 bracket Host -> HTTP 403
+        for bad_host in ("evil.example", "[::1]evil"):
+            req_bad_host = urllib.request.Request(
+                f"{self.base_url}/api/state",
+                headers={"Host": bad_host},
+            )
+            with self.assertRaises(urllib.error.HTTPError) as ctx_h:
+                urllib.request.urlopen(req_bad_host)
+            self.assertEqual(ctx_h.exception.code, 403)
+            ctx_h.exception.close()
+
+        # 4. POST with non-JSON Content-Type (even with valid CSRF) -> HTTP 415
+        req_bad_ct = urllib.request.Request(
+            f"{self.base_url}/api/new_game",
+            data=b"plain-text",
+            headers={
+                "Content-Type": "text/plain",
+                play.CSRF_HEADER: play.MAHIX_CSRF_TOKEN,
+            },
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx4:
+            urllib.request.urlopen(req_bad_ct)
+        self.assertEqual(ctx4.exception.code, 415)
+        ctx4.exception.close()
 
 
 if __name__ == "__main__":

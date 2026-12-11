@@ -14,6 +14,7 @@ import atexit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import secrets
 import socket
 import sys
 from urllib.parse import parse_qs, urlparse
@@ -41,6 +42,11 @@ except Exception:
 controller = EngineGameController()
 controller.game_mode = "analysis"
 coach_service = CoachService(CoachConfig.from_env()) if CoachService is not None else None
+
+# Per-process CSRF token for localhost POST APIs (mitigates cross-site request forgery).
+MAHIX_CSRF_TOKEN = secrets.token_urlsafe(32)
+CSRF_HEADER = "X-Mahix-CSRF"
+CSRF_PLACEHOLDER = "__MAHIX_CSRF_TOKEN__"
 
 
 def _cleanup_coach():
@@ -1460,6 +1466,28 @@ HTML_PAGE = """<!DOCTYPE html>
   </div>
 
   <script>
+    const MAHIX_CSRF = "__MAHIX_CSRF_TOKEN__";
+    (function hardenApiFetch() {
+      const rawFetch = window.fetch.bind(window);
+      window.fetch = function(input, init) {
+        init = init ? Object.assign({}, init) : {};
+        const method = String(init.method || "GET").toUpperCase();
+        let url = "";
+        if (typeof input === "string") url = input;
+        else if (input && typeof input.url === "string") url = input.url;
+        if (method !== "GET" && method !== "HEAD" && String(url).startsWith("/api/")) {
+          const headers = new Headers(init.headers || {});
+          if (!headers.has("X-Mahix-CSRF")) headers.set("X-Mahix-CSRF", MAHIX_CSRF);
+          if (!headers.has("Content-Type") && method === "POST") {
+            headers.set("Content-Type", "application/json");
+          }
+          if (init.body === undefined && method === "POST") init.body = "{}";
+          init.headers = headers;
+        }
+        return rawFetch(input, init);
+      };
+    })();
+
     let isFlipped = false;
     let selectedSquare = null;
     let legalMoves = [];
@@ -2893,7 +2921,12 @@ HTML_PAGE = """<!DOCTYPE html>
         if (Array.isArray(health.available_models) && health.available_models.length > 0) {
           const dl = document.getElementById("coachModelDatalist");
           if (dl) {
-            dl.innerHTML = health.available_models.map(m => `<option value="${m}"></option>`).join("");
+            dl.replaceChildren();
+            health.available_models.forEach(m => {
+              const opt = document.createElement("option");
+              opt.value = String(m);
+              dl.appendChild(opt);
+            });
           }
         }
       } else if (health) {
@@ -3398,7 +3431,7 @@ HTML_PAGE = """<!DOCTYPE html>
 </html>
 """
 
-HTML_PAGE_BYTES = HTML_PAGE.encode("utf-8")
+HTML_PAGE_BYTES = HTML_PAGE.replace(CSRF_PLACEHOLDER, MAHIX_CSRF_TOKEN).encode("utf-8")
 PIECE_SVGS = {
     sym: chess.svg.piece(chess.Piece.from_symbol(sym), size=60).encode("utf-8")
     for sym in "PNBRQKpnbrqk"
@@ -3448,8 +3481,79 @@ class ChessWebHandler(BaseHTTPRequestHandler):
         except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError, ConnectionError):
             pass
 
+    def _request_host_allowed(self) -> bool:
+        host = (self.headers.get("Host") or "").strip().lower()
+        if not host:
+            return False
+        hostname = host.split("%")[0]
+        if hostname.startswith("["):
+            end = hostname.find("]")
+            if end == -1:
+                return False
+            name = hostname[1:end]
+            rest = hostname[end + 1:]
+            if rest == "":
+                port = ""
+            elif rest.startswith(":"):
+                port = rest[1:]
+                if not port.isdigit():
+                    return False
+            else:
+                return False
+        elif ":" in hostname:
+            name, port = hostname.rsplit(":", 1)
+            if not port.isdigit():
+                return False
+        else:
+            name, port = hostname, ""
+        return name in ("127.0.0.1", "localhost", "::1")
+
+    def _origin_allowed(self) -> bool:
+        origin = (self.headers.get("Origin") or "").strip()
+        if not origin:
+            return True
+        try:
+            parsed = urlparse(origin)
+        except Exception:
+            return False
+        host = (parsed.hostname or "").lower()
+        return host in ("127.0.0.1", "localhost", "::1")
+
+    def _csrf_ok(self) -> bool:
+        token = (self.headers.get(CSRF_HEADER) or "").strip()
+        if not token:
+            token = (self.headers.get("X-CSRF-Token") or "").strip()
+        return bool(token) and secrets.compare_digest(token, MAHIX_CSRF_TOKEN)
+
+    def _reject(self, code: int, message: str):
+        try:
+            payload = json.dumps({"success": False, "error": message}).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.wfile.write(payload)
+        except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError, ConnectionError):
+            pass
+
+    def _guard_request(self, *, require_csrf: bool) -> bool:
+        if not self._request_host_allowed():
+            self._reject(403, "Invalid Host header.")
+            return False
+        if not self._origin_allowed():
+            self._reject(403, "Origin not allowed.")
+            return False
+        if require_csrf and not self._csrf_ok():
+            self._reject(403, "Missing or invalid CSRF token.")
+            return False
+        return True
+
     def do_GET(self):
         try:
+            if not self._guard_request(require_csrf=False):
+                return
             parsed = urlparse(self.path)
             path = parsed.path
 
@@ -3540,7 +3644,7 @@ class ChessWebHandler(BaseHTTPRequestHandler):
                     check_llm = qs.get("check_llm", ["0"])[0] in ("1", "true", "yes")
                     self._send_json(
                         coach_service.get_status(
-                            game_token=id(controller._game_token),
+                            game_token=controller._game_token,
                             check_llm=check_llm,
                         )
                     )
@@ -3553,9 +3657,14 @@ class ChessWebHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            if not self._guard_request(require_csrf=True):
+                return
             parsed = urlparse(self.path)
             path = parsed.path
             body = self._read_json_body()
+            if body is None:
+                self._reject(415, "Content-Type must be application/json.")
+                return
 
             if path == "/api/move":
                 from_sq = body.get("from")
@@ -3756,14 +3865,25 @@ class ChessWebHandler(BaseHTTPRequestHandler):
             pass
 
     def _read_json_body(self):
-        content_len = int(self.headers.get("Content-Length", 0))
-        if content_len > 0:
-            raw = self.rfile.read(content_len).decode("utf-8")
-            try:
-                return json.loads(raw)
-            except Exception:
+        """Reads a JSON body. Returns None when Content-Type is missing/invalid (POST CSRF hardening)."""
+        content_type = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        content_len = int(self.headers.get("Content-Length", 0) or 0)
+        if content_len <= 0:
+            if content_type == "application/json":
                 return {}
-        return {}
+            return None
+        if content_type != "application/json":
+            try:
+                self.rfile.read(content_len)
+            except Exception:
+                pass
+            return None
+        raw = self.rfile.read(content_len).decode("utf-8")
+        try:
+            parsed = json.loads(raw) if raw.strip() else {}
+            return parsed if isinstance(parsed, dict) else {}
+        except Exception:
+            return {}
 
     def _send_json(self, data: dict):
         try:

@@ -738,6 +738,9 @@ def build_move_evidence(
     fen_after = board_after.fen()
 
     book_info = probe_book_options(book, board_before, played_move)
+    # Ignore stale review rows that belong to a different move at this ply.
+    if review_item is not None and str(review_item.get("uci") or "") != played_move.uci():
+        review_item = None
     is_book = bool(book_info.get("move_in_book")) or (
         review_item is not None and review_item.get("classification") == "book"
     )

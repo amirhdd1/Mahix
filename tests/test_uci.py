@@ -1,3 +1,5 @@
+import ctypes
+import os
 import queue
 import subprocess
 import time
@@ -155,6 +157,34 @@ class TestUCIProtocol(unittest.TestCase):
                         pipe.close()
                     except Exception:
                         pass
+
+    def test_native_c_api_rejects_malformed_and_kingless_fens(self):
+        lib_name = "mahix_m18_core.dll" if sys.platform == "win32" else "mahix_m18_core.so"
+        lib_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "native", lib_name))
+        if not os.path.isfile(lib_path):
+            self.skipTest(f"Native library not built: {lib_path}")
+
+        lib = ctypes.CDLL(lib_path)
+        lib.mahix_evaluate_nnue.argtypes = [ctypes.c_char_p]
+        lib.mahix_evaluate_nnue.restype = ctypes.c_int
+        lib.mahix_perft.argtypes = [ctypes.c_char_p, ctypes.c_int]
+        lib.mahix_perft.restype = ctypes.c_uint64
+        lib.mahix_get_legal_moves.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
+        lib.mahix_get_legal_moves.restype = ctypes.c_int
+
+        bad_fens = [
+            b"8/8/8/8/8/8/8/8 w - - 0 1",                      # kingless
+            b"4k3/8/8/8/8/8/8/8 w - - 0 1",                     # missing white king
+            b"9/8/8/8/8/8/8/4K2k w - - 0 1",                    # rank file overflow (9 > 8)
+            b"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP w KQkq - 0 1", # only 7 ranks
+            b"4k3/8/8/8/8/8/8/4K3 w - e4 0 1",                  # invalid EP rank (must be 3 or 6)
+            b"not_a_fen",
+        ]
+        buf = ctypes.create_string_buffer(512)
+        for bad in bad_fens:
+            self.assertEqual(lib.mahix_evaluate_nnue(bad), 0)
+            self.assertEqual(lib.mahix_perft(bad, 1), 0)
+            self.assertEqual(lib.mahix_get_legal_moves(bad, buf, 512), -1)
 
 
 if __name__ == "__main__":

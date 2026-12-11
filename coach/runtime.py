@@ -70,6 +70,17 @@ def scan_llm_folder(folder: str) -> Dict[str, Any]:
             "error": "No LLM folder specified.",
         }
 
+    from .config import is_unc_or_network_path
+
+    if is_unc_or_network_path(raw):
+        return {
+            "ok": False,
+            "folder": raw,
+            "server_path": None,
+            "models": [],
+            "error": "UNC/network paths are not allowed for managed LLM folders.",
+        }
+
     abs_folder = os.path.abspath(os.path.expanduser(raw))
     if not os.path.isdir(abs_folder):
         return {

@@ -158,11 +158,10 @@ void SearchEngine::ponderhit() {
 }
 
 void SearchEngine::stop() {
+    // Helpers observe master stop via m_master_stop; do not iterate m_helpers
+    // while Lazy SMP may still be resizing it from the search thread.
     m_stop_search.store(true, std::memory_order_release);
     m_pondering.store(false, std::memory_order_release);
-    for (auto& h : m_helpers) {
-        if (h) h->stop();
-    }
 }
 
 uint64_t SearchEngine::total_nodes_live() const {

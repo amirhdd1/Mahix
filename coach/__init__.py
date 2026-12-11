@@ -16,6 +16,9 @@ from .config import (
     RECOMMENDED_OPEN_MODELS,
     REVIEW_PRESETS,
     CoachConfig,
+    is_loopback_base_url,
+    is_safe_local_folder,
+    is_unc_or_network_path,
     save_user_coach_settings,
 )
 from .evidence import CoachEngineWorker, build_move_evidence, build_position_evidence
@@ -47,6 +50,8 @@ class CoachService:
         self.config.enabled = bool(enabled)
 
     def update_config(self, updates: Dict[str, Any]) -> Dict[str, Any]:
+        url_error: Optional[str] = None
+        folder_error: Optional[str] = None
         if "enabled" in updates:
             self.config.enabled = bool(updates["enabled"])
         if "backend_preset" in updates and updates["backend_preset"] in BACKEND_PRESETS:
@@ -58,8 +63,16 @@ class CoachService:
             if "model" not in updates and not updates.get("preserve_model"):
                 self.config.model = BACKEND_PRESETS[preset_key]["default_model"]
         if "base_url" in updates and str(updates["base_url"]).strip():
-            self.config.base_url = str(updates["base_url"]).strip()
-            self._url_explicitly_set = True
+            new_url = str(updates["base_url"]).strip()
+            if not is_loopback_base_url(new_url):
+                url_error = "Coach LLM URL must target loopback (127.0.0.1 / localhost / ::1)."
+            else:
+                prev_url = (self.config.base_url or "").rstrip("/")
+                self.config.base_url = new_url
+                self._url_explicitly_set = True
+                # Never reuse a prior API key against a newly configured endpoint.
+                if prev_url != new_url.rstrip("/") and "api_key" not in updates:
+                    self.config.api_key = ""
         if "model" in updates and str(updates["model"]).strip():
             self.config.model = str(updates["model"]).strip()
             self._model_explicitly_set = True
@@ -74,7 +87,15 @@ class CoachService:
         if "max_tokens" in updates:
             self.config.max_tokens = max(80, min(1024, int(updates["max_tokens"])))
         if "llm_folder" in updates and updates["llm_folder"] is not None:
-            self.config.llm_folder = str(updates["llm_folder"]).strip()
+            folder = str(updates["llm_folder"]).strip()
+            if not folder:
+                self.config.llm_folder = ""
+            elif is_unc_or_network_path(folder):
+                folder_error = "LLM folder must be a local directory (UNC/network paths are blocked)."
+            elif not is_safe_local_folder(folder):
+                folder_error = f"LLM folder does not exist: {folder}"
+            else:
+                self.config.llm_folder = os.path.abspath(os.path.expanduser(folder.strip('"').strip("'")))
         if "llm_model_file" in updates and updates["llm_model_file"] is not None:
             self.config.llm_model_file = str(updates["llm_model_file"]).strip()
 
@@ -83,11 +104,18 @@ class CoachService:
             self._last_health = None
             self._last_health_ts = 0.0
 
-        if updates.get("auto_start_managed") and self.config.enabled:
+        if updates.get("auto_start_managed") and self.config.enabled and not folder_error:
             self.maybe_autostart_managed_llm()
 
-        check_llm = bool(updates.get("check_llm", False))
-        return self.get_status(check_llm=check_llm)
+        check_llm = bool(updates.get("check_llm", False)) and url_error is None
+        status = self.get_status(check_llm=check_llm)
+        if url_error:
+            status["error"] = url_error
+            status["ok"] = False
+        if folder_error:
+            status["error"] = folder_error
+            status["ok"] = False
+        return status
 
     def _on_managed_llm_ready(self, base_url: str, alias: str) -> None:
         self.config.backend_preset = "llamacpp"
@@ -106,10 +134,43 @@ class CoachService:
         auto_start: bool = True,
         persist: bool = True,
     ) -> Dict[str, Any]:
-        cleaned = os.path.abspath(os.path.expanduser(folder.strip().strip('"').strip("'"))) if folder and folder.strip() else ""
-        self.config.llm_folder = cleaned
+        raw = folder.strip().strip('"').strip("'") if folder and folder.strip() else ""
+        if raw and is_unc_or_network_path(raw):
+            status = self.get_status(check_llm=False)
+            status["ok"] = False
+            status["error"] = "LLM folder must be a local directory (UNC/network paths are blocked)."
+            return status
+
+        cleaned = os.path.abspath(os.path.expanduser(raw)) if raw else ""
+        if cleaned and not os.path.isdir(cleaned):
+            status = self.get_status(check_llm=False)
+            status["ok"] = False
+            status["error"] = f"LLM folder does not exist: {cleaned}"
+            return status
+
+        next_model_file: Optional[str] = None
         if model_path is not None:
-            self.config.llm_model_file = str(model_path).strip()
+            candidate = str(model_path).strip()
+            if candidate:
+                abs_model = os.path.abspath(os.path.expanduser(candidate))
+                inside = False
+                if cleaned:
+                    try:
+                        inside = os.path.commonpath([os.path.normcase(abs_model), os.path.normcase(cleaned)]) == os.path.normcase(cleaned)
+                    except ValueError:
+                        inside = False
+                if cleaned and not inside:
+                    status = self.get_status(check_llm=False)
+                    status["ok"] = False
+                    status["error"] = "Model path must be inside the selected LLM folder."
+                    return status
+                next_model_file = abs_model
+            else:
+                next_model_file = ""
+
+        self.config.llm_folder = cleaned
+        if next_model_file is not None:
+            self.config.llm_model_file = next_model_file
         if persist and cleaned:
             save_user_coach_settings(
                 {

@@ -12,6 +12,7 @@ import tempfile
 import threading
 import time
 import unittest
+import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest import mock
@@ -23,6 +24,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from coach import CoachConfig, CoachService, RECOMMENDED_OPEN_MODELS
+from coach.config import is_loopback_base_url, is_safe_local_folder, is_unc_or_network_path
 from coach.classifier import classify_move, compute_game_summary, cp_to_win_pct
 from coach.evidence import (
     CoachEngineWorker,
@@ -483,7 +485,10 @@ class TestPlayWebCoachIntegration(unittest.TestCase):
         req = urllib.request.Request(
             f"{self.base_url}{path}",
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers={
+                "Content-Type": "application/json",
+                play.CSRF_HEADER: play.MAHIX_CSRF_TOKEN,
+            },
         )
         with urllib.request.urlopen(req) as resp:
             return json.loads(resp.read().decode("utf-8"))
@@ -538,15 +543,32 @@ class TestPlayWebCoachIntegration(unittest.TestCase):
         self.assertEqual(exp_det["source"], "deterministic")
         self.assertIn("g4", exp_det["text"])
 
-        exp_llm = self._post("/api/coach/explain", {"mode": "game", "use_llm": True})
-        self.assertTrue(exp_llm["ok"])
-        self.assertEqual(exp_llm["source"], "local_llm")
+        # Game summary with verified Fool's Mate moves (g4 / Qh4#) succeeds via local LLM
+        orig_reply = _MockLLMHandler.reply_text
+        try:
+            _MockLLMHandler.reply_text = "White weakened the kingside with g4 and fell to Qh4#."
+            exp_llm = self._post("/api/coach/explain", {"mode": "game", "use_llm": True})
+            self.assertTrue(exp_llm["ok"])
+            self.assertEqual(exp_llm["source"], "local_llm")
+            self.assertTrue(exp_llm["verification"]["verified"])
 
-        # Streaming SSE endpoint emits meta, delta tokens, and done
+            # Fail-closed SAN fallback when mock LLM cites an unverified/illegal move (Qh9#)
+            _MockLLMHandler.reply_text = "White should play Qh9# immediately."
+            exp_hallucinated = self._post("/api/coach/explain", {"mode": "game", "use_llm": True})
+            self.assertTrue(exp_hallucinated["ok"])
+            self.assertEqual(exp_hallucinated["source"], "deterministic")
+            self.assertIn("SAN verification failed", exp_hallucinated.get("llm_error") or "")
+        finally:
+            _MockLLMHandler.reply_text = orig_reply
+
+        # Streaming SSE endpoint emits meta, delta tokens, and done (view_ply=0 after load_pgn -> Nf3 legal at startpos)
         req_stream = urllib.request.Request(
             f"{self.base_url}/api/coach/explain_stream",
             data=json.dumps({"mode": "position", "use_llm": True}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers={
+                "Content-Type": "application/json",
+                play.CSRF_HEADER: play.MAHIX_CSRF_TOKEN,
+            },
         )
         with urllib.request.urlopen(req_stream) as resp:
             self.assertIn("text/event-stream", resp.headers.get("Content-Type", ""))
@@ -573,7 +595,8 @@ class TestPlayWebCoachIntegration(unittest.TestCase):
             os.makedirs(bin_dir)
             os.makedirs(mod_dir)
             open(os.path.join(bin_dir, "llama-server.exe"), "wb").close()
-            open(os.path.join(mod_dir, "mini-q4_k_m.gguf"), "wb").write(b"GGUF")
+            with open(os.path.join(mod_dir, "mini-q4_k_m.gguf"), "wb") as fp:
+                fp.write(b"GGUF")
 
             scan_res = self._post("/api/coach/llm/folder", {"action": "scan", "folder": tmpdir})
             self.assertTrue(scan_res["scan"]["ok"])
@@ -581,6 +604,90 @@ class TestPlayWebCoachIntegration(unittest.TestCase):
 
             stop_res = self._post("/api/coach/llm/folder", {"action": "stop"})
             self.assertEqual(stop_res["runtime"]["state"], "idle")
+
+        # Security & correctness checks for loopback URLs, UNC blocking, SAN game verification,
+        # monotonic game tokens, and UCI-matched review items
+        self.assertTrue(is_loopback_base_url("http://127.0.0.1:11434/v1"))
+        self.assertTrue(is_loopback_base_url("http://localhost:8081/v1"))
+        self.assertTrue(is_loopback_base_url("http://[::1]:8081/v1"))
+        self.assertFalse(is_loopback_base_url("https://example.com/v1"))
+        self.assertFalse(is_loopback_base_url("http://192.168.1.50:11434/v1"))
+        self.assertTrue(is_unc_or_network_path(r"\\server\share\models"))
+        self.assertTrue(is_unc_or_network_path("//server/share/models"))
+        self.assertFalse(is_safe_local_folder(r"\\server\share\models"))
+
+        svc = CoachService(CoachConfig(enabled=False, base_url="http://127.0.0.1:11434/v1", api_key="secret-k"))
+        try:
+            bad_url = svc.update_config({"base_url": "https://evil.example/v1"})
+            self.assertFalse(bad_url["ok"])
+            self.assertEqual(svc.config.base_url, "http://127.0.0.1:11434/v1")
+            self.assertEqual(svc.config.api_key, "secret-k")
+
+            switched_url = svc.update_config({"base_url": "http://localhost:8081/v1"})
+            self.assertNotIn("error", switched_url)
+            self.assertEqual(svc.config.api_key, "")
+
+            bad_unc = svc.update_config({"llm_folder": r"\\server\share"})
+            self.assertFalse(bad_unc["ok"])
+            self.assertIn("UNC/network", bad_unc["error"])
+
+            bad_unc_scan = scan_llm_folder(r"\\server\share")
+            self.assertFalse(bad_unc_scan["ok"])
+            self.assertIn("UNC/network", bad_unc_scan["error"])
+
+            with tempfile.TemporaryDirectory() as td1, tempfile.TemporaryDirectory() as td2:
+                ext_model = os.path.join(td2, "outside.gguf")
+                with open(ext_model, "wb") as fp:
+                    fp.write(b"GGUF")
+                svc.config.llm_folder = td1
+                bad_ext = svc.configure_llm_folder(td1, model_path=ext_model, auto_start=False, persist=False)
+                self.assertFalse(bad_ext["ok"])
+                self.assertIn("inside the selected LLM folder", bad_ext["error"])
+
+            # Empty-board game SAN check rejects unplayed startpos moves (e.g. e4) in Fool's Mate
+            explainer = CoachExplainer(CoachConfig(enabled=False))
+            fools_review = {
+                "moves": [
+                    {"san": "f3", "best_move_san": "e3", "pv_before_san": [], "pv_after_san": []},
+                    {"san": "e5", "best_move_san": "e5", "pv_before_san": [], "pv_after_san": []},
+                    {"san": "g4", "best_move_san": "Kf2", "pv_before_san": [], "pv_after_san": []},
+                    {"san": "Qh4#", "best_move_san": "Qh4#", "pv_before_san": [], "pv_after_san": []},
+                ]
+            }
+            ver_unplayed = explainer._verify_game_text("Opening with e4 would have been safer than g4.", fools_review)
+            self.assertFalse(ver_unplayed["verified"])
+            self.assertIn("e4", ver_unplayed["unverified_moves"])
+        finally:
+            svc.shutdown()
+
+        # Controller monotonic _game_token increments on undo & branch; review_item rejects mismatched uci
+        ctrl = EngineGameController()
+        try:
+            ctrl.game_mode = "analysis"
+            ctrl.new_game()
+            tok0 = ctrl.get_game_snapshot()["game_token"]
+            ctrl.make_human_move(chess.Move.from_uci("e2e4"))
+            ctrl.make_human_move(chess.Move.from_uci("e7e5"))
+            self.assertEqual(ctrl.get_game_snapshot()["game_token"], tok0)
+            self.assertTrue(ctrl.undo_move())
+            tok1 = ctrl.get_game_snapshot()["game_token"]
+            self.assertGreater(tok1, tok0)
+            ctrl.goto_start()
+            self.assertTrue(ctrl.make_human_move(chess.Move.from_uci("d2d4")))
+            tok2 = ctrl.get_game_snapshot()["game_token"]
+            self.assertGreater(tok2, tok1)
+        finally:
+            ctrl.shutdown()
+
+        stale_ev = build_move_evidence(
+            _StubWorker(),
+            chess.Board(),
+            chess.Move.from_uci("e2e4"),
+            ply=1,
+            review_item={"uci": "d2d4", "classification": "book"},
+            include_nnue=False,
+        )
+        self.assertNotEqual(stale_ev["played_move"]["classification"], "book")
 
 
 class _StubWorker:

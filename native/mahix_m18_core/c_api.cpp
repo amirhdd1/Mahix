@@ -208,14 +208,16 @@ int mahix_get_use_see(MahixEngineHandle handle) {
 int mahix_evaluate_fen(MahixEngineHandle handle, const char* fen) {
     if (!handle || !fen) return 0;
     auto inst = static_cast<EngineInstance*>(handle);
-    Position pos(fen);
+    Position pos;
+    if (!pos.set_fen(fen)) return 0;
     return inst->evaluator->evaluate(pos);
 }
 
 float mahix_evaluate_raw_fen(MahixEngineHandle handle, const char* fen) {
     if (!handle || !fen) return 0.5f;
     auto inst = static_cast<EngineInstance*>(handle);
-    Position pos(fen);
+    Position pos;
+    if (!pos.set_fen(fen)) return 0.5f;
     return inst->evaluator->evaluate_raw(pos);
 }
 
@@ -253,7 +255,8 @@ int mahix_evaluate_nnue(const char* fen) {
     if (!fen) return 0;
     Bitboards::init();
     Zobrist::init();
-    Position pos(fen);
+    Position pos;
+    if (!pos.set_fen(fen)) return 0;
     return NNUE::evaluate(pos);
 }
 
@@ -289,23 +292,32 @@ int mahix_extract_classical_features(const char* fen, float* out_features_24) {
 }
 
 void mahix_encode_features(const char* fen, float* out_buffer_773) {
+    if (!fen || !out_buffer_773) return;
     Bitboards::init();
     Zobrist::init();
-    Position pos(fen);
+    Position pos;
+    if (!pos.set_fen(fen)) {
+        for (int i = 0; i < 773; ++i) out_buffer_773[i] = 0.0f;
+        return;
+    }
     pos.encode_features(out_buffer_773);
 }
 
 uint64_t mahix_perft(const char* fen, int depth) {
+    if (!fen) return 0;
     Bitboards::init();
     Zobrist::init();
-    Position pos(fen);
+    Position pos;
+    if (!pos.set_fen(fen)) return 0;
     return run_perft_internal(pos, depth);
 }
 
 int mahix_get_legal_moves(const char* fen, char* out_buffer, int buffer_size) {
+    if (!fen || !out_buffer || buffer_size <= 0) return -1;
     Bitboards::init();
     Zobrist::init();
-    Position pos(fen);
+    Position pos;
+    if (!pos.set_fen(fen)) return -1;
     std::vector<Move> moves;
     pos.generate_legal_moves(moves, false);
 

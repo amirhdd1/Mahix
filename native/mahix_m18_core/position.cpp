@@ -116,6 +116,9 @@ void Position::set_startpos() {
 }
 
 bool Position::set_fen(const std::string& fen) {
+    static const std::string kStartFen =
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
     m_board.fill(NO_PIECE);
     m_piece_bb.fill(0ULL);
     m_color_bb.fill(0ULL);
@@ -134,19 +137,32 @@ bool Position::set_fen(const std::string& fen) {
     std::string placement, active, castling, ep;
     int halfmove = 0, fullmove = 1;
 
-    if (!(ss >> placement >> active)) return false;
+    auto fail = [&]() -> bool {
+        // Restore a legal start position so callers never keep a kingless / OOB board.
+        if (fen != kStartFen) {
+            set_fen(kStartFen);
+        }
+        return false;
+    };
+
+    if (!(ss >> placement >> active)) return fail();
+    if (active != "w" && active != "b") return fail();
     ss >> castling >> ep >> halfmove >> fullmove;
 
-    // 1. Piece placement
+    // 1. Piece placement (strict file/rank bounds — never write outside 0..63)
     int rank = 7;
     int file = 0;
     for (char ch : placement) {
         if (ch == '/') {
+            if (file != 8 || rank <= 0) return fail();
             rank--;
             file = 0;
-        } else if (std::isdigit(ch)) {
-            file += ch - '0';
+        } else if (std::isdigit(static_cast<unsigned char>(ch))) {
+            int empty = ch - '0';
+            if (empty < 1 || empty > 8 || file + empty > 8) return fail();
+            file += empty;
         } else {
+            if (file < 0 || file >= 8 || rank < 0 || rank >= 8) return fail();
             Square sq = make_square(file, rank);
             switch (ch) {
                 case 'P': put_piece(W_PAWN, sq); break;
@@ -161,10 +177,14 @@ bool Position::set_fen(const std::string& fen) {
                 case 'r': put_piece(B_ROOK, sq); break;
                 case 'q': put_piece(B_QUEEN, sq); break;
                 case 'k': put_piece(B_KING, sq); break;
-                default: return false;
+                default: return fail();
             }
             file++;
         }
+    }
+    if (rank != 0 || file != 8) return fail();
+    if (popcount(pieces(KING, WHITE)) != 1 || popcount(pieces(KING, BLACK)) != 1) {
+        return fail();
     }
 
     // 2. Active turn
@@ -172,12 +192,13 @@ bool Position::set_fen(const std::string& fen) {
 
     // 3. Castling rights
     m_castling_rights = NO_CASTLING;
-    if (castling != "-") {
+    if (!castling.empty() && castling != "-") {
         for (char ch : castling) {
             if (ch == 'K') m_castling_rights |= WHITE_OO;
             else if (ch == 'Q') m_castling_rights |= WHITE_OOO;
             else if (ch == 'k') m_castling_rights |= BLACK_OO;
             else if (ch == 'q') m_castling_rights |= BLACK_OOO;
+            else return fail();
         }
     }
     // Validate castling rights against physical king and rook positions
@@ -190,12 +211,12 @@ bool Position::set_fen(const std::string& fen) {
     if (m_board[56] != B_ROOK) m_castling_rights &= ~BLACK_OOO;
 
     // 4. En passant
-    if (ep != "-" && ep.size() >= 2) {
+    if (!ep.empty() && ep != "-") {
+        if (ep.size() != 2) return fail();
         int ep_file = ep[0] - 'a';
         int ep_rank = ep[1] - '1';
-        if (ep_file >= 0 && ep_file < 8 && ep_rank >= 0 && ep_rank < 8) {
-            m_ep_square = make_square(ep_file, ep_rank);
-        }
+        if (ep_file < 0 || ep_file >= 8 || (ep_rank != 2 && ep_rank != 5)) return fail();
+        m_ep_square = make_square(ep_file, ep_rank);
     }
 
     m_halfmove_clock = static_cast<uint16_t>(std::max(0, std::min(65535, halfmove)));
