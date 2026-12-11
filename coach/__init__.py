@@ -1,6 +1,6 @@
 # Copyright (C) 2026 Amirhossein Haddadi
 # SPDX-License-Identifier: GPL-3.0-only
-"""Optional Local-LLM Chess Coach & Game Review module for Mahix 2.0."""
+"""Optional Local-LLM Chess Coach & Game Review module for Mahix 2.4."""
 
 from __future__ import annotations
 

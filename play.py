@@ -1389,7 +1389,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <div class="settings-grid">
           <div>Model:</div>
           <select id="evaluatorSelect" onchange="updateSettings()">
-            <option value="frontier_nnue" selected>Gen-11 MN11 k=512 (Latest • 2829 Elo SF19)</option>
+            <option value="frontier_nnue" selected>Gen-11 MN11 k=512 (Latest • 2869 Elo SF19)</option>
           </select>
 
           <div>Mode:</div>

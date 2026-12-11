@@ -12,7 +12,7 @@ import chess
 
 from .llm_client import LocalLLMClient
 
-SYSTEM_PROMPT = """You are Mahix 2.0's Chess Coach.
+SYSTEM_PROMPT = """You are Mahix 2.4's Chess Coach.
 Write clear, instructive chess explanations as a single flowing narrative paragraph (2-4 concise sentences, no bullet points, no numbered lists, and no headings).
 STRICT GROUNDING & STYLE RULES:
 1. Prioritize the single most important tactical or strategic fact first—especially `primary_reason` when explaining a mistake or blunder (such as a hanging piece or mate threat).

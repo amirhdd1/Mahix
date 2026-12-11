@@ -62,4 +62,4 @@ jobs:
       - name: Run Python unit tests
         shell: bash
         run: |
-          python -m unittest tests.test_uci tests.test_differential_100k tests.test_coach tests.test_web_analysis tests.test_analysis_board tests.test_repetition_history tests.test_warmup -v
+          python -m unittest tests.test_uci tests.test_differential_100k tests.test_coach tests.test_web_analysis tests.test_analysis_board tests.test_repetition_history tests.test_warmup tests.test_nnue_weight_optimizer -v

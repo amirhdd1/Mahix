@@ -61,7 +61,8 @@ _worker_tb = None
 
 def get_worker_resources(use_nnue: bool = True, nnue_path: Optional[str] = None, dll_path: Optional[str] = None):
     global _worker_mahix, _worker_mahix_nnue, _worker_mahix_nnue_path, _worker_mahix_dll_path, _worker_book, _worker_tb
-    resolved_dll = dll_path or os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
+    default_lib = "mahix_m18_core.dll" if sys.platform == "win32" else "mahix_m18_core.so"
+    resolved_dll = dll_path or os.path.join(PROJECT_ROOT, "native", default_lib)
     if (
         _worker_mahix is None
         or _worker_mahix_nnue != use_nnue
@@ -360,7 +361,8 @@ def main():
     args = parser.parse_args()
 
     resolved_stockfish = args.stockfish_path or STOCKFISH_EXE
-    resolved_dll = args.dll_path or os.path.join(PROJECT_ROOT, "native", "mahix_m18_core.dll")
+    default_lib = "mahix_m18_core.dll" if sys.platform == "win32" else "mahix_m18_core.so"
+    resolved_dll = args.dll_path or os.path.join(PROJECT_ROOT, "native", default_lib)
     if not os.path.exists(resolved_stockfish):
         raise FileNotFoundError(f"Stockfish executable not found: {resolved_stockfish}")
     if not os.path.exists(resolved_dll):

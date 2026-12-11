@@ -13,8 +13,8 @@ Subcommands:
               illegal feature residue, SIMD chunk sparsity, phase boundaries, Stockfish audit)
   pillar1   — Bit-exact cleanup + co-occurrence SIMD sparsity & L1D cache-locality permutation
   eval-ab   — Run A/B bench 11 & C++ parity comparison between two MN11 .bin files
-  screen    — Fast Stage-1 screening of post-hoc head calibration candidates via fastchess
   spsa      — OpenBench-style SPSA weight-space optimization of smooth head parameters
+  rewrite   — Apply Pillar 1 cleanup/permutation and/or head transform to an MN11 .bin
 """
 
 from __future__ import annotations
@@ -60,6 +60,11 @@ _PIECE_CHAR_MAP = {
 _LUT16 = np.array([bin(x).count("1") for x in range(65536)], dtype=np.int32)
 
 
+def cpp_round(x: Any) -> Any:
+    """C++ std::round (half away from zero), matching nnue.cpp rather than NumPy banker's rounding."""
+    return np.copysign(np.floor(np.abs(x) + 0.5), x)
+
+
 def sha256_file(path: str) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -74,23 +79,23 @@ def load_mn11(path: str) -> Dict[str, Any]:
         magic = f.read(4)
         if magic != b"MN11":
             raise ValueError(f"Expected MN11 magic in {path}, got {magic!r}")
-        k, m = struct.unpack("II", f.read(8))
+        k, m = struct.unpack("<II", f.read(8))
         if k not in (256, 384, 512) or m != 32:
             raise ValueError(f"Unsupported MN11 dims k={k}, m={m}")
-        fb = np.frombuffer(f.read(4 * k), dtype=np.float32).copy()
-        fw = np.frombuffer(f.read(4 * NUM_KING_BUCKETS * BASE_FEATURES * k), dtype=np.float32).copy().reshape(
+        fb = np.frombuffer(f.read(4 * k), dtype="<f4").copy()
+        fw = np.frombuffer(f.read(4 * NUM_KING_BUCKETS * BASE_FEATURES * k), dtype="<f4").copy().reshape(
             NUM_KING_BUCKETS, BASE_FEATURES, k
         )
-        d1w = np.frombuffer(f.read(4 * m * k), dtype=np.float32).copy().reshape(m, k)
-        d1b = np.frombuffer(f.read(4 * m), dtype=np.float32).copy()
-        d2w = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * m), dtype=np.float32).copy().reshape(NUM_PHASE_BUCKETS, m)
-        d2b = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS), dtype=np.float32).copy()
-        h2w = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * m * m), dtype=np.float32).copy().reshape(
+        d1w = np.frombuffer(f.read(4 * m * k), dtype="<f4").copy().reshape(m, k)
+        d1b = np.frombuffer(f.read(4 * m), dtype="<f4").copy()
+        d2w = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * m), dtype="<f4").copy().reshape(NUM_PHASE_BUCKETS, m)
+        d2b = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS), dtype="<f4").copy()
+        h2w = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * m * m), dtype="<f4").copy().reshape(
             NUM_PHASE_BUCKETS, m, m
         )
-        h2b = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * m), dtype=np.float32).copy().reshape(NUM_PHASE_BUCKETS, m)
-        d3w = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * m), dtype=np.float32).copy().reshape(NUM_PHASE_BUCKETS, m)
-        psqt = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * k), dtype=np.float32).copy().reshape(NUM_PHASE_BUCKETS, k)
+        h2b = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * m), dtype="<f4").copy().reshape(NUM_PHASE_BUCKETS, m)
+        d3w = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * m), dtype="<f4").copy().reshape(NUM_PHASE_BUCKETS, m)
+        psqt = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * k), dtype="<f4").copy().reshape(NUM_PHASE_BUCKETS, k)
         rem = f.read()
         if rem:
             raise ValueError(f"Unexpected trailing {len(rem)} bytes in {path}")
@@ -144,9 +149,9 @@ def save_mn11(w: Dict[str, Any], path: str) -> None:
     tmp_path = path + ".tmp"
     with open(tmp_path, "wb") as f:
         f.write(b"MN11")
-        f.write(struct.pack("II", k, m))
+        f.write(struct.pack("<II", k, m))
         for name in ("fb", "fw", "d1w", "d1b", "d2w", "d2b", "h2w", "h2b", "d3w", "psqt"):
-            f.write(np.ascontiguousarray(w[name], dtype=np.float32).tobytes())
+            f.write(np.ascontiguousarray(w[name], dtype="<f4").tobytes())
     os.replace(tmp_path, path)
 
 
@@ -208,8 +213,8 @@ def compute_accumulators_quant(
     k = int(w["k"])
     kh = k // 2
     n = len(turns)
-    fw_q = np.round(w["fw"].reshape(NUM_KING_BUCKETS * BASE_FEATURES, k) * 508.0).astype(np.int32)
-    fb_q = np.round(w["fb"] * 508.0).astype(np.int32)
+    fw_q = cpp_round(w["fw"].reshape(NUM_KING_BUCKETS * BASE_FEATURES, k) * 508.0).astype(np.int32)
+    fb_q = cpp_round(w["fb"] * 508.0).astype(np.int32)
 
     acc_stm = np.empty((n, k), dtype=np.int32)
     acc_opp = np.empty((n, k), dtype=np.int32)
@@ -243,9 +248,9 @@ def eval_mn11_quant(
     """Exact C++ fixed-point MN11 forward pass returning (cp_int, logits[, details])."""
     acc_stm, acc_opp, ab_cat, h_cat = compute_accumulators_quant(w, w_feats, b_feats, turns)
     n = len(turns)
-    d1w_q = np.clip(np.round(w["d1w"] * 64.0), -128, 127).astype(np.int32)
-    d1b_q = np.round(w["d1b"] * 8128.0).astype(np.int32)
-    psqt_q = np.clip(np.round(w["psqt"] * 8192.0), -32767, 32767).astype(np.int32)
+    d1w_q = np.clip(cpp_round(w["d1w"] * 64.0), -128, 127).astype(np.int32)
+    d1b_q = cpp_round(w["d1b"] * 8128.0).astype(np.int32)
+    psqt_q = np.clip(cpp_round(w["psqt"] * 8192.0), -32767, 32767).astype(np.int32)
 
     d1_raw = h_cat @ d1w_q.T + d1b_q
     z1 = (np.clip(d1_raw, 0, 8128).astype(np.float32) / 8128.0) ** 2
@@ -269,7 +274,7 @@ def eval_mn11_quant(
         out[m] = s_psqt[m] + s_d2[m] + s_d3[m] + w["d2b"][pb]
 
     cp = np.clip(out * CPP_LOGIT_TO_CP, -2000.0, 2000.0)
-    cp_int = np.where(cp >= 0.0, np.floor(cp + 0.5), np.ceil(cp - 0.5)).astype(np.int32)
+    cp_int = cpp_round(cp).astype(np.int32)
 
     if return_details:
         details = {
@@ -299,7 +304,7 @@ def check_psqt_overflow_safety(w: Dict[str, Any], limit: int = 1_800_000_000) ->
     """
     k = int(w["k"])
     kh = k // 2
-    psqt_q = np.clip(np.round(w["psqt"] * 8192.0), -32767, 32767).astype(np.int64)
+    psqt_q = np.clip(cpp_round(w["psqt"] * 8192.0), -32767, 32767).astype(np.int64)
     worst_abs = 0
     for pb in range(NUM_PHASE_BUCKETS):
         row = psqt_q[pb]
@@ -385,6 +390,8 @@ def optimize_permutation_exact(
       4. Asserts exact 0 cp eval invariance against `w` across 2,000 FENs.
     """
     t0 = time.perf_counter()
+    if not fens:
+        raise ValueError("optimize_permutation_exact requires at least 1 FEN")
     k = int(w["k"])
     kh = k // 2
     m = int(w["m"])
@@ -396,9 +403,11 @@ def optimize_permutation_exact(
 
     # Stack stm and opp pairwise activations: shape (2*N, kh)
     H = np.vstack([h_cat[:, :kh] > 0, h_cat[:, kh:] > 0])
-    m_bits = (H.shape[0] // 64) * 64
-    H = H[:m_bits]
     freqs = H.mean(axis=0)
+    pad = (-H.shape[0]) % 64
+    if pad:
+        H = np.vstack([H, np.zeros((pad, kh), dtype=H.dtype)])
+    m_bits = H.shape[0]
     H_pack = np.ascontiguousarray(np.packbits(H.T, axis=1, bitorder="little")).view(np.uint64)
 
     def _group_cost(grp: Sequence[int]) -> int:
@@ -562,8 +571,8 @@ def optimize_permutation_exact(
         raise RuntimeError(f"PSQT lane overflow risk after permutation: worst_abs={worst_psqt}")
 
     # Sort dense1 32 neurons by descending P(d1_raw > 0) for sequential branch/cache locality
-    d1w_q = np.clip(np.round(out["d1w"] * 64.0), -128, 127).astype(np.int32)
-    d1b_q = np.round(out["d1b"] * 8128.0).astype(np.int32)
+    d1w_q = np.clip(cpp_round(out["d1w"] * 64.0), -128, 127).astype(np.int32)
+    d1b_q = cpp_round(out["d1b"] * 8128.0).astype(np.int32)
     h_perm = np.concatenate([h_cat[:, perm_kh], h_cat[:, kh + perm_kh]], axis=1)
     d1_raw = h_perm @ d1w_q.T + d1b_q
     d1_act_rate = (d1_raw > 0).mean(axis=0)
@@ -626,7 +635,7 @@ def apply_head_transform(w: Dict[str, Any], params: Dict[str, Any]) -> Dict[str,
       - phase_scales: list of 8 floats (overrides s_base/s_lin/s_quad)
       - s_base: float (default 1.0)
       - s_lin: float (default 0.0; S[pb] *= exp(s_lin * (pb - 3.5)/3.5))
-      - s_quad: float (default 0.0; S[pb] *= exp(s_quad * ((pb - 3.5)/3.5)^2 - 0.35)))
+      - s_quad: float (default 0.0; S[pb] *= exp(s_quad * (((pb - 3.5)/3.5)^2 - 0.5)))
       - psqt_mult: float or list of 8 floats (default 1.0)
       - psqt_mult_eg, psqt_mult_op: floats interpolated across pb=0..7
       - d2_mult: float or list of 8 floats (default 1.0)
@@ -749,11 +758,11 @@ def compensate_d1_quantization(w: Dict[str, Any], fens: Sequence[str], max_step_
     w_feats, b_feats, turns, _, _ = encode_fens_mn11(fens)
 
     fw_flat = w["fw"].reshape(NUM_KING_BUCKETS * BASE_FEATURES, k)
-    fw_q = np.round(fw_flat * 508.0).astype(np.int32)
-    fb_q = np.round(w["fb"] * 508.0).astype(np.int32)
+    fw_q = cpp_round(fw_flat * 508.0).astype(np.int32)
+    fb_q = cpp_round(w["fb"] * 508.0).astype(np.int32)
     d1w_c = np.clip(w["d1w"], -2.0, 127.0 / 64.0)
-    d1w_q = np.clip(np.round(w["d1w"] * 64.0), -128, 127).astype(np.int32)
-    d1b_q = np.round(w["d1b"] * 8128.0).astype(np.int32)
+    d1w_q = np.clip(cpp_round(w["d1w"] * 64.0), -128, 127).astype(np.int32)
+    d1b_q = cpp_round(w["d1b"] * 8128.0).astype(np.int32)
 
     n = len(fens)
     h_f = np.empty((n, k), dtype=np.float32)
@@ -813,8 +822,8 @@ def compensate_d1_quantization(w: Dict[str, Any], fens: Sequence[str], max_step_
             d1b_opt[j] += db2
             r -= db2
 
-    out["d1w"] = np.clip(np.round(d1w_opt * 64.0) / 64.0, -2.0, 127.0 / 64.0).astype(np.float32)
-    out["d1b"] = (np.round(d1b_opt * 8128.0) / 8128.0).astype(np.float32)
+    out["d1w"] = np.clip(cpp_round(d1w_opt * 64.0) / 64.0, -2.0, 127.0 / 64.0).astype(np.float32)
+    out["d1b"] = (cpp_round(d1b_opt * 8128.0) / 8128.0).astype(np.float32)
     return out
 
 
@@ -923,8 +932,8 @@ def diagnose_weights(
     nnz_stats = compute_chunk_nnz_stats(w, det["h_cat"])
     safe_psqt, worst_psqt = check_psqt_overflow_safety(w)
 
-    d1w_clip = int((np.abs(np.round(w["d1w"] * 64.0)) > 127.0).sum() - (np.round(w["d1w"] * 64.0) == -128.0).sum())
-    d1w_clipped_real = int(((np.round(w["d1w"] * 64.0) < -128.0) | (np.round(w["d1w"] * 64.0) > 127.0)).sum())
+    d1w_q_raw = cpp_round(w["d1w"] * 64.0)
+    d1w_clipped_real = int(((d1w_q_raw < -128.0) | (d1w_q_raw > 127.0)).sum())
 
     probe_fens = [
         ("Startpos", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"),
@@ -1072,13 +1081,14 @@ def run_fastchess_match(
 
 def _default_paths() -> Dict[str, Any]:
     main_root = os.environ.get("MAHIX_MAIN_ROOT") or PROJECT_ROOT
+    is_win = sys.platform == "win32"
     return {
         "base_bin": os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen11_mnn11_k512_base.bin"),
-        "engine": os.path.join(main_root, "mahix_uci.exe"),
-        "dll": os.path.join(main_root, "native", "mahix_m18_core.dll"),
-        "fastchess": os.path.join(main_root, "tools", "fastchess", "fastchess.exe"),
+        "engine": os.path.join(main_root, "mahix_uci.exe" if is_win else "mahix_uci"),
+        "dll": os.path.join(main_root, "native", "mahix_m18_core.dll" if is_win else "mahix_m18_core.so"),
+        "fastchess": os.path.join(main_root, "tools", "fastchess", "fastchess.exe" if is_win else "fastchess"),
         "book": os.path.join(main_root, "data", "openings", "UHO.epd"),
-        "stockfish": os.path.join(main_root, "tools", "stockfish", "stockfish-windows-x86-64-universal.exe"),
+        "stockfish": os.path.join(main_root, "tools", "stockfish", "stockfish-windows-x86-64-universal.exe" if is_win else "stockfish"),
         "jsonls": [
             os.path.join(main_root, "data", "selfplay", "gen12_sp4.jsonl"),
             os.path.join(main_root, "data", "selfplay", "gen12_ux305.jsonl"),
@@ -1131,19 +1141,22 @@ def cmd_eval_ab(args: argparse.Namespace) -> None:
         rb = run_bench(exe, args.dev, depth=args.depth)
         nodes_a.append(ra["nodes"]); nps_a.append(ra["nps"]); ms_a.append(ra["time_ms"])
         nodes_b.append(rb["nodes"]); nps_b.append(rb["nps"]); ms_b.append(rb["time_ms"])
+        speedup_pct = ((rb["nps"] / ra["nps"] - 1.0) * 100.0) if ra["nps"] > 0 else 0.0
         print(
             f"  Trial {t+1}/{args.trials}: Base={ra['nps']:,} NPS ({ra['time_ms']}ms, {ra['nodes']}n) | "
             f"Dev={rb['nps']:,} NPS ({rb['time_ms']}ms, {rb['nodes']}n) | "
-            f"Speedup={(rb['nps']/ra['nps']-1)*100:+.2f}%",
+            f"Speedup={speedup_pct:+.2f}%",
             flush=True,
         )
-    mean_nps_a = float(np.mean(nps_a))
-    mean_nps_b = float(np.mean(nps_b))
-    med_nps_a = float(np.median(nps_a))
-    med_nps_b = float(np.median(nps_b))
+    mean_nps_a = float(np.mean(nps_a)) if nps_a else 0.0
+    mean_nps_b = float(np.mean(nps_b)) if nps_b else 0.0
+    med_nps_a = float(np.median(nps_a)) if nps_a else 0.0
+    med_nps_b = float(np.median(nps_b)) if nps_b else 0.0
+    mean_speedup = ((mean_nps_b / mean_nps_a - 1.0) * 100.0) if mean_nps_a > 0 else 0.0
+    med_speedup = ((med_nps_b / med_nps_a - 1.0) * 100.0) if med_nps_a > 0 else 0.0
     print(
-        f"\nSummary (depth {args.depth}): Mean NPS {mean_nps_a:,.0f} -> {mean_nps_b:,.0f} ({(mean_nps_b/mean_nps_a-1)*100:+.2f}%) | "
-        f"Median NPS {med_nps_a:,.0f} -> {med_nps_b:,.0f} ({(med_nps_b/med_nps_a-1)*100:+.2f}%)"
+        f"\nSummary (depth {args.depth}): Mean NPS {mean_nps_a:,.0f} -> {mean_nps_b:,.0f} ({mean_speedup:+.2f}%) | "
+        f"Median NPS {med_nps_a:,.0f} -> {med_nps_b:,.0f} ({med_speedup:+.2f}%)"
     )
 
 
@@ -1168,7 +1181,8 @@ def cmd_spsa(args: argparse.Namespace) -> None:
     history: List[Dict[str, Any]] = []
     start_iter = 1
     if args.resume and os.path.exists(args.out_json):
-        ckpt = json.load(open(args.out_json, "r", encoding="utf-8"))
+        with open(args.out_json, "r", encoding="utf-8") as f:
+            ckpt = json.load(f)
         start_iter = int(ckpt.get("iterations_completed", 0)) + 1
         for n, _, lo, hi, _ in param_spec:
             if n in ckpt.get("theta", {}):
@@ -1279,8 +1293,11 @@ def cmd_spsa(args: argparse.Namespace) -> None:
     final_params["smooth_d2b"] = args.smooth_d2b
     save_mn11(apply_head_transform(w_base, final_params), args.out_bin)
 
-    tail_n = max(1, len(history) // 4)
-    avg_params = {n: float(np.mean([h["theta"][n] for h in history[-tail_n:]])) for n, _, _, _, _ in param_spec}
+    if history:
+        tail_n = max(1, len(history) // 4)
+        avg_params = {n: float(np.mean([h["theta"][n] for h in history[-tail_n:]])) for n, _, _, _, _ in param_spec}
+    else:
+        avg_params = dict(theta)
     avg_params["smooth_d2b"] = args.smooth_d2b
     avg_bin = os.path.splitext(args.out_bin)[0] + "_avg.bin"
     save_mn11(apply_head_transform(w_base, avg_params), avg_bin)
@@ -1297,7 +1314,8 @@ def cmd_rewrite(args: argparse.Namespace) -> None:
             w, fens, n_restarts=args.restarts, sa_steps=args.sa_steps, seed=args.seed, verbose=True
         )
     if args.params_json:
-        obj = json.load(open(args.params_json, "r", encoding="utf-8"))
+        with open(args.params_json, "r", encoding="utf-8") as f:
+            obj = json.load(f)
         if "theta_avg" in obj and args.use_avg:
             params = dict(obj["theta_avg"])
         elif "theta" in obj:

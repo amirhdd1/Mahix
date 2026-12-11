@@ -6,14 +6,14 @@
 [![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20x86__64-lightgrey.svg)](#3-quick-start)
 [![Support Compute](https://img.shields.io/badge/Support-Self--Play%20Compute-yellow.svg)](#support--donations)
 
-**Mahix** (`Mahix 2.4`) is an independent, from-scratch C++20/AVX2 NNUE chess engine (**~2829 Elo** on the Stockfish 19 ladder) paired with a Bauhaus **3D WebGL Neural & Search Observatory** (`visualize_3d.py`) and a **white-box Local-LLM Chess Coach & Game Review Arena** (`play.py`). Zero cloud APIs, pure self-play neural weights, and full GPL-3.0 source.
+**Mahix** (`Mahix 2.4`) is an independent, from-scratch C++20/AVX2 NNUE chess engine (**~2869 Elo** on the Stockfish 19 ladder) paired with a Bauhaus **3D WebGL Neural & Search Observatory** (`visualize_3d.py`) and a **white-box Local-LLM Chess Coach & Game Review Arena** (`play.py`). Zero cloud APIs, pure self-play neural weights, and full GPL-3.0 source.
 
 ![Mahix 3D Interactive NNUE and Search Observatory](docs/images/visualizer_3d.png)
 
 *Watch a 12-second animated search-tree & NNUE signal walkthrough: [visualizer_3d_demo.mp4](docs/images/visualizer_3d_demo.mp4).*
 
 ### What's Inside
-* **~2829 Elo Pure Self-Play Engine (`mahix_uci`):** Native C++20 PVS alpha-beta search with AVX2 pairwise NNUE (`MN11-k512`), Lazy SMP multi-threading, Syzygy tablebases, and built-in self-play `datagen`.
+* **~2869 Elo Pure Self-Play Engine (`mahix_uci`):** Native C++20 PVS alpha-beta search with AVX2 pairwise NNUE (`MN11-k512`), Lazy SMP multi-threading, Syzygy tablebases, and built-in self-play `datagen`.
 * **White-Box Local-LLM Chess Coach & Game Review (`play.py`):** Grounded move explanations backed by NNUE piece attribution, 24 C++ structural features, counterfactual probes, SAN verification, and full PGN Game Review (`!!`/`??` tags, accuracy %, SVG eval graph).
 * **3D WebGL Search & NNUE Observatory (`visualize_3d.py`):** Real-time Three.js inspector for stepping through alpha-beta pruning, LMR, QSearch, 8-phase buckets, and per-piece NNUE activations.
 
@@ -60,7 +60,7 @@ python visualize_3d.py                          # Launch 3D NNUE + Search Observ
 
 ### Native C++20 Engine (`native/mahix_m18_core/`, UCI ID `Mahix 2.4 (MN11 Native)`)
 * **MN11-512 & MNN7-256 NNUE Evaluation (`nnue.h`, `nnue.cpp`)**:
-  - **MN11 4-HM Pairwise (`k = 512` per perspective)**: 4 symmetry-folded home/active king buckets (`768 -> 2 x 512`), AVX2 bitwise-interleaved pairwise `v_a * v_b` SCReLU interactions (`512` -> `256` pairwise products per perspective), sparse chunk-transposed `dense1`, hidden `h2`, and 8-phase Skip-PSQT heads. Trained from scratch on 102.2M Pure Gen-11 self-play positions (`+14.81 ± 9.63` Elo over Gen-11 `MNN7`, which itself gained `+39.48 ± 17.64` Elo over Gen-10 `MNN7` in clean `8+0.08` fastchess SPRTs — `+54` combined Elo over Gen-10 `MNN7`; **2828.8 Elo** 6-tier / **2776.1 Elo** 5-tier Logistic MLE on the Stockfish 19 ladder).
+  - **MN11 4-HM Pairwise (`k = 512` per perspective)**: 4 symmetry-folded home/active king buckets (`768 -> 2 x 512`), AVX2 bitwise-interleaved pairwise `v_a * v_b` SCReLU interactions (`512` -> `256` pairwise products per perspective), sparse chunk-transposed `dense1`, hidden `h2`, and 8-phase Skip-PSQT heads. Trained from scratch on 102.2M Pure Gen-11 self-play positions (`+14.81 ± 9.63` Elo over Gen-11 `MNN7`, which itself gained `+39.48 ± 17.64` Elo over Gen-10 `MNN7` in clean `8+0.08` fastchess SPRTs — `+54` combined Elo over Gen-10 `MNN7`), then refined via post-hoc weight-space optimization (`scripts/optimize_nnue_weights.py`) using bit-exact illegal-feature cleanup + SIMD/cache neuron permutation (`-24.3%` active `dense1` chunks, `0 cp` diff) and smooth `W1` head calibration (`+10.9 ± 14.6` Elo across 800 `5+0.05` UHO games, reaching **2869.1 Elo** 6-tier Logistic MLE / `42.0/60`, including `6.0/10` vs Stockfish Skill 16, on the Stockfish 19 ladder; base pre-opt `2828.8` 6-tier / `2776.1` 5-tier MLE).
   - Backward-compatible with **MNN7** (`4 x 768 -> 2 x 256` SCReLU) and earlier formats (`MNN1`–`MNN9`, `MN10`, `MN11`) with compact dynamic-stride `AccumulatorStack` and orientation-outermost `FinnyTable` refreshes.
   - Automatically loads `models/mahix_nnue_scratch_gen11_mnn11_k512.bin` by default (`MN11` 4-King-Bucket Pairwise `k=512`, with fallback to `MNN7` / earlier generation `.bin` files or classical evaluation if no NNUE weight file is present; pre-trained weights are distributed via GitHub Releases or trained locally from scratch).
 * **Bitboard Move Generation & Position State (`bitboard.h`, `bitboard.cpp`, `position.cpp`, `zobrist.cpp`)**:
@@ -138,7 +138,7 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 # Interactive UCI mode (or via Python wrapper: python mahix_uci.py):
 .\mahix_uci.exe
 
-# Run standard 25-position search benchmark (reference at depth 11: 2,294,672 nodes with gen11 MN11 k=512 [+54 Elo vs gen10 MNN7, 2828.8 MLE 6-tier / 2776.1 MLE 5-tier SF19 ladder]; 2,223,063 nodes with gen10 k=256 + Phase 13 search [+31.4 Elo PGO SPRT, 2729.3 MLE SF19 ladder]; 2,692,804 nodes with gen10 k=256 baseline; 3,518,201 nodes with gen5 k=256+search_v1; 3,355,562 nodes with gen5 k=128+search_v1; 3,582,050 nodes with gen5 k=128; 3,908,378 nodes with gen4; 3,808,780 nodes with gen3; 4,618,303 nodes with gen2; 4,382,389 nodes with gen1; 4,751,936 nodes with v18):
+# Run standard 25-position search benchmark (reference at depth 11: 2,335,520 nodes with gen11 MN11 k=512 weight-opt [+10.9 Elo vs base, 2869.1 MLE 6-tier SF19 ladder]; 2,294,672 nodes with gen11 MN11 k=512 base [+54 Elo vs gen10 MNN7, 2828.8 MLE 6-tier / 2776.1 MLE 5-tier SF19 ladder]; 2,223,063 nodes with gen10 k=256 + Phase 13 search [+31.4 Elo PGO SPRT, 2729.3 MLE SF19 ladder]; 2,692,804 nodes with gen10 k=256 baseline; 3,518,201 nodes with gen5 k=256+search_v1; 3,355,562 nodes with gen5 k=128+search_v1; 3,582,050 nodes with gen5 k=128; 3,908,378 nodes with gen4; 3,808,780 nodes with gen3; 4,618,303 nodes with gen2; 4,382,389 nodes with gen1; 4,751,936 nodes with v18):
 .\mahix_uci.exe bench 11
 
 # Run native Perft verification suite:
@@ -154,7 +154,8 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 | :--- | :--- | :--- | :--- |
 | `Hash` | `spin` | `64` (`1`–`4096`) | Transposition table size in MB |
 | `Threads` | `spin` | `1` (`1`–`16`) | Number of Lazy SMP search threads |
-| `MoveOverhead` | `spin` | `15` (`0`–`500`) | Clock safety overhead per move in ms |
+| `MoveOverhead` | `spin` | `15` (`0`–`2000`) | Clock safety overhead per move in ms |
+| `Ponder` | `check` | `false` | Enable UCI pondering (`go ponder` / `ponderhit`) |
 | `EvalFile` | `string` | `models/mahix_nnue_scratch_gen11_mnn11_k512.bin` | Path to `.bin` NNUE weights |
 | `OwnBook` | `check` | `false` | Enable native Polyglot opening book probing |
 | `BookFile` | `string` | `data/master_book.bin` | Path to Polyglot `.bin` opening book |
@@ -209,7 +210,7 @@ python -m unittest discover -s tests
 * `models/` — Local directory for MNN7/MNN10/MNN11 NNUE binary weights (`.bin`, distributed via Releases or trained locally).
 * `native/` — C++20 search & MNN7 NNUE engine core (`mahix_m18_core/`), baseline core (`mahix_core/`), build script (`build_m18_native.py`), and native C++ tests (`tests/`).
 * `neural/` — Board feature encoders (`encoder/`), move mapping (`policy/`), and baseline value networks (`value/`).
-* `scripts/` — CLI utilities for NNUE weight download & SHA-256 verification (`download_weights.py`), SPRT testing (`run_sprt.py`), Stockfish benchmarking (`run_stockfish_benchmark.py`), Texel tuning (`texel_tune.py`), and distributed self-play RL (`distributed_nnue_v12_selfplay_coordinator.py`).
+* `scripts/` — CLI utilities for NNUE weight download & SHA-256 verification (`download_weights.py`), post-hoc MN11 weight-space optimization (`optimize_nnue_weights.py`), SPRT testing (`run_sprt.py`), Stockfish benchmarking (`run_stockfish_benchmark.py`), Texel tuning (`texel_tune.py`), and distributed self-play RL (`distributed_nnue_v12_selfplay_coordinator.py`).
 * `tests/` — Unit and integration test suite for engine search, encoder parity, differential perft, 3D visualizer, and Web GUI analysis.
 * `tools/` — Analysis utilities, Stockfish reference binary, bundled MinGW-w64 toolchain, and fastchess tournament runner.
 * `training/` — PyTorch training pipelines for from-scratch self-play MNN7 NNUE (`train_nnue_selfplay_scratch.py`) and continual QAT/self-play RL (`train_nnue_v12_selfplay_rl.py`).

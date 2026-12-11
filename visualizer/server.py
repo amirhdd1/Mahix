@@ -42,7 +42,7 @@ PRIORITY_MODEL_NAMES = [
 ]
 
 REFERENCE_MODEL_LABELS = {
-    "mahix_nnue_scratch_gen11_mnn11_k512.bin": "Gen-11 MN11 (Pairwise k=512)",
+    "mahix_nnue_scratch_gen11_mnn11_k512.bin": "Gen-11 MN11 (Pairwise k=512 • 2869 Elo)",
     "mahix_nnue_scratch_gen10.bin": "Gen-10 MNN7 (k=256)",
     "mahix_nnue_scratch_gen9.bin": "Gen-9 MNN7 (k=256)",
 }

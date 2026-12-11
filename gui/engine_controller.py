@@ -100,7 +100,7 @@ def _extract_gen_number(path: str) -> Optional[int]:
 
 
 REFERENCE_NNUE_MODELS = [
-    ("frontier_nnue", "Gen-11 MN11 k=512 (Latest • 2829 Elo SF19)", "Gen-11 MN11", "models/mahix_nnue_scratch_gen11_mnn11_k512.bin"),
+    ("frontier_nnue", "Gen-11 MN11 k=512 (Latest • 2869 Elo SF19)", "Gen-11 MN11", "models/mahix_nnue_scratch_gen11_mnn11_k512.bin"),
     ("gen10", "Gen-10 MNN7 (2729 Elo SF19)", "Gen-10 MNN7", "models/mahix_nnue_scratch_gen10.bin"),
     ("gen9", "Gen-9 MNN7 (2792 Elo)", "Gen-9 MNN7", "models/mahix_nnue_scratch_gen9.bin"),
 ]
