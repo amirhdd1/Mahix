@@ -5,7 +5,9 @@ Thank you for your interest in contributing to **Mahix**! All contributions are 
 ## Prerequisites
 
 - **Python:** 3.10+ (tested on Python 3.11) with dependencies from `requirements.txt` (`pip install -r requirements.txt`)
-- **C++20 Compiler:** `g++` supporting `-std=c++20` and `-march=x86-64-v3` (Linux GCC/Clang or Windows MSYS2 / bundled MinGW-w64 w64devkit)
+- **C++20 Compiler:**
+  - **x86_64:** `g++`/`clang++` with `-std=c++20` and `-march=x86-64-v3` (Linux GCC/Clang or Windows MSYS2 / bundled MinGW-w64 w64devkit)
+  - **macOS Apple Silicon:** Xcode Command Line Tools (`xcode-select --install`); `python native/build_m18_native.py --no-pgo` auto-selects `--arch native`
 
 ## Building & Running Local Checks
 
@@ -14,8 +16,10 @@ Thank you for your interest in contributing to **Mahix**! All contributions are 
 python native/build_m18_native.py --no-pgo   # fast dev build (omit --no-pgo for release PGO+LTO)
 
 # Correctness & benchmark verification
-.\mahix_uci.exe perft
-.\mahix_uci.exe bench 11
+.\mahix_uci.exe perft          # Windows
+./mahix_uci perft              # Linux / macOS
+.\mahix_uci.exe bench 11       # Windows
+./mahix_uci bench 11           # Linux / macOS
 
 # Python unit & integration tests
 python -m unittest discover -s tests -v

@@ -3,7 +3,7 @@
 [![CI](https://github.com/amirhdd1/Mahix/actions/workflows/ci.yml/badge.svg)](https://github.com/amirhdd1/Mahix/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/amirhdd1/Mahix?include_prereleases&label=Release)](https://github.com/amirhdd1/Mahix/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
-[![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20x86__64-lightgrey.svg)](#3-quick-start)
+[![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20x86__64%20%7C%20macOS%20(Apple%20Silicon%2FIntel)-lightgrey.svg)](#3-quick-start)
 [![Support Compute](https://img.shields.io/badge/Support-Self--Play%20Compute-yellow.svg)](#support--donations)
 
 **Mahix** (`Mahix 2.4`) is an independent, from-scratch C++20/AVX2 NNUE chess engine (**~2829 Elo** on the Stockfish 19 ladder) paired with a Bauhaus **3D WebGL Neural & Search Observatory** (`visualize_3d.py`) and a **white-box Local-LLM Chess Coach & Game Review Arena** (`play.py`). Zero cloud APIs, pure self-play neural weights, and full GPL-3.0 source.
@@ -97,6 +97,21 @@ python scripts/download_weights.py  # fetches & SHA-256 verifies models/mahix_nn
 ```
 You can also download `mahix_nnue_scratch_gen11_mnn11_k512.bin` (plus precompiled Windows/Linux binaries) directly from the [latest GitHub Release](https://github.com/amirhdd1/Mahix/releases/latest) into `models/` (if omitted, `mahix_uci` automatically falls back to built-in classical evaluation).
 
+#### macOS (Apple Silicon / Intel)
+Official release binaries are Windows/Linux x86_64. On macOS, build the native engine locally (Apple Silicon uses host-native/scalar NNUE paths automatically):
+```bash
+# Xcode CLT required: xcode-select --install
+python3 -m pip install -r requirements.txt
+python3 native/build_m18_native.py --no-pgo   # --arch auto → native on Apple Silicon
+# Weights (prefer gh if Python SSL certs are missing on macOS):
+gh release download v2.4.0 --repo amirhdd1/Mahix \
+  --pattern 'mahix_nnue_scratch_gen11_mnn11_k512.bin' --dir models
+# Or: python3 scripts/download_weights.py
+./mahix_uci bench 8
+python3 play.py
+```
+Coach/Web Arena need `./mahix_uci` next to `play.py` (or under `native/`). Without it you will see “Mahix engine is unavailable…”.
+
 ### Launch the Web Chess Arena & 3D Engine Visualizer
 Start the zero-dependency browser interface with vector SVG pieces, smooth 60 FPS evaluation bar, engine telemetry HUD, suggestion arrows, and move history navigation:
 ```powershell
@@ -127,10 +142,15 @@ python visualize_3d.py
 ```
 
 ### Build the Native C++20 Engine
-Compile `native/mahix_m18_core.dll` and `mahix_uci.exe` using the bundled MinGW-w64 toolchain:
+Compile `native/mahix_m18_core.{dll,so}` and `mahix_uci(.exe)`:
 ```powershell
 python native/build_m18_native.py
+# Fast local/dev build (recommended on macOS):
+python native/build_m18_native.py --no-pgo
+# Force host-native flags (required default on Apple Silicon via --arch auto):
+python native/build_m18_native.py --no-pgo --arch native
 ```
+On Windows, the bundled MinGW-w64 toolchain under `tools/` is used when present. On Linux/macOS, system `g++`/`clang++` with C++20 support is required.
 
 ### Run as a UCI Engine & CLI Tool
 Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastchess, En Croissant) or invoke its built-in CLI subcommands:

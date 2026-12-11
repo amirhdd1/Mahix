@@ -1,5 +1,6 @@
 import argparse
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -7,6 +8,19 @@ import sys
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NATIVE_DIR = os.path.join(PROJECT_ROOT, "native")
 TOOLCHAIN_BIN = os.path.join(PROJECT_ROOT, "tools", "toolchain", "w64devkit", "bin")
+
+
+def host_machine() -> str:
+    return platform.machine().lower()
+
+
+def is_x86_host() -> bool:
+    return host_machine() in ("x86_64", "amd64", "x64", "i386", "i686")
+
+
+def default_arch() -> str:
+    """AVX2/x86-64-v3 on Intel/AMD; host-native elsewhere (Apple Silicon, etc.)."""
+    return "x86-64-v3" if is_x86_host() else "native"
 
 
 def resolve_compiler(env: dict) -> str:
@@ -21,12 +35,16 @@ def resolve_compiler(env: dict) -> str:
             return found
         print(f"Error: Compiler not found at {TOOLCHAIN_BIN} or PATH")
         sys.exit(1)
-    else:
-        found = shutil.which("g++", path=env.get("PATH"))
-        if not found:
-            print("Error: g++ not found in PATH")
-            sys.exit(1)
-        return found
+
+    # Prefer clang++ on macOS (Apple Clang); fall back to g++/c++ elsewhere.
+    candidates = ("clang++", "g++", "c++") if sys.platform == "darwin" else ("g++", "clang++", "c++")
+    for name in candidates:
+        found = shutil.which(name, path=env.get("PATH"))
+        if found:
+            return found
+    print("Error: No C++20 compiler found in PATH (tried: " + ", ".join(candidates) + ")")
+    print("On macOS install Xcode Command Line Tools: xcode-select --install")
+    sys.exit(1)
 
 
 def safe_rotate_existing(target_path: str) -> str:
@@ -93,9 +111,12 @@ def main():
     )
     parser.add_argument(
         "--arch",
-        choices=["x86-64-v3", "native"],
-        default="x86-64-v3",
-        help="Target CPU architecture flag (default: x86-64-v3; use native for AVX-VNNI / host tuning)",
+        choices=["x86-64-v3", "native", "auto"],
+        default="auto",
+        help=(
+            "Target CPU architecture (default: auto = x86-64-v3/AVX2 on Intel/AMD, "
+            "native scalar/host flags on Apple Silicon and other non-x86 hosts)"
+        ),
     )
     parser.add_argument(
         "--exe-only",
@@ -108,10 +129,18 @@ def main():
         help="Optional secondary NNUE weights path to also profile with `bench 9` during PGO Stage 2",
     )
     args = parser.parse_args()
+    arch = default_arch() if args.arch == "auto" else args.arch
+    if arch == "x86-64-v3" and not is_x86_host():
+        print(
+            f"Error: --arch x86-64-v3 requires an x86_64 host (this machine is {host_machine()}).\n"
+            "On Apple Silicon / ARM use the default (--arch auto) or --arch native."
+        )
+        sys.exit(1)
 
     env = os.environ.copy()
     gxx = resolve_compiler(env)
     is_win = sys.platform == "win32"
+    is_darwin = sys.platform == "darwin"
 
     common_sources = [
         "native/mahix_m18_core/bitboard.cpp",
@@ -127,21 +156,25 @@ def main():
     c_api_src = "native/mahix_m18_core/c_api.cpp"
     uci_src = "native/mahix_m18_core/uci_main.cpp"
 
-    arch_flags = (
-        ["-march=native"]
-        if args.arch == "native"
-        else ["-march=x86-64-v3", "-mavx2", "-mfma", "-mbmi2", "-mpopcnt"]
-    )
+    if arch == "native":
+        # Host-tuned build: AVX2 when available on x86; scalar NNUE paths on Apple Silicon.
+        arch_flags = ["-march=native"]
+    else:
+        arch_flags = ["-march=x86-64-v3", "-mavx2", "-mfma", "-mbmi2", "-mpopcnt"]
+
+    # Apple Clang accepts -flto but not always -flto=auto.
+    lto_flag = "-flto" if is_darwin else "-flto=auto"
     base_opt_flags = (
         ["-std=c++20", "-O3"]
         + arch_flags
-        + ["-flto=auto", "-DNDEBUG", "-ffast-math", "-fno-rtti"]
+        + [lto_flag, "-DNDEBUG", "-ffast-math", "-fno-rtti"]
     )
     if not is_win:
         base_opt_flags.extend(["-pthread", "-fPIC"])
 
     inc_flags = ["-I", "native/mahix_m18_core", "-I", "native/include/onnxruntime"]
-    link_tail = ["-s"] + (["-lwinmm"] if is_win else [])
+    # Avoid GNU-only -s strip on Apple Clang; binaries can still be stripped later if desired.
+    link_tail = ([] if is_darwin else ["-s"]) + (["-lwinmm"] if is_win else [])
 
     dll_ext = ".dll" if is_win else ".so"
     exe_ext = ".exe" if is_win else ""
@@ -154,7 +187,15 @@ def main():
     obj_dir_abs = os.path.join(PROJECT_ROOT, obj_dir)
 
     mode_str = "PGO (bench 10)" if args.pgo else "Standard (no-PGO)"
-    print(f"Building Mahix Native C++ Core [{mode_str}, arch={args.arch}]...")
+    print(
+        f"Building Mahix Native C++ Core [{mode_str}, arch={arch}, "
+        f"host={host_machine()}, compiler={os.path.basename(gxx)}]..."
+    )
+    if not is_x86_host():
+        print(
+            "Note: non-x86 host detected — using portable/scalar NNUE kernels "
+            "(no AVX2). Fine for local play/coach; x86_64 AVX2 remains the strength target."
+        )
 
     if os.path.exists(work_dir):
         shutil.rmtree(work_dir, ignore_errors=True)

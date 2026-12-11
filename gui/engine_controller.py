@@ -337,6 +337,14 @@ class UCIProcessRunner:
     def ensure_started(self) -> bool:
         """Idempotently launches the dedicated worker thread."""
         if not self.binary_path or not os.path.isfile(self.binary_path):
+            # Allow discovering mahix_uci built after the GUI process started (common on macOS).
+            rediscovered = find_mahix_binary()
+            if rediscovered:
+                self.binary_path = rediscovered
+        if not self.binary_path or not os.path.isfile(self.binary_path):
+            self.last_error = (
+                "Mahix UCI binary not found. Build it with: python native/build_m18_native.py"
+            )
             return False
         with self._cond:
             if self._shutting_down:
