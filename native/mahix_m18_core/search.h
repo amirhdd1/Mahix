@@ -21,6 +21,7 @@ struct SearchLimits {
     uint64_t soft_nodes = 0;
     int time_limit_ms = 0;
     int soft_limit_ms = 0;
+    bool ponder = false;
 };
 
 struct SearchTuningParams {
@@ -56,8 +57,12 @@ public:
     SearchEngine(Evaluator* evaluator, TranspositionTable* tt);
 
     SearchResult search(Position& pos, const SearchLimits& limits, InfoCallback info_callback = nullptr);
-    void prepare_search() { m_stop_search.store(false, std::memory_order_relaxed); }
+    void prepare_search(bool ponder = false, int time_limit_ms = 0);
+    void ponderhit();
     void stop();
+    bool is_pondering() const { return m_pondering.load(std::memory_order_acquire); }
+    uint64_t reported_nodes() const { return m_reported_nodes.load(std::memory_order_relaxed); }
+    uint64_t total_nodes_live() const;
 
     void set_search_policy(SearchPolicy policy) { m_policy = policy; }
     SearchPolicy get_search_policy() const { return m_policy; }
@@ -143,6 +148,11 @@ private:
     int m_completed_depth = 0;
 
     std::atomic<bool> m_stop_search{false};
+    std::atomic<bool> m_pondering{false};
+    std::atomic<int> m_hard_limit_ms{0};
+    std::atomic<int64_t> m_clock_origin_ns{0};
+    std::atomic<int64_t> m_deadline_ns{0};
+    std::atomic<uint64_t> m_reported_nodes{0};
     uint64_t m_nodes = 0;
     uint64_t m_max_nodes = 0;
     std::chrono::high_resolution_clock::time_point m_start_time;

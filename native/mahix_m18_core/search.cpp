@@ -127,11 +127,55 @@ SearchEngine::SearchEngine(Evaluator* evaluator, TranspositionTable* tt)
     reset_search_stats();
 }
 
+static inline int64_t now_epoch_ns() {
+    return std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::high_resolution_clock::now().time_since_epoch()
+    ).count();
+}
+
+void SearchEngine::prepare_search(bool ponder, int time_limit_ms) {
+    int h_ms = 0;
+    if (time_limit_ms > 0) {
+        int cushion_ms = std::min(10, std::max(2, static_cast<int>(time_limit_ms * 0.05)));
+        h_ms = std::max(1, time_limit_ms - cushion_ms);
+    }
+    int64_t now_ns = now_epoch_ns();
+    m_hard_limit_ms.store(h_ms, std::memory_order_release);
+    m_clock_origin_ns.store(now_ns, std::memory_order_release);
+    m_deadline_ns.store((!ponder && h_ms > 0) ? (now_ns + static_cast<int64_t>(h_ms) * 1000000LL) : 0LL, std::memory_order_release);
+    m_pondering.store(ponder, std::memory_order_release);
+    m_stop_search.store(false, std::memory_order_release);
+}
+
+void SearchEngine::ponderhit() {
+    if (m_pondering.load(std::memory_order_acquire)) {
+        int h_ms = m_hard_limit_ms.load(std::memory_order_acquire);
+        int64_t now_ns = now_epoch_ns();
+        m_clock_origin_ns.store(now_ns, std::memory_order_release);
+        m_deadline_ns.store((h_ms > 0) ? (now_ns + static_cast<int64_t>(h_ms) * 1000000LL) : 0LL, std::memory_order_release);
+        m_pondering.store(false, std::memory_order_release);
+    }
+}
+
 void SearchEngine::stop() {
-    m_stop_search.store(true, std::memory_order_relaxed);
+    m_stop_search.store(true, std::memory_order_release);
+    m_pondering.store(false, std::memory_order_release);
     for (auto& h : m_helpers) {
         if (h) h->stop();
     }
+}
+
+uint64_t SearchEngine::total_nodes_live() const {
+    uint64_t total = m_nodes;
+    if (m_thread_id == 0 && m_num_threads > 1) {
+        size_t num_helpers = static_cast<size_t>(m_num_threads - 1);
+        for (size_t i = 0; i < num_helpers && i < m_helpers.size(); ++i) {
+            if (m_helpers[i]) {
+                total += m_helpers[i]->reported_nodes();
+            }
+        }
+    }
+    return total;
 }
 
 void SearchEngine::set_tuning_params(const SearchTuningParams& params) {
@@ -161,6 +205,7 @@ void SearchEngine::clear_histories() {
 
 void SearchEngine::reset_search_stats() {
     m_nodes = 0;
+    m_reported_nodes.store(0, std::memory_order_relaxed);
     m_completed_best_move = Move();
     m_completed_best_score = 0;
     m_completed_depth = 0;
@@ -282,11 +327,15 @@ bool SearchEngine::check_limits() {
         m_stop_search.store(true, std::memory_order_relaxed);
         return true;
     }
-    // Check clock periodically (every 1024 nodes) to eliminate QueryPerformanceCounter overhead
-    if (m_has_time_limit && (m_nodes & 1023) == 0) {
-        if (std::chrono::high_resolution_clock::now() >= m_deadline) {
-            m_stop_search.store(true, std::memory_order_relaxed);
-            return true;
+    // Check clock & publish live node count periodically (every 1024 nodes)
+    if ((m_nodes & 1023) == 0) {
+        m_reported_nodes.store(m_nodes, std::memory_order_relaxed);
+        if (m_has_time_limit && !m_pondering.load(std::memory_order_acquire)) {
+            int64_t dl_ns = m_deadline_ns.load(std::memory_order_acquire);
+            if (dl_ns > 0 && now_epoch_ns() >= dl_ns) {
+                m_stop_search.store(true, std::memory_order_relaxed);
+                return true;
+            }
         }
     }
     return false;
@@ -1132,11 +1181,13 @@ int SearchEngine::negamax(Position& pos, int depth, int alpha, int beta, int ply
     bool tt_pv = is_pv_node || (tt_hit && tt_entry.tt_pv);
 
     // In-search Syzygy WDL Probing (active when SyzygyPath is loaded and TB_LARGEST > 0)
+    // Gate leaf probing by remaining depth (d>=2 for <=5pc, d>=3 for 6+pc) to avoid disk I/O bottlenecks
     int tb_min_score = -INF;
     int tb_max_score = INF;
+    int tb_pieces = (TB_LARGEST > 0) ? popcount(pos.all_pieces()) : 32;
     if (ply > 0 && excluded_move.is_null() && TB_LARGEST > 0 &&
         pos.halfmove_clock() == 0 && pos.castling_rights() == 0 &&
-        popcount(pos.all_pieces()) <= TB_LARGEST) {
+        tb_pieces <= TB_LARGEST && depth >= ((tb_pieces >= 6) ? 3 : 2)) {
         unsigned ep_sq = (pos.ep_square() < 0) ? 0U : static_cast<unsigned>(pos.ep_square());
         unsigned wdl = tb_probe_wdl(
             pos.pieces(WHITE), pos.pieces(BLACK),
@@ -2117,8 +2168,20 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
         int cushion_ms = std::min(10, std::max(2, static_cast<int>(limits.time_limit_ms * 0.05)));
         hard_limit_ms = std::max(1, limits.time_limit_ms - cushion_ms);
         m_deadline = m_start_time + std::chrono::milliseconds(hard_limit_ms);
+        if (!limits.ponder) {
+            int64_t start_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(m_start_time.time_since_epoch()).count();
+            m_hard_limit_ms.store(hard_limit_ms, std::memory_order_release);
+            m_clock_origin_ns.store(start_ns, std::memory_order_release);
+            m_deadline_ns.store(start_ns + static_cast<int64_t>(hard_limit_ms) * 1000000LL, std::memory_order_release);
+        } else if (m_hard_limit_ms.load(std::memory_order_acquire) <= 0) {
+            m_hard_limit_ms.store(hard_limit_ms, std::memory_order_release);
+        }
     } else {
         m_has_time_limit = false;
+        if (!limits.ponder) {
+            m_hard_limit_ms.store(0, std::memory_order_release);
+            m_deadline_ns.store(0, std::memory_order_release);
+        }
     }
 
     std::vector<Move> legal_moves;
@@ -2190,7 +2253,7 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
 
     // Launch Lazy SMP helper threads for time-limited searches on master thread
     std::vector<std::thread> helper_threads;
-    bool use_lazy_smp = (m_thread_id == 0 && m_num_threads > 1 && limits.time_limit_ms >= 20 && legal_moves.size() > 1);
+    bool use_lazy_smp = (m_thread_id == 0 && m_num_threads > 1 && (limits.time_limit_ms >= 20 || limits.ponder) && legal_moves.size() > 1);
     if (use_lazy_smp) {
         size_t num_helpers = static_cast<size_t>(m_num_threads - 1);
         while (m_helpers.size() < num_helpers) {
@@ -2384,8 +2447,9 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
                 if (info_callback) {
                     auto now = std::chrono::high_resolution_clock::now();
                     double el_ms = std::chrono::duration<double, std::milli>(now - m_start_time).count();
-                    uint64_t nps = static_cast<uint64_t>(m_nodes / std::max(0.0001, el_ms / 1000.0));
-                    info_callback(depth, verified_best_score, m_nodes, nps, static_cast<int>(el_ms), verified_pv);
+                    uint64_t live_nodes = total_nodes_live();
+                    uint64_t nps = static_cast<uint64_t>(live_nodes / std::max(0.0001, el_ms / 1000.0));
+                    info_callback(depth, verified_best_score, live_nodes, nps, static_cast<int>(el_ms), verified_pv);
                 }
             }
         } else if (aborted && has_valid_bound_move && !depth_best_move.is_null() &&
@@ -2405,8 +2469,9 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
                 if (info_callback) {
                     auto now = std::chrono::high_resolution_clock::now();
                     double el_ms = std::chrono::duration<double, std::milli>(now - m_start_time).count();
-                    uint64_t nps = static_cast<uint64_t>(m_nodes / std::max(0.0001, el_ms / 1000.0));
-                    info_callback(depth, verified_best_score, m_nodes, nps, static_cast<int>(el_ms), verified_pv);
+                    uint64_t live_nodes = total_nodes_live();
+                    uint64_t nps = static_cast<uint64_t>(live_nodes / std::max(0.0001, el_ms / 1000.0));
+                    info_callback(depth, verified_best_score, live_nodes, nps, static_cast<int>(el_ms), verified_pv);
                 }
             }
         }
@@ -2430,41 +2495,47 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
         }
 
         if (m_has_time_limit) {
-            auto now = std::chrono::high_resolution_clock::now();
-            double el_ms = std::chrono::duration<double, std::milli>(now - m_start_time).count();
-            double remaining_ms = static_cast<double>(hard_limit_ms) - el_ms;
-            if (remaining_ms < 4.0 || el_ms >= static_cast<double>(hard_limit_ms)) {
+            if (legal_moves.size() == 1 && depth >= 4) {
                 break;
             }
-            if (depth >= 1) {
-                if (legal_moves.size() == 1 && depth >= 4) {
+            if (!m_pondering.load(std::memory_order_acquire)) {
+                int64_t origin_ns = m_clock_origin_ns.load(std::memory_order_acquire);
+                double el_ms = (origin_ns > 0)
+                    ? (static_cast<double>(now_epoch_ns() - origin_ns) / 1000000.0)
+                    : std::chrono::duration<double, std::milli>(std::chrono::high_resolution_clock::now() - m_start_time).count();
+                int active_hard_ms = m_hard_limit_ms.load(std::memory_order_acquire);
+                if (active_hard_ms <= 0) active_hard_ms = hard_limit_ms;
+                double remaining_ms = static_cast<double>(active_hard_ms) - el_ms;
+                if (remaining_ms < 4.0 || el_ms >= static_cast<double>(active_hard_ms)) {
                     break;
                 }
-                int score_drop = (depth >= 3)
-                    ? std::max(0, std::max(prev_iter_score, static_cast<int>(avg_score)) - verified_best_score)
-                    : 0;
-                uint64_t total_root_nodes = std::max<uint64_t>(1, m_nodes);
-                uint64_t bm_nodes = root_move_nodes[verified_best_move.from()][verified_best_move.to()];
-                double bm_frac = std::clamp(static_cast<double>(bm_nodes) / static_cast<double>(total_root_nodes), 0.0, 1.0);
+                if (depth >= 1) {
+                    int score_drop = (depth >= 3)
+                        ? std::max(0, std::max(prev_iter_score, static_cast<int>(avg_score)) - verified_best_score)
+                        : 0;
+                    uint64_t total_root_nodes = std::max<uint64_t>(1, m_nodes);
+                    uint64_t bm_nodes = root_move_nodes[verified_best_move.from()][verified_best_move.to()];
+                    double bm_frac = std::clamp(static_cast<double>(bm_nodes) / static_cast<double>(total_root_nodes), 0.0, 1.0);
 
-                if (base_soft_ms > 0) {
-                    double opt_soft_ms = static_cast<double>(base_soft_ms);
-                    if (depth >= 6) {
-                        static constexpr double stab_scale[5] = {1.22, 1.10, 1.00, 0.90, 0.80};
-                        double stab_factor = stab_scale[std::min(4, bm_stability)];
-                        double node_scale = std::clamp((1.35 - bm_frac) * 1.10, 0.48, 1.35);
-                        double drop_factor = (score_drop >= 50) ? 1.35 : ((score_drop >= 22) ? 1.18 : 1.00);
-                        double combined_scale = std::clamp(stab_factor * node_scale * drop_factor, 0.42, 1.85);
-                        opt_soft_ms *= combined_scale;
-                    }
-                    opt_soft_ms = std::min(static_cast<double>(hard_limit_ms) * 0.85, opt_soft_ms);
-                    if (el_ms >= opt_soft_ms) {
-                        break;
-                    }
-                } else {
-                    // Fixed movetime mode: saving time does not carry over to future moves, so utilize budget fully
-                    if (el_ms >= static_cast<double>(hard_limit_ms) * 0.94) {
-                        break;
+                    if (base_soft_ms > 0) {
+                        double opt_soft_ms = static_cast<double>(base_soft_ms);
+                        if (depth >= 6) {
+                            static constexpr double stab_scale[5] = {1.22, 1.10, 1.00, 0.90, 0.80};
+                            double stab_factor = stab_scale[std::min(4, bm_stability)];
+                            double node_scale = std::clamp((1.35 - bm_frac) * 1.10, 0.48, 1.35);
+                            double drop_factor = (score_drop >= 50) ? 1.35 : ((score_drop >= 22) ? 1.18 : 1.00);
+                            double combined_scale = std::clamp(stab_factor * node_scale * drop_factor, 0.42, 1.85);
+                            opt_soft_ms *= combined_scale;
+                        }
+                        opt_soft_ms = std::min(static_cast<double>(active_hard_ms) * 0.85, opt_soft_ms);
+                        if (el_ms >= opt_soft_ms) {
+                            break;
+                        }
+                    } else {
+                        // Fixed movetime mode: saving time does not carry over to future moves, so utilize budget fully
+                        if (el_ms >= static_cast<double>(active_hard_ms) * 0.94) {
+                            break;
+                        }
                     }
                 }
             }

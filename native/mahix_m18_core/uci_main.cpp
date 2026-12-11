@@ -1178,6 +1178,7 @@ int main(int argc, char* argv[]) {
     int hash_mb = 64;
     int num_threads = 1;
     int move_overhead_ms = 15;
+    bool ponder_enabled = false;
     bool own_book = false;
     std::string book_path = "data/master_book.bin";
     std::string syzygy_path = "";
@@ -1293,8 +1294,9 @@ int main(int argc, char* argv[]) {
             std::cout << "id author Amirhossein Haddadi\n";
             std::cout << "option name Hash type spin default 64 min 1 max 4096\n";
             std::cout << "option name Threads type spin default 1 min 1 max 16\n";
-            std::cout << "option name MoveOverhead type spin default 15 min 0 max 500\n";
+            std::cout << "option name MoveOverhead type spin default 15 min 0 max 2000\n";
             std::cout << "option name EvalFile type string default " << nnue_path << "\n";
+            std::cout << "option name Ponder type check default false\n";
             std::cout << "option name OwnBook type check default false\n";
             std::cout << "option name BookFile type string default " << book_path << "\n";
             std::cout << "option name SyzygyPath type string default <empty>\n";
@@ -1349,7 +1351,10 @@ int main(int argc, char* argv[]) {
                 num_threads = std::max(1, std::min(16, std::atoi(opt_val.c_str())));
                 searcher->set_num_threads(num_threads);
             } else if (lower_name == "moveoverhead" && !opt_val.empty()) {
-                move_overhead_ms = std::max(0, std::min(500, std::atoi(opt_val.c_str())));
+                move_overhead_ms = std::max(0, std::min(2000, std::atoi(opt_val.c_str())));
+            } else if (lower_name == "ponder" && !opt_val.empty()) {
+                ponder_enabled = (opt_val == "true" || opt_val == "1");
+                (void)ponder_enabled;
             } else if (lower_name == "evalfile" && !opt_val.empty()) {
                 stop_search_thread();
                 nnue_path = opt_val;
@@ -1444,6 +1449,7 @@ int main(int argc, char* argv[]) {
             int wtime = 0, btime = 0, winc = 0, binc = 0, movestogo = 0;
             bool has_wtime = false, has_btime = false, has_movetime = false;
             bool infinite = false;
+            bool ponder = false;
             int perft_depth = -1;
 
             std::string param;
@@ -1457,6 +1463,7 @@ int main(int argc, char* argv[]) {
                 else if (param == "binc") iss >> binc;
                 else if (param == "movestogo") iss >> movestogo;
                 else if (param == "perft") iss >> perft_depth;
+                else if (param == "ponder") { ponder = true; }
                 else if (param == "infinite") { infinite = true; max_depth = 64; }
             }
 
@@ -1533,6 +1540,10 @@ int main(int argc, char* argv[]) {
                                     mtg = 46.0;
                                     max_soft = usable / 9;
                                     hard_cap = usable / 7;
+                                } else if (usable >= 120000) {
+                                    mtg = 36.0;
+                                    max_soft = usable / 7;
+                                    hard_cap = usable / 6;
                                 } else {
                                     mtg = 42.0;
                                     max_soft = usable / 7;
@@ -1541,8 +1552,8 @@ int main(int argc, char* argv[]) {
                                 hard_mult = 2.15;
                                 hard_inc_bonus = 0;
                             } else {
-                                // Increment (> 0): balanced base-time usage without draining to 1-2s by move 35
-                                mtg = 34.0;
+                                // Increment (> 0): utilize excess rapid/long-blitz reserves without bleeding shallow clocks
+                                mtg = (usable >= 120000) ? 28.0 : 34.0;
                                 if (usable < 1000) {
                                     max_soft = std::max(2, usable / 5);
                                     hard_cap = std::max(4, usable / 3);
@@ -1558,7 +1569,7 @@ int main(int argc, char* argv[]) {
                             }
 
                             int base_share = static_cast<int>((static_cast<double>(usable) / mtg) * phase_scale);
-                            int inc_share  = (my_inc * 3) / 4;
+                            int inc_share  = (my_inc > 0) ? std::max(0, (my_inc * 3) / 4 - move_overhead_ms) : 0;
                             int soft_alloc = base_share + inc_share;
                             soft_limit_ms = std::max(2, std::min(soft_alloc, max_soft));
 
@@ -1576,14 +1587,15 @@ int main(int argc, char* argv[]) {
             limits.max_nodes = max_nodes;
             limits.time_limit_ms = time_limit_ms;
             limits.soft_limit_ms = soft_limit_ms;
+            limits.ponder = ponder;
 
             // N3: Clear stop flag on main thread BEFORE spawning the worker thread
-            searcher->prepare_search();
+            searcher->prepare_search(ponder, limits.time_limit_ms);
 
             Position search_pos = pos;
             searching.store(true, std::memory_order_relaxed);
-            search_thread = std::thread([&, search_pos, limits, infinite, go_recv_time]() mutable {
-                if (limits.time_limit_ms > 0) {
+            search_thread = std::thread([&, search_pos, limits, infinite, ponder, go_recv_time]() mutable {
+                if (!ponder && limits.time_limit_ms > 0) {
                     int spawn_ms = static_cast<int>(std::chrono::duration<double, std::milli>(
                         std::chrono::high_resolution_clock::now() - go_recv_time).count());
                     if (spawn_ms > 0) {
@@ -1591,7 +1603,7 @@ int main(int argc, char* argv[]) {
                         limits.soft_limit_ms = std::min(limits.soft_limit_ms, limits.time_limit_ms);
                     }
                 }
-                if (!infinite) {
+                if (!infinite && !ponder) {
                     // 1. Optional Polyglot Opening Book Probe (N8)
                     if (own_book && polyglot_book.is_loaded() && search_pos.fullmove_number() <= 14) {
                         Move bm = polyglot_book.probe(search_pos);
@@ -1637,8 +1649,8 @@ int main(int argc, char* argv[]) {
 
                 SearchResult res = searcher->search(search_pos, limits, info_cb);
 
-                // N7: Under `go infinite`, UCI spec requires waiting until `stop` (or `quit`) before printing `bestmove`
-                while (infinite && !searcher->is_stopped()) {
+                // N7: Under `go infinite` or `go ponder`, UCI spec requires waiting until `ponderhit`/`stop`/`quit` before printing `bestmove`
+                while ((infinite || searcher->is_pondering()) && !searcher->is_stopped()) {
                     std::this_thread::sleep_for(std::chrono::milliseconds(1));
                 }
 
@@ -1648,7 +1660,25 @@ int main(int argc, char* argv[]) {
                     int cnt = search_pos.generate_legal_moves_buf(legals, false);
                     if (cnt > 0) best = legals[0];
                 }
-                std::cout << "bestmove " << best.uci() << std::endl;
+                Move ponder_move;
+                if (!best.is_null() && search_pos.is_legal(best)) {
+                    Position after_pos = search_pos;
+                    UndoInfo p_undo;
+                    after_pos.make_move(best, p_undo);
+                    if (res.pv.size() >= 2 && after_pos.is_legal(res.pv[1])) {
+                        ponder_move = res.pv[1];
+                    } else {
+                        Move tt_pm;
+                        if (tt->get_best_move(after_pos.hash(), tt_pm) && after_pos.is_legal(tt_pm)) {
+                            ponder_move = tt_pm;
+                        }
+                    }
+                }
+                if (!ponder_move.is_null()) {
+                    std::cout << "bestmove " << best.uci() << " ponder " << ponder_move.uci() << std::endl;
+                } else {
+                    std::cout << "bestmove " << best.uci() << std::endl;
+                }
                 searching.store(false, std::memory_order_relaxed);
             });
         } else if (token == "bench") {
@@ -1672,6 +1702,8 @@ int main(int argc, char* argv[]) {
             stop_search_thread();
             int ev = NNUE::is_loaded() ? NNUE::evaluate(pos) : ClassicalEval::evaluate(pos);
             std::cout << "Eval: " << ev << " cp (side to move)" << std::endl;
+        } else if (token == "ponderhit") {
+            searcher->ponderhit();
         } else if (token == "stop") {
             stop_search_thread();
         } else if (token == "quit") {
