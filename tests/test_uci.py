@@ -158,6 +158,70 @@ class TestUCIProtocol(unittest.TestCase):
                     except Exception:
                         pass
 
+    def test_low_clock_scramble_ponderhit_discount_and_clean_nps(self):
+        p, q = _start_uci()
+        try:
+            _send(p, "uci")
+            _read_until(q, "uciok", timeout=5.0)
+
+            _send(p, "setoption name Threads value 2")
+            _send(p, "setoption name MoveOverhead value 80")
+            _send(p, "setoption name Ponder value true")
+            _send(p, "isready")
+            _read_until(q, "readyok", timeout=5.0)
+
+            # 1. Warm up helper threads with a 150ms search, then verify sudden-death 500ms scramble
+            # returns cleanly without stale helper node-count inflation.
+            _send(p, "position startpos moves e2e4 e7e5 g1f3 b8c6")
+            _send(p, "go movetime 150")
+            _read_until(q, "bestmove ", timeout=5.0)
+
+            _send(p, "position startpos moves d2d4 d7d5 c2c4 e7e6")
+            t0 = time.perf_counter()
+            _send(p, "go wtime 500 btime 500 winc 0 binc 0")
+            sd_lines = _read_until(q, "bestmove ", timeout=5.0)
+            sd_wall = time.perf_counter() - t0
+            self.assertLess(sd_wall, 0.35, f"500ms sudden-death scramble took too long: {sd_wall:.3f}s")
+            for ln in sd_lines:
+                if " nps " in ln:
+                    parts = ln.split()
+                    nps_idx = parts.index("nps")
+                    nps_val = int(parts[nps_idx + 1])
+                    self.assertLess(nps_val, 100_000_000, f"Stale inflated NPS detected: {ln}")
+
+            # 2. Verify +1s increment 1000ms scramble caps hard budget tightly (< 0.40s wall).
+            _send(p, "position startpos moves d2d4 d7d5 c2c4 c7c6 b1c3 g8f6")
+            t0 = time.perf_counter()
+            _send(p, "go wtime 1000 btime 1000 winc 1000 binc 1000")
+            inc_lines = _read_until(q, "bestmove ", timeout=5.0)
+            self.assertTrue(inc_lines[-1].startswith("bestmove "))
+            inc_wall = time.perf_counter() - t0
+            self.assertLess(inc_wall, 0.40, f"1000ms +1s scramble took too long: {inc_wall:.3f}s")
+
+            # 3. Verify ponderhit discounts ponder time so post-hit search exits promptly.
+            _send(p, "position startpos moves e2e4 c7c5 g1f3 d7d6")
+            _send(p, "go ponder wtime 3000 btime 3000 winc 1000 binc 1000")
+            time.sleep(0.60)
+            t0 = time.perf_counter()
+            _send(p, "ponderhit")
+            hit_lines = _read_until(q, "bestmove ", timeout=5.0)
+            self.assertTrue(hit_lines[-1].startswith("bestmove "))
+            hit_wall = time.perf_counter() - t0
+            self.assertLess(hit_wall, 0.65, f"Post-ponderhit search took too long: {hit_wall:.3f}s")
+
+            _send(p, "quit")
+            p.wait(timeout=5.0)
+        finally:
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+            for pipe in (p.stdin, p.stdout, p.stderr):
+                if pipe is not None:
+                    try:
+                        pipe.close()
+                    except Exception:
+                        pass
+
     def test_native_c_api_rejects_malformed_and_kingless_fens(self):
         lib_name = "mahix_m18_core.dll" if sys.platform == "win32" else "mahix_m18_core.so"
         lib_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "native", lib_name))

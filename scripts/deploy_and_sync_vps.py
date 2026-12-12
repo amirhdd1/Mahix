@@ -178,7 +178,7 @@ def _collect_seen_chunk_prefixes(*paths: Path) -> set[bytes]:
 
 
 def _resolve_target_out(fname: str, local_out: Path) -> Path:
-    for gen_prefix in ("gen6_", "gen7_", "gen8_", "gen9_", "gen10_", "gen11_"):
+    for gen_prefix in ("gen6_", "gen7_", "gen8_", "gen9_", "gen10_", "gen11_", "gen12_"):
         if fname.startswith(gen_prefix):
             return local_out.parent / f"{gen_prefix}vps.jsonl"
     return local_out
@@ -213,7 +213,7 @@ def download_tar_batch_paced(host: str, remote_paths: list[str]) -> dict[str, by
     """Archive a batch of remote chunks in-memory (.tar.gz) and stream MTU-safe 1 KB slices over SSH."""
     if not remote_paths:
         return {}
-    prefix_cmd = "taskset -c 1,2,3 ionice -c 3 nice -n 19" if is_primary_vps(host) else "ionice -c 3 nice -n 19"
+    prefix_cmd = "taskset -c 3,4,5 ionice -c 3 nice -n 19" if is_primary_vps(host) else "ionice -c 3 nice -n 19"
     paths_literal = "[" + ",".join(repr(p) for p in remote_paths) + "]"
     remote_py = (
         "import io, os, sys, tarfile, time; "
@@ -254,15 +254,15 @@ def download_tar_batch_paced(host: str, remote_paths: list[str]) -> dict[str, by
 def deploy_worker(host: str, gdrive_remote: str = "", code_only: bool = False) -> None:
     bundle_path = PROJECT_ROOT / "dist" / ("vps_code.tar.gz" if code_only else "vps_bundle.tar.gz")
     bundle_path.parent.mkdir(parents=True, exist_ok=True)
-    print(f"[VPS Deploy] Packing {'C++20 engine core only' if code_only else 'full Gen-4 worker bundle'}...")
+    print(f"[VPS Deploy] Packing {'C++20 engine core only' if code_only else 'full Gen-12 worker bundle'}...")
     sh_path = PROJECT_ROOT / "scripts" / "vps_datagen_worker.sh"
     sh_path.write_bytes(sh_path.read_bytes().replace(b"\r\n", b"\n"))
     with tarfile.open(bundle_path, "w:gz") as tar:
         tar.add(PROJECT_ROOT / "native" / "mahix_m18_core", arcname="native/mahix_m18_core")
         if not code_only:
             tar.add(
-                PROJECT_ROOT / "models" / "mahix_nnue_scratch_gen10.bin",
-                arcname="models/mahix_nnue_scratch_gen10.bin",
+                PROJECT_ROOT / "models" / "mahix_nnue_scratch_gen11_mnn11_k512.bin",
+                arcname="models/mahix_nnue_scratch_gen11_mnn11_k512.bin",
             )
             tar.add(
                 PROJECT_ROOT / "data" / "openings" / "datagen_balanced.epd",
@@ -282,6 +282,7 @@ def deploy_worker(host: str, gdrive_remote: str = "", code_only: bool = False) -
         "systemctl stop mahix-datagen.service 2>/dev/null || true && "
         "systemctl reset-failed mahix-datagen.service 2>/dev/null || true && "
         "killall -q fastchess mahix_uci 2>/dev/null || true && "
+        "rm -f /root/mahix_vps_worker/mahix_uci /root/mahix_vps_worker/chunks/gen11_vps_*.jsonl.tmp && "
         "chmod +x vps_datagen_worker.sh && "
         f"systemd-run --unit=mahix-datagen --working-directory=/root/mahix_vps_worker --setenv=HOME=/root /bin/bash -c '{env_prefix}./vps_datagen_worker.sh > /root/mahix_vps_worker/worker.log 2>&1' && "
         "sleep 4 && systemctl status mahix-datagen.service --no-pager | head -n 10 && tail -n 10 /root/mahix_vps_worker/worker.log"

@@ -133,15 +133,24 @@ static inline int64_t now_epoch_ns() {
     ).count();
 }
 
-void SearchEngine::prepare_search(bool ponder, int time_limit_ms) {
+void SearchEngine::prepare_search(bool ponder, int time_limit_ms, int soft_limit_ms) {
     int h_ms = 0;
     if (time_limit_ms > 0) {
         int cushion_ms = std::min(10, std::max(2, static_cast<int>(time_limit_ms * 0.05)));
         h_ms = std::max(1, time_limit_ms - cushion_ms);
     }
+    int s_ms = (soft_limit_ms > 0 && h_ms > 0) ? std::min(soft_limit_ms, h_ms) : soft_limit_ms;
     int64_t now_ns = now_epoch_ns();
+    m_reported_nodes.store(0, std::memory_order_relaxed);
+    if (m_thread_id == 0) {
+        for (const auto& h : m_helpers) {
+            if (h) h->m_reported_nodes.store(0, std::memory_order_relaxed);
+        }
+    }
     m_hard_limit_ms.store(h_ms, std::memory_order_release);
+    m_soft_limit_ms.store(s_ms, std::memory_order_release);
     m_clock_origin_ns.store(now_ns, std::memory_order_release);
+    m_ponder_start_ns.store(ponder ? now_ns : 0LL, std::memory_order_release);
     m_deadline_ns.store((!ponder && h_ms > 0) ? (now_ns + static_cast<int64_t>(h_ms) * 1000000LL) : 0LL, std::memory_order_release);
     m_pondering.store(ponder, std::memory_order_release);
     m_stop_search.store(false, std::memory_order_release);
@@ -150,7 +159,26 @@ void SearchEngine::prepare_search(bool ponder, int time_limit_ms) {
 void SearchEngine::ponderhit() {
     if (m_pondering.load(std::memory_order_acquire)) {
         int h_ms = m_hard_limit_ms.load(std::memory_order_acquire);
+        int s_ms = m_soft_limit_ms.load(std::memory_order_acquire);
         int64_t now_ns = now_epoch_ns();
+        int64_t p_start_ns = m_ponder_start_ns.load(std::memory_order_acquire);
+        double pondered_ms = (p_start_ns > 0 && now_ns > p_start_ns)
+            ? (static_cast<double>(now_ns - p_start_ns) / 1000000.0)
+            : 0.0;
+        if (h_ms > 0) {
+            int credit_h = static_cast<int>(pondered_ms * 0.50);
+            int min_h = std::min(h_ms, std::max(8, h_ms / 5));
+            int max_h = (pondered_ms >= 50.0) ? std::max(min_h, (h_ms * 3) / 4) : h_ms;
+            h_ms = std::clamp(h_ms - credit_h, min_h, max_h);
+        }
+        if (s_ms > 0) {
+            int credit_s = static_cast<int>(pondered_ms * 0.65);
+            int min_s = std::min(s_ms, std::max(4, s_ms / 8));
+            int upper_s = (h_ms > 0) ? h_ms : s_ms;
+            s_ms = std::clamp(s_ms - credit_s, min_s, upper_s);
+        }
+        m_hard_limit_ms.store(h_ms, std::memory_order_release);
+        m_soft_limit_ms.store(s_ms, std::memory_order_release);
         m_clock_origin_ns.store(now_ns, std::memory_order_release);
         m_deadline_ns.store((h_ms > 0) ? (now_ns + static_cast<int64_t>(h_ms) * 1000000LL) : 0LL, std::memory_order_release);
         m_pondering.store(false, std::memory_order_release);
@@ -2170,15 +2198,22 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
         if (!limits.ponder) {
             int64_t start_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(m_start_time.time_since_epoch()).count();
             m_hard_limit_ms.store(hard_limit_ms, std::memory_order_release);
+            m_soft_limit_ms.store((base_soft_ms > 0) ? std::min(base_soft_ms, hard_limit_ms) : base_soft_ms, std::memory_order_release);
             m_clock_origin_ns.store(start_ns, std::memory_order_release);
             m_deadline_ns.store(start_ns + static_cast<int64_t>(hard_limit_ms) * 1000000LL, std::memory_order_release);
-        } else if (m_hard_limit_ms.load(std::memory_order_acquire) <= 0) {
-            m_hard_limit_ms.store(hard_limit_ms, std::memory_order_release);
+        } else {
+            if (m_hard_limit_ms.load(std::memory_order_acquire) <= 0) {
+                m_hard_limit_ms.store(hard_limit_ms, std::memory_order_release);
+            }
+            if (m_soft_limit_ms.load(std::memory_order_acquire) <= 0 && base_soft_ms > 0) {
+                m_soft_limit_ms.store(std::min(base_soft_ms, hard_limit_ms), std::memory_order_release);
+            }
         }
     } else {
         m_has_time_limit = false;
         if (!limits.ponder) {
             m_hard_limit_ms.store(0, std::memory_order_release);
+            m_soft_limit_ms.store(0, std::memory_order_release);
             m_deadline_ns.store(0, std::memory_order_release);
         }
     }
@@ -2517,7 +2552,9 @@ SearchResult SearchEngine::search(Position& pos, const SearchLimits& limits, Inf
                     double bm_frac = std::clamp(static_cast<double>(bm_nodes) / static_cast<double>(total_root_nodes), 0.0, 1.0);
 
                     if (base_soft_ms > 0) {
-                        double opt_soft_ms = static_cast<double>(base_soft_ms);
+                        int active_soft_ms = m_soft_limit_ms.load(std::memory_order_acquire);
+                        if (active_soft_ms <= 0) active_soft_ms = base_soft_ms;
+                        double opt_soft_ms = static_cast<double>(active_soft_ms);
                         if (depth >= 6) {
                             static constexpr double stab_scale[5] = {1.22, 1.10, 1.00, 0.90, 0.80};
                             double stab_factor = stab_scale[std::min(4, bm_stability)];

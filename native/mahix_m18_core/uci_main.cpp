@@ -1574,19 +1574,29 @@ int main(int argc, char* argv[]) {
                                 hard_inc_bonus = 0;
                             } else {
                                 // Increment (> 0): utilize excess rapid/long-blitz reserves without bleeding shallow clocks
-                                mtg = (usable >= 120000) ? 28.0 : 34.0;
-                                if (usable < 1000) {
-                                    max_soft = std::max(2, usable / 5);
-                                    hard_cap = std::max(4, usable / 3);
+                                if (usable >= 120000) {
+                                    mtg = 28.0;
+                                } else if (usable >= 65000) {
+                                    mtg = 34.0;
+                                } else if (usable >= 15000) {
+                                    mtg = (my_inc <= 1000) ? 40.0 : 35.0;
+                                } else {
+                                    mtg = (my_inc <= 1000) ? 44.0 : 38.0;
+                                }
+                                if (usable < 1500) {
+                                    max_soft = std::max(2, usable / 8);
+                                    hard_cap = std::max(4, usable / 5);
+                                    hard_inc_bonus = 0;
                                 } else if (usable < 5000) {
-                                    max_soft = usable / 4;
-                                    hard_cap = (usable * 2) / 5;
+                                    max_soft = usable / 6;
+                                    hard_cap = usable / 4;
+                                    hard_inc_bonus = std::min(usable / 12, (my_inc * 3) / 10);
                                 } else {
                                     max_soft = usable / 5;
                                     hard_cap = usable / 5;
+                                    hard_inc_bonus = (my_inc * 3) / 10;
                                 }
                                 hard_mult = 2.20;
-                                hard_inc_bonus = (my_inc * 3) / 10;
                             }
 
                             int base_share = static_cast<int>((static_cast<double>(usable) / mtg) * phase_scale);
@@ -1611,7 +1621,7 @@ int main(int argc, char* argv[]) {
             limits.ponder = ponder;
 
             // N3: Clear stop flag on main thread BEFORE spawning the worker thread
-            searcher->prepare_search(ponder, limits.time_limit_ms);
+            searcher->prepare_search(ponder, limits.time_limit_ms, limits.soft_limit_ms);
 
             Position search_pos = pos;
             searching.store(true, std::memory_order_relaxed);

@@ -79,6 +79,20 @@ def get_ux305_config() -> tuple[str, str]:
     return user, host
 
 
+def get_surface_pro4_config() -> tuple[str, str]:
+    """Return `(user, host)` for Surface Pro 4 LAN worker from env or config."""
+    cfg = load_infra()
+    user = os.environ.get("MAHIX_SURFACE_PRO4_USER", "").strip()
+    if not user:
+        raw_u = cfg.get("surface_pro4_user", "")
+        user = raw_u.strip() if isinstance(raw_u, str) else ""
+    host = os.environ.get("MAHIX_SURFACE_PRO4_HOST", "").strip()
+    if not host:
+        raw_h = cfg.get("surface_pro4_host", "")
+        host = raw_h.strip() if isinstance(raw_h, str) else ""
+    return user, host
+
+
 def get_gdrive_folder_id(gen: str) -> str:
     """Return Google Drive folder ID for `gen` from env or config."""
     env_key = f"MAHIX_GDRIVE_{gen.upper()}_ID"

@@ -57,7 +57,7 @@ public:
     SearchEngine(Evaluator* evaluator, TranspositionTable* tt);
 
     SearchResult search(Position& pos, const SearchLimits& limits, InfoCallback info_callback = nullptr);
-    void prepare_search(bool ponder = false, int time_limit_ms = 0);
+    void prepare_search(bool ponder = false, int time_limit_ms = 0, int soft_limit_ms = 0);
     void ponderhit();
     void stop();
     bool is_pondering() const { return m_pondering.load(std::memory_order_acquire); }
@@ -150,7 +150,9 @@ private:
     std::atomic<bool> m_stop_search{false};
     std::atomic<bool> m_pondering{false};
     std::atomic<int> m_hard_limit_ms{0};
+    std::atomic<int> m_soft_limit_ms{0};
     std::atomic<int64_t> m_clock_origin_ns{0};
+    std::atomic<int64_t> m_ponder_start_ns{0};
     std::atomic<int64_t> m_deadline_ns{0};
     std::atomic<uint64_t> m_reported_nodes{0};
     uint64_t m_nodes = 0;

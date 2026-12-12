@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# vps_datagen_worker.sh — Resource-capped Gen-4 self-play & batch re-scoring worker for Linux VPS nodes
+# vps_datagen_worker.sh — Resource-capped Gen-12 self-play & batch re-scoring worker for Linux VPS nodes
 # Auto-adapts to:
 #   - 4-core VPS: 2 threads pinned to cores 2-3 (taskset -c 2,3 nice -n 19)
 #   - 1-core VPS: 1 thread at lowest OS priority (nice -n 19), 2500-game chunks
@@ -27,7 +27,9 @@ if [ ! -x "./mahix_uci" ]; then
         LTO_FLAG=""
     fi
     COMPILE_PREFIX="nice -n 19"
-    if [ "${NPROC}" -ge 4 ]; then
+    if [ "${NPROC}" -ge 6 ]; then
+        COMPILE_PREFIX="taskset -c 3-$(( NPROC - 1 )) nice -n 19"
+    elif [ "${NPROC}" -ge 4 ]; then
         COMPILE_PREFIX="taskset -c 1-$(( NPROC - 1 )) nice -n 19"
     fi
     ${COMPILE_PREFIX} g++ -std=c++20 -O3 -march=x86-64-v3 -mavx2 -mfma -mbmi2 -mpopcnt ${LTO_FLAG} -DNDEBUG -ffast-math -pthread \
@@ -51,9 +53,9 @@ RESCORE_DEPTH=7
 GDRIVE_REMOTE="${GDRIVE_REMOTE:-}"
 
 if [ "${NPROC}" -ge 6 ]; then
-    THREADS=$(( NPROC - 1 ))
+    THREADS=$(( NPROC - 3 ))
     GAMES_PER_CHUNK=2500
-    RUN_PREFIX="taskset -c 1-$(( NPROC - 1 )) ionice -c 3 nice -n 19"
+    RUN_PREFIX="taskset -c 3-$(( NPROC - 1 )) ionice -c 3 nice -n 19"
 elif [ "${NPROC}" -ge 4 ]; then
     THREADS=3
     GAMES_PER_CHUNK=2500
@@ -64,17 +66,16 @@ else
     RUN_PREFIX="ionice -c 3 nice -n 19"
 fi
 
-echo "[VPS Worker] Starting resource-capped Gen-11 pure Gen-10 k=256 + Phase-12 worker loop (${RUN_PREFIX}, ${THREADS} thread(s), ${GAMES_PER_CHUNK} games/chunk)..."
+echo "[VPS Worker] Starting resource-capped Gen-12 pure Gen-11 MN11 k=512 + Phase-13 worker loop (${RUN_PREFIX}, ${THREADS} thread(s), ${GAMES_PER_CHUNK} games/chunk)..."
 
 # Stop any SPRT/Round-Robin service before starting datagen
 systemctl stop mahix-sprt.service 2>/dev/null || true
 
-# Ensure mahix_gen10_k256_master.bin points to the 3.2 MB k=256 Gen-10 model
-if [ -f "${WORKDIR}/models/mahix_nnue_scratch_gen10.bin" ]; then
-    GEN10_BYTES=$(wc -c < "${WORKDIR}/models/mahix_nnue_scratch_gen10.bin" | tr -d ' ')
-    if [ "${GEN10_BYTES}" -gt 3000000 ]; then
-        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen10.bin" "${WORKDIR}/models/mahix_gen10_k256_master.bin"
-        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen10.bin" "${WORKDIR}/models/mahix_gen10_master.bin"
+# Ensure mahix_gen11_mn11_k512_master.bin points to the 6.4 MB k=512 Gen-11 MN11 model
+if [ -f "${WORKDIR}/models/mahix_nnue_scratch_gen11_mnn11_k512.bin" ]; then
+    GEN11_BYTES=$(wc -c < "${WORKDIR}/models/mahix_nnue_scratch_gen11_mnn11_k512.bin" | tr -d ' ')
+    if [ "${GEN11_BYTES}" -gt 6000000 ]; then
+        cp -f "${WORKDIR}/models/mahix_nnue_scratch_gen11_mnn11_k512.bin" "${WORKDIR}/models/mahix_gen11_mn11_k512_master.bin"
     fi
 fi
 
@@ -115,24 +116,29 @@ while true; do
         continue
     fi
 
-    # Priority 2: Generate new Gen-11 self-play data using 100% pure Gen-10 (k=256) + Phase 12 search
+    # Priority 2: Generate new Gen-12 self-play data using 100% pure Gen-11 (MN11 k=512) + Phase 13 search
     CHUNK_IDX=$(( CHUNK_IDX + 1 ))
-    if [ -f "${WORKDIR}/models/mahix_gen10_k256_master.bin" ]; then
-        cp -f "${WORKDIR}/models/mahix_gen10_k256_master.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen10.bin"
+    if [ -f "${WORKDIR}/models/mahix_gen11_mn11_k512_master.bin" ]; then
+        cp -f "${WORKDIR}/models/mahix_gen11_mn11_k512_master.bin" "${WORKDIR}/models/mahix_nnue_scratch_gen11_mnn11_k512.bin"
+    fi
+    if [ ! -f "${WORKDIR}/models/mahix_nnue_scratch_gen11_mnn11_k512.bin" ]; then
+        echo "[VPS Worker] ERROR: Missing models/mahix_nnue_scratch_gen11_mnn11_k512.bin; sleeping 60s..."
+        sleep 60
+        continue
     fi
 
     TS=$(date +%Y%m%d_%H%M%S)_$$_${CHUNK_IDX}
-    TMP_FILE="${WORKDIR}/chunks/gen11_vps_k256p12_${TS}.jsonl.tmp"
-    OUT_FILE="${WORKDIR}/chunks/gen11_vps_k256p12_${TS}.jsonl"
+    TMP_FILE="${WORKDIR}/chunks/gen12_vps_mn11k512_${TS}.jsonl.tmp"
+    OUT_FILE="${WORKDIR}/chunks/gen12_vps_mn11k512_${TS}.jsonl"
     OPENING_BOOK="data/openings/datagen_balanced.epd"
     if [ -f "${WORKDIR}/data/openings/datagen_gen10_mixed.epd" ]; then
         OPENING_BOOK="data/openings/datagen_gen10_mixed.epd"
     fi
 
-    echo "[VPS Worker] Generating Gen-11 chunk ${TS} [profile=gen10_k256_phase12, book=${OPENING_BOOK}] (${GAMES_PER_CHUNK} games, ${NODES_PER_MOVE} nodes/move, ${THREADS} thread(s))..."
+    echo "[VPS Worker] Generating Gen-12 chunk ${TS} [profile=gen11_mn11k512_phase13, book=${OPENING_BOOK}] (${GAMES_PER_CHUNK} games, ${NODES_PER_MOVE} nodes/move, ${THREADS} thread(s))..."
     ${RUN_PREFIX} ./mahix_uci datagen "${GAMES_PER_CHUNK}" "${NODES_PER_MOVE}" "${THREADS}" "${TMP_FILE}" "${OPENING_BOOK}"
     mv "${TMP_FILE}" "${OUT_FILE}"
-    echo "[VPS Worker] Completed Gen-11 chunk: ${OUT_FILE} ($(du -h "${OUT_FILE}" | awk '{print $1}'))"
+    echo "[VPS Worker] Completed Gen-12 chunk: ${OUT_FILE} ($(du -h "${OUT_FILE}" | awk '{print $1}'))"
 
     if [ -n "${GDRIVE_REMOTE}" ] && command -v rclone >/dev/null 2>&1; then
         echo "[VPS Worker] Uploading ${OUT_FILE} to ${GDRIVE_REMOTE} and deleting local copy..."
