@@ -535,7 +535,11 @@ def _opening_plans_sentence(ok: Dict[str, Any], side: str, opening_label: str) -
 
 def render_deterministic_position(evidence: Dict[str, Any]) -> str:
     if not evidence.get("engine_available"):
-        return "Mahix engine is unavailable right now, so a position explanation could not be generated."
+        return (
+            "Mahix engine is unavailable right now, so a position explanation could not be generated. "
+            "Build the native binary with `python native/build_m18_native.py` "
+            "(Apple Silicon is supported via --arch auto/native), then restart play.py."
+        )
 
     brief = _build_position_brief(evidence)
     best_san = brief.get("recommended_move") or "the top move"
@@ -611,7 +615,11 @@ def render_deterministic_position(evidence: Dict[str, Any]) -> str:
 
 def render_deterministic_move(evidence: Dict[str, Any]) -> str:
     if not evidence.get("engine_available"):
-        return "Mahix engine is unavailable right now, so move feedback could not be generated."
+        return (
+            "Mahix engine is unavailable right now, so move feedback could not be generated. "
+            "Build the native binary with `python native/build_m18_native.py` "
+            "(Apple Silicon is supported via --arch auto/native), then restart play.py."
+        )
 
     brief = _build_move_brief(evidence)
     san = brief.get("played_move") or "This move"

@@ -286,6 +286,9 @@ class CoachEngineWorker:
         self._binary_path = _find_mahix_exe()
 
     def _ensure_engine(self, model_path: Optional[str]) -> Optional[chess.engine.SimpleEngine]:
+        # Re-scan so Mac/Linux users who build mahix_uci after launching play.py still work.
+        if not self._binary_path or not os.path.isfile(self._binary_path):
+            self._binary_path = _find_mahix_exe()
         if not self._binary_path or not os.path.isfile(self._binary_path):
             return None
         target_model = os.path.abspath(model_path) if model_path else None
