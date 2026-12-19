@@ -8,10 +8,11 @@ drain_gen12_all.py — Unified drain for all Gen-12 self-play workers:
   3. LAN worker (Surface Pro 4) -> data/selfplay/gen12_sp4.jsonl
   4. Google Drive gen12 chunks folder ->
        gen12_sp11_*    -> data/selfplay/gen12_sp11.jsonl
-       gen12_remote_*  -> data/selfplay/gen12_remote.jsonl
        gen12_amireda_* -> data/selfplay/gen12_amireda.jsonl
+       gen12_remote_*  -> data/selfplay/gen12_remote.jsonl
        gen12_remote2_* -> data/selfplay/gen12_remote2.jsonl
        gen12_remote3_* -> data/selfplay/gen12_remote3.jsonl
+       gen12_offline_* -> data/selfplay/gen12_offline.jsonl
 """
 from __future__ import annotations
 
@@ -29,7 +30,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SELFPLAY_DIR = PROJECT_ROOT / "data" / "selfplay"
-GEN12_TARGET = 100_000_000
+GEN12_TARGET = 200_000_000
 
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -53,12 +54,11 @@ DRIVE_PREFIX_ROUTES = (
     ("gen12_remote3_", "gen12_remote3_chunks", "gen12_remote3.jsonl"),
     ("gen12_remote2_", "gen12_remote2_chunks", "gen12_remote2.jsonl"),
     ("gen12_remote_", "gen12_remote_chunks", "gen12_remote.jsonl"),
-    ("gen11_remote3_", "gen12_remote3_chunks", "gen12_remote3.jsonl"),
-    ("gen11_remote2_", "gen12_remote2_chunks", "gen12_remote2.jsonl"),
-    ("gen11_remote_", "gen12_remote_chunks", "gen12_remote.jsonl"),
+    ("gen12_offline_", "gen12_offline_chunks", "gen12_offline.jsonl"),
+    ("gen10_remote2_run_", "gen12_offline_chunks", "gen12_offline.jsonl"),
 )
 
-CONTENT_DEDUP_PREFIXES = ("gen12_remote2_", "gen12_remote3_", "gen11_remote2_", "gen11_remote3_")
+CONTENT_DEDUP_PREFIXES = ("gen12_remote_", "gen12_remote2_", "gen12_remote3_", "gen12_offline_", "gen10_remote2_run_")
 
 
 def count_lines(path: Path) -> int:

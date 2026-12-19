@@ -187,6 +187,230 @@ class FastTensorDataLoader:
                 yield tuple(t[i : i + self.batch_size] for t in self.tensors)
 
 
+class MemmapBlockDataLoader:
+    """
+    Low-RAM NVMe streaming loader for large `MED1` binary splits (`200M+` rows).
+    Keeps read-only `np.memmap` views on disk and loads block-shuffled super-buffers
+    (~2M rows, ~290 MB RAM) per step so 32 GB hosts never hit the pagefile.
+    """
+
+    def __init__(
+        self,
+        w_mm: np.memmap,
+        b_mm: np.memmap,
+        t_mm: np.memmap,
+        y_mm: np.memmap,
+        sw_mm: np.memmap,
+        batch_size: int = 1024,
+        shuffle: bool = False,
+        block_rows: int = 262_144,
+        blocks_per_super: int = 8,
+    ):
+        self.w_mm = w_mm
+        self.b_mm = b_mm
+        self.t_mm = t_mm
+        self.y_mm = y_mm
+        self.sw_mm = sw_mm
+        self.n = int(w_mm.shape[0])
+        self.batch_size = max(1, int(batch_size))
+        self.shuffle = bool(shuffle)
+        self.block_rows = max(self.batch_size, int(block_rows))
+        self.blocks_per_super = max(1, int(blocks_per_super))
+
+    def __len__(self) -> int:
+        return (self.n + self.batch_size - 1) // self.batch_size
+
+    def _read_span(self, start: int, end: int):
+        return (
+            torch.from_numpy(np.array(self.w_mm[start:end], dtype=np.int16, copy=True)),
+            torch.from_numpy(np.array(self.b_mm[start:end], dtype=np.int16, copy=True)),
+            torch.from_numpy(np.array(self.t_mm[start:end], dtype=np.int8, copy=True)),
+            torch.from_numpy(np.array(self.y_mm[start:end], dtype=np.float32, copy=True)),
+            torch.from_numpy(np.array(self.sw_mm[start:end], dtype=np.float32, copy=True)),
+        )
+
+    def __iter__(self):
+        if self.n <= 0:
+            return
+        if not self.shuffle:
+            chunk = self.block_rows * 4
+            for s in range(0, self.n, chunk):
+                e = min(self.n, s + chunk)
+                wb, bb, tb, yb, swb = self._read_span(s, e)
+                m = wb.size(0)
+                for i in range(0, m, self.batch_size):
+                    yield (
+                        wb[i : i + self.batch_size],
+                        bb[i : i + self.batch_size],
+                        tb[i : i + self.batch_size],
+                        yb[i : i + self.batch_size],
+                        swb[i : i + self.batch_size],
+                    )
+            return
+
+        blocks = [(s, min(self.n, s + self.block_rows)) for s in range(0, self.n, self.block_rows)]
+        perm_b = np.random.permutation(len(blocks))
+        for g_start in range(0, len(perm_b), self.blocks_per_super):
+            grp = [blocks[int(bi)] for bi in perm_b[g_start : g_start + self.blocks_per_super]]
+            total_rows = sum(e - s for s, e in grp)
+            w_buf = np.empty((total_rows, 32), dtype=np.int16)
+            b_buf = np.empty((total_rows, 32), dtype=np.int16)
+            t_buf = np.empty(total_rows, dtype=np.int8)
+            y_buf = np.empty(total_rows, dtype=np.float32)
+            sw_buf = np.empty(total_rows, dtype=np.float32)
+            off = 0
+            for s, e in grp:
+                k = e - s
+                w_buf[off : off + k] = self.w_mm[s:e]
+                b_buf[off : off + k] = self.b_mm[s:e]
+                t_buf[off : off + k] = self.t_mm[s:e]
+                y_buf[off : off + k] = self.y_mm[s:e]
+                sw_buf[off : off + k] = self.sw_mm[s:e]
+                off += k
+            perm = torch.randperm(total_rows)
+            wt = torch.from_numpy(w_buf)
+            bt = torch.from_numpy(b_buf)
+            tt = torch.from_numpy(t_buf)
+            yt = torch.from_numpy(y_buf)
+            swt = torch.from_numpy(sw_buf)
+            for i in range(0, total_rows, self.batch_size):
+                idx = perm[i : i + self.batch_size]
+                yield wt[idx], bt[idx], tt[idx], yt[idx], swt[idx]
+
+
+def _prepare_memmap_targets(
+    encoded_dir: str,
+    prefix: str,
+    n: int,
+    pad_idx: int,
+    cp_scale: float,
+    lambda_start: float,
+    lambda_end: float,
+    static_lambda: Optional[float],
+    endgame_weight_mult: float,
+    chunk_rows: int = 2_000_000,
+) -> Tuple[str, str]:
+    """
+    Precompute disk-backed `{prefix}_y_mm.bin` and `{prefix}_sw_mm.bin` in fixed-RAM
+    chunks so `MemmapBlockDataLoader` can stream directly from NVMe without touching
+    raw `cp`/`wdl`/`ply` files per epoch.
+    """
+    y_path = os.path.join(encoded_dir, f"{prefix}_y_mm.bin")
+    sw_path = os.path.join(encoded_dir, f"{prefix}_sw_mm.bin")
+    tmeta_path = os.path.join(encoded_dir, f"{prefix}_targets_meta.json")
+    want = {
+        "n": int(n),
+        "pad_idx": int(pad_idx),
+        "cp_scale": float(cp_scale),
+        "lambda_start": float(lambda_start),
+        "lambda_end": float(lambda_end),
+        "static_lambda": None if static_lambda is None else float(static_lambda),
+        "endgame_weight_mult": float(endgame_weight_mult),
+    }
+    expected_bytes = int(n) * 4
+    if (
+        os.path.exists(tmeta_path)
+        and os.path.exists(y_path)
+        and os.path.exists(sw_path)
+        and os.path.getsize(y_path) == expected_bytes
+        and os.path.getsize(sw_path) == expected_bytes
+    ):
+        try:
+            with open(tmeta_path, "r", encoding="utf-8") as f:
+                if json.load(f) == want:
+                    return y_path, sw_path
+        except Exception:
+            pass
+
+    t0 = time.perf_counter()
+    t_mm = np.memmap(os.path.join(encoded_dir, f"{prefix}_t.bin"), dtype=np.int8, mode="r", shape=(n,))
+    cp_mm = np.memmap(os.path.join(encoded_dir, f"{prefix}_cp.bin"), dtype=np.float32, mode="r", shape=(n,))
+    wdl_mm = np.memmap(os.path.join(encoded_dir, f"{prefix}_wdl.bin"), dtype=np.float32, mode="r", shape=(n,))
+    ply_mm = np.memmap(os.path.join(encoded_dir, f"{prefix}_ply.bin"), dtype=np.int16, mode="r", shape=(n,))
+    base_sw_mm = np.memmap(os.path.join(encoded_dir, f"{prefix}_sw.bin"), dtype=np.float32, mode="r", shape=(n,))
+    w_mm = (
+        np.memmap(os.path.join(encoded_dir, f"{prefix}_w.bin"), dtype=np.int16, mode="r", shape=(n, 32))
+        if endgame_weight_mult != 1.0
+        else None
+    )
+
+    y_out = np.memmap(y_path, dtype=np.float32, mode="w+", shape=(n,))
+    sw_out = np.memmap(sw_path, dtype=np.float32, mode="w+", shape=(n,))
+    for s in range(0, n, chunk_rows):
+        e = min(n, s + chunk_rows)
+        t_t = torch.from_numpy(np.array(t_mm[s:e], copy=True))
+        cp_t = torch.from_numpy(np.array(cp_mm[s:e], copy=True))
+        wdl_t = torch.from_numpy(np.array(wdl_mm[s:e], copy=True))
+        ply_t = torch.from_numpy(np.array(ply_mm[s:e], copy=True))
+        sw_t = torch.from_numpy(np.array(base_sw_mm[s:e], copy=True))
+        w_t = torch.from_numpy(np.array(w_mm[s:e], copy=True)) if w_mm is not None else torch.empty((0, 32), dtype=torch.int16)
+        yc, swc = recompute_targets_and_weights_from_cache(
+            w_t, t_t, cp_t, wdl_t, ply_t, sw_t,
+            cp_scale=cp_scale, lambda_start=lambda_start, lambda_end=lambda_end,
+            static_lambda=static_lambda, endgame_weight_mult=endgame_weight_mult,
+            padding_idx=pad_idx,
+        )
+        y_out[s:e] = yc.numpy()
+        sw_out[s:e] = swc.numpy()
+    y_out.flush()
+    sw_out.flush()
+    del y_out, sw_out
+    with open(tmeta_path, "w", encoding="utf-8") as f:
+        json.dump(want, f, indent=2)
+    print(f"[Memmap] Prepared {prefix} targets ({n:,d} rows) on disk in {time.perf_counter() - t0:.1f}s", flush=True)
+    return y_path, sw_path
+
+
+def load_encoded_dir_memmap(
+    encoded_dir: str,
+    expected_arch: str,
+    cp_scale: float,
+    lambda_start: float,
+    lambda_end: float,
+    static_lambda: Optional[float] = None,
+    endgame_weight_mult: float = 1.0,
+    batch_size: int = 1024,
+) -> Tuple[MemmapBlockDataLoader, MemmapBlockDataLoader, dict]:
+    """
+    Opens a `MED1` binary split via read-only `np.memmap` views without loading the
+    entire dataset into host RAM.
+    """
+    meta_path = os.path.join(encoded_dir, "meta.json")
+    if not os.path.exists(meta_path):
+        raise FileNotFoundError(f"Encoded directory missing meta.json: {meta_path}")
+    with open(meta_path, "r", encoding="utf-8") as f:
+        meta = json.load(f)
+    if meta.get("format") != "MED1":
+        raise ValueError(f"Unsupported encoded format {meta.get('format')!r} in {meta_path}")
+
+    dir_arch = str(meta.get("arch", "")).lower()
+    exp_arch = expected_arch.lower()
+    compat_4hm = {"mnn10", "mnn11", "4hm"}
+    if dir_arch != exp_arch and not (dir_arch in compat_4hm and exp_arch in compat_4hm):
+        raise ValueError(f"Encoded dir {encoded_dir} has arch={dir_arch!r}, incompatible with --arch {exp_arch!r}")
+
+    pad_idx = int(meta["pad_idx"])
+
+    def _open_split(prefix: str, shuffle: bool, bs: int) -> MemmapBlockDataLoader:
+        t_path = os.path.join(encoded_dir, f"{prefix}_t.bin")
+        n = os.path.getsize(t_path)
+        y_path, sw_path = _prepare_memmap_targets(
+            encoded_dir, prefix, n, pad_idx,
+            cp_scale=cp_scale, lambda_start=lambda_start, lambda_end=lambda_end,
+            static_lambda=static_lambda, endgame_weight_mult=endgame_weight_mult,
+        )
+        w_mm = np.memmap(os.path.join(encoded_dir, f"{prefix}_w.bin"), dtype=np.int16, mode="r", shape=(n, 32))
+        b_mm = np.memmap(os.path.join(encoded_dir, f"{prefix}_b.bin"), dtype=np.int16, mode="r", shape=(n, 32))
+        t_mm = np.memmap(t_path, dtype=np.int8, mode="r", shape=(n,))
+        y_mm = np.memmap(y_path, dtype=np.float32, mode="r", shape=(n,))
+        sw_mm = np.memmap(sw_path, dtype=np.float32, mode="r", shape=(n,))
+        return MemmapBlockDataLoader(w_mm, b_mm, t_mm, y_mm, sw_mm, batch_size=bs, shuffle=shuffle)
+
+    tr_loader = _open_split("train", shuffle=True, bs=batch_size)
+    va_loader = _open_split("val", shuffle=False, bs=4096)
+    return tr_loader, va_loader, meta
+
+
 def build_mirror_permutation() -> torch.Tensor:
     perm = torch.empty(BASE_FEATURES, dtype=torch.long)
     for pt_idx in range(12):
@@ -1024,6 +1248,19 @@ def main():
         action="store_false",
         help="Stream batches from CPU RAM instead of preloading into CUDA VRAM",
     )
+    parser.add_argument(
+        "--memmap",
+        dest="memmap",
+        action="store_true",
+        default=None,
+        help="Force low-RAM NVMe block-shuffled streaming for --encoded-dir (auto-enabled when raw MED1 > 12 GB)",
+    )
+    parser.add_argument(
+        "--no-memmap",
+        dest="memmap",
+        action="store_false",
+        help="Disable NVMe memmap streaming and load entire --encoded-dir into host RAM",
+    )
     args = parser.parse_args()
 
     torch.set_num_threads(os.cpu_count() or 8)
@@ -1091,24 +1328,53 @@ def main():
 
     cps_tr_tensor: Optional[torch.Tensor] = None
     wdls_tr_tensor: Optional[torch.Tensor] = None
+    use_memmap = False
 
     if args.encoded_dir:
-        t_c0 = time.perf_counter()
-        w_tr, b_tr, t_tr, y_tr, sw_tr, w_val, b_val, t_val, y_val, sw_val, cps_tr_tensor, wdls_tr_tensor, enc_meta = load_encoded_dir(
-            args.encoded_dir,
-            expected_arch=args.arch,
-            cp_scale=effective_cp_scale,
-            lambda_start=args.lambda_start,
-            lambda_end=args.lambda_end,
-            static_lambda=static_lambda,
-            endgame_weight_mult=args.endgame_weight_mult,
+        raw_med1_bytes = sum(
+            os.path.getsize(os.path.join(args.encoded_dir, fn))
+            for fn in ("train_w.bin", "train_b.bin", "train_t.bin", "train_cp.bin", "train_wdl.bin", "train_ply.bin", "train_sw.bin",
+                       "val_w.bin", "val_b.bin", "val_t.bin", "val_cp.bin", "val_wdl.bin", "val_ply.bin", "val_sw.bin")
+            if os.path.exists(os.path.join(args.encoded_dir, fn))
         )
-        print(
-            f"Loaded MED1 encoded split from {args.encoded_dir} (arch={enc_meta.get('arch')}: "
-            f"{w_tr.size(0):,d} train / {w_val.size(0):,d} val pos across {enc_meta.get('n_games', 0):,d} games) "
-            f"in {time.perf_counter() - t_c0:.2f}s",
-            flush=True,
-        )
+        use_memmap = (raw_med1_bytes > 12 * 1024**3) if args.memmap is None else bool(args.memmap)
+        if use_memmap:
+            if args.task_vectors:
+                raise ValueError("--task-vectors is not supported with --memmap streaming; pass --no-memmap on high-RAM hosts.")
+            t_c0 = time.perf_counter()
+            train_loader, val_loader, enc_meta = load_encoded_dir_memmap(
+                args.encoded_dir,
+                expected_arch=args.arch,
+                cp_scale=effective_cp_scale,
+                lambda_start=args.lambda_start,
+                lambda_end=args.lambda_end,
+                static_lambda=static_lambda,
+                endgame_weight_mult=args.endgame_weight_mult,
+                batch_size=args.batch_size,
+            )
+            print(
+                f"[Memmap] Streaming MED1 split from {args.encoded_dir} (arch={enc_meta.get('arch')}: "
+                f"{train_loader.n:,d} train / {val_loader.n:,d} val pos across {enc_meta.get('n_games', 0):,d} games, "
+                f"raw={raw_med1_bytes / (1024**3):.2f} GB) in {time.perf_counter() - t_c0:.2f}s",
+                flush=True,
+            )
+        else:
+            t_c0 = time.perf_counter()
+            w_tr, b_tr, t_tr, y_tr, sw_tr, w_val, b_val, t_val, y_val, sw_val, cps_tr_tensor, wdls_tr_tensor, enc_meta = load_encoded_dir(
+                args.encoded_dir,
+                expected_arch=args.arch,
+                cp_scale=effective_cp_scale,
+                lambda_start=args.lambda_start,
+                lambda_end=args.lambda_end,
+                static_lambda=static_lambda,
+                endgame_weight_mult=args.endgame_weight_mult,
+            )
+            print(
+                f"Loaded MED1 encoded split from {args.encoded_dir} (arch={enc_meta.get('arch')}: "
+                f"{w_tr.size(0):,d} train / {w_val.size(0):,d} val pos across {enc_meta.get('n_games', 0):,d} games) "
+                f"in {time.perf_counter() - t_c0:.2f}s",
+                flush=True,
+            )
     else:
         cache_valid = False
         if args.dataset_cache and os.path.exists(args.dataset_cache):
@@ -1288,32 +1554,41 @@ def main():
         wdls_tr_tensor = None
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    if device.type == "cuda":
-        dataset_bytes = sum(
-            t.numel() * t.element_size()
-            for t in (w_tr, b_tr, t_tr, y_tr, sw_tr, w_val, b_val, t_val, y_val, sw_val)
-        )
-        free_vram, total_vram = torch.cuda.mem_get_info(device)
-        headroom_bytes = 2 * 1024 * 1024 * 1024
-        do_preload = (free_vram >= dataset_bytes + headroom_bytes) if args.gpu_preload is None else bool(args.gpu_preload)
-        if do_preload:
-            w_tr, b_tr, t_tr, y_tr, sw_tr = [x.to(device, non_blocking=True) for x in (w_tr, b_tr, t_tr, y_tr, sw_tr)]
-            w_val, b_val, t_val, y_val, sw_val = [x.to(device, non_blocking=True) for x in (w_val, b_val, t_val, y_val, sw_val)]
-            torch.cuda.synchronize(device)
+    if use_memmap:
+        if device.type == "cuda":
+            free_vram, _ = torch.cuda.mem_get_info(device)
             print(
-                f"[GPU Preload] Pinned {dataset_bytes / (1024 * 1024):.1f} MB train+val tensors in VRAM "
-                f"({torch.cuda.get_device_name(device)}, free={free_vram / (1024**3):.2f} GB / total={total_vram / (1024**3):.2f} GB)",
+                f"[Memmap Stream] Streaming {train_loader.n:,d} train / {val_loader.n:,d} val rows from NVMe "
+                f"to {torch.cuda.get_device_name(device)} (free VRAM={free_vram / (1024**3):.2f} GB)",
                 flush=True,
             )
-        else:
-            print(
-                f"[GPU Stream] Streaming {dataset_bytes / (1024 * 1024):.1f} MB dataset from host RAM to "
-                f"{torch.cuda.get_device_name(device)} (free VRAM={free_vram / (1024**3):.2f} GB)",
-                flush=True,
+    else:
+        if device.type == "cuda":
+            dataset_bytes = sum(
+                t.numel() * t.element_size()
+                for t in (w_tr, b_tr, t_tr, y_tr, sw_tr, w_val, b_val, t_val, y_val, sw_val)
             )
+            free_vram, total_vram = torch.cuda.mem_get_info(device)
+            headroom_bytes = 2 * 1024 * 1024 * 1024
+            do_preload = (free_vram >= dataset_bytes + headroom_bytes) if args.gpu_preload is None else bool(args.gpu_preload)
+            if do_preload:
+                w_tr, b_tr, t_tr, y_tr, sw_tr = [x.to(device, non_blocking=True) for x in (w_tr, b_tr, t_tr, y_tr, sw_tr)]
+                w_val, b_val, t_val, y_val, sw_val = [x.to(device, non_blocking=True) for x in (w_val, b_val, t_val, y_val, sw_val)]
+                torch.cuda.synchronize(device)
+                print(
+                    f"[GPU Preload] Pinned {dataset_bytes / (1024 * 1024):.1f} MB train+val tensors in VRAM "
+                    f"({torch.cuda.get_device_name(device)}, free={free_vram / (1024**3):.2f} GB / total={total_vram / (1024**3):.2f} GB)",
+                    flush=True,
+                )
+            else:
+                print(
+                    f"[GPU Stream] Streaming {dataset_bytes / (1024 * 1024):.1f} MB dataset from host RAM to "
+                    f"{torch.cuda.get_device_name(device)} (free VRAM={free_vram / (1024**3):.2f} GB)",
+                    flush=True,
+                )
 
-    train_loader = FastTensorDataLoader(w_tr, b_tr, t_tr, y_tr, sw_tr, batch_size=args.batch_size, shuffle=True)
-    val_loader = FastTensorDataLoader(w_val, b_val, t_val, y_val, sw_val, batch_size=4096, shuffle=False)
+        train_loader = FastTensorDataLoader(w_tr, b_tr, t_tr, y_tr, sw_tr, batch_size=args.batch_size, shuffle=True)
+        val_loader = FastTensorDataLoader(w_val, b_val, t_val, y_val, sw_val, batch_size=4096, shuffle=False)
 
     model = ScratchMNN7NNUE(
         k=args.hidden_size,
