@@ -101,6 +101,8 @@ uint64_t run_perft(Position& pos, int depth) {
 
 std::string find_default_nnue(const char* argv0) {
     std::vector<std::string> rel_candidates = {
+        "models/mahix_nnue_scratch_gen12_mnn10_k768.bin",
+        "mahix_nnue_scratch_gen12_mnn10_k768.bin",
         "models/mahix_nnue_scratch_gen11_mnn11_k512.bin",
         "mahix_nnue_scratch_gen11_mnn11_k512.bin",
         "models/mahix_nnue_scratch_gen11_mnn7.bin",
@@ -1311,7 +1313,7 @@ int main(int argc, char* argv[]) {
         iss >> token;
 
         if (token == "uci") {
-            std::cout << "id name Mahix 2.4 (MN11 Native)\n";
+            std::cout << "id name Mahix 2.5 (MN10 Native)\n";
             std::cout << "id author Amirhossein Haddadi\n";
             std::cout << "option name Hash type spin default 64 min 1 max 4096\n";
             std::cout << "option name Threads type spin default 1 min 1 max 16\n";

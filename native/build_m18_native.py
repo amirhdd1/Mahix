@@ -125,7 +125,7 @@ def main():
     )
     parser.add_argument(
         "--pgo-extra-eval",
-        default=os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen11_mnn7.bin"),
+        default=os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen11_mnn11_k512.bin"),
         help="Optional secondary NNUE weights path to also profile with `bench 9` during PGO Stage 2",
     )
     args = parser.parse_args()

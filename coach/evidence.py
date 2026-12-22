@@ -208,6 +208,7 @@ def extract_nnue_delta(
     return {
         "model_name": a_info.get("model_name"),
         "arch": a_info.get("arch"),
+        "is_wide": bool(a_info.get("is_wide")),
         "is_pairwise": bool(a_info.get("is_pairwise")),
         "k": a_info.get("k"),
         "phase_bucket": a_info.get("active_phase_bucket"),

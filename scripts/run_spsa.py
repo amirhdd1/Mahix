@@ -26,7 +26,7 @@ PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FASTCHESS_EXE = os.path.join(PROJECT_ROOT, "tools", "fastchess", "fastchess.exe")
 DEFAULT_ENGINE = os.path.join(PROJECT_ROOT, "mahix_uci.exe")
 DEFAULT_BOOK = os.path.join(PROJECT_ROOT, "data", "openings", "UHO.epd")
-DEFAULT_EVAL = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen11_mnn11_k512.bin")
+DEFAULT_EVAL = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen12_mnn10_k768.bin")
 DEFAULT_OUT_JSON = os.path.join(PROJECT_ROOT, "logs", "spsa_search_tuning.json")
 
 # Parameter table: (uci_name, cpp_field, default_val, min_val, max_val, c_end)

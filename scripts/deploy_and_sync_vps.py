@@ -261,8 +261,8 @@ def deploy_worker(host: str, gdrive_remote: str = "", code_only: bool = False) -
         tar.add(PROJECT_ROOT / "native" / "mahix_m18_core", arcname="native/mahix_m18_core")
         if not code_only:
             tar.add(
-                PROJECT_ROOT / "models" / "mahix_nnue_scratch_gen11_mnn11_k512.bin",
-                arcname="models/mahix_nnue_scratch_gen11_mnn11_k512.bin",
+                PROJECT_ROOT / "models" / "mahix_nnue_scratch_gen12_mnn10_k768.bin",
+                arcname="models/mahix_nnue_scratch_gen12_mnn10_k768.bin",
             )
             tar.add(
                 PROJECT_ROOT / "data" / "openings" / "datagen_balanced.epd",

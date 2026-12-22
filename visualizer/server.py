@@ -36,15 +36,15 @@ STRICT_MIME_TYPES = {
 }
 
 PRIORITY_MODEL_NAMES = [
+    "mahix_nnue_scratch_gen12_mnn10_k768.bin",
     "mahix_nnue_scratch_gen11_mnn11_k512.bin",
     "mahix_nnue_scratch_gen10.bin",
-    "mahix_nnue_scratch_gen9.bin",
 ]
 
 REFERENCE_MODEL_LABELS = {
+    "mahix_nnue_scratch_gen12_mnn10_k768.bin": "Gen-12 MN10 (Shallow-Wide k=768 • ~2923 Elo)",
     "mahix_nnue_scratch_gen11_mnn11_k512.bin": "Gen-11 MN11 (Pairwise k=512 • 2869 Elo)",
     "mahix_nnue_scratch_gen10.bin": "Gen-10 MNN7 (k=256)",
-    "mahix_nnue_scratch_gen9.bin": "Gen-9 MNN7 (k=256)",
 }
 
 PRESETS = [

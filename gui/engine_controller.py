@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Amirhossein Haddadi
 # SPDX-License-Identifier: GPL-3.0-only
 """
-Engine Game Controller for Mahix 2.4.
-Manages chess board state, move history, and the asynchronous native Mahix 2.4 C++ UCI engine.
+Engine Game Controller for Mahix 2.5.
+Manages chess board state, move history, and the asynchronous native Mahix 2.5 C++ UCI engine.
 """
 
 import atexit
@@ -100,9 +100,9 @@ def _extract_gen_number(path: str) -> Optional[int]:
 
 
 REFERENCE_NNUE_MODELS = [
-    ("frontier_nnue", "Gen-11 MN11 k=512 (Latest • 2869 Elo SF19)", "Gen-11 MN11", "models/mahix_nnue_scratch_gen11_mnn11_k512.bin"),
+    ("frontier_nnue", "Gen-12 MN10 k=768 (Latest • ~2923 Elo)", "Gen-12 MN10", "models/mahix_nnue_scratch_gen12_mnn10_k768.bin"),
+    ("gen11", "Gen-11 MN11 k=512 (2869 Elo SF19)", "Gen-11 MN11", "models/mahix_nnue_scratch_gen11_mnn11_k512.bin"),
     ("gen10", "Gen-10 MNN7 (2729 Elo SF19)", "Gen-10 MNN7", "models/mahix_nnue_scratch_gen10.bin"),
-    ("gen9", "Gen-9 MNN7 (2792 Elo)", "Gen-9 MNN7", "models/mahix_nnue_scratch_gen9.bin"),
 ]
 
 
@@ -142,7 +142,7 @@ def discover_latest_nnue() -> str:
         full = os.path.join(PROJECT_ROOT, rel)
         if _is_valid_nnue_file(full):
             return full
-    return os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen11_mnn11_k512.bin")
+    return os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen12_mnn10_k768.bin")
 
 
 def build_model_presets() -> List[Dict[str, str]]:
@@ -654,7 +654,7 @@ def _cleanup_controller(ref: "weakref.ref[EngineGameController]") -> None:
 
 
 class EngineGameController:
-    """Controls game flow, opening book lookup, and the Mahix 2.4 UCI worker."""
+    """Controls game flow, opening book lookup, and the Mahix 2.5 UCI worker."""
 
     def __init__(self):
         self.board = chess.Board()
@@ -1195,7 +1195,7 @@ class EngineGameController:
         return chess.engine.Limit(time=self.analysis_time_limit, depth=self.analysis_depth)
 
     def _sync_evaluators(self, force_mahix: bool = False):
-        """Synchronizes the Mahix 2.4 worker to the current board/view state."""
+        """Synchronizes the Mahix 2.5 worker to the current board/view state."""
         with self.state_lock:
             view_board = self.get_view_board()
             view_fen = view_board.fen()
@@ -1216,7 +1216,7 @@ class EngineGameController:
                 self.on_status_callback(self.get_game_status_text())
             return
 
-        # Mahix 2.4 (plays move if engine turn on live board, else computes live eval/analysis)
+        # Mahix 2.5 (plays move if engine turn on live board, else computes live eval/analysis)
         if wants_move:
             if self._engines_started:
                 if not self._mahix_playing:
@@ -1498,11 +1498,11 @@ class EngineGameController:
         elif game_mode == "human_vs_human":
             default_white, default_black = "Human (White)", "Human (Black)"
         elif game_mode == "engine_vs_engine":
-            default_white = f"Mahix 2.4 ({model_tag})"
-            default_black = f"Mahix 2.4 ({model_tag})"
+            default_white = f"Mahix 2.5 ({model_tag})"
+            default_black = f"Mahix 2.5 ({model_tag})"
         else:
-            default_white = "Human" if human_color == chess.WHITE else f"Mahix 2.4 ({model_tag})"
-            default_black = f"Mahix 2.4 ({model_tag})" if human_color == chess.WHITE else "Human"
+            default_white = "Human" if human_color == chess.WHITE else f"Mahix 2.5 ({model_tag})"
+            default_black = f"Mahix 2.5 ({model_tag})" if human_color == chess.WHITE else "Human"
 
         if board_copy.is_checkmate():
             default_result = "1-0" if board_copy.turn == chess.BLACK else "0-1"
@@ -1511,7 +1511,7 @@ class EngineGameController:
         else:
             default_result = "*"
 
-        game.headers["Event"] = imported_headers.get("Event", "Mahix 2.4 Web Arena")
+        game.headers["Event"] = imported_headers.get("Event", "Mahix 2.5 Web Arena")
         game.headers["Site"] = imported_headers.get("Site", "Local Web GUI")
         game.headers["Date"] = imported_headers.get("Date", time.strftime("%Y.%m.%d"))
         game.headers["Round"] = imported_headers.get("Round", "1")

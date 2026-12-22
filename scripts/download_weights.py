@@ -12,8 +12,8 @@ import sys
 import urllib.error
 import urllib.request
 
-DEFAULT_FILENAME = "mahix_nnue_scratch_gen11_mnn11_k512.bin"
-DEFAULT_SHA256 = "311bbe82ee5f6edfcc9731ac523dadc923c14e8ca3764b9a980252a0ef2146af"
+DEFAULT_FILENAME = "mahix_nnue_scratch_gen12_mnn10_k768.bin"
+DEFAULT_SHA256 = "1ac00c42892e3aa69eb847574c01c5f735c4d9593733a09b635645f9953fbcd3"
 DEFAULT_REPO = "amirhdd1/Mahix"
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -129,7 +129,7 @@ def main() -> int:
     parser.add_argument(
         "--tag",
         default=None,
-        help="Specific GitHub Release tag (e.g. v2.4.0); defaults to releases/latest",
+        help="Specific GitHub Release tag (e.g. v2.5.0); defaults to releases/latest",
     )
     parser.add_argument(
         "--url",

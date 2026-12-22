@@ -60,10 +60,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build and package Mahix UCI release artifacts.")
     parser.add_argument(
         "--net",
-        default="models/mahix_nnue_scratch_gen11_mnn11_k512.bin",
-        help="Path to NNUE .bin weight file to bundle (default: models/mahix_nnue_scratch_gen11_mnn11_k512.bin)",
+        default="models/mahix_nnue_scratch_gen12_mnn10_k768.bin",
+        help="Path to NNUE .bin weight file to bundle (default: models/mahix_nnue_scratch_gen12_mnn10_k768.bin)",
     )
-    parser.add_argument("--tag", default="gen11", help="Release tag/label used in artifact filenames (default: gen11)")
+    parser.add_argument("--tag", default="gen12", help="Release tag/label used in artifact filenames (default: gen12)")
     parser.add_argument(
         "--arch",
         choices=["x86-64-v3", "native"],

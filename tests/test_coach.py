@@ -345,8 +345,19 @@ class TestEvidenceLlmAndReviewer(unittest.TestCase):
             self.assertIsNotNone(ev["opponent_threat"])
             self.assertEqual(ev["opponent_threat"]["move_san"], "Qxf7#")
 
-            # NNUE attribution check if default Gen-11 MN11-512 model exists
+            # NNUE attribution check if default Gen-12 MN10-768 or Gen-11 MN11-512 model exists
             self.assertEqual(len(RECOMMENDED_OPEN_MODELS), 3)
+            gen12_bin = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen12_mnn10_k768.bin")
+            if os.path.isfile(gen12_bin):
+                b_start = chess.Board()
+                b_after = b_start.copy()
+                b_after.push_uci("e2e4")
+                nnue_info = extract_nnue_delta(b_start.fen(), b_after.fen(), "e2e4", gen12_bin, pov_white=True)
+                self.assertIsNotNone(nnue_info)
+                self.assertEqual(nnue_info.get("arch"), "MN10")
+                self.assertTrue(nnue_info.get("is_wide"))
+                self.assertIn("top_piece_drivers", nnue_info)
+
             gen11_bin = os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen11_mnn11_k512.bin")
             if os.path.isfile(gen11_bin):
                 b_start = chess.Board()

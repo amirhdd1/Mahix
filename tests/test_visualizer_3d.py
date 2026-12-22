@@ -30,7 +30,7 @@ PARITY_POSITIONS = [
 TEST_MODELS = [
     ("MNN7", os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen10.bin")),
     ("MN11", os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen11_mnn11_k512.bin")),
-    ("MN10", os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen10_mnn10.bin")),
+    ("MN10", os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen12_mnn10_k768.bin")),
     ("MNN9", os.path.join(PROJECT_ROOT, "models", "mahix_nnue_scratch_gen9_mnn9.bin")),
 ]
 
@@ -357,7 +357,7 @@ class TestVisualizerServerAPI(unittest.TestCase):
         self.assertGreater(len(meta["models"]), 0)
         self.assertLessEqual(len(meta["models"]), 3)
         self.assertGreater(len(meta["presets"]), 0)
-        self.assertEqual(meta["default_model"], "models/mahix_nnue_scratch_gen11_mnn11_k512.bin")
+        self.assertEqual(meta["default_model"], "models/mahix_nnue_scratch_gen12_mnn10_k768.bin")
         self.assertIn("default_fen", meta)
 
         # /api/analyze

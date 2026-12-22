@@ -417,7 +417,7 @@ def main():
     print("[MAHIX] STANDARDIZED STOCKFISH RATING LADDER BENCHMARK")
     print(f"  Engine Under Test : Mahix-TA_V4 ({eval_mode_desc})")
     if args.use_nnue:
-        print(f"  NNUE Weights      : {args.nnue_path or os.path.join(PROJECT_ROOT, 'models', 'mahix_nnue_scratch_gen11_mnn11_k512.bin')}")
+        print(f"  NNUE Weights      : {args.nnue_path or os.path.join(PROJECT_ROOT, 'models', 'mahix_nnue_scratch_gen12_mnn10_k768.bin')}")
     print(f"  Opponent          : Stockfish 19 UCI (Calculating genuine NNUE tactical moves)")
     print(f"  Skill Tiers       : {skill_levels} ({args.pairs} pairs / {args.pairs*2} games per tier)")
     print(f"  Total Games       : {total_games} games ({total_pairs} pairs)")
