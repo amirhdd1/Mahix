@@ -134,6 +134,84 @@ class TestNNUEWeightOptimizer(unittest.TestCase):
         self.assertEqual(max_diff, 0)
         self.assertEqual(mismatches, 0)
 
+    def test_mn10_load_save_roundtrip_bit_exact(self):
+        rng = np.random.default_rng(19)
+        w = {
+            "arch": "MN10",
+            "k": 768,
+            "m": 0,
+            "fb": rng.normal(0.0, 0.3, size=(768,)).astype(np.float32),
+            "fw": rng.normal(0.0, 0.2, size=(4, 768, 768)).astype(np.float32),
+            "psqt": rng.normal(0.0, 0.08, size=(8, 1536)).astype(np.float32),
+            "d2b": rng.normal(0.04, 0.02, size=(8,)).astype(np.float32),
+        }
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "syn_mn10.bin")
+            save_mn11(w, p)
+            self.assertEqual(os.path.getsize(p), 9_489_452)
+            w2 = load_mn11(p)
+        self.assertEqual(w2["arch"], "MN10")
+        self.assertEqual(w2["k"], 768)
+        self.assertEqual(w2["m"], 0)
+        for key in ("fb", "fw", "psqt", "d2b"):
+            np.testing.assert_array_equal(w[key], w2[key])
+
+    def test_mn10_clean_weights_and_head_transform(self):
+        rng = np.random.default_rng(23)
+        w = {
+            "arch": "MN10",
+            "k": 256,
+            "m": 0,
+            "fb": rng.normal(0.0, 0.3, size=(256,)).astype(np.float32),
+            "fw": rng.normal(0.0, 0.2, size=(4, 768, 256)).astype(np.float32),
+            "psqt": rng.normal(0.0, 0.08, size=(8, 512)).astype(np.float32),
+            "d2b": rng.normal(0.04, 0.02, size=(8,)).astype(np.float32),
+        }
+        w["psqt"][0, 0] = -5.0
+        w["psqt"][0, 256] = 5.0
+        cleaned = clean_weights_exact(w)
+        self.assertTrue(np.all(cleaned["fw"][:, 0:8, :] == 0.0))
+        self.assertTrue(np.all(cleaned["fw"][:, 56:64, :] == 0.0))
+        self.assertTrue(np.all(cleaned["fw"][:, 6 * 64 : 6 * 64 + 8, :] == 0.0))
+        self.assertTrue(np.all(cleaned["fw"][:, 6 * 64 + 56 : 6 * 64 + 64, :] == 0.0))
+        self.assertTrue(np.all(cleaned["fw"][0, 5 * 64 + 63, :] == 0.0))
+        self.assertAlmostEqual(float(cleaned["psqt"].min()), -2047.0 / 1024.0, places=6)
+        self.assertAlmostEqual(float(cleaned["psqt"].max()), 2047.0 / 1024.0, places=6)
+
+        wf, bf, turns, pbs, _ = encode_fens_mn11(SAMPLE_FENS)
+        cp_orig, _ = eval_mn11_quant(w, wf, bf, turns, pbs)
+        cp_clean, _ = eval_mn11_quant(cleaned, wf, bf, turns, pbs)
+        np.testing.assert_array_equal(cp_orig, cp_clean)
+
+        w_t = apply_head_transform(
+            cleaned,
+            {"s_base": 1.0, "stm_opp_tilt": 0.05, "tempo_base_cp": 0.0},
+        )
+        safe, worst = check_psqt_overflow_safety(w_t)
+        self.assertTrue(safe)
+        self.assertLess(worst, 1_800_000_000)
+        # STM slice [:k] scaled by 1.05, OPP slice [k:] scaled by 0.95 (unclipped interior element)
+        interior_stm = cleaned["psqt"][1, 5]
+        interior_opp = cleaned["psqt"][1, 256 + 5]
+        self.assertAlmostEqual(float(w_t["psqt"][1, 5]), float(interior_stm * 1.05), places=5)
+        self.assertAlmostEqual(float(w_t["psqt"][1, 256 + 5]), float(interior_opp * 0.95), places=5)
+
+    def test_installed_mn10_model_and_cpp_dll_parity(self):
+        root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        model_path = os.path.join(root, "models", "mahix_nnue_scratch_gen12_mnn10_k768.bin")
+        dll_path = _default_paths()["dll"]
+        if not os.path.exists(model_path) or not os.path.exists(dll_path):
+            self.skipTest("Installed MN10 k=768 model or native DLL not present in environment.")
+        w = load_mn11(model_path)
+        self.assertEqual(w["arch"], "MN10")
+        self.assertEqual(w["k"], 768)
+        self.assertEqual(w["m"], 0)
+        safe, _ = check_psqt_overflow_safety(w)
+        self.assertTrue(safe)
+        max_diff, mismatches = verify_cpp_dll_parity(model_path, dll_path, SAMPLE_FENS, w)
+        self.assertEqual(max_diff, 0)
+        self.assertEqual(mismatches, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

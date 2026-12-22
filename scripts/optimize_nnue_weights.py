@@ -73,13 +73,40 @@ def sha256_file(path: str) -> str:
     return h.hexdigest().lower()
 
 
+def _is_mn10(w: Dict[str, Any]) -> bool:
+    return w.get("arch") == "MN10" or int(w.get("m", 32)) == 0
+
+
 def load_mn11(path: str) -> Dict[str, Any]:
-    """Load an MN11 NNUE binary file into float32 numpy arrays."""
+    """Load an MN11 or MN10 NNUE binary file into float32 numpy arrays."""
     with open(path, "rb") as f:
         magic = f.read(4)
-        if magic != b"MN11":
-            raise ValueError(f"Expected MN11 magic in {path}, got {magic!r}")
+        if magic not in (b"MN11", b"MN10"):
+            raise ValueError(f"Expected MN11 or MN10 magic in {path}, got {magic!r}")
         k, m = struct.unpack("<II", f.read(8))
+        if magic == b"MN10":
+            if k not in (256, 512, 768, 1024) or m != 0:
+                raise ValueError(f"Unsupported MN10 dims k={k}, m={m}")
+            fb = np.frombuffer(f.read(4 * k), dtype="<f4").copy()
+            fw = np.frombuffer(f.read(4 * NUM_KING_BUCKETS * BASE_FEATURES * k), dtype="<f4").copy().reshape(
+                NUM_KING_BUCKETS, BASE_FEATURES, k
+            )
+            psqt = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS * (2 * k)), dtype="<f4").copy().reshape(
+                NUM_PHASE_BUCKETS, 2 * k
+            )
+            d2b = np.frombuffer(f.read(4 * NUM_PHASE_BUCKETS), dtype="<f4").copy()
+            rem = f.read()
+            if rem:
+                raise ValueError(f"Unexpected trailing {len(rem)} bytes in {path}")
+            return {
+                "arch": "MN10",
+                "k": int(k),
+                "m": 0,
+                "fb": fb,
+                "fw": fw,
+                "psqt": psqt,
+                "d2b": d2b,
+            }
         if k not in (256, 384, 512) or m != 32:
             raise ValueError(f"Unsupported MN11 dims k={k}, m={m}")
         fb = np.frombuffer(f.read(4 * k), dtype="<f4").copy()
@@ -100,6 +127,7 @@ def load_mn11(path: str) -> Dict[str, Any]:
         if rem:
             raise ValueError(f"Unexpected trailing {len(rem)} bytes in {path}")
     return {
+        "arch": "MN11",
         "k": int(k),
         "m": int(m),
         "fb": fb,
@@ -116,7 +144,7 @@ def load_mn11(path: str) -> Dict[str, Any]:
 
 
 def clone_mn11(w: Dict[str, Any]) -> Dict[str, Any]:
-    out: Dict[str, Any] = {"k": w["k"], "m": w["m"]}
+    out: Dict[str, Any] = {"arch": "MN10" if _is_mn10(w) else "MN11", "k": w["k"], "m": w["m"]}
     for key, val in w.items():
         if isinstance(val, np.ndarray):
             out[key] = val.copy()
@@ -124,20 +152,35 @@ def clone_mn11(w: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def save_mn11(w: Dict[str, Any], path: str) -> None:
-    """Write MN11 weights atomically to disk with strict NaN/Inf and shape validation."""
+    """Write MN11 or MN10 weights atomically to disk with strict NaN/Inf and shape validation."""
     k, m = int(w["k"]), int(w["m"])
-    expected_shapes = {
-        "fb": (k,),
-        "fw": (NUM_KING_BUCKETS, BASE_FEATURES, k),
-        "d1w": (m, k),
-        "d1b": (m,),
-        "d2w": (NUM_PHASE_BUCKETS, m),
-        "d2b": (NUM_PHASE_BUCKETS,),
-        "h2w": (NUM_PHASE_BUCKETS, m, m),
-        "h2b": (NUM_PHASE_BUCKETS, m),
-        "d3w": (NUM_PHASE_BUCKETS, m),
-        "psqt": (NUM_PHASE_BUCKETS, k),
-    }
+    if _is_mn10(w):
+        expected_shapes = {
+            "fb": (k,),
+            "fw": (NUM_KING_BUCKETS, BASE_FEATURES, k),
+            "psqt": (NUM_PHASE_BUCKETS, 2 * k),
+            "d2b": (NUM_PHASE_BUCKETS,),
+        }
+        magic = b"MN10"
+        order = ("fb", "fw", "psqt", "d2b")
+        m_hdr = 0
+    else:
+        expected_shapes = {
+            "fb": (k,),
+            "fw": (NUM_KING_BUCKETS, BASE_FEATURES, k),
+            "d1w": (m, k),
+            "d1b": (m,),
+            "d2w": (NUM_PHASE_BUCKETS, m),
+            "d2b": (NUM_PHASE_BUCKETS,),
+            "h2w": (NUM_PHASE_BUCKETS, m, m),
+            "h2b": (NUM_PHASE_BUCKETS, m),
+            "d3w": (NUM_PHASE_BUCKETS, m),
+            "psqt": (NUM_PHASE_BUCKETS, k),
+        }
+        magic = b"MN11"
+        order = ("fb", "fw", "d1w", "d1b", "d2w", "d2b", "h2w", "h2b", "d3w", "psqt")
+        m_hdr = m
+
     for name, shp in expected_shapes.items():
         arr = w[name]
         if arr.shape != shp:
@@ -148,9 +191,9 @@ def save_mn11(w: Dict[str, Any], path: str) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     tmp_path = path + ".tmp"
     with open(tmp_path, "wb") as f:
-        f.write(b"MN11")
-        f.write(struct.pack("<II", k, m))
-        for name in ("fb", "fw", "d1w", "d1b", "d2w", "d2b", "h2w", "h2b", "d3w", "psqt"):
+        f.write(magic)
+        f.write(struct.pack("<II", k, m_hdr))
+        for name in order:
             f.write(np.ascontiguousarray(w[name], dtype="<f4").tobytes())
     os.replace(tmp_path, path)
 
@@ -245,9 +288,49 @@ def eval_mn11_quant(
     pbs: np.ndarray,
     return_details: bool = False,
 ) -> Tuple[np.ndarray, np.ndarray] | Tuple[np.ndarray, np.ndarray, Dict[str, Any]]:
-    """Exact C++ fixed-point MN11 forward pass returning (cp_int, logits[, details])."""
-    acc_stm, acc_opp, ab_cat, h_cat = compute_accumulators_quant(w, w_feats, b_feats, turns)
+    """Exact C++ fixed-point MN11 or MN10 forward pass returning (cp_int, logits[, details])."""
     n = len(turns)
+    if _is_mn10(w):
+        k = int(w["k"])
+        fw_q = cpp_round(w["fw"].reshape(NUM_KING_BUCKETS * BASE_FEATURES, k) * 508.0).astype(np.int32)
+        fb_q = cpp_round(w["fb"] * 508.0).astype(np.int32)
+        acc_stm = np.empty((n, k), dtype=np.int32)
+        acc_opp = np.empty((n, k), dtype=np.int32)
+        for i in range(n):
+            aw = fb_q + fw_q[w_feats[i]].sum(axis=0)
+            ab = fb_q + fw_q[b_feats[i]].sum(axis=0)
+            if turns[i] == 1:
+                acc_stm[i] = aw
+                acc_opp[i] = ab
+            else:
+                acc_stm[i] = ab
+                acc_opp[i] = aw
+        v_s = np.clip(acc_stm >> 2, 0, 127)
+        v_o = np.clip(acc_opp >> 2, 0, 127)
+        sq_cat = np.concatenate([v_s * v_s, v_o * v_o], axis=1)
+        psqt_q = np.clip(cpp_round(w["psqt"] * 1024.0), -2047, 2047).astype(np.int32)
+
+        out = np.empty(n, dtype=np.float32)
+        s_psqt = np.empty(n, dtype=np.float32)
+        for pb in range(NUM_PHASE_BUCKETS):
+            mask = pbs == pb
+            if not mask.any():
+                continue
+            s_psqt[mask] = (sq_cat[mask].astype(np.int64) @ psqt_q[pb].astype(np.int64)) / (127.0 * 127.0 * 1024.0)
+            out[mask] = s_psqt[mask] + w["d2b"][pb]
+
+        cp = np.clip(out * CPP_LOGIT_TO_CP, -2000.0, 2000.0)
+        cp_int = cpp_round(cp).astype(np.int32)
+        if return_details:
+            return cp_int, out, {
+                "acc_stm": acc_stm,
+                "acc_opp": acc_opp,
+                "sq_cat": sq_cat,
+                "s_psqt": s_psqt,
+            }
+        return cp_int, out
+
+    acc_stm, acc_opp, ab_cat, h_cat = compute_accumulators_quant(w, w_feats, b_feats, turns)
     d1w_q = np.clip(cpp_round(w["d1w"] * 64.0), -128, 127).astype(np.int32)
     d1b_q = cpp_round(w["d1b"] * 8128.0).astype(np.int32)
     psqt_q = np.clip(cpp_round(w["psqt"] * 8192.0), -32767, 32767).astype(np.int32)
@@ -296,21 +379,37 @@ def eval_mn11_quant(
 def check_psqt_overflow_safety(w: Dict[str, Any], limit: int = 1_800_000_000) -> Tuple[bool, int]:
     """
     Verify worst-case int32 sum across every AVX2 PSQT lane cannot overflow INT32_MAX (2.147e9).
-    In `evaluate_pairwise_impl<K>`:
-      - `psqt_acc0` lane l sums indices {i + 2*l, i + 2*l + 1} for i=0,32,... (<kh) across stm & opp
-      - `psqt_acc1` lane l sums indices {i + 16 + 2*l, i + 16 + 2*l + 1} across stm & opp
-      - `psqt_lanes[l]` = psqt_acc0[l] + psqt_acc1[l]
-    Each ab <= 127 * 127 = 16129.
     """
     k = int(w["k"])
+    if _is_mn10(w):
+        # In evaluate_wide_screlu_impl<K>, four independent accumulators (acc0/acc1 for STM,
+        # acc2/acc3 for OPP) are converted to float32 before summing.
+        psqt_q = np.clip(cpp_round(w["psqt"] * 1024.0), -2047, 2047).astype(np.int64)
+        worst_abs = 0
+        for pb in range(NUM_PHASE_BUCKETS):
+            row = psqt_q[pb]
+            for base in (0, k):
+                for l in range(8):
+                    idx0: List[int] = []
+                    idx1: List[int] = []
+                    for i in range(0, k, 32):
+                        idx0.extend([base + i + 2 * l, base + i + 2 * l + 1])
+                        idx1.extend([base + i + 16 + 2 * l, base + i + 16 + 2 * l + 1])
+                    for idx_set in (idx0, idx1):
+                        vals = row[idx_set]
+                        pos_bound = int(16129 * vals[vals > 0].sum())
+                        neg_bound = int(16129 * (-vals[vals < 0]).sum())
+                        worst_abs = max(worst_abs, pos_bound, neg_bound)
+        return worst_abs < limit, worst_abs
+
     kh = k // 2
     psqt_q = np.clip(cpp_round(w["psqt"] * 8192.0), -32767, 32767).astype(np.int64)
     worst_abs = 0
     for pb in range(NUM_PHASE_BUCKETS):
         row = psqt_q[pb]
         for l in range(8):
-            idx0: List[int] = []
-            idx1: List[int] = []
+            idx0 = []
+            idx1 = []
             for base in (0, kh):
                 for i in range(0, kh, 32):
                     idx0.extend([base + i + 2 * l, base + i + 2 * l + 1])
@@ -328,7 +427,8 @@ def clean_weights_exact(w: Dict[str, Any]) -> Dict[str, Any]:
     Bit-exact latent weight hygiene:
       1. Zero impossible pawn features (Rank 1 & 8: sq 0..7, 56..63 for pt=0 and pt=6) in all 4 king buckets.
       2. Zero impossible own-king canonical squares (pt=5) per king bucket kb in 0..3.
-      3. Clamp d1w float values to [-2.0, 127.0/64.0] so stored float32 matches int8 C++ quantization.
+      3. MN11: Clamp d1w float values to [-2.0, 127.0/64.0].
+         MN10: Clamp psqt float values to [-2047.0/1024.0, 2047.0/1024.0].
     """
     out = clone_mn11(w)
     illegal_pawn = (
@@ -348,7 +448,11 @@ def clean_weights_exact(w: Dict[str, Any]) -> Dict[str, Any]:
                 invalid_king_feats.append(5 * 64 + sq)
         out["fw"][kb, invalid_king_feats, :] = 0.0
 
-    out["d1w"] = np.clip(out["d1w"], -2.0, 127.0 / 64.0).astype(np.float32)
+    if _is_mn10(out):
+        max_psqt_f = 2047.0 / 1024.0
+        out["psqt"] = np.clip(out["psqt"], -max_psqt_f, max_psqt_f).astype(np.float32)
+    else:
+        out["d1w"] = np.clip(out["d1w"], -2.0, 127.0 / 64.0).astype(np.float32)
     return out
 
 
@@ -649,7 +753,8 @@ def apply_head_transform(w: Dict[str, Any], params: Dict[str, Any]) -> Dict[str,
       - fb_shift_int: int (adds fb_shift_int / 508.0 to fb — shifts accumulator bias)
     """
     out = clone_mn11(w)
-    kh = int(out["k"]) // 2
+    is_mn10 = _is_mn10(out)
+    split = int(out["k"]) if is_mn10 else (int(out["k"]) // 2)
 
     if "fb_shift_int" in params and int(params["fb_shift_int"]) != 0:
         out["fb"] = (out["fb"] + float(params["fb_shift_int"]) / 508.0).astype(np.float32)
@@ -729,16 +834,17 @@ def apply_head_transform(w: Dict[str, Any], params: Dict[str, Any]) -> Dict[str,
 
     for pb in range(NUM_PHASE_BUCKETS):
         sc = float(scales[pb])
-        out["psqt"][pb, :kh] *= sc * float(psqt_m[pb]) * (1.0 + float(tilt[pb]))
-        out["psqt"][pb, kh:] *= sc * float(psqt_m[pb]) * (1.0 - float(tilt[pb]))
-        out["d2w"][pb] *= sc * float(d2_m[pb])
-        out["d3w"][pb] *= sc * float(d3_m[pb])
+        out["psqt"][pb, :split] *= sc * float(psqt_m[pb]) * (1.0 + float(tilt[pb]))
+        out["psqt"][pb, split:] *= sc * float(psqt_m[pb]) * (1.0 - float(tilt[pb]))
+        if not is_mn10:
+            out["d2w"][pb] *= sc * float(d2_m[pb])
+            out["d3w"][pb] *= sc * float(d3_m[pb])
         if params.get("scale_d2b_with_phase", False):
             out["d2b"][pb] *= sc
         out["d2b"][pb] += float(tempo_cp[pb]) / CPP_LOGIT_TO_CP
 
     # Clamp psqt to valid int16 range after scaling and verify no lane overflow
-    max_psqt_f = 32767.0 / 8192.0
+    max_psqt_f = (2047.0 / 1024.0) if is_mn10 else (32767.0 / 8192.0)
     out["psqt"] = np.clip(out["psqt"], -max_psqt_f, max_psqt_f).astype(np.float32)
     safe, worst = check_psqt_overflow_safety(out)
     if not safe:
@@ -929,11 +1035,7 @@ def diagnose_weights(
 ) -> Dict[str, Any]:
     wf, bf, turns, pbs, pcnt = encode_fens_mn11(fens)
     cp_int, logits, det = eval_mn11_quant(w, wf, bf, turns, pbs, return_details=True)
-    nnz_stats = compute_chunk_nnz_stats(w, det["h_cat"])
     safe_psqt, worst_psqt = check_psqt_overflow_safety(w)
-
-    d1w_q_raw = cpp_round(w["d1w"] * 64.0)
-    d1w_clipped_real = int(((d1w_q_raw < -128.0) | (d1w_q_raw > 127.0)).sum())
 
     probe_fens = [
         ("Startpos", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"),
@@ -946,7 +1048,30 @@ def diagnose_weights(
     pwf, pbf, pt, ppbs, _ = encode_fens_mn11([f for _, f in probe_fens])
     p_cps, _ = eval_mn11_quant(w, pwf, pbf, pt, ppbs)
 
+    if _is_mn10(w):
+        psqt_q_raw = cpp_round(w["psqt"] * 1024.0)
+        psqt_clipped = int(((psqt_q_raw < -2047.0) | (psqt_q_raw > 2047.0)).sum())
+        return {
+            "arch": "MN10",
+            "k": int(w["k"]),
+            "m": 0,
+            "psqt_clipped_count": psqt_clipped,
+            "psqt_max_abs": float(np.abs(w["psqt"]).max()),
+            "psqt_lane_safe": safe_psqt,
+            "psqt_lane_worst": worst_psqt,
+            "d2b_cp": [round(float(x * CPP_LOGIT_TO_CP), 2) for x in w["d2b"]],
+            "eval_std_cp": float(cp_int.std()),
+            "eval_mean_cp": float(cp_int.mean()),
+            "psqt_std_cp": float(det["s_psqt"].std() * CPP_LOGIT_TO_CP),
+            "probe": {lbl: int(c) for (lbl, _), c in zip(probe_fens, p_cps)},
+        }
+
+    nnz_stats = compute_chunk_nnz_stats(w, det["h_cat"])
+    d1w_q_raw = cpp_round(w["d1w"] * 64.0)
+    d1w_clipped_real = int(((d1w_q_raw < -128.0) | (d1w_q_raw > 127.0)).sum())
+
     report: Dict[str, Any] = {
+        "arch": "MN11",
         "k": int(w["k"]),
         "m": int(w["m"]),
         "nnz": nnz_stats,
@@ -1114,17 +1239,24 @@ def cmd_pillar1(args: argparse.Namespace) -> None:
     w = load_mn11(args.src)
     w_clean = clean_weights_exact(w)
     fens = load_unlabeled_corpus(d["jsonls"], d["book"], max_jsonl=args.corpus_size, max_uho=5000)
-    print(f"Loaded {len(fens):,d} unlabeled FENs for Pillar 1 co-occurrence & cache optimization.", flush=True)
-    w_perm, info = optimize_permutation_exact(
-        w_clean, fens, n_restarts=args.restarts, sa_steps=args.sa_steps, seed=args.seed, verbose=True
-    )
-    save_mn11(w_perm, args.out)
+    if _is_mn10(w_clean):
+        print(
+            "MN10 detected: applied illegal-feature cleanup + psqt quantization clip "
+            "(skipping SIMD chunk permutation — MN10 uses a dense AVX2 loop).",
+            flush=True,
+        )
+        w_out = w_clean
+    else:
+        print(f"Loaded {len(fens):,d} unlabeled FENs for Pillar 1 co-occurrence & cache optimization.", flush=True)
+        w_out, _ = optimize_permutation_exact(
+            w_clean, fens, n_restarts=args.restarts, sa_steps=args.sa_steps, seed=args.seed, verbose=True
+        )
+    save_mn11(w_out, args.out)
     print(f"Saved Pillar 1 optimized weights to {args.out} ({os.path.getsize(args.out):,d} bytes)", flush=True)
-    if os.path.exists(d["dll"]):
-        max_d, mm = verify_cpp_dll_parity(args.out, d["dll"], fens[:1000], w_perm)
+    if os.path.exists(d["dll"]) and fens:
+        max_d, mm = verify_cpp_dll_parity(args.out, d["dll"], fens[:1000], w_out)
         max_d_base, mm_base = verify_cpp_dll_parity(args.src, d["dll"], fens[:1000], w)
-        # Also cross-check new C++ vs old C++ directly
-        print(f"C++ DLL parity check (1000 FENs): base max_diff={max_d_base} (mm={mm_base}), perm max_diff={max_d} (mm={mm})", flush=True)
+        print(f"C++ DLL parity check ({min(1000, len(fens))} FENs): base max_diff={max_d_base} (mm={mm_base}), out max_diff={max_d} (mm={mm})", flush=True)
 
 
 def cmd_eval_ab(args: argparse.Namespace) -> None:
@@ -1166,16 +1298,27 @@ def cmd_spsa(args: argparse.Namespace) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(args.out_json)), exist_ok=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.out_bin)), exist_ok=True)
 
-    # Compact 7-parameter space: (name, init_val, min_val, max_val, c_end)
-    param_spec = [
-        ("s_base", args.init_s_base, 0.78, 1.15, 0.025),
-        ("s_lin", args.init_s_lin, -0.15, 0.35, 0.030),
-        ("s_quad", args.init_s_quad, -0.20, 0.20, 0.030),
-        ("psqt_mult", args.init_psqt_mult, 0.88, 1.22, 0.025),
-        ("tempo_base_cp", args.init_tempo_base, -9.0, 6.0, 1.0),
-        ("tempo_lin_cp", args.init_tempo_lin, -8.0, 8.0, 1.2),
-        ("stm_opp_tilt", args.init_stm_opp, -0.08, 0.08, 0.015),
-    ]
+    # Compact head-parameter space: (name, init_val, min_val, max_val, c_end)
+    if _is_mn10(w_base):
+        # MN10 has no Dense1/H2 head, so psqt_mult is collinear with s_base.
+        param_spec = [
+            ("s_base", args.init_s_base, 0.78, 1.20, 0.025),
+            ("s_lin", args.init_s_lin, -0.20, 0.35, 0.030),
+            ("s_quad", args.init_s_quad, -0.20, 0.20, 0.030),
+            ("tempo_base_cp", args.init_tempo_base, -9.0, 9.0, 1.0),
+            ("tempo_lin_cp", args.init_tempo_lin, -8.0, 8.0, 1.2),
+            ("stm_opp_tilt", args.init_stm_opp, -0.08, 0.08, 0.015),
+        ]
+    else:
+        param_spec = [
+            ("s_base", args.init_s_base, 0.78, 1.15, 0.025),
+            ("s_lin", args.init_s_lin, -0.15, 0.35, 0.030),
+            ("s_quad", args.init_s_quad, -0.20, 0.20, 0.030),
+            ("psqt_mult", args.init_psqt_mult, 0.88, 1.22, 0.025),
+            ("tempo_base_cp", args.init_tempo_base, -9.0, 6.0, 1.0),
+            ("tempo_lin_cp", args.init_tempo_lin, -8.0, 8.0, 1.2),
+            ("stm_opp_tilt", args.init_stm_opp, -0.08, 0.08, 0.015),
+        ]
 
     theta: Dict[str, float] = {n: v for n, v, _, _, _ in param_spec}
     history: List[Dict[str, Any]] = []
@@ -1284,7 +1427,7 @@ def cmd_spsa(args: argparse.Namespace) -> None:
         print(
             f"[SPSA {k:03d}/{args.iterations:03d}] +{res['wins']} ={res['draws']} -{res['losses']} net={net:+.3f} ({res['elapsed_s']:.1f}s) | "
             f"s=({theta['s_base']:.3f},{theta['s_lin']:+.3f},{theta['s_quad']:+.3f}) "
-            f"psqt={theta['psqt_mult']:.3f} tmp=({theta['tempo_base_cp']:+.1f},{theta['tempo_lin_cp']:+.1f}) "
+            f"psqt={theta.get('psqt_mult', 1.0):.3f} tmp=({theta['tempo_base_cp']:+.1f},{theta['tempo_lin_cp']:+.1f}) "
             f"tilt={theta['stm_opp_tilt']:+.3f}",
             flush=True,
         )
@@ -1309,10 +1452,13 @@ def cmd_rewrite(args: argparse.Namespace) -> None:
     w = load_mn11(args.src)
     if not args.no_pillar1:
         w = clean_weights_exact(w)
-        fens = load_unlabeled_corpus(d["jsonls"], d["book"], max_jsonl=args.corpus_size, max_uho=5000)
-        w, _ = optimize_permutation_exact(
-            w, fens, n_restarts=args.restarts, sa_steps=args.sa_steps, seed=args.seed, verbose=True
-        )
+        if _is_mn10(w):
+            print("MN10 detected: applied exact cleanup (skipping SIMD permutation).", flush=True)
+        else:
+            fens = load_unlabeled_corpus(d["jsonls"], d["book"], max_jsonl=args.corpus_size, max_uho=5000)
+            w, _ = optimize_permutation_exact(
+                w, fens, n_restarts=args.restarts, sa_steps=args.sa_steps, seed=args.seed, verbose=True
+            )
     if args.params_json:
         with open(args.params_json, "r", encoding="utf-8") as f:
             obj = json.load(f)
@@ -1327,7 +1473,8 @@ def cmd_rewrite(args: argparse.Namespace) -> None:
         w = apply_head_transform(w, params)
         print(f"Applied head transform from {args.params_json}: {params}", flush=True)
     save_mn11(w, args.out)
-    print(f"Rewrote MN11 weights -> {args.out} ({os.path.getsize(args.out):,d} bytes, sha256={sha256_file(args.out)[:16]})", flush=True)
+    arch_lbl = "MN10" if _is_mn10(w) else "MN11"
+    print(f"Rewrote {arch_lbl} weights -> {args.out} ({os.path.getsize(args.out):,d} bytes, sha256={sha256_file(args.out)[:16]})", flush=True)
 
 
 def main() -> None:
