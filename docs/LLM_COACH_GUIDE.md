@@ -13,7 +13,7 @@ python play.py --coach
 ```
 
 Without a running LLM server, Coach automatically uses its **100% offline deterministic prose explainer**, grounded in:
-- **White-box `MN11`/`MNN7` NNUE piece attribution** (`top_piece_drivers`, piece-placement vs pairwise/deep coordination shifts)
+- **White-box `MN10`/`MN11`/`MNN7` NNUE piece attribution** (`top_piece_drivers`, piece-placement and, for `MN11`/`MNN7`, pairwise/deep coordination shifts)
 - **24 native C++ structural deltas** (king safety, pawn structure, passed pawns, mobility, center control)
 - **Counterfactual probes** (null-move opponent threats and sacrifice-acceptance / trapped-piece checks)
 - **Curated ECO opening plans & Polyglot book alternatives** (`coach/openings.py`)
