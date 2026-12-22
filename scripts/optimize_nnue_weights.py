@@ -1204,6 +1204,21 @@ def run_fastchess_match(
     }
 
 
+def _discover_default_jsonls(main_root: str) -> List[str]:
+    sp_dir = os.path.join(main_root, "data", "selfplay")
+    if not os.path.isdir(sp_dir):
+        return []
+    for prefix in ("gen13", "gen12"):
+        matches = sorted(
+            os.path.join(sp_dir, name)
+            for name in os.listdir(sp_dir)
+            if name.startswith(prefix) and name.endswith(".jsonl")
+        )
+        if matches:
+            return matches
+    return []
+
+
 def _default_paths() -> Dict[str, Any]:
     main_root = os.environ.get("MAHIX_MAIN_ROOT") or PROJECT_ROOT
     is_win = sys.platform == "win32"
@@ -1214,11 +1229,7 @@ def _default_paths() -> Dict[str, Any]:
         "fastchess": os.path.join(main_root, "tools", "fastchess", "fastchess.exe" if is_win else "fastchess"),
         "book": os.path.join(main_root, "data", "openings", "UHO.epd"),
         "stockfish": os.path.join(main_root, "tools", "stockfish", "stockfish-windows-x86-64-universal.exe" if is_win else "stockfish"),
-        "jsonls": [
-            os.path.join(main_root, "data", "selfplay", "gen12_sp4.jsonl"),
-            os.path.join(main_root, "data", "selfplay", "gen12_ux305.jsonl"),
-            os.path.join(main_root, "data", "selfplay", "gen12_vps.jsonl"),
-        ],
+        "jsonls": _discover_default_jsonls(main_root),
     }
 
 

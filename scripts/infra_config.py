@@ -28,7 +28,11 @@ def load_infra() -> dict[str, Any]:
 
 
 def get_primary_vps() -> str:
-    """Return primary VPS SSH target (env `MAHIX_VPS_PRIMARY` or config `vps_primary`)."""
+    """Return primary VPS SSH target (env `MAHIX_VPS_PRIMARY` or config `vps_primary`).
+
+    Legacy helper kept for Gen-9/10/11 compatibility; VPS is retired from active
+    Gen-12/Gen-13 pipelines.
+    """
     env_val = os.environ.get("MAHIX_VPS_PRIMARY", "").strip()
     if env_val:
         return env_val
@@ -37,7 +41,11 @@ def get_primary_vps() -> str:
 
 
 def get_single_core_vps_hosts() -> list[str]:
-    """Return list of single-core VPS host tokens from env or config."""
+    """Return list of single-core VPS host tokens from env or config.
+
+    Legacy helper kept for Gen-9/10/11 compatibility; VPS is retired from active
+    Gen-12/Gen-13 pipelines.
+    """
     env_val = os.environ.get("MAHIX_VPS_SINGLE_CORE", "").strip()
     if env_val:
         return [tok.strip() for tok in env_val.split(",") if tok.strip()]
@@ -50,14 +58,22 @@ def get_single_core_vps_hosts() -> list[str]:
 
 
 def is_single_core_host(host: str) -> bool:
-    """Return True if any configured single-core VPS token is contained in `host`."""
+    """Return True if any configured single-core VPS token is contained in `host`.
+
+    Legacy helper kept for Gen-9/10/11 compatibility; VPS is retired from active
+    Gen-12/Gen-13 pipelines.
+    """
     if not host:
         return False
     return any(tok in host for tok in get_single_core_vps_hosts() if tok)
 
 
 def is_primary_vps(host: str) -> bool:
-    """Return True if the configured primary VPS host part is contained in `host`."""
+    """Return True if the configured primary VPS host part is contained in `host`.
+
+    Legacy helper kept for Gen-9/10/11 compatibility; VPS is retired from active
+    Gen-12/Gen-13 pipelines.
+    """
     primary = get_primary_vps()
     if not primary or not host:
         return False
@@ -66,7 +82,11 @@ def is_primary_vps(host: str) -> bool:
 
 
 def get_ux305_config() -> tuple[str, str]:
-    """Return `(user, host)` for secondary LAN worker from env or config."""
+    """Return `(user, host)` for secondary LAN worker from env or config.
+
+    Legacy helper kept for Gen-9/10/11 compatibility; UX305 is retired from active
+    Gen-12/Gen-13 pipelines.
+    """
     cfg = load_infra()
     user = os.environ.get("MAHIX_UX305_USER", "").strip()
     if not user:
@@ -80,7 +100,11 @@ def get_ux305_config() -> tuple[str, str]:
 
 
 def get_surface_pro4_config() -> tuple[str, str]:
-    """Return `(user, host)` for Surface Pro 4 LAN worker from env or config."""
+    """Return `(user, host)` for Surface Pro 4 LAN worker from env or config.
+
+    Legacy helper kept for compatibility; Surface Pro 4 is retired from active
+    Gen-12/Gen-13 pipelines.
+    """
     cfg = load_infra()
     user = os.environ.get("MAHIX_SURFACE_PRO4_USER", "").strip()
     if not user:
@@ -102,5 +126,18 @@ def get_gdrive_folder_id(gen: str) -> str:
     folders = load_infra().get("gdrive_folders", {})
     if isinstance(folders, dict):
         val = folders.get(gen, "")
+        return val.strip() if isinstance(val, str) else ""
+    return ""
+
+
+def get_rclone_remote(gen: str) -> str:
+    """Return optional rclone remote path for `gen` from env or config."""
+    env_key = f"MAHIX_RCLONE_{gen.upper()}_REMOTE"
+    env_val = os.environ.get(env_key, "").strip()
+    if env_val:
+        return env_val
+    remotes = load_infra().get("rclone_remotes", {})
+    if isinstance(remotes, dict):
+        val = remotes.get(gen, "")
         return val.strip() if isinstance(val, str) else ""
     return ""

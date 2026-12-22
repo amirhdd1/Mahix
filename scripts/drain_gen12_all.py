@@ -2,50 +2,41 @@
 # Copyright (C) 2026 Amirhossein Haddadi
 # SPDX-License-Identifier: GPL-3.0-only
 """
-drain_gen12_all.py — Unified drain for all Gen-12 self-play workers:
-  1. Primary VPS -> data/selfplay/gen12_vps.jsonl
-  2. Secondary LAN worker (UX305) -> data/selfplay/gen12_ux305.jsonl
-  3. LAN worker (Surface Pro 4) -> data/selfplay/gen12_sp4.jsonl
-  4. Google Drive gen12 chunks folder ->
+drain_gen12_all.py — Google-Drive-only drain for Gen-12 self-play chunks:
+  Google Drive gen12 chunks folder ->
        gen12_sp11_*    -> data/selfplay/gen12_sp11.jsonl
        gen12_amireda_* -> data/selfplay/gen12_amireda.jsonl
        gen12_remote_*  -> data/selfplay/gen12_remote.jsonl
        gen12_remote2_* -> data/selfplay/gen12_remote2.jsonl
        gen12_remote3_* -> data/selfplay/gen12_remote3.jsonl
        gen12_offline_* -> data/selfplay/gen12_offline.jsonl
+
+VPS, UX305, and Surface Pro 4 workers have been retired from the active pipeline.
 """
 from __future__ import annotations
 
-import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import glob
 import json
+import os
 import shutil
 import subprocess
 import sys
-import tarfile
-import tempfile
 import time
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SELFPLAY_DIR = PROJECT_ROOT / "data" / "selfplay"
 GEN12_TARGET = 200_000_000
+DRIVE_RETRY_BACKOFFS = (10.0, 20.0, 30.0, 45.0)
 
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-from infra_config import (  # noqa: E402
-    get_gdrive_folder_id,
-    get_primary_vps,
-    get_surface_pro4_config,
-    get_ux305_config,
-)
+from infra_config import get_gdrive_folder_id  # noqa: E402
 
-VPS1_HOST = get_primary_vps()
-UX305_USER, UX305_HOST = get_ux305_config()
-SP4_USER, SP4_HOST = get_surface_pro4_config()
 GDRIVE_CHUNKS_ID = get_gdrive_folder_id("gen12")
-GDRIVE_CMD = Path.home() / ".gemini" / "config" / "plugins" / "gdrive" / "skills" / "gdrive" / "scripts" / "gdrive.cmd"
+_GDRIVE_SCRIPT_DIR = Path.home() / ".gemini" / "config" / "plugins" / "gdrive" / "skills" / "gdrive" / "scripts"
+GDRIVE_CMD = _GDRIVE_SCRIPT_DIR / ("gdrive.cmd" if os.name == "nt" else "gdrive")
 
 DRIVE_PREFIX_ROUTES = (
     ("gen12_sp11_", "gen12_sp11_chunks", "gen12_sp11.jsonl"),
@@ -68,171 +59,16 @@ def count_lines(path: Path) -> int:
         return sum(buf.count(b"\n") for buf in iter(lambda: f.read(1 << 20), b""))
 
 
-def drain_vps1() -> None:
-    if not VPS1_HOST:
-        print("\n=== [1/4] Skipping VPS 1 (configure vps_primary in configs/local_infra.json) ===", flush=True)
-        return
-    print(f"\n=== [1/4] Draining VPS 1 ({VPS1_HOST}) ===", flush=True)
-    res = subprocess.run(
-        [
-            sys.executable,
-            str(PROJECT_ROOT / "scripts" / "deploy_and_sync_vps.py"),
-            "--host",
-            VPS1_HOST,
-            "--drain-all",
-            "--out",
-            str(SELFPLAY_DIR / "gen12_vps.jsonl"),
-        ],
-        cwd=str(PROJECT_ROOT),
-        check=False,
-    )
-    if res.returncode != 0:
-        print(f"[VPS 1] Warning: drain exited with code {res.returncode}", flush=True)
-
-
-def _ssh_win_ps(user: str, host: str, ps_code: str) -> subprocess.CompletedProcess[str]:
-    enc = base64.b64encode(ps_code.encode("utf-16le")).decode("ascii")
-    return subprocess.run(
-        [
-            "ssh",
-            "-o",
-            "BatchMode=yes",
-            "-o",
-            "ConnectTimeout=4",
-            "-l",
-            user,
-            host,
-            f"powershell -NoProfile -EncodedCommand {enc}",
-        ],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=30,
-    )
-
-
-def _drain_lan_windows_worker(
-    step_header: str,
-    label: str,
-    user: str,
-    host: str,
-    prefix: str,
-    cache_sub: str,
-    out_name: str,
-) -> None:
-    """Pull completed JSONL chunks from a LAN Windows worker over SSH + tar/scp."""
-    if not user or not host:
-        print(f"\n=== [{step_header}] Skipping {label} (not configured in configs/local_infra.json) ===", flush=True)
-        return
-    print(f"\n=== [{step_header}] Draining {label} ({host}) ===", flush=True)
-    local_dir = SELFPLAY_DIR / cache_sub
-    local_dir.mkdir(parents=True, exist_ok=True)
-    existing = {p.name for p in local_dir.glob(f"{prefix}*.jsonl")}
-
-    try:
-        r1 = _ssh_win_ps(
-            user,
-            host,
-            rf"Get-ChildItem C:\mahix_worker\chunks -Filter '{prefix}*.jsonl' -ErrorAction SilentlyContinue | "
-            r"Where-Object { $_.Length -gt 0 } | Sort-Object Name | ForEach-Object { $_.Name }",
-        )
-    except Exception as e:
-        print(f"[{label}] Unreachable ({e}); skipping.", flush=True)
-        return
-    if r1.returncode != 0:
-        err = r1.stderr.strip() or f"exit {r1.returncode}"
-        print(f"[{label}] Unreachable ({err}); skipping.", flush=True)
-        return
-
-    remote_files = [
-        ln.strip() for ln in r1.stdout.splitlines() if ln.strip().startswith(prefix) and ln.strip().endswith(".jsonl")
-    ]
-    new_files = sorted(f for f in remote_files if f not in existing)
-    print(f"[{label}] Remote completed: {len(remote_files)} | New to pull: {len(new_files)}", flush=True)
-    if not new_files:
-        return
-
-    with tempfile.TemporaryDirectory() as tmpdir:
-        pull_txt = Path(tmpdir) / "pull_gen12.txt"
-        pull_txt.write_text("\n".join(new_files) + "\n", encoding="utf-8", newline="\n")
-        r_up = subprocess.run(
-            ["scp", "-o", "BatchMode=yes", "-o", "ConnectTimeout=4", str(pull_txt), f"{user}@{host}:C:/mahix_worker/pull_gen12.txt"],
-            capture_output=True,
-            text=True,
-        )
-        if r_up.returncode != 0:
-            print(f"[{label}] scp upload list failed: {r_up.stderr.strip()}", flush=True)
-            return
-
-        r_tar = _ssh_win_ps(
-            user,
-            host,
-            r"Remove-Item 'C:\mahix_worker\new_gen12_chunks.tar.gz' -ErrorAction SilentlyContinue; "
-            r"tar -czf C:\mahix_worker\new_gen12_chunks.tar.gz -C C:\mahix_worker\chunks -T C:\mahix_worker\pull_gen12.txt; "
-            r"if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }",
-        )
-        if r_tar.returncode != 0:
-            print(f"[{label}] remote tar failed: {r_tar.stderr.strip()}", flush=True)
-            return
-
-        local_tar = Path(tmpdir) / "new_gen12_chunks.tar.gz"
-        r_dl = subprocess.run(
-            ["scp", "-o", "BatchMode=yes", "-o", "ConnectTimeout=4", f"{user}@{host}:C:/mahix_worker/new_gen12_chunks.tar.gz", str(local_tar)],
-            capture_output=True,
-            text=True,
-        )
-        if r_dl.returncode != 0:
-            print(f"[{label}] scp download failed: {r_dl.stderr.strip()}", flush=True)
-            return
-
-        extracted: list[str] = []
-        with tarfile.open(local_tar, "r:gz") as tf:
-            for m in tf.getmembers():
-                if m.isfile():
-                    bn = Path(m.name).name
-                    out_p = local_dir / bn
-                    src_f = tf.extractfile(m)
-                    assert src_f is not None
-                    out_p.write_bytes(src_f.read())
-                    extracted.append(bn)
-        extracted.sort()
-
-        added = 0
-        out_jsonl = SELFPLAY_DIR / out_name
-        with open(out_jsonl, "ab") as dst:
-            for bn in extracted:
-                data = (local_dir / bn).read_bytes()
-                dst.write(data if data.endswith(b"\n") else data + b"\n")
-                added += data.count(b"\n")
-        print(f"[{label}] Merged {len(extracted)} chunks (+{added:,d} pos) into {out_jsonl.name}", flush=True)
-
-        _ssh_win_ps(
-            user,
-            host,
-            r"Get-Content C:\mahix_worker\pull_gen12.txt | ForEach-Object { "
-            r"if ($_) { Remove-Item (Join-Path C:\mahix_worker\chunks $_) -Force -ErrorAction SilentlyContinue } }; "
-            r"Remove-Item C:\mahix_worker\new_gen12_chunks.tar.gz, C:\mahix_worker\pull_gen12.txt -Force -ErrorAction SilentlyContinue",
-        )
-
-
-def drain_ux305() -> None:
-    _drain_lan_windows_worker("2/4", "UX305", UX305_USER, UX305_HOST, "gen12_ux305_", "gen12_ux305_chunks", "gen12_ux305.jsonl")
-
-
-def drain_surface_pro4() -> None:
-    _drain_lan_windows_worker("3/4", "Surface Pro 4", SP4_USER, SP4_HOST, "gen12_sp4_", "gen12_sp4_chunks", "gen12_sp4.jsonl")
-
-
 def _ensure_gdrive() -> str:
     exe = shutil.which("gdrive")
     if exe:
         return exe
-    if GDRIVE_CMD.exists():
-        subprocess.run([str(GDRIVE_CMD), "--version"], check=True, capture_output=True)
-        exe = shutil.which("gdrive")
-        if exe:
-            return exe
+    for candidate in (_GDRIVE_SCRIPT_DIR / "gdrive.cmd", _GDRIVE_SCRIPT_DIR / "gdrive"):
+        if candidate.exists():
+            subprocess.run([str(candidate), "--version"], check=True, capture_output=True)
+            exe = shutil.which("gdrive")
+            if exe:
+                return exe
     raise RuntimeError("gdrive CLI not found on PATH")
 
 
@@ -244,16 +80,18 @@ def _route_drive_filename(fname: str) -> tuple[str, str] | None:
 
 
 def _is_retryable_drive_err(err: str) -> bool:
+    err_low = err.lower()
     return any(
-        tok in err
+        tok in err_low
         for tok in (
-            "rateLimitExceeded",
+            "ratelimitexceeded",
+            "rate_limit_exceeded",
             "403",
             "500",
             "502",
             "503",
             "504",
-            "EOF",
+            "eof",
             "reset by peer",
             "timed out",
         )
@@ -261,14 +99,15 @@ def _is_retryable_drive_err(err: str) -> bool:
 
 
 def _trash_drive_file(gdrive: str, fid: str, fname: str) -> bool:
-    for attempt in range(3):
+    max_attempts = len(DRIVE_RETRY_BACKOFFS) + 1
+    for attempt in range(max_attempts):
         r_tr = subprocess.run([gdrive, "mutate", "trash", fid], capture_output=True, text=True)
         if r_tr.returncode == 0:
             time.sleep(0.15)
             return True
         err = r_tr.stderr.strip()
-        if attempt < 2 and _is_retryable_drive_err(err):
-            time.sleep(8.0 * (attempt + 1))
+        if attempt < len(DRIVE_RETRY_BACKOFFS) and _is_retryable_drive_err(err):
+            time.sleep(DRIVE_RETRY_BACKOFFS[attempt])
             continue
         print(f"[GDrive] Warning: failed to trash {fname} (id={fid}): {err}", flush=True)
         return False
@@ -313,9 +152,9 @@ def _load_content_dedup_sigs(cache_dir: Path) -> set[tuple[str, str, str]]:
 
 def drain_gdrive() -> None:
     if not GDRIVE_CHUNKS_ID:
-        print("\n=== [4/4] Skipping Google Drive (configure gdrive_folders.gen12 in configs/local_infra.json) ===", flush=True)
+        print("\n=== [1/1] Skipping Google Drive (configure gdrive_folders.gen12 in configs/local_infra.json) ===", flush=True)
         return
-    print(f"\n=== [4/4] Draining Google Drive ({GDRIVE_CHUNKS_ID}) ===", flush=True)
+    print(f"\n=== [1/1] Draining Google Drive ({GDRIVE_CHUNKS_ID}) ===", flush=True)
     try:
         gdrive = _ensure_gdrive()
     except Exception as e:
@@ -323,7 +162,8 @@ def drain_gdrive() -> None:
         return
 
     r_ls = None
-    for attempt in range(3):
+    max_attempts = len(DRIVE_RETRY_BACKOFFS) + 1
+    for attempt in range(max_attempts):
         r_ls = subprocess.run(
             [gdrive, "readonly", "ls", GDRIVE_CHUNKS_ID, "--max", "0", "--json"],
             capture_output=True,
@@ -334,8 +174,8 @@ def drain_gdrive() -> None:
         if r_ls.returncode == 0:
             break
         err = r_ls.stderr.strip()
-        if attempt < 2 and _is_retryable_drive_err(err):
-            time.sleep(8.0 * (attempt + 1))
+        if attempt < len(DRIVE_RETRY_BACKOFFS) and _is_retryable_drive_err(err):
+            time.sleep(DRIVE_RETRY_BACKOFFS[attempt])
             continue
         print(f"[GDrive] ls failed: {err}", flush=True)
         return
@@ -396,7 +236,7 @@ def drain_gdrive() -> None:
         fid, fname, dst_chunk, out_jsonl = item
         tmp_part = dst_chunk.with_name(f"{fname}.{fid}.part")
         last_err = ""
-        for attempt in range(3):
+        for attempt in range(len(DRIVE_RETRY_BACKOFFS) + 1):
             tmp_part.unlink(missing_ok=True)
             r_dl = subprocess.run(
                 [gdrive, "readonly", "download", fid, "--out", str(tmp_part)],
@@ -409,8 +249,8 @@ def drain_gdrive() -> None:
                 return fid, fname, tmp_part, dst_chunk, out_jsonl, True, ""
             tmp_part.unlink(missing_ok=True)
             last_err = r_dl.stderr.strip()
-            if attempt < 2 and _is_retryable_drive_err(last_err):
-                time.sleep(8.0 * (attempt + 1))
+            if attempt < len(DRIVE_RETRY_BACKOFFS) and _is_retryable_drive_err(last_err):
+                time.sleep(DRIVE_RETRY_BACKOFFS[attempt])
                 continue
             break
         return fid, fname, tmp_part, dst_chunk, out_jsonl, False, last_err
@@ -475,9 +315,6 @@ def drain_gdrive() -> None:
 
 
 def main() -> None:
-    drain_vps1()
-    drain_ux305()
-    drain_surface_pro4()
     drain_gdrive()
 
     print("\n=== Gen-12 Corpus Totals ===", flush=True)
