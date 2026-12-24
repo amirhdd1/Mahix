@@ -1203,6 +1203,7 @@ int main(int argc, char* argv[]) {
     int move_overhead_ms = 15;
     bool ponder_enabled = false;
     bool own_book = false;
+    bool book_best_move = false;
     std::string book_path = "data/master_book.bin";
     std::string syzygy_path = "";
 
@@ -1322,6 +1323,7 @@ int main(int argc, char* argv[]) {
             std::cout << "option name Ponder type check default false\n";
             std::cout << "option name OwnBook type check default false\n";
             std::cout << "option name BookFile type string default " << book_path << "\n";
+            std::cout << "option name BookBestMove type check default false\n";
             std::cout << "option name SyzygyPath type string default <empty>\n";
             const SearchTuningParams def_tune;
             std::cout << "option name RFPImproving type spin default " << def_tune.rfp_improving << " min 25 max 150\n";
@@ -1405,6 +1407,8 @@ int main(int argc, char* argv[]) {
                         std::cout << "info string WARNING: Failed to load Polyglot book from '" << book_path << "'" << std::endl;
                     }
                 }
+            } else if (lower_name == "bookbestmove" && !opt_val.empty()) {
+                book_best_move = (opt_val == "true" || opt_val == "1");
             } else if (lower_name == "syzygypath" && !opt_val.empty() && opt_val != "<empty>") {
                 stop_search_thread();
                 syzygy_path = opt_val;
@@ -1554,36 +1558,44 @@ int main(int argc, char* argv[]) {
                                 hard_cap = (usable < 1000) ? (usable / 3) : ((usable * 2) / 5);
                                 hard_mult = 2.25;
                             } else if (my_inc == 0) {
-                                // Sudden death (+0): conservative horizon & tighter scramble caps to survive 80+ move games
+                                // Sudden death (+0): conservative horizon & tight low-clock scramble caps for 100+ move endgames
                                 if (usable < 1000) {
-                                    mtg = 52.0;
-                                    max_soft = std::max(2, usable / 12);
-                                    hard_cap = std::max(4, usable / 8);
-                                } else if (usable < 5000) {
-                                    mtg = 46.0;
-                                    max_soft = usable / 9;
-                                    hard_cap = usable / 7;
+                                    mtg = 64.0;
+                                    max_soft = std::max(2, usable / 18);
+                                    hard_cap = std::max(4, usable / 12);
+                                    hard_mult = 1.75;
+                                } else if (usable < 2500) {
+                                    mtg = 56.0;
+                                    max_soft = std::max(2, usable / 14);
+                                    hard_cap = std::max(4, usable / 10);
+                                    hard_mult = 1.85;
+                                } else if (usable < 6000) {
+                                    mtg = 50.0;
+                                    max_soft = usable / 11;
+                                    hard_cap = usable / 8;
+                                    hard_mult = 1.95;
                                 } else if (usable >= 120000) {
                                     mtg = 36.0;
                                     max_soft = usable / 7;
                                     hard_cap = usable / 6;
+                                    hard_mult = 2.15;
                                 } else {
                                     mtg = 42.0;
                                     max_soft = usable / 7;
                                     hard_cap = usable / 6;
+                                    hard_mult = 2.15;
                                 }
-                                hard_mult = 2.15;
                                 hard_inc_bonus = 0;
                             } else {
-                                // Increment (> 0): utilize excess rapid/long-blitz reserves without bleeding shallow clocks
+                                // Increment (> 0): utilize excess bullet/rapid reserves while keeping low-clock scrambles tight
                                 if (usable >= 120000) {
-                                    mtg = 28.0;
-                                } else if (usable >= 65000) {
-                                    mtg = 34.0;
+                                    mtg = 22.0;
+                                } else if (usable >= 60000) {
+                                    mtg = 27.0;
                                 } else if (usable >= 15000) {
-                                    mtg = (my_inc <= 1000) ? 40.0 : 35.0;
+                                    mtg = (my_inc <= 1000) ? 32.0 : 29.0;
                                 } else {
-                                    mtg = (my_inc <= 1000) ? 44.0 : 38.0;
+                                    mtg = (my_inc <= 1000) ? 38.0 : 33.0;
                                 }
                                 if (usable < 1500) {
                                     max_soft = std::max(2, usable / 8);
@@ -1595,14 +1607,14 @@ int main(int argc, char* argv[]) {
                                     hard_inc_bonus = std::min(usable / 12, (my_inc * 3) / 10);
                                 } else {
                                     max_soft = usable / 5;
-                                    hard_cap = usable / 5;
+                                    hard_cap = usable / 4;
                                     hard_inc_bonus = (my_inc * 3) / 10;
                                 }
-                                hard_mult = 2.20;
+                                hard_mult = 2.25;
                             }
 
                             int base_share = static_cast<int>((static_cast<double>(usable) / mtg) * phase_scale);
-                            int inc_share  = (my_inc > 0) ? std::max(0, (my_inc * 3) / 4 - move_overhead_ms) : 0;
+                            int inc_share  = (my_inc > 0) ? std::max(0, ((my_inc - move_overhead_ms) * 4) / 5) : 0;
                             int soft_alloc = base_share + inc_share;
                             soft_limit_ms = std::max(2, std::min(soft_alloc, max_soft));
 
@@ -1639,7 +1651,7 @@ int main(int argc, char* argv[]) {
                 if (!infinite && !ponder) {
                     // 1. Optional Polyglot Opening Book Probe (N8)
                     if (own_book && polyglot_book.is_loaded() && search_pos.fullmove_number() <= 14) {
-                        Move bm = polyglot_book.probe(search_pos);
+                        Move bm = polyglot_book.probe(search_pos, book_best_move);
                         if (!bm.is_null()) {
                             std::cout << "info depth 1 score cp 0 nodes 1 nps 1000 time 0 pv " << bm.uci() << "\n";
                             std::cout << "bestmove " << bm.uci() << std::endl;

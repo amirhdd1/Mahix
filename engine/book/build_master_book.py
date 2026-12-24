@@ -174,13 +174,13 @@ MASTER_REPERTOIRE = [
 
 
 def compile_master_book():
-    entries = []
+    counts = {}
     total_lines = len(MASTER_REPERTOIRE)
-    
+
     print("=" * 80)
     print(f"COMPILING EXPANDED MASTER OPENING BOOK ({total_lines} GM REPERTOIRE LINES)")
     print("=" * 80)
-    
+
     valid_lines = 0
     total_positions = 0
     
@@ -203,28 +203,21 @@ def compile_master_book():
                 promo_map = {chess.KNIGHT: 1, chess.BISHOP: 2, chess.ROOK: 3, chess.QUEEN: 4}
                 poly_move |= (promo_map.get(move.promotion, 0) << 12)
             
-            # Weight: decay slightly with depth to favor main moves, max weight 255
-            ply = board.ply()
-            weight = max(10, 200 - ply * 3)
-            learn = 0
-            entries.append((key, poly_move, weight, learn))
+            pair = (key, poly_move)
+            counts[pair] = counts.get(pair, 0) + 1
             board.push(move)
             total_positions += 1
             
         if line_ok:
             valid_lines += 1
 
+    # Weight strictly by repertoire frequency so mainlines outweigh sidelines
+    unique_entries = [
+        (key, poly_move, min(65535, count * 10), 0)
+        for (key, poly_move), count in counts.items()
+    ]
     # Sort strictly by key (Polyglot binary specification requirement)
-    entries.sort(key=lambda x: (x[0], -x[2]))
-    
-    # Deduplicate exact (key, move) preserving highest weight
-    unique_entries = []
-    seen = set()
-    for e in entries:
-        pair = (e[0], e[1])
-        if pair not in seen:
-            seen.add(pair)
-            unique_entries.append(e)
+    unique_entries.sort(key=lambda x: (x[0], -x[2]))
 
     os.makedirs(os.path.dirname(BOOK_PATH), exist_ok=True)
     with open(BOOK_PATH, "wb") as f:

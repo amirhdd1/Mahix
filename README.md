@@ -179,6 +179,7 @@ Use `mahix_uci.exe` directly in any UCI-compatible GUI (Arena, CuteChess, Fastch
 | `EvalFile` | `string` | `models/mahix_nnue_scratch_gen12_mnn10_k768.bin` | Path to `.bin` NNUE weights |
 | `OwnBook` | `check` | `false` | Enable native Polyglot opening book probing |
 | `BookFile` | `string` | `data/master_book.bin` | Path to Polyglot `.bin` opening book |
+| `BookBestMove` | `check` | `false` | Always pick the highest-weighted book move instead of weighted-random selection |
 | `SyzygyPath` | `string` | `<empty>` | Path to Syzygy `.rtbw`/`.rtbz` endgame tablebases |
 | `RFPImproving` .. `AspirationDelta` | `spin` | Engine defaults | 14 runtime search-margin & pruning parameters (`RFPImproving`, `RFPNonImproving`, `RazorMargin`, `NMPDivisor`, `LMPBase`, `HistoryPruningMargin`, `FutilityBase`, `FutilitySlope`, `FutilityImprovingSlope`, `SEEQuietMargin`, `SEECaptureMargin`, `SingularMargin`, `LMRDivisor`, `AspirationDelta`) for SPSA search tuning |
 

@@ -7,7 +7,10 @@
 #include <vector>
 #include <string>
 #include <algorithm>
+#include <chrono>
 #include <cstdint>
+#include <random>
+#include <utility>
 
 namespace mahix {
 
@@ -277,7 +280,7 @@ public:
         return h;
     }
 
-    Move probe(Position& pos) const {
+    Move probe(Position& pos, bool best_move_only = false) const {
         if (m_entries.empty()) return Move();
         uint64_t key = compute_key(pos);
         auto it = std::lower_bound(m_entries.begin(), m_entries.end(), key,
@@ -285,8 +288,8 @@ public:
         if (it == m_entries.end() || it->key != key) return Move();
         std::vector<Move> legal;
         pos.generate_legal_moves(legal, false);
-        Move best_move;
-        uint16_t best_weight = 0;
+        std::vector<std::pair<Move, uint32_t>> candidates;
+        uint32_t max_weight = 0;
         for (; it != m_entries.end() && it->key == key; ++it) {
             uint16_t rm = it->raw_move;
             Square to_sq = static_cast<Square>(rm & 0x3F);
@@ -305,23 +308,65 @@ public:
             else if (promo_code == 4) want_promo = QUEEN;
             for (const auto& m : legal) {
                 if (m.from() == from_sq && m.to() == to_sq) {
-                    if (want_promo != NO_PIECE_TYPE) {
-                        if (m.type() == PROMOTION && m.promotion() == want_promo) {
-                            if (it->weight > best_weight || best_move.is_null()) {
-                                best_weight = it->weight;
-                                best_move = m;
+                    bool match = (want_promo != NO_PIECE_TYPE)
+                        ? (m.type() == PROMOTION && m.promotion() == want_promo)
+                        : (m.type() != PROMOTION);
+                    if (match) {
+                        uint32_t w = static_cast<uint32_t>(it->weight);
+                        bool found = false;
+                        for (auto& c : candidates) {
+                            if (c.first == m) {
+                                if (w > c.second) c.second = w;
+                                found = true;
+                                break;
                             }
                         }
-                    } else if (m.type() != PROMOTION) {
-                        if (it->weight > best_weight || best_move.is_null()) {
-                            best_weight = it->weight;
-                            best_move = m;
+                        if (!found) {
+                            candidates.emplace_back(m, w);
                         }
+                        if (w > max_weight) max_weight = w;
                     }
                 }
             }
         }
-        return best_move;
+        if (candidates.empty()) return Move();
+        if (best_move_only || candidates.size() == 1) {
+            Move best_move = candidates[0].first;
+            uint32_t best_weight = candidates[0].second;
+            for (size_t i = 1; i < candidates.size(); ++i) {
+                if (candidates[i].second > best_weight) {
+                    best_weight = candidates[i].second;
+                    best_move = candidates[i].first;
+                }
+            }
+            return best_move;
+        }
+
+        std::vector<std::pair<Move, uint32_t>> filtered;
+        uint64_t total_weight = 0;
+        for (const auto& c : candidates) {
+            if (max_weight == 0 || static_cast<uint64_t>(c.second) * 100ULL >= static_cast<uint64_t>(max_weight) * 15ULL) {
+                uint32_t eff_w = std::max<uint32_t>(1, c.second);
+                filtered.emplace_back(c.first, eff_w);
+                total_weight += eff_w;
+            }
+        }
+        if (filtered.empty()) return candidates[0].first;
+        if (filtered.size() == 1) return filtered[0].first;
+
+        thread_local std::mt19937_64 rng(
+            std::random_device{}() ^
+            static_cast<uint64_t>(std::chrono::high_resolution_clock::now().time_since_epoch().count()) ^
+            (static_cast<uint64_t>(reinterpret_cast<uintptr_t>(&pos)) ^ key)
+        );
+        std::uniform_int_distribution<uint64_t> dist(0, total_weight - 1);
+        uint64_t pick = dist(rng);
+        uint64_t acc = 0;
+        for (const auto& c : filtered) {
+            acc += c.second;
+            if (pick < acc) return c.first;
+        }
+        return filtered.back().first;
     }
 
 private:

@@ -250,6 +250,112 @@ class TestUCIProtocol(unittest.TestCase):
             self.assertEqual(lib.mahix_perft(bad, 1), 0)
             self.assertEqual(lib.mahix_get_legal_moves(bad, buf, 512), -1)
 
+    def test_sudden_death_endgame_scramble_tight_caps(self):
+        p, q = _start_uci()
+        try:
+            _send(p, "uci")
+            _read_until(q, "uciok", timeout=5.0)
+            _send(p, "setoption name MoveOverhead value 100")
+            _send(p, "setoption name OwnBook value false")
+            _send(p, "isready")
+            _read_until(q, "readyok", timeout=5.0)
+
+            fen = "4k3/8/8/3p4/3P4/4K3/8/8 w - - 0 60"
+            board = chess.Board(fen)
+
+            _send(p, f"position fen {fen}")
+            t0 = time.perf_counter()
+            _send(p, "go wtime 1500 btime 1500 winc 0 binc 0")
+            lines_1500 = _read_until(q, "bestmove ", timeout=5.0)
+            wall_1500 = time.perf_counter() - t0
+            bm_1500 = chess.Move.from_uci(lines_1500[-1].split()[1])
+            self.assertIn(bm_1500, board.legal_moves)
+            self.assertLess(wall_1500, 0.30, f"1500ms SD scramble took too long: {wall_1500:.3f}s")
+
+            _send(p, f"position fen {fen}")
+            t0 = time.perf_counter()
+            _send(p, "go wtime 400 btime 400 winc 0 binc 0")
+            lines_400 = _read_until(q, "bestmove ", timeout=5.0)
+            wall_400 = time.perf_counter() - t0
+            bm_400 = chess.Move.from_uci(lines_400[-1].split()[1])
+            self.assertIn(bm_400, board.legal_moves)
+            self.assertLess(wall_400, 0.15, f"400ms SD scramble took too long: {wall_400:.3f}s")
+
+            _send(p, "quit")
+            p.wait(timeout=5.0)
+        finally:
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+            for pipe in (p.stdin, p.stdout, p.stderr):
+                if pipe is not None:
+                    try:
+                        pipe.close()
+                    except Exception:
+                        pass
+
+    def test_ownbook_weighted_variety_and_deterministic_best_move(self):
+        p, q = _start_uci()
+        try:
+            _send(p, "uci")
+            uci_lines = _read_until(q, "uciok", timeout=5.0)
+            self.assertIn("option name BookBestMove type check default false", "\n".join(uci_lines))
+
+            _send(p, "setoption name OwnBook value true")
+            _send(p, "setoption name BookBestMove value true")
+            _send(p, "isready")
+            _read_until(q, "readyok", timeout=5.0)
+
+            _send(p, "position startpos")
+            _send(p, "go movetime 100")
+            lines_sp_det = _read_until(q, "bestmove ", timeout=5.0)
+            self.assertEqual(lines_sp_det[-1].split()[1], "e2e4")
+
+            _send(p, "position startpos moves e2e4")
+            _send(p, "go movetime 100")
+            lines_e4_det = _read_until(q, "bestmove ", timeout=5.0)
+            self.assertEqual(lines_e4_det[-1].split()[1], "e7e5")
+
+            _send(p, "setoption name BookBestMove value false")
+            _send(p, "isready")
+            _read_until(q, "readyok", timeout=5.0)
+
+            sp_moves = []
+            for _ in range(30):
+                _send(p, "position startpos")
+                _send(p, "go movetime 100")
+                lines = _read_until(q, "bestmove ", timeout=5.0)
+                sp_moves.append(lines[-1].split()[1])
+
+            e4_moves = []
+            for _ in range(30):
+                _send(p, "position startpos moves e2e4")
+                _send(p, "go movetime 100")
+                lines = _read_until(q, "bestmove ", timeout=5.0)
+                e4_moves.append(lines[-1].split()[1])
+
+            self.assertTrue(set(sp_moves).issubset({"e2e4", "d2d4"}), f"Unexpected startpos book moves: {set(sp_moves)}")
+            self.assertGreaterEqual(len(set(sp_moves)), 2, f"Expected variety at startpos, got: {sp_moves}")
+
+            self.assertTrue(
+                set(e4_moves).issubset({"e7e5", "c7c5", "e7e6", "c7c6"}),
+                f"Unexpected 1.e4 book moves: {set(e4_moves)}",
+            )
+            self.assertGreaterEqual(len(set(e4_moves)), 2, f"Expected variety after 1.e4, got: {e4_moves}")
+
+            _send(p, "quit")
+            p.wait(timeout=5.0)
+        finally:
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+            for pipe in (p.stdin, p.stdout, p.stderr):
+                if pipe is not None:
+                    try:
+                        pipe.close()
+                    except Exception:
+                        pass
+
 
 if __name__ == "__main__":
     unittest.main()
